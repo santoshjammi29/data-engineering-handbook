@@ -6,7 +6,7 @@
 
 **CI/CD Engineering | Database DevOps | Azure Infrastructure as Code | Enterprise Release Management | Cloud Security | Platform Reliability | DevOps Leadership**
 
-[![CI Validation](https://github.com/santoshjammi29/dataops-cicd-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/dataops-cicd-handbook/actions)
+[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-moderndataengineer.uk-0078D4?style=flat-square)](https://moderndataengineer.uk)
 
@@ -61,7 +61,7 @@ flowchart LR
 <summary>Quickstart — validate the handbook locally</summary>
 
 ```bash
-git clone https://github.com/santoshjammi29/dataops-cicd-handbook.git
+git clone https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd.git
 cd dataops-cicd-handbook
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 python3 scripts/interactive_shell.py --list

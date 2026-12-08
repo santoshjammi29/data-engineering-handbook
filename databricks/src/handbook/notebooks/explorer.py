@@ -65,15 +65,15 @@ Central Platform: https://moderndataengineer.uk (11,950+ verified assets)
 
 Cross-Repository Topic Mapping:
 1. PySpark & Distributed Compute:
-   • The PySpark Handbook:        https://github.com/santoshjammi29/pyspark-handbook
-   • The Databricks Handbook:     https://github.com/santoshjammi29/databricks-handbook
+   • The PySpark Handbook:        https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark
+   • The Databricks Handbook:     https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks
 
 2. Relational & MPP SQL:
-   • The SQL Handbook:            https://github.com/santoshjammi29/sql-handbook
+   • The SQL Handbook:            https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql
    • Cross-Engine Rosetta Stone:  sql-handbook/runbooks/05_cross_engine_rosetta_stone.md
 
 3. Cloud Infrastructure & Security:
-   • Azure Enterprise Handbook:   https://github.com/santoshjammi29/databricks-handbook/tree/main/azure-reference
+   • Azure Enterprise Handbook:   https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference
    • Unity Catalog Governance:    databricks-handbook/notebooks/02_unity_catalog_and_governance
 
 4. Incident Triage Runbooks:

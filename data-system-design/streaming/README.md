@@ -109,7 +109,7 @@ flowchart LR
 
 ## 🖼️ Master Whiteboard Architecture Blueprints
 
-The repository includes **9 publication-grade architectural whiteboard blueprints** mirrored under [`assets/whiteboards/`](../assets/whiteboards) and cataloged with comprehensive multi-persona breakdowns, failure modes, and engine internals in [`docs/whiteboard_diagrams/README.md`](docs/whiteboard_diagrams/README.md).
+The repository includes **9 publication-grade architectural whiteboard blueprints** mirrored under [`assets/whiteboards/`](../../assets/whiteboards) and cataloged with comprehensive multi-persona breakdowns, failure modes, and engine internals in [`docs/whiteboard_diagrams/README.md`](docs/whiteboard_diagrams/README.md).
 
 - 🖼️ **[Master Whiteboard Blueprints Hub](docs/whiteboard_diagrams/handbook_whiteboard_blueprints.md)**: Complete whiteboard architecture blueprints with storage vs. compute, control vs. data planes, memory tiers, and failure modes.
 

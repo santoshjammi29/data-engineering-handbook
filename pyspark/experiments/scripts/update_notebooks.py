@@ -12,11 +12,11 @@ with open(nb3_path, encoding='utf-8') as f:
 
 nav_ribbon_3 = [
     '> 🧭 **Modern Data Engineering Ecosystem Navigation**\n',
-    '> - 📘 **Architecture & Concept:** [Data System Design — Storage Optimization & Clustering](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/04_storage_optimization_and_clustering)\n',
-    '> - 💻 **Hands-On Recipe:** [PySpark Handbook — Notebook 08_03: Data Skew Mitigation](https://github.com/santoshjammi29/pyspark-handbook/blob/main/notebooks/08_performance_and_tuning/08_03_data_skew_mitigation_salting.py)\n',
-    '> - 🔬 **Empirical Lab:** [Spark Experiments — 1_data_skew: AQE & Broadcast Join](https://github.com/santoshjammi29/pyspark-handbook/blob/main/experiments/spark/1_data_skew/3_solving_data_skew_aqe_broadcast.ipynb) *(You are here)*\n',
-    '> - 🚨 **Incident Runbook:** [PySpark Runbook 03: Data Skew & Two-Phase Salting](https://github.com/santoshjammi29/pyspark-handbook/blob/main/runbooks/03_data_skew_and_two_phase_salting.md)\n',
-    '> - 🎯 **Interview Defense:** [Interview Handbook — Pillar 01: Spark & Databricks Q12](https://github.com/santoshjammi29/data-system-design-handbook/blob/main/interview-preparation/pillars/01_spark_and_databricks.md#q12-explain-the-difference-between-spill-memory-and-spill-disk-in-spark-ui-and-how-tungsten-unsafeexternalsorter-handles-them)\n',
+    '> - 📘 **Architecture & Concept:** [Data System Design — Storage Optimization & Clustering](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/modules/04_storage_optimization_and_clustering)\n',
+    '> - 💻 **Hands-On Recipe:** [PySpark Handbook — Notebook 08_03: Data Skew Mitigation](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/notebooks/08_performance_and_tuning/08_03_data_skew_mitigation_salting.py)\n',
+    '> - 🔬 **Empirical Lab:** [Spark Experiments — 1_data_skew: AQE & Broadcast Join](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/experiments/spark/1_data_skew/3_solving_data_skew_aqe_broadcast.ipynb) *(You are here)*\n',
+    '> - 🚨 **Incident Runbook:** [PySpark Runbook 03: Data Skew & Two-Phase Salting](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/runbooks/03_data_skew_and_two_phase_salting.md)\n',
+    '> - 🎯 **Interview Defense:** [Interview Handbook — Pillar 01: Spark & Databricks Q12](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/interview-preparation/pillars/01_spark_and_databricks.md#q12-explain-the-difference-between-spill-memory-and-spill-disk-in-spark-ui-and-how-tungsten-unsafeexternalsorter-handles-them)\n',
     '> - 🌐 **Interactive Web Practice:** [Practice on moderndataengineer.uk](https://moderndataengineer.uk/practice/pyspark?topic=data-skew)\n',
     '> - 📐 **Architecture Blueprint:** [Data Skew Mitigation & Key Salting Architecture](https://moderndataengineer.uk/whiteboards?id=data_skew_salting_repartition)\n'
 ]
@@ -43,11 +43,11 @@ with open(nb4_path, encoding='utf-8') as f:
 
 nav_ribbon_4 = [
     '> 🧭 **Modern Data Engineering Ecosystem Navigation**\n',
-    '> - 📘 **Architecture & Concept:** [Data System Design — Storage Optimization & Clustering](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/04_storage_optimization_and_clustering)\n',
-    '> - 💻 **Hands-On Recipe:** [PySpark Handbook — Notebook 08_03: Data Skew Mitigation](https://github.com/santoshjammi29/pyspark-handbook/blob/main/notebooks/08_performance_and_tuning/08_03_data_skew_mitigation_salting.py)\n',
-    '> - 🔬 **Empirical Lab:** [Spark Experiments — 1_data_skew: Salting Benchmarks](https://github.com/santoshjammi29/pyspark-handbook/blob/main/experiments/spark/1_data_skew/4_salting.ipynb) *(You are here)*\n',
-    '> - 🚨 **Incident Runbook:** [PySpark Runbook 03: Data Skew & Two-Phase Salting](https://github.com/santoshjammi29/pyspark-handbook/blob/main/runbooks/03_data_skew_and_two_phase_salting.md)\n',
-    '> - 🎯 **Interview Defense:** [Interview Handbook — Pillar 01: Spark & Databricks Q12](https://github.com/santoshjammi29/data-system-design-handbook/blob/main/interview-preparation/pillars/01_spark_and_databricks.md#q12-explain-the-difference-between-spill-memory-and-spill-disk-in-spark-ui-and-how-tungsten-unsafeexternalsorter-handles-them)\n',
+    '> - 📘 **Architecture & Concept:** [Data System Design — Storage Optimization & Clustering](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/modules/04_storage_optimization_and_clustering)\n',
+    '> - 💻 **Hands-On Recipe:** [PySpark Handbook — Notebook 08_03: Data Skew Mitigation](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/notebooks/08_performance_and_tuning/08_03_data_skew_mitigation_salting.py)\n',
+    '> - 🔬 **Empirical Lab:** [Spark Experiments — 1_data_skew: Salting Benchmarks](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/experiments/spark/1_data_skew/4_salting.ipynb) *(You are here)*\n',
+    '> - 🚨 **Incident Runbook:** [PySpark Runbook 03: Data Skew & Two-Phase Salting](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/runbooks/03_data_skew_and_two_phase_salting.md)\n',
+    '> - 🎯 **Interview Defense:** [Interview Handbook — Pillar 01: Spark & Databricks Q12](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/interview-preparation/pillars/01_spark_and_databricks.md#q12-explain-the-difference-between-spill-memory-and-spill-disk-in-spark-ui-and-how-tungsten-unsafeexternalsorter-handles-them)\n',
     '> - 🌐 **Interactive Web Practice:** [Practice on moderndataengineer.uk](https://moderndataengineer.uk/practice/pyspark?topic=data-skew)\n',
     '> - 📐 **Architecture Blueprint:** [Data Skew Mitigation & Key Salting Architecture](https://moderndataengineer.uk/whiteboards?id=data_skew_salting_repartition)\n'
 ]

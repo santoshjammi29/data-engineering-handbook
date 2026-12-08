@@ -6,8 +6,8 @@ Principle: Risk Data Aggregation and Risk Reporting (RDAR)
 14 BCBS 239 Principles | Focus: P1 Governance, P2 Data Architecture, P3 Accuracy
 
 Cross-links:
-  - Architecture: https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/08_zero_trust_security_and_governance
-  - DataOps: https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/modules/09_observability_sla_alerting_and_telemetry
+  - Architecture: https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/modules/08_zero_trust_security_and_governance
+  - DataOps: https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/modules/09_observability_sla_alerting_and_telemetry
 """
 
 from __future__ import annotations

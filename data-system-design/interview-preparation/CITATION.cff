@@ -7,8 +7,8 @@ authors:
     orcid: "https://orcid.org/0000-0000-0000-0000"
 version: 1.1.0
 date-released: 2026-11-24
-url: "https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation"
-repository-code: "https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation"
+url: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation"
+repository-code: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation"
 keywords:
   - data engineering interview handbook
   - lakehouse

@@ -36,7 +36,7 @@ ruff check .
 pytest tests/
 ```
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the code-only PR rules and the [organization Security Policy](https://github.com/santoshjammi29/.github/blob/main/SECURITY.md) for vulnerability disclosure.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the code-only PR rules and the [organization Security Policy](https://github.com/santoshjammi29/data-engineering-handbook) for vulnerability disclosure.
 
 </details>
 
@@ -91,7 +91,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the code-only PR rules and the [org
 
 ## 🖼️ Whiteboard Architecture Blueprints
 
-All **9 `.webp` architectural whiteboard blueprints** live in [`assets/whiteboards/`](assets/whiteboards) with multi-persona breakdowns and failure modes in [`docs/whiteboard_diagrams/README.md`](docs/whiteboard_diagrams/README.md) and [`docs/whiteboard_diagrams/handbook_whiteboard_blueprints.md`](docs/whiteboard_diagrams/handbook_whiteboard_blueprints.md).
+All **9 `.webp` architectural whiteboard blueprints** live in [`assets/whiteboards/`](../assets/whiteboards) with multi-persona breakdowns and failure modes in [`docs/whiteboard_diagrams/README.md`](docs/whiteboard_diagrams/README.md) and [`docs/whiteboard_diagrams/handbook_whiteboard_blueprints.md`](docs/whiteboard_diagrams/handbook_whiteboard_blueprints.md).
 
 <table>
   <tr>

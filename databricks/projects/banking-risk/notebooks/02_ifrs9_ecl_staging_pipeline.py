@@ -1,11 +1,11 @@
 # Databricks notebook source
 # MAGIC %md
 # MAGIC > 🧭 **Modern Data Engineering Ecosystem Navigation**
-# MAGIC > - 📘 **Architecture & Concept:** [Data System Design — Lakehouse & Medallion Architecture](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/01_lakehouse_and_medallion_architecture)
-# MAGIC > - 💻 **Hands-On Recipe:** [dbt Handbook — Module 06: Data Contracts & Model Constraints](https://github.com/santoshjammi29/sql-handbook/tree/main/dbt/modules/06_data_contracts_and_model_constraints)
-# MAGIC > - 🔬 **Empirical Lab:** [Banking Risk Lakehouse — IFRS 9 ECL Staging Pipeline](https://github.com/santoshjammi29/databricks-handbook/blob/main/projects/banking-risk/notebooks/02_ifrs9_ecl_staging_pipeline.py) *(You are here)*
-# MAGIC > - 🚨 **Incident Runbook:** [DataOps Runbook 09: Observability & SLA Alerting](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/modules/09_observability_sla_alerting_and_telemetry)
-# MAGIC > - 🎯 **Interview Defense:** [Interview Handbook — Pillar 12: Data Modeling and CDC](https://github.com/santoshjammi29/data-system-design-handbook/blob/main/interview-preparation/pillars/12_data_modeling_and_cdc.md)
+# MAGIC > - 📘 **Architecture & Concept:** [Data System Design — Lakehouse & Medallion Architecture](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/modules/01_lakehouse_and_medallion_architecture)
+# MAGIC > - 💻 **Hands-On Recipe:** [dbt Handbook — Module 06: Data Contracts & Model Constraints](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql/dbt/modules/06_data_contracts_and_model_constraints)
+# MAGIC > - 🔬 **Empirical Lab:** [Banking Risk Lakehouse — IFRS 9 ECL Staging Pipeline](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/databricks/projects/banking-risk/notebooks/02_ifrs9_ecl_staging_pipeline.py) *(You are here)*
+# MAGIC > - 🚨 **Incident Runbook:** [DataOps Runbook 09: Observability & SLA Alerting](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/modules/09_observability_sla_alerting_and_telemetry)
+# MAGIC > - 🎯 **Interview Defense:** [Interview Handbook — Pillar 12: Data Modeling and CDC](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/interview-preparation/pillars/12_data_modeling_and_cdc.md)
 # MAGIC > - 🌐 **Interactive Web Practice:** [Practice on moderndataengineer.uk](https://moderndataengineer.uk/practice/sql)
 
 # COMMAND ----------

@@ -7,8 +7,8 @@ authors:
     orcid: "https://orcid.org/0000-0000-0000-0000"
 version: 1.1.0
 date-released: 2026-11-24
-url: "https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security"
-repository-code: "https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security"
+url: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security"
+repository-code: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security"
 keywords:
   - security handbook
   - lakehouse

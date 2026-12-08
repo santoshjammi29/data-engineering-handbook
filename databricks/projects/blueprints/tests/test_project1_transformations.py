@@ -3,9 +3,9 @@ Test Suite: Project 1 — Omnichannel Retail Lakehouse Transformations
 ====================================================================
 Handbook: R11 azure-databricks-project-blueprints
 Cross-links:
-  - Architecture: https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/01_lakehouse_and_medallion_architecture
-  - Recipe: https://github.com/santoshjammi29/databricks-handbook/tree/main/notebooks/04_lakeflow_ingestion_and_dlt
-  - Defense: https://github.com/santoshjammi29/data-system-design-handbook/blob/main/interview-preparation/pillars/01_spark_and_databricks.md
+  - Architecture: https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/modules/01_lakehouse_and_medallion_architecture
+  - Recipe: https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/notebooks/04_lakeflow_ingestion_and_dlt
+  - Defense: https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/interview-preparation/pillars/01_spark_and_databricks.md
 """
 
 try:

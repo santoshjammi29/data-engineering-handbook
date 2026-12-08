@@ -6,8 +6,8 @@ authors:
     given-names: "Santosh"
 version: 2.0.0
 date-released: 2026-12-02
-url: "https://github.com/santoshjammi29/dataops-cicd-handbook"
-repository-code: "https://github.com/santoshjammi29/dataops-cicd-handbook"
+url: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd"
+repository-code: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd"
 keywords:
   - azure-devops
   - dataops

@@ -1,11 +1,11 @@
 # Databricks notebook source
 # MAGIC %md
 # MAGIC > 🧭 **Modern Data Engineering Ecosystem Navigation**
-# MAGIC > - 📘 **Architecture & Concept:** [Data System Design — Lakehouse & Medallion Architecture](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/01_lakehouse_and_medallion_architecture)
-# MAGIC > - 💻 **Hands-On Recipe:** [Databricks Handbook — Notebook 04_02: Declarative DLT Pipelines](https://github.com/santoshjammi29/databricks-handbook/blob/main/notebooks/04_lakeflow_ingestion_and_dlt/04_02_dlt_streaming_bronze_to_silver.py)
-# MAGIC > - 🔬 **Empirical Lab:** [Banking Risk Lakehouse — Monte Carlo IRRBB Simulation](https://github.com/santoshjammi29/databricks-handbook/blob/main/projects/banking-risk/notebooks/01_irrbb_monte_carlo_ecb_shocks.py) *(You are here)*
-# MAGIC > - 🚨 **Incident Runbook:** [DataOps Runbook 09: Observability & SLA Alerting](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/modules/09_observability_sla_alerting_and_telemetry)
-# MAGIC > - 🎯 **Interview Defense:** [Interview Handbook — Pillar 14: System Design at Scale](https://github.com/santoshjammi29/data-system-design-handbook/blob/main/interview-preparation/pillars/14_system_design_at_scale.md)
+# MAGIC > - 📘 **Architecture & Concept:** [Data System Design — Lakehouse & Medallion Architecture](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/modules/01_lakehouse_and_medallion_architecture)
+# MAGIC > - 💻 **Hands-On Recipe:** [Databricks Handbook — Notebook 04_02: Declarative DLT Pipelines](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/databricks/notebooks/04_lakeflow_ingestion_and_dlt/04_02_dlt_streaming_bronze_to_silver.py)
+# MAGIC > - 🔬 **Empirical Lab:** [Banking Risk Lakehouse — Monte Carlo IRRBB Simulation](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/databricks/projects/banking-risk/notebooks/01_irrbb_monte_carlo_ecb_shocks.py) *(You are here)*
+# MAGIC > - 🚨 **Incident Runbook:** [DataOps Runbook 09: Observability & SLA Alerting](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/modules/09_observability_sla_alerting_and_telemetry)
+# MAGIC > - 🎯 **Interview Defense:** [Interview Handbook — Pillar 14: System Design at Scale](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/interview-preparation/pillars/14_system_design_at_scale.md)
 # MAGIC > - 🌐 **Interactive Web Practice:** [Practice on moderndataengineer.uk](https://moderndataengineer.uk/practice/databricks)
 
 # COMMAND ----------

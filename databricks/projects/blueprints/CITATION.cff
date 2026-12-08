@@ -7,8 +7,8 @@ authors:
     orcid: "https://orcid.org/0000-0000-0000-0000"
 version: 1.1.0
 date-released: 2026-11-24
-url: "https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/blueprints"
-repository-code: "https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/blueprints"
+url: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/blueprints"
+repository-code: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/blueprints"
 keywords:
   - azure databricks project blueprints
   - lakehouse

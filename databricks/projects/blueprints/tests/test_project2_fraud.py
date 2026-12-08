@@ -3,9 +3,9 @@ Test Suite: Project 2 — Real-Time Payments Fraud & AML Monitoring
 ==================================================================
 Handbook: R11 azure-databricks-project-blueprints
 Cross-links:
-  - Architecture: https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/06_realtime_event_driven_lakehouse
-  - Streaming: https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming/modules/09_end_to_end_exactly_once
-  - Defense: https://github.com/santoshjammi29/data-system-design-handbook/blob/main/interview-preparation/pillars/16_apache_flink_streaming.md
+  - Architecture: https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/modules/06_realtime_event_driven_lakehouse
+  - Streaming: https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/streaming/modules/09_end_to_end_exactly_once
+  - Defense: https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/interview-preparation/pillars/16_apache_flink_streaming.md
 """
 
 import hashlib

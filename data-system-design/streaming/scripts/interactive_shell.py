@@ -60,14 +60,14 @@ def list_ecosystem():
 ================================================================================
 Central Platform: https://moderndataengineer.uk (11,950+ verified assets)
 Sister Repositories:
-• Databricks Handbook:     https://github.com/santoshjammi29/databricks-handbook
-• PySpark Handbook:        https://github.com/santoshjammi29/pyspark-handbook
-• SQL Handbook:            https://github.com/santoshjammi29/sql-handbook
-• Azure Enterprise:        https://github.com/santoshjammi29/databricks-handbook/tree/main/azure-reference
-• dbt Handbook:            https://github.com/santoshjammi29/sql-handbook/tree/main/dbt
-• Streaming Handbook:      https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming
-• Data System Design:      https://github.com/santoshjammi29/data-system-design-handbook
-• DataOps & Platform:      https://github.com/santoshjammi29/dataops-cicd-handbook
+• Databricks Handbook:     https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks
+• PySpark Handbook:        https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark
+• SQL Handbook:            https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql
+• Azure Enterprise:        https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference
+• dbt Handbook:            https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql/dbt
+• Streaming Handbook:      https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/streaming
+• Data System Design:      https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design
+• DataOps & Platform:      https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd
 ================================================================================
 """)
 

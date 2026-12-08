@@ -3,9 +3,9 @@ Test Suite: Project 3 — Legacy Warehouse Modernization & Cutover Verification
 =============================================================================
 Handbook: R11 azure-databricks-project-blueprints
 Cross-links:
-  - Architecture: https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/01_lakehouse_and_medallion_architecture
-  - DataOps: https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/modules/03_automated_testing_and_data_diff
-  - Defense: https://github.com/santoshjammi29/data-system-design-handbook/blob/main/interview-preparation/playbooks/03_azure_databricks_125.md
+  - Architecture: https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/modules/01_lakehouse_and_medallion_architecture
+  - DataOps: https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/modules/03_automated_testing_and_data_diff
+  - Defense: https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/interview-preparation/playbooks/03_azure_databricks_125.md
 """
 
 import unittest

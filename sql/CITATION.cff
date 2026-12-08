@@ -7,8 +7,8 @@ authors:
     orcid: "https://orcid.org/0000-0000-0000-0000"
 version: 1.1.0
 date-released: 2026-11-24
-url: "https://github.com/santoshjammi29/sql-handbook"
-repository-code: "https://github.com/santoshjammi29/sql-handbook"
+url: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql"
+repository-code: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql"
 keywords:
   - sql handbook
   - lakehouse
