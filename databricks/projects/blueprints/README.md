@@ -5,7 +5,7 @@
 # Azure Databricks Production Project Blueprints
 
 <p align="center">
-  <a href="https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/actions"><img src="https://img.shields.io/badge/CI-Passing-emerald?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"></a>
+  <a href="https://github.com/santoshjammi29/data-engineering-handbook/actions"><img src="https://img.shields.io/badge/CI-Passing-emerald?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"></a>
   <a href="https://databricks.com/"><img src="https://img.shields.io/badge/Databricks-Runtime_15.4_LTS-FF3621?style=flat-square&logo=databricks&logoColor=white" alt="Databricks Runtime 15.4 LTS"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="#-license"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="MIT License"></a>
@@ -27,7 +27,8 @@ Production-grade enterprise project implementations on **Azure Databricks**, **D
 
 ---
 
-## 🚀 Quickstart & DABs Validation
+<details>
+<summary><strong>🚀 Quickstart & DABs Validation</strong></summary>
 
 Run the local checks with Python 3.11. The full suite also needs Java 17 for PySpark. Bundle validation requires the Databricks CLI and access to the configured workspace.
 
@@ -53,6 +54,8 @@ export PYSPARK_PYTHON="$(command -v python)"
 export PYSPARK_DRIVER_PYTHON="$PYSPARK_PYTHON"
 python -m pytest -q tests/
 ```
+
+</details>
 
 ---
 

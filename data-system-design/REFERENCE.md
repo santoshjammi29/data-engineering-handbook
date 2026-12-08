@@ -6,7 +6,7 @@
 
 **Enterprise Reference Architecture, Production Incident Runbooks & 4-Tier Interview Preparation Matrix**
 
-[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/actions)
+[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/actions)
 [![Domain](https://img.shields.io/badge/Domain-Data_Systems_Design_&_Enterprise_Architecture-blue?style=flat-square)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 

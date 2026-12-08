@@ -6,7 +6,7 @@
 
 **105 Production Coding Use Cases, Query Optimization Recipes, MPP Architectures & Incident Runbooks**
 
-[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql/actions) • [Core Concepts (170 Topics)](topics/README.md)
+[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/actions) • [Core Concepts (170 Topics)](topics/README.md)
 [![SQL Standard](https://img.shields.io/badge/SQL-ANSI_SQL%3A2023-blue?style=flat-square&logo=postgresql&logoColor=white)](https://www.iso.org/standard/76583.html)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%2B-336791?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![DuckDB](https://img.shields.io/badge/DuckDB-1.0%2B_OLAP-FFF000?style=flat-square&logo=duckdb&logoColor=black)](https://duckdb.org/)

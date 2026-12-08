@@ -59,7 +59,7 @@ def _render_readme(manifest: dict, versions: dict) -> str:
         "",
         f"**{repo['subtitle']}**",
         "",
-        "[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/actions)",
+        "[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/actions)",
         "[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)",
         "[![Ecosystem](https://img.shields.io/badge/Ecosystem-moderndataengineer.uk-0078D4?style=flat-square)](https://moderndataengineer.uk)",
         "",

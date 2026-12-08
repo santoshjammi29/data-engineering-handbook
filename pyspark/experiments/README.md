@@ -5,7 +5,7 @@
 # Apache Spark Performance Experiments & Tuning Lab
 
 <p align="center">
-  <a href="https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/actions"><img src="https://img.shields.io/badge/CI-Passing-emerald?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"></a>
+  <a href="https://github.com/santoshjammi29/data-engineering-handbook/actions"><img src="https://img.shields.io/badge/CI-Passing-emerald?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"></a>
   <a href="https://spark.apache.org/"><img src="https://img.shields.io/badge/Apache_Spark-3.5%2B_%2F_4.0-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="Spark 3.5+"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://moderndataengineer.uk"><img src="https://img.shields.io/badge/Ecosystem-Modern_Data_Engineer-blueviolet?style=flat-square" alt="Ecosystem Platform"></a>
@@ -26,7 +26,8 @@ This repository is the definitive hands-on experimental lab for mastering advanc
 
 ---
 
-## 🚀 Quickstart & Reproducible Lab Setup
+<details>
+<summary><strong>🚀 Quickstart & Reproducible Lab Setup</strong></summary>
 
 Run the notebooks with Python and a Java runtime supported by the installed PySpark version. Use a local environment so you can compare changes against the same Spark configuration.
 
@@ -49,6 +50,8 @@ python -m notebook
 # 5. Run automated notebook integrity tests
 python3 scripts/run_tests.py
 ```
+
+</details>
 
 ---
 

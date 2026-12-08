@@ -4,7 +4,7 @@
 
 # ⚡ The Modern Microsoft Azure Developer & Architect Cheat Sheet
 
-[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/actions)
+[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/actions)
 [![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-Cloud_Platform-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)](https://azure.microsoft.com/)
 [![Microsoft Fabric](https://img.shields.io/badge/Microsoft_Fabric-SaaS_Lakehouse-008272?style=flat-square&logo=microsoft)](https://learn.microsoft.com/fabric/)
 [![Azure OpenAI](https://img.shields.io/badge/Azure_OpenAI-GPT--4o_--_o1_--_o3--mini-412991?style=flat-square&logo=openai&logoColor=white)](https://learn.microsoft.com/azure/ai-services/openai/)

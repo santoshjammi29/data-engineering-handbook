@@ -5,7 +5,7 @@
 # Enterprise Banking Risk & ALM Lakehouse Platform
 
 <p align="center">
-  <a href="https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/actions"><img src="https://img.shields.io/badge/CI-Passing-emerald?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"></a>
+  <a href="https://github.com/santoshjammi29/data-engineering-handbook/actions"><img src="https://img.shields.io/badge/CI-Passing-emerald?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"></a>
   <a href="https://www.bis.org/bcbs/"><img src="https://img.shields.io/badge/Regulatory-BCBS_239_%E2%80%A2_IFRS_9-blue?style=flat-square" alt="BCBS 239 & IFRS 9"></a>
   <a href="https://databricks.com/"><img src="https://img.shields.io/badge/Databricks-Runtime_15.4_LTS-FF3621?style=flat-square&logo=databricks&logoColor=white" alt="Databricks Runtime 15.4 LTS"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
@@ -31,7 +31,8 @@ This repository provides an enterprise data engineering blueprint for balance sh
 
 ---
 
-## 🚀 Quickstart & Verification
+<details>
+<summary><strong>🚀 Quickstart & Verification</strong></summary>
 
 Get started, validate the Databricks Asset Bundle (DABs), and run the automated financial calculation test suite:
 
@@ -51,6 +52,8 @@ pip install -r requirements.txt
 # 4. Execute automated risk engine test suite (Chispa & Pytest)
 pytest tests/
 ```
+
+</details>
 
 ---
 

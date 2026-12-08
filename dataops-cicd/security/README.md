@@ -6,7 +6,7 @@
 
 **Enterprise Security Patterns & Practices: Cloud Perimeter Defense, DevSecOps, ETL/ELT Governance, Databricks Unity Catalog, ADF, Python Cryptography, OIDC Workload Identity & Deployments**
 
-[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/actions)
+[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/actions)
 [![Zero Trust](https://img.shields.io/badge/Architecture-Zero_Trust_NIST_800--207-darkgreen?style=flat-square&logo=shield)](https://csrc.nist.gov/pubs/sp/800/207/final)
 [![Cloud Security](https://img.shields.io/badge/Perimeter-Private_Link_&_Endpoints-blue?style=flat-square&logo=azure)](https://azure.microsoft.com/)
 [![Databricks Unity Catalog](https://img.shields.io/badge/Databricks-Unity_Catalog_3--Tier-FF3621?style=flat-square&logo=databricks&logoColor=white)](https://www.databricks.com/)
@@ -47,7 +47,8 @@ This repository provides **10 comprehensive production modules, 4 architecture w
 
 ---
 
-## 🚀 Quickstart & Security Verification
+<details>
+<summary><strong>🚀 Quickstart & Security Verification</strong></summary>
 
 Clone the repository and execute the automated security verification suite in under 60 seconds:
 
@@ -64,6 +65,8 @@ pip install -r requirements.txt
 # 3. Execute automated test and verification suite
 python3 scripts/run_tests.py
 ```
+
+</details>
 
 ---
 

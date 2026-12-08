@@ -5,7 +5,7 @@
 # Data Engineering Interview Handbook & Architectural Defense Guide
 
 <p align="center">
-  <a href="https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/actions"><img src="https://img.shields.io/badge/CI-Passing-emerald?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"></a>
+  <a href="https://github.com/santoshjammi29/data-engineering-handbook/actions"><img src="https://img.shields.io/badge/CI-Passing-emerald?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"></a>
   <a href="pillars/"><img src="https://img.shields.io/badge/Pillars-20_Core_Domains-blue?style=flat-square" alt="20 Pillars"></a>
   <a href="playbooks/"><img src="https://img.shields.io/badge/Playbooks-595_Interview_Questions-orange?style=flat-square" alt="595 Questions"></a>
   <a href="topics/"><img src="https://img.shields.io/badge/Concepts-921_Topics-blueviolet?style=flat-square" alt="921 Concepts"></a>
@@ -34,7 +34,8 @@ This handbook synthesizes over a decade of enterprise lakehouse engineering into
 
 ---
 
-## 🚀 Quickstart & Defense Guide Navigation
+<details>
+<summary><strong>🚀 Quickstart & Defense Guide Navigation</strong></summary>
 
 Navigate the handbook by role, focus area, or defense track:
 
@@ -50,6 +51,8 @@ python3 -c "import json; d = json.load(open('data/all_interview_questions.json')
 ls -la pillars/
 ls -la playbooks/
 ```
+
+</details>
 
 ---
 ## ⚡ Master Playbooks

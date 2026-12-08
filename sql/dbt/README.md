@@ -6,7 +6,7 @@
 
 **Enterprise Reference Architecture, Production Incident Runbooks & 4-Tier Interview Preparation Matrix**
 
-[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql/actions)
+[![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/actions)
 [![Domain](https://img.shields.io/badge/Domain-Analytics_Engineering-blue?style=flat-square)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 
@@ -39,7 +39,8 @@ This repository provides **battle-tested production specifications**:
 
 ---
 
-## 🚀 Quickstart & Setup
+<details>
+<summary><strong>🚀 Quickstart & Setup</strong></summary>
 
 Set up your local analytics engineering environment and run validation in under 60 seconds:
 
@@ -57,6 +58,8 @@ pip install -r requirements.txt
 python3 scripts/interactive_shell.py --list
 python3 scripts/run_tests.py
 ```
+
+</details>
 
 ---
 
