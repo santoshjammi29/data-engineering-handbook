@@ -1,0 +1,76 @@
+# Deployment Template: Azure Logic Apps Standard (ZIP Deploy) & Consumption (ARM)
+
+parameters:
+  - name: environmentName
+    type: string
+  - name: serviceConnection
+    type: string
+  - name: dependsOnJob
+    type: string
+  - name: executeLiveLogicAppsDeploy
+    type: boolean
+    default: false
+
+jobs:
+  - deployment: LogicApps_${{ parameters.environmentName }}
+    displayName: 'Logic Apps Standard & Consumption Deploy (${{ parameters.environmentName }})'
+    dependsOn: ${{ parameters.dependsOnJob }}
+    environment: 'ebdp-${{ parameters.environmentName }}'
+    pool:
+      vmImage: 'ubuntu-24.04'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - download: current
+              artifact: 'ebdp-platform-bundle'
+
+            - task: ArchiveFiles@2
+              displayName: 'Package Logic App Standard Workflow Zip'
+              inputs:
+                rootFolderOrFile: '$(Pipeline.Workspace)/ebdp-platform-bundle/logicapps/standard'
+                includeRootFolder: false
+                archiveType: 'zip'
+                archiveFile: '$(Agent.TempDirectory)/logicapp-standard-${{ parameters.environmentName }}.zip'
+                replaceExistingArchive: true
+
+            - ${{ if eq(parameters.executeLiveLogicAppsDeploy, false) }}:
+                - task: Bash@3
+                  displayName: 'Logic Apps Live Deploy Skipped (Package Verified)'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      set -euo pipefail
+                      ENV="${{ parameters.environmentName }}"
+                      test -f "$(Agent.TempDirectory)/logicapp-standard-${ENV}.zip"
+                      test -f "$(Pipeline.Workspace)/ebdp-platform-bundle/logicapps/consumption/parameters.${ENV}.json"
+                      echo "##vso[task.logissue type=warning]executeLiveLogicAppsDeploy=false; skipping live Logic Apps deploy for '${ENV}'."
+                      echo "##vso[task.complete result=Skipped;]Logic Apps live deployment skipped (ZIP package & ARM parameters verified)."
+
+            - ${{ if eq(parameters.executeLiveLogicAppsDeploy, true) }}:
+                - task: AzureCLI@2
+                  displayName: 'Deploy Logic App Standard Zip & Consumption ARM (${{ parameters.environmentName }})'
+                  inputs:
+                    azureSubscription: '${{ parameters.serviceConnection }}'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      ENV="${{ parameters.environmentName }}"
+                      RG="rg-ebdp-${ENV}-uksouth"
+                      LA_NAME="logic-ebdp-${ENV}-alerts-01"
+
+                      echo "Deploying Logic App Standard zip package to $LA_NAME in $RG via native az webapp deploy..."
+                      az webapp deploy \
+                        --resource-group "$RG" \
+                        --name "$LA_NAME" \
+                        --src-path "$(Agent.TempDirectory)/logicapp-standard-${ENV}.zip" \
+                        --type zip
+
+                      echo "Deploying Consumption Logic App ARM template in $RG..."
+                      az deployment group create \
+                        --resource-group "$RG" \
+                        --name "ebdp-logicapp-consumption-${ENV}-$(Build.BuildId)" \
+                        --template-file "$(Pipeline.Workspace)/ebdp-platform-bundle/logicapps/consumption/template.json" \
+                        --parameters "@$(Pipeline.Workspace)/ebdp-platform-bundle/logicapps/consumption/parameters.${ENV}.json" \
+                        --mode Incremental

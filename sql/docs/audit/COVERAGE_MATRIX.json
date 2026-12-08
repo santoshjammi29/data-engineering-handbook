@@ -1,0 +1,947 @@
+[
+  {
+    "id": "sql-handbook-001_logical_query_execution_order",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/001_logical_query_execution_order.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite and DuckDB full result passed",
+    "practice": "graded"
+  },
+  {
+    "id": "sql-handbook-002_three_valued_logic_and_null_traps",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/002_three_valued_logic_and_null_traps.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-003_sargability_and_predicate_rewriting",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/003_sargability_and_predicate_rewriting.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-004_relational_constraints_and_cascade_rules",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/004_relational_constraints_and_cascade_rules.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-005_safe_type_casting_and_numeric_precision",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/005_safe_type_casting_and_numeric_precision.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-006_string_manipulation_and_pattern_extraction",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/006_string_manipulation_and_pattern_extraction.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-007_temporal_and_timestamp_arithmetic",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/007_temporal_and_timestamp_arithmetic.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-008_conditional_case_logic_and_nullif_coalesce",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/008_conditional_case_logic_and_nullif_coalesce.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-009_filtering_edge_cases_not_exists_vs_not_in",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/009_filtering_edge_cases_not_exists_vs_not_in.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-010_idempotent_ddl_and_safe_schema_migrations",
+    "difficulty": "L2",
+    "topic": "01_core_sql_fundamentals",
+    "path": "exercises/01_core_sql_fundamentals/010_idempotent_ddl_and_safe_schema_migrations.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-011_inner_left_right_full_outer_joins",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/011_inner_left_right_full_outer_joins.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-012_semi_joins_and_duplicate_multiplier_prevention",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/012_semi_joins_and_duplicate_multiplier_prevention.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-013_anti_joins_for_missing_record_detection",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/013_anti_joins_for_missing_record_detection.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-014_full_outer_joins_for_reconciliation",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/014_full_outer_joins_for_reconciliation.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-015_cross_joins_and_cartesian_grid_generation",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/015_cross_joins_and_cartesian_grid_generation.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-016_non_equi_joins_and_effective_date_matching",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/016_non_equi_joins_and_effective_date_matching.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-017_lateral_joins_and_cross_apply_expansions",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/017_lateral_joins_and_cross_apply_expansions.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-018_union_vs_union_all_internals",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/018_union_vs_union_all_internals.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-019_intersect_and_except_data_audits",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/019_intersect_and_except_data_audits.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-020_self_joins_for_sequential_event_pairs",
+    "difficulty": "L2",
+    "topic": "02_joins_and_set_operations",
+    "path": "exercises/02_joins_and_set_operations/020_self_joins_for_sequential_event_pairs.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-021_count_semantics_star_one_column",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/021_count_semantics_star_one_column.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-022_multi_column_group_by_and_grain_integrity",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/022_multi_column_group_by_and_grain_integrity.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-023_where_pre_filtering_vs_having_post_aggregation",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/023_where_pre_filtering_vs_having_post_aggregation.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-024_conditional_aggregation_filtered_metrics",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/024_conditional_aggregation_filtered_metrics.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-025_multidimensional_olap_rollup_subtotals",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/025_multidimensional_olap_rollup_subtotals.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-026_multidimensional_olap_cube_combinations",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/026_multidimensional_olap_cube_combinations.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-027_grouping_sets_for_targeted_cubes",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/027_grouping_sets_for_targeted_cubes.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-028_relational_pivoting_rows_to_columns",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/028_relational_pivoting_rows_to_columns.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-029_relational_unpivoting_columns_to_rows",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/029_relational_unpivoting_columns_to_rows.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-030_statistical_aggregations_median_and_percentiles",
+    "difficulty": "L2",
+    "topic": "03_aggregations_and_grouping",
+    "path": "exercises/03_aggregations_and_grouping/030_statistical_aggregations_median_and_percentiles.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-031_ranking_functions_row_number_rank_dense_rank",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/031_ranking_functions_row_number_rank_dense_rank.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite full result passed",
+    "practice": "graded"
+  },
+  {
+    "id": "sql-handbook-032_quantile_distribution_ntile_bucketing",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/032_quantile_distribution_ntile_bucketing.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-033_value_offsets_lag_lead_period_over_period",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/033_value_offsets_lag_lead_period_over_period.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-034_navigation_functions_first_last_nth_value",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/034_navigation_functions_first_last_nth_value.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-035_cumulative_and_running_totals",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/035_cumulative_and_running_totals.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-036_moving_averages_and_rolling_windows",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/036_moving_averages_and_rolling_windows.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-037_physical_vs_logical_frames_rows_vs_range",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/037_physical_vs_logical_frames_rows_vs_range.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-038_gaps_and_islands_consecutive_streaks",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/038_gaps_and_islands_consecutive_streaks.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite and DuckDB full result passed",
+    "practice": "graded; ACTIVITY-STREAKS-001"
+  },
+  {
+    "id": "sql-handbook-039_gaps_and_islands_threshold_sessionization",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/039_gaps_and_islands_threshold_sessionization.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-040_gaps_and_islands_overlapping_interval_merging",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/040_gaps_and_islands_overlapping_interval_merging.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-041_running_peak_and_maximum_drawdown",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/041_running_peak_and_maximum_drawdown.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-042_year_over_year_and_month_over_month_growth",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/042_year_over_year_and_month_over_month_growth.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-043_customer_retention_cohort_curves",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/043_customer_retention_cohort_curves.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-044_top_n_per_category_deterministic_ties",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/044_top_n_per_category_deterministic_ties.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-045_windowed_aggregates_without_group_by",
+    "difficulty": "L2",
+    "topic": "04_window_functions_mastery",
+    "path": "exercises/04_window_functions_mastery/045_windowed_aggregates_without_group_by.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-046_scalar_and_multi_row_subqueries",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/046_scalar_and_multi_row_subqueries.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-047_correlated_subqueries_and_decorrelation",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/047_correlated_subqueries_and_decorrelation.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-048_ctes_vs_temp_tables_vs_subqueries",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/048_ctes_vs_temp_tables_vs_subqueries.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-049_recursive_cte_organizational_hierarchy",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/049_recursive_cte_organizational_hierarchy.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-050_recursive_cte_bill_of_materials_explosion",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/050_recursive_cte_bill_of_materials_explosion.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-051_recursive_cte_graph_shortest_path_cycle_detection",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/051_recursive_cte_graph_shortest_path_cycle_detection.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-052_recursive_cte_calendar_dimension_spine",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/052_recursive_cte_calendar_dimension_spine.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-053_binary_tree_node_classification",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/053_binary_tree_node_classification.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-054_materialized_vs_inlined_ctes",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/054_materialized_vs_inlined_ctes.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-055_deterministic_duplicate_deletion",
+    "difficulty": "L2",
+    "topic": "05_subqueries_and_recursive_ctes",
+    "path": "exercises/05_subqueries_and_recursive_ctes/055_deterministic_duplicate_deletion.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-056_kimball_star_schema_fact_dimension_design",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/056_kimball_star_schema_fact_dimension_design.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-057_slowly_changing_dimension_type_1_overwrite",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/057_slowly_changing_dimension_type_1_overwrite.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-058_slowly_changing_dimension_type_2_historical",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/058_slowly_changing_dimension_type_2_historical.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-059_slowly_changing_dimension_type_3_previous_value",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/059_slowly_changing_dimension_type_3_previous_value.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-060_slowly_changing_dimension_type_4_mini_dimensions",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/060_slowly_changing_dimension_type_4_mini_dimensions.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-061_slowly_changing_dimension_type_6_hybrid_implementation",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/061_slowly_changing_dimension_type_6_hybrid_implementation.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-062_data_vault_2_0_hubs_links_satellites",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/062_data_vault_2_0_hubs_links_satellites.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-063_bridge_tables_for_many_to_many_relationships",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/063_bridge_tables_for_many_to_many_relationships.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-064_accumulating_snapshot_fact_tables",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/064_accumulating_snapshot_fact_tables.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-065_deterministic_surrogate_key_generation",
+    "difficulty": "L2",
+    "topic": "06_data_modeling_and_scd",
+    "path": "exercises/06_data_modeling_and_scd/065_deterministic_surrogate_key_generation.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-066_btree_index_seek_vs_index_scan",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/066_btree_index_seek_vs_index_scan.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-067_composite_index_column_ordering_left_prefix",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/067_composite_index_column_ordering_left_prefix.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-068_covering_indexes_and_index_only_scans",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/068_covering_indexes_and_index_only_scans.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-069_filtered_and_partial_indexes",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/069_filtered_and_partial_indexes.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-070_cardinality_estimation_and_statistics",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/070_cardinality_estimation_and_statistics.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-071_clustered_vs_non_clustered_index_layout",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/071_clustered_vs_non_clustered_index_layout.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-072_join_algorithms_nested_loop_hash_merge",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/072_join_algorithms_nested_loop_hash_merge.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-073_preventing_accidental_cartesian_products",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/073_preventing_accidental_cartesian_products.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-074_sargable_date_range_predicates",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/074_sargable_date_range_predicates.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-075_index_bloat_and_fragmentation_maintenance",
+    "difficulty": "L2",
+    "topic": "07_indexing_and_query_optimization",
+    "path": "exercises/07_indexing_and_query_optimization/075_index_bloat_and_fragmentation_maintenance.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-076_acid_atomicity_and_savepoints",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/076_acid_atomicity_and_savepoints.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-077_dirty_read_anomaly_read_uncommitted",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/077_dirty_read_anomaly_read_uncommitted.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-078_non_repeatable_read_anomaly",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/078_non_repeatable_read_anomaly.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-079_phantom_read_anomaly_range_locks",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/079_phantom_read_anomaly_range_locks.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-080_write_skew_anomaly_under_snapshot_isolation",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/080_write_skew_anomaly_under_snapshot_isolation.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-081_mvcc_internals_and_version_visibility",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/081_mvcc_internals_and_version_visibility.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-082_optimistic_concurrency_control_version_checks",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/082_optimistic_concurrency_control_version_checks.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-083_deadlock_reproduction_and_inverse_locking",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/083_deadlock_reproduction_and_inverse_locking.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-084_pessimistic_locking_for_update",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/084_pessimistic_locking_for_update.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-085_double_entry_ledger_atomic_transfer",
+    "difficulty": "L2",
+    "topic": "08_transactions_concurrency_and_locks",
+    "path": "exercises/08_transactions_concurrency_and_locks/085_double_entry_ledger_atomic_transfer.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-086_snowflake_micropartition_pruning",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/086_snowflake_micropartition_pruning.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-087_mpp_table_distribution_hash_replicated_roundrobin",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/087_mpp_table_distribution_hash_replicated_roundrobin.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-088_liquid_clustering_vs_hive_partitioning",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/088_liquid_clustering_vs_hive_partitioning.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-089_detecting_distribution_skew_in_parallel_shards",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/089_detecting_distribution_skew_in_parallel_shards.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-090_distributed_key_salting_for_skewed_joins",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/090_distributed_key_salting_for_skewed_joins.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-091_broadcast_vs_shuffle_join_thresholds",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/091_broadcast_vs_shuffle_join_thresholds.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-092_partition_pruning_and_dynamic_partition_elimination",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/092_partition_pruning_and_dynamic_partition_elimination.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-093_delta_merge_into_multi_condition_matching",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/093_delta_merge_into_multi_condition_matching.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-094_query_memory_spill_mitigation",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/094_query_memory_spill_mitigation.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-095_serverless_sql_querying_external_files",
+    "difficulty": "L2",
+    "topic": "09_mpp_and_cloud_warehouses",
+    "path": "exercises/09_mpp_and_cloud_warehouses/095_serverless_sql_querying_external_files.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-096_incident_the_99_percent_straggler_task_disaster",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/096_incident_the_99_percent_straggler_task_disaster.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-097_incident_payment_gateway_deadlock_storm",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/097_incident_payment_gateway_deadlock_storm.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-098_incident_out_of_order_cdc_timeline_corruption",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/098_incident_out_of_order_cdc_timeline_corruption.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-099_incident_accidental_cartesian_tempdb_exhaustion",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/099_incident_accidental_cartesian_tempdb_exhaustion.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-100_incident_silent_schema_drift_bi_refresh_failure",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/100_incident_silent_schema_drift_bi_refresh_failure.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-101_incident_parameter_sniffing_query_timeout",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/101_incident_parameter_sniffing_query_timeout.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-102_incident_phantom_read_financial_ledger_double_spend",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/102_incident_phantom_read_financial_ledger_double_spend.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-103_incident_unindexed_foreign_key_table_lock_cascade",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/103_incident_unindexed_foreign_key_table_lock_cascade.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-104_incident_delta_lake_concurrent_append_conflict",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/104_incident_delta_lake_concurrent_append_conflict.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  },
+  {
+    "id": "sql-handbook-105_master_enterprise_data_quality_reconciliation_suite",
+    "difficulty": "L2",
+    "topic": "10_production_incidents_and_triage",
+    "path": "exercises/10_production_incidents_and_triage/105_master_enterprise_data_quality_reconciliation_suite.sql",
+    "baseline": "SQLite row count passed",
+    "stabilization": "SQLite row count passed",
+    "practice": "reference"
+  }
+]

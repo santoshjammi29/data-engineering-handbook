@@ -1,0 +1,785 @@
+{
+  "repo": "dataops-cicd-handbook",
+  "github": "santoshjammi29/dataops-cicd-handbook",
+  "name": "The Enterprise Azure DevOps, DataOps & Platform Engineering Handbook",
+  "subtitle": "CI/CD Engineering | Database DevOps | Azure Infrastructure as Code | Enterprise Release Management | Cloud Security | Platform Reliability | DevOps Leadership",
+  "role": "Enterprise Azure DevOps, SQL Server DACPAC, ADF, Logic Apps, Terraform AzureRM, Entra WIF, AKS GitOps, Databricks DABs, Microsoft Fabric, SRE & Platform Engineering",
+  "last_synced": "2026-12-01T20:05:00Z",
+  "entry_count": 73,
+  "entries": [
+    {
+      "id": "dataops-cicd-handbook-curriculum-l1",
+      "type": "curriculum_level",
+      "title": "Level 1: Foundations \u2014 Azure DevOps & Platform Engineering",
+      "difficulty": "L1",
+      "relative_path": "curriculum/level_1_foundations.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Azure Infrastructure & Governance"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-curriculum-l2",
+      "type": "curriculum_level",
+      "title": "Level 2: Practitioner \u2014 Azure Pipelines, DACPAC, ADF, Logic Apps & Terraform",
+      "difficulty": "L2",
+      "relative_path": "curriculum/level_2_practitioner.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "SQL Server & Database Architecture"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-curriculum-l3",
+      "type": "curriculum_level",
+      "title": "Level 3: Senior Engineer \u2014 Enterprise CI/CD, WIF, Networking, AKS & SRE",
+      "difficulty": "L3",
+      "relative_path": "curriculum/level_3_senior_engineer.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Zero-Trust Security & Platform Reliability"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-curriculum-l4",
+      "type": "curriculum_level",
+      "title": "Level 4: Architect & Lead \u2014 Operating Models, Landing Zones, IDPs, FinOps & Strategy",
+      "difficulty": "L4",
+      "relative_path": "curriculum/level_4_architect_lead.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Enterprise Platform Engineering & Leadership"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-01_azure_devops_yaml_pipelines",
+      "type": "curriculum_module",
+      "title": "Module A: Enterprise Azure DevOps YAML Pipelines & GitOps Governance",
+      "module": "01_azure_devops_yaml_pipelines",
+      "difficulty": "L2",
+      "relative_path": "modules/01_azure_devops_yaml_pipelines/README.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Cross-Platform GitHub Actions"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-02_sql_server_database_devops",
+      "type": "curriculum_module",
+      "title": "Module B: SQL Server Database DevOps (.sqlproj, DACPAC & SqlPackage)",
+      "module": "02_sql_server_database_devops",
+      "difficulty": "L2",
+      "relative_path": "modules/02_sql_server_database_devops/README.md",
+      "pillars": [
+        "SQL Server & Database Architecture",
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-03_azure_data_factory_cicd",
+      "type": "curriculum_module",
+      "title": "Module C: Azure Data Factory (ADF) GitOps & ARM CI/CD",
+      "module": "03_azure_data_factory_cicd",
+      "difficulty": "L2",
+      "relative_path": "modules/03_azure_data_factory_cicd/README.md",
+      "pillars": [
+        "Azure Data Factory & Integration",
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-04_azure_logic_apps_cicd",
+      "type": "curriculum_module",
+      "title": "Module D: Azure Logic Apps CI/CD (Consumption & Standard)",
+      "module": "04_azure_logic_apps_cicd",
+      "difficulty": "L2",
+      "relative_path": "modules/04_azure_logic_apps_cicd/README.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Azure Integration Services"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-05_terraform_azure_iac",
+      "type": "curriculum_module",
+      "title": "Module E: Terraform on Azure (azurerm), Remote State & Workload Identity Federation",
+      "module": "05_terraform_azure_iac",
+      "difficulty": "L3",
+      "relative_path": "modules/05_terraform_azure_iac/README.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Multi-Cloud IaC Comparison"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-06_azure_identity_and_security",
+      "type": "curriculum_module",
+      "title": "Module F: Azure Identity, Workload Identity Federation & Zero-Trust Security",
+      "module": "06_azure_identity_and_security",
+      "difficulty": "L3",
+      "relative_path": "modules/06_azure_identity_and_security/README.md",
+      "pillars": [
+        "Zero-Trust Security & Identity",
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-07_release_management_and_production_ops",
+      "type": "curriculum_module",
+      "title": "Module G: Release Management, Environment Promotion, WAP & Production Ops",
+      "module": "07_release_management_and_production_ops",
+      "difficulty": "L3",
+      "relative_path": "modules/07_release_management_and_production_ops/README.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Platform Reliability & Governance"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-08_containers_and_platform_engineering",
+      "type": "curriculum_module",
+      "title": "Module H: Containers, AKS, Helm, GitOps & Internal Developer Platforms",
+      "module": "08_containers_and_platform_engineering",
+      "difficulty": "L3",
+      "relative_path": "modules/08_containers_and_platform_engineering/README.md",
+      "pillars": [
+        "Kubernetes & Platform Engineering",
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-09_data_platform_deployment_engineering",
+      "type": "curriculum_module",
+      "title": "Module I: Data Platform Deployment Engineering (Databricks DABs & Microsoft Fabric)",
+      "module": "09_data_platform_deployment_engineering",
+      "difficulty": "L3",
+      "relative_path": "modules/09_data_platform_deployment_engineering/README.md",
+      "pillars": [
+        "Databricks Platform & Lakehouse",
+        "Microsoft Fabric & OneLake"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-10_devops_leadership_and_architecture",
+      "type": "curriculum_module",
+      "title": "Module J: DevOps Leadership, Enterprise Architecture, FinOps & SRE",
+      "module": "10_devops_leadership_and_architecture",
+      "difficulty": "L4",
+      "relative_path": "modules/10_devops_leadership_and_architecture/README.md",
+      "pillars": [
+        "Enterprise Platform Engineering & Leadership",
+        "SRE & FinOps"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-flagship-ebdp",
+      "type": "flagship_project",
+      "title": "Enterprise Banking Data Platform (EBDP) \u2014 Flagship Azure DevOps Framework",
+      "difficulty": "L4",
+      "relative_path": "projects/enterprise-azure-data-platform-devops/README.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "SQL Server & Database Architecture",
+        "Azure Data Factory & Integration",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-01",
+      "type": "hands_on_lab",
+      "title": "Lab 01: Git Trunk-Based Workflow, Branch Policies & Azure Pipelines YAML Basics",
+      "difficulty": "L1",
+      "relative_path": "exercises/lab_01_git_yaml_basics.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-02",
+      "type": "hands_on_lab",
+      "title": "Lab 02: Multi-Stage Azure Pipelines, YAML Templates & Environment Approvals",
+      "difficulty": "L2",
+      "relative_path": "exercises/lab_02_azure_pipelines_multistage_templates.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-03",
+      "type": "hands_on_lab",
+      "title": "Lab 03: SQL Server Database Projects (.sqlproj), DACPAC Build, SqlPackage & Expand-Contract",
+      "difficulty": "L2",
+      "relative_path": "exercises/lab_03_sql_dacpac_sqlpackage.md",
+      "pillars": [
+        "SQL Server & Database Architecture"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-04",
+      "type": "hands_on_lab",
+      "title": "Lab 04: Azure Data Factory ARM CI/CD & Logic Apps (Consumption vs Standard) Deployment",
+      "difficulty": "L2",
+      "relative_path": "exercises/lab_04_adf_logicapps_cicd.md",
+      "pillars": [
+        "Azure Data Factory & Integration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-05",
+      "type": "hands_on_lab",
+      "title": "Lab 05: Terraform AzureRM Modules, Remote Blob State Locking & Entra Workload Identity Federation",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_05_terraform_azure_remote_state_wif.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-06",
+      "type": "hands_on_lab",
+      "title": "Lab 06: Zero-Trust Networking, Key Vault RBAC, Private Endpoints & Pipeline Security Gates",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_06_keyvault_private_endpoints_security.md",
+      "pillars": [
+        "Zero-Trust Security & Identity"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-07",
+      "type": "hands_on_lab",
+      "title": "Lab 07: AKS GitOps (Helm), Databricks Asset Bundles (DABs) & Microsoft Fabric Deployment Pipelines",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_07_aks_gitops_databricks_fabric.md",
+      "pillars": [
+        "Kubernetes & Platform Engineering",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-08",
+      "type": "hands_on_lab",
+      "title": "Lab 08: Enterprise Azure Landing Zones, Multi-Subscription Governance, FinOps & IDP Blueprint Design",
+      "difficulty": "L4",
+      "relative_path": "exercises/lab_08_landing_zone_idp_design.md",
+      "pillars": [
+        "Enterprise Platform Engineering & Leadership"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-doc-01_declarative_infrastructure_as_code_for_data",
+      "type": "architecture_blueprint",
+      "title": "Architecture 01: Declarative Infrastructure as Code for Enterprise Azure Data Platforms",
+      "difficulty": "L3",
+      "relative_path": "architectures/01_declarative_infrastructure_as_code_for_data.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-doc-02_kubernetes_operator_pattern_for_data_workloads",
+      "type": "architecture_blueprint",
+      "title": "Architecture 02: Kubernetes Operator Pattern for Data Workloads (AKS & GitOps)",
+      "difficulty": "L3",
+      "relative_path": "architectures/02_kubernetes_operator_pattern_for_data_workloads.md",
+      "pillars": [
+        "Kubernetes & Platform Engineering"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-doc-03_automated_data_quality_gates_and_wap",
+      "type": "architecture_blueprint",
+      "title": "Architecture 03: Automated Data Quality Gates & Write-Audit-Publish (WAP)",
+      "difficulty": "L3",
+      "relative_path": "architectures/03_automated_data_quality_gates_and_wap.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-doc-04_data_observability_and_statistical_anomaly_detection",
+      "type": "architecture_blueprint",
+      "title": "Architecture 04: Data Observability & Statistical Anomaly Detection",
+      "difficulty": "L3",
+      "relative_path": "architectures/04_data_observability_and_statistical_anomaly_detection.md",
+      "pillars": [
+        "SRE & Observability"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-doc-05_enterprise_azure_devops_control_plane",
+      "type": "architecture_blueprint",
+      "title": "Architecture 05: Enterprise Azure DevOps Control Plane & Zero-Trust Delivery",
+      "difficulty": "L4",
+      "relative_path": "architectures/05_enterprise_azure_devops_control_plane.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Zero-Trust Security & Identity"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-doc-06_sql_dacpac_adf_logicapps_delivery_architecture",
+      "type": "architecture_blueprint",
+      "title": "Architecture 06: Enterprise SQL DACPAC, ADF & Logic Apps Delivery Architecture",
+      "difficulty": "L4",
+      "relative_path": "architectures/06_sql_dacpac_adf_logicapps_delivery_architecture.md",
+      "pillars": [
+        "SQL Server & Database Architecture",
+        "Azure Data Factory & Integration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-01_iac_state_lock_and_drift_disaster_recovery",
+      "type": "incident_runbook",
+      "title": "Runbook 01: Terraform State Lock Deadlock & Drift Disaster Recovery",
+      "difficulty": "L3",
+      "relative_path": "runbooks/01_iac_state_lock_and_drift_disaster_recovery.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-02_production_schema_migration_rollback_triage",
+      "type": "incident_runbook",
+      "title": "Runbook 02: Production Schema Migration Rollback & Lock Triage",
+      "difficulty": "L3",
+      "relative_path": "runbooks/02_production_schema_migration_rollback_triage.md",
+      "pillars": [
+        "SQL Server & Database Architecture"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-03_data_quality_assertion_pipeline_blocker_triage",
+      "type": "incident_runbook",
+      "title": "Runbook 03: Data Quality Assertion Pipeline Blocker & Circuit Breaker Triage",
+      "difficulty": "L3",
+      "relative_path": "runbooks/03_data_quality_assertion_pipeline_blocker_triage.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-04_kubernetes_node_memory_eviction_and_oom_triage",
+      "type": "incident_runbook",
+      "title": "Runbook 04: Kubernetes Worker OOMKilled & Pod Eviction Triage (AKS)",
+      "difficulty": "L3",
+      "relative_path": "runbooks/04_kubernetes_node_memory_eviction_and_oom_triage.md",
+      "pillars": [
+        "Kubernetes & Platform Engineering"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-05_ci_runner_credential_compromise_and_token_rotation",
+      "type": "incident_runbook",
+      "title": "Runbook 05: CI Runner Credential Compromise & Token Rotation (WIF / PAT)",
+      "difficulty": "L3",
+      "relative_path": "runbooks/05_ci_runner_credential_compromise_and_token_rotation.md",
+      "pillars": [
+        "Zero-Trust Security & Identity"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-06_data_observability_alert_fatigue_and_threshold_tuning",
+      "type": "incident_runbook",
+      "title": "Runbook 06: Data Observability Alert Fatigue & Dynamic Threshold Tuning",
+      "difficulty": "L3",
+      "relative_path": "runbooks/06_data_observability_alert_fatigue_and_threshold_tuning.md",
+      "pillars": [
+        "SRE & Observability"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-07_azure_devops_pipeline_failures_and_yaml_errors",
+      "type": "incident_runbook",
+      "title": "Runbook 07: Azure DevOps Pipeline Failures & YAML Template Errors",
+      "difficulty": "L2",
+      "relative_path": "runbooks/07_azure_devops_pipeline_failures_and_yaml_errors.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-08_azure_devops_agent_pool_failures",
+      "type": "incident_runbook",
+      "title": "Runbook 08: Azure DevOps Agent Pool Failures & Self-Hosted Runner Triage",
+      "difficulty": "L3",
+      "relative_path": "runbooks/08_azure_devops_agent_pool_failures.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-09_service_connection_authentication_failures",
+      "type": "incident_runbook",
+      "title": "Runbook 09: Azure DevOps Service Connection Authentication Failures (WIF / Entra ID / RBAC)",
+      "difficulty": "L3",
+      "relative_path": "runbooks/09_service_connection_authentication_failures.md",
+      "pillars": [
+        "Zero-Trust Security & Identity"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-10_dacpac_deployment_failures_and_schema_conflicts",
+      "type": "incident_runbook",
+      "title": "Runbook 10: DACPAC Deployment Failures, Schema Conflicts & Drift Triage",
+      "difficulty": "L2",
+      "relative_path": "runbooks/10_dacpac_deployment_failures_and_schema_conflicts.md",
+      "pillars": [
+        "SQL Server & Database Architecture"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-11_sql_database_permission_failures",
+      "type": "incident_runbook",
+      "title": "Runbook 11: Azure SQL Database Permission, Entra Identity & Network Failures",
+      "difficulty": "L3",
+      "relative_path": "runbooks/11_sql_database_permission_failures.md",
+      "pillars": [
+        "SQL Server & Database Architecture"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-12_adf_deployment_failures_and_missing_linked_services",
+      "type": "incident_runbook",
+      "title": "Runbook 12: Azure Data Factory (ADF) Deployment Failures & Missing Linked Services",
+      "difficulty": "L2",
+      "relative_path": "runbooks/12_adf_deployment_failures_and_missing_linked_services.md",
+      "pillars": [
+        "Azure Data Factory & Integration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-13_logic_apps_connection_failures",
+      "type": "incident_runbook",
+      "title": "Runbook 13: Azure Logic Apps Connection Failures (Consumption vs Standard)",
+      "difficulty": "L2",
+      "relative_path": "runbooks/13_logic_apps_connection_failures.md",
+      "pillars": [
+        "Azure Integration Services"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-14_key_vault_access_failures",
+      "type": "incident_runbook",
+      "title": "Runbook 14: Azure Key Vault Access Failures (RBAC, Access Policy & Private Link)",
+      "difficulty": "L3",
+      "relative_path": "runbooks/14_key_vault_access_failures.md",
+      "pillars": [
+        "Zero-Trust Security & Identity"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-15_production_deployment_rollback",
+      "type": "incident_runbook",
+      "title": "Runbook 15: Multi-Workload Production Deployment Rollback Orchestration",
+      "difficulty": "L4",
+      "relative_path": "runbooks/15_production_deployment_rollback.md",
+      "pillars": [
+        "Platform Reliability & Governance"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-rb-16_azure_monitor_alerts_and_platform_incidents",
+      "type": "incident_runbook",
+      "title": "Runbook 16: Azure Monitor Alert Failures & Azure Platform Regional Incidents",
+      "difficulty": "L4",
+      "relative_path": "runbooks/16_azure_monitor_alerts_and_platform_incidents.md",
+      "pillars": [
+        "SRE & Observability"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-interview-hub",
+      "type": "interview_guide",
+      "title": "Enterprise Azure DevOps, DataOps & Platform Engineering \u2014 Interview Hub",
+      "difficulty": "L1",
+      "relative_path": "interview/README.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-interview-01",
+      "type": "interview_guide",
+      "title": "Tier 1: Azure DevOps Engineer \u2014 Foundations & Core CI/CD Interview Guide",
+      "difficulty": "L1",
+      "relative_path": "interview/01_dataops_engineer.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-interview-02",
+      "type": "interview_guide",
+      "title": "Tier 2: Senior Azure DevOps Engineer \u2014 Templates, IaC & Release Governance",
+      "difficulty": "L2",
+      "relative_path": "interview/02_platform_engineer.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-interview-03",
+      "type": "interview_guide",
+      "title": "Tier 3: DevOps Lead / Senior Platform Engineer \u2014 Enterprise Architecture, Networking & SRE",
+      "difficulty": "L3",
+      "relative_path": "interview/03_senior_platform_reliability_engineer.md",
+      "pillars": [
+        "Zero-Trust Security & Platform Reliability"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-interview-04",
+      "type": "interview_guide",
+      "title": "Tier 4: DevOps Architect / Platform Engineering Lead \u2014 Strategy, Landing Zones & FinOps",
+      "difficulty": "L4",
+      "relative_path": "interview/04_staff_data_platform_architect.md",
+      "pillars": [
+        "Enterprise Platform Engineering & Leadership"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-interview-05",
+      "type": "interview_guide",
+      "title": "Tier 5: DevSecOps, Production Support, SRE & Power BI Scenario Bank",
+      "difficulty": "L3",
+      "relative_path": "interview/05_devsecops_and_production_support_scenarios.md",
+      "pillars": [
+        "Zero-Trust Security & Identity",
+        "SRE & Observability"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-interview-flashcards",
+      "type": "interview_flashcards",
+      "title": "50-Card Active Recall Flashcard Deck",
+      "difficulty": "L2",
+      "relative_path": "interview/06_flashcards_deck_50.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-curriculum-topics",
+      "type": "curriculum_topics_catalog",
+      "title": "Secondary Cross-Platform Topics Catalog (109 Airflow & General Data Engineering Topics)",
+      "difficulty": "L2",
+      "relative_path": "curriculum/extended/cross_platform_topics.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Apache Airflow & Orchestration",
+        "General Data Engineering & Modeling"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-11_enterprise_devsecops_and_security_gates",
+      "type": "curriculum_module",
+      "title": "Module K: Enterprise DevSecOps Quality Gates (SonarQube, Checkmarx One, Snyk, Gitleaks, SBOM)",
+      "module": "11_enterprise_devsecops_and_security_gates",
+      "difficulty": "L3",
+      "relative_path": "modules/11_enterprise_devsecops_and_security_gates/README.md",
+      "pillars": [
+        "Zero-Trust Security & Identity",
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-12_enterprise_git_workflows_and_recovery",
+      "type": "curriculum_module",
+      "title": "Module L: Enterprise Git Workflows, Commit Graphs & Production Recovery",
+      "module": "12_enterprise_git_workflows_and_recovery",
+      "difficulty": "L2",
+      "relative_path": "modules/12_enterprise_git_workflows_and_recovery/README.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-13_enterprise_data_platform_production_support",
+      "type": "curriculum_module",
+      "title": "Module M: Multi-Workload Production Support, Cross-Service Incidents & KQL Observability",
+      "module": "13_enterprise_data_platform_production_support",
+      "difficulty": "L3",
+      "relative_path": "modules/13_enterprise_data_platform_production_support/README.md",
+      "pillars": [
+        "SRE & Observability",
+        "Platform Reliability & Governance"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-14_powerbi_fabric_cicd_and_production_support",
+      "type": "curriculum_module",
+      "title": "Module N: Power BI & Microsoft Fabric CI/CD and Production Incident Playbooks",
+      "module": "14_powerbi_fabric_cicd_and_production_support",
+      "difficulty": "L3",
+      "relative_path": "modules/14_powerbi_fabric_cicd_and_production_support/README.md",
+      "pillars": [
+        "Power BI & Semantic Layer",
+        "Microsoft Fabric & OneLake"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-09",
+      "type": "hands_on_lab",
+      "title": "Lab 09: SonarQube Integration and Quality Gate Enforcement",
+      "difficulty": "L2",
+      "relative_path": "exercises/lab_09_sonarqube_quality_gates.md",
+      "pillars": [
+        "Zero-Trust Security & Identity",
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-10",
+      "type": "hands_on_lab",
+      "title": "Lab 10: Checkmarx One Pipeline Integration (SAST, SCA & IaC)",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_10_checkmarx_one_integration.md",
+      "pillars": [
+        "Zero-Trust Security & Identity"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-11",
+      "type": "hands_on_lab",
+      "title": "Lab 11: Snyk Dependency, IaC and Container Scanning",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_11_snyk_dependency_iac_container.md",
+      "pillars": [
+        "Zero-Trust Security & Identity"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-12",
+      "type": "hands_on_lab",
+      "title": "Lab 12: Gitleaks Secret Scanning and Credential Incident Recovery",
+      "difficulty": "L2",
+      "relative_path": "exercises/lab_12_gitleaks_secret_scanning.md",
+      "pillars": [
+        "Zero-Trust Security & Identity"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-13",
+      "type": "hands_on_lab",
+      "title": "Lab 13: Environment-Specific Variables and Key Vault Integration",
+      "difficulty": "L2",
+      "relative_path": "exercises/lab_13_environment_variables_and_keyvault.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-14",
+      "type": "hands_on_lab",
+      "title": "Lab 14: Approvals, Branch Control, Exclusive Locks & ServiceNow Gates",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_14_approvals_locks_servicenow.md",
+      "pillars": [
+        "Platform Reliability & Governance"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-15",
+      "type": "hands_on_lab",
+      "title": "Lab 15: Service Principal, UAMI and WIF Authentication",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_15_service_principal_wif_auth.md",
+      "pillars": [
+        "Zero-Trust Security & Identity"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-16",
+      "type": "hands_on_lab",
+      "title": "Lab 16: Git Branching, Rebase, Cherry-Pick and Recovery Drills",
+      "difficulty": "L2",
+      "relative_path": "exercises/lab_16_git_branching_rebase_recovery.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-17",
+      "type": "hands_on_lab",
+      "title": "Lab 17: Power BI Deployment Automation (PBIP, REST API & XMLA)",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_17_powerbi_deployment_automation.md",
+      "pillars": [
+        "Power BI & Semantic Layer"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-18",
+      "type": "hands_on_lab",
+      "title": "Lab 18: Power BI Production Incident Investigation",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_18_powerbi_production_incidents.md",
+      "pillars": [
+        "Power BI & Semantic Layer",
+        "SRE & Observability"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-19",
+      "type": "hands_on_lab",
+      "title": "Lab 19: ADF, SQL DACPAC & Logic Apps Cross-Service Incident Simulation",
+      "difficulty": "L3",
+      "relative_path": "exercises/lab_19_adf_sql_logicapps_incident_simulation.md",
+      "pillars": [
+        "SRE & Observability",
+        "Azure Data Factory & Integration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-20",
+      "type": "hands_on_lab",
+      "title": "Lab 20: End-to-End Enterprise Deployment and Rollback Drill",
+      "difficulty": "L4",
+      "relative_path": "exercises/lab_20_end_to_end_deploy_and_rollback.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-lab-21",
+      "type": "hands_on_lab",
+      "title": "Lab 21: Production Incident Leadership, SEV-1 Command & Blameless RCA",
+      "difficulty": "L4",
+      "relative_path": "exercises/lab_21_production_incident_leadership_rca.md",
+      "pillars": [
+        "Enterprise Platform Engineering & Leadership",
+        "SRE & Observability"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-gov-versions",
+      "type": "governance_doc",
+      "title": "Enterprise Version & Dependency Governance Framework (23-Tool Compatibility Matrix)",
+      "difficulty": "L4",
+      "relative_path": "docs/VERSION_AND_DEPENDENCY_GOVERNANCE.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-gap-analysis",
+      "type": "governance_doc",
+      "title": "Enterprise DevSecOps, CI/CD & Production Operations Gap Analysis",
+      "difficulty": "L4",
+      "relative_path": "docs/DEVSECOPS_AND_PRODUCTION_OPERATIONS_GAP_ANALYSIS.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-diagrams-18",
+      "type": "architecture_blueprint",
+      "title": "Visual Architecture & Operations Blueprints (18 Canonical Mermaid Diagrams)",
+      "difficulty": "L3",
+      "relative_path": "docs/AZURE_DEVOPS_ARCHITECTURE_DIAGRAMS.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+# Deployment Template: Power BI Deployment Pipeline Promotion & Operation Polling
+# Uses Power BI REST API (POST /v1.0/myorg/pipelines/{pipelineId}/deployAll) and polls operation status.
+# Note: Classic Power BI Deployment Pipelines support 3 stages (0..2); Microsoft Fabric Deployment Pipelines
+# support customizable stages (up to 10) via /v1/deploymentPipelines/{id}/deploy.
+
+parameters:
+  - name: environmentName
+    type: string
+    values:
+      - dev
+      - test
+      - sit
+      - uat
+      - prod
+  - name: serviceConnection
+    type: string
+  - name: dependsOnJob
+    type: string
+  - name: executeLivePowerBiDeploy
+    type: boolean
+    default: false
+
+jobs:
+  - deployment: PowerBI_${{ parameters.environmentName }}
+    displayName: 'Power BI Deployment Pipeline & Refresh (${{ parameters.environmentName }})'
+    dependsOn: ${{ parameters.dependsOnJob }}
+    environment: 'ebdp-${{ parameters.environmentName }}'
+    pool:
+      vmImage: 'ubuntu-24.04'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - template: steps/step-download-artifact.yml
+              parameters:
+                artifactName: 'ebdp-platform-bundle'
+
+            - ${{ if eq(parameters.executeLivePowerBiDeploy, false) }}:
+                - task: Bash@3
+                  displayName: 'Power BI Live Deploy Skipped (Config Verified)'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      set -euo pipefail
+                      ENV="${{ parameters.environmentName }}"
+                      CFG="$(Pipeline.Workspace)/ebdp-platform-bundle/databricks-fabric/powerbi-deployment-config.json"
+                      jq --arg env "$ENV" -e '.environments[$env]' "$CFG" >/dev/null
+                      echo "##vso[task.logissue type=warning]executeLivePowerBiDeploy=false; skipping Power BI REST API promotion for '${ENV}'."
+                      echo "##vso[task.complete result=Skipped;]Power BI live deployment skipped (config verified)."
+
+            - ${{ if eq(parameters.executeLivePowerBiDeploy, true) }}:
+                - task: AzureCLI@2
+                  displayName: 'Power BI Deployment Pipeline Promotion (${{ parameters.environmentName }})'
+                  inputs:
+                    azureSubscription: '${{ parameters.serviceConnection }}'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      ENV="${{ parameters.environmentName }}"
+                      CFG="$(Pipeline.Workspace)/ebdp-platform-bundle/databricks-fabric/powerbi-deployment-config.json"
+                      PIPELINE_ID=$(jq -r '.deploymentPipelineId' "$CFG")
+                      STAGE_ORDER=$(jq -r --arg env "$ENV" '.environments[$env].stageOrder' "$CFG")
+
+                      if [ "$STAGE_ORDER" -eq 0 ]; then
+                        echo "##vso[task.complete result=Skipped;]DEV (stageOrder=0) is synchronized via Git integration, not deployAll."
+                        exit 0
+                      fi
+
+                      SOURCE_ORDER=$((STAGE_ORDER - 1))
+                      PBI_TOKEN=$(az account get-access-token --resource https://analysis.windows.net/powerbi/api --query accessToken -o tsv)
+                      BODY=$(jq -n --argjson src "$SOURCE_ORDER" --arg note "EBDP Build $(Build.BuildNumber) -> $ENV" \
+                        '{sourceStageOrder: $src, options: {allowOverwriteArtifact: true, allowCreateArtifact: true}, note: $note}')
+
+                      RESP=$(curl -fsS -X POST \
+                        -H "Authorization: Bearer ${PBI_TOKEN}" \
+                        -H "Content-Type: application/json" \
+                        -d "$BODY" \
+                        "https://api.powerbi.com/v1.0/myorg/pipelines/${PIPELINE_ID}/deployAll")
+
+                      OP_ID=$(echo "$RESP" | jq -r '.id')
+                      echo "Started Power BI deployAll operation: ${OP_ID}. Polling status..."
+                      for attempt in $(seq 1 30); do
+                        STATUS=$(curl -fsS -H "Authorization: Bearer ${PBI_TOKEN}" \
+                          "https://api.powerbi.com/v1.0/myorg/pipelines/${PIPELINE_ID}/operations/${OP_ID}" | jq -r '.status')
+                        echo "Attempt ${attempt}: status=${STATUS}"
+                        if [ "$STATUS" = "Succeeded" ]; then
+                          exit 0
+                        elif [ "$STATUS" = "Failed" ]; then
+                          echo "##[error]Power BI deployment operation ${OP_ID} failed."
+                          exit 1
+                        fi
+                        sleep 10
+                      done
+                      echo "##[error]Power BI deployment operation ${OP_ID} timed out."
+                      exit 1

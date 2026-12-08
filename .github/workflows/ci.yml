@@ -1,0 +1,53 @@
+name: Monorepo CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-validate:
+    name: Ruff Lint & Track Static Checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Run Ruff Static Lint
+        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        with:
+          args: check --select E,F,W,B,UP --ignore E501 .
+
+      - name: Install Minimal Test Dependency (PyYAML)
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Run Stdlib Track Test Suites
+        run: |
+          (cd sql && python3 scripts/run_tests.py)
+          (cd sql/dbt && python3 scripts/run_tests.py)
+          (cd data-system-design && python3 scripts/run_tests.py)
+          (cd data-system-design/streaming && python3 scripts/run_tests.py)
+          (cd dataops-cicd && python3 scripts/run_tests.py)
+          (cd dataops-cicd/security && python3 scripts/run_tests.py)
+          (cd databricks/azure-reference && python3 scripts/run_tests.py)
+          (cd databricks/projects/blueprints && python3 scripts/run_tests.py)
+          (cd databricks/projects/banking-risk && python3 scripts/run_tests.py)
+          (cd pyspark/experiments && python3 scripts/run_tests.py)

@@ -1,0 +1,65 @@
+# =============================================================================
+# Databricks Asset Bundle (DABs): Enterprise Banking Risk & ALM Lakehouse
+# Handbook: R12 enterprise-banking-risk-alm-lakehouse
+# Compliance: ECB / EBA IRRBB, IFRS 9 ECL, BCBS 239 RDAR
+# Databricks Runtime: 15.4+ LTS | CLI: v0.220+
+# =============================================================================
+
+bundle:
+  name: enterprise_banking_risk_lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog_name:
+    description: "Target Unity Catalog name for risk data"
+    default: "dev_banking_risk"
+  landing_volume_path:
+    description: "Secure Volume landing path for regulatory submissions"
+    default: "/Volumes/dev_banking_risk/landing/credit_facilities"
+
+sync:
+  exclude:
+    - .git
+    - .venv
+    - .pytest_cache
+    - tests
+    - docs
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-risk-dev.azuredatabricks.net
+    variables:
+      catalog_name: "dev_banking_risk"
+    run_as:
+      user_name: "risk-lead@moderndataengineer.uk"
+
+  staging:
+    mode: production
+    workspace:
+      host: https://adb-risk-staging.azuredatabricks.net
+    variables:
+      catalog_name: "staging_banking_risk"
+    run_as:
+      service_principal_name: "33333333-4444-5555-6666-777777777777"
+    permissions:
+      - level: CAN_VIEW
+        group_name: "risk-validation-officers"
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-risk-prod.azuredatabricks.net
+    variables:
+      catalog_name: "prod_banking_risk"
+    run_as:
+      service_principal_name: "00000000-0000-0000-0000-000000000000"
+    permissions:
+      - level: CAN_MANAGE
+        group_name: "risk-platform-admins"
+      - level: CAN_VIEW
+        group_name: "ecb-audit-read-only"

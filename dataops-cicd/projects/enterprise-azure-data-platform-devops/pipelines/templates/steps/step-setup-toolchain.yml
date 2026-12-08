@@ -1,0 +1,42 @@
+# Step Template: Install pinned build and IaC toolchain on Microsoft-hosted or self-hosted agents
+# Parameters: dotnetSdkVersion, terraformVersion, nodeVersion, installDotnet, installTerraform, installNode
+
+parameters:
+  - name: dotnetSdkVersion
+    type: string
+    default: '8.0.x'
+  - name: terraformVersion
+    type: string
+    default: '1.10.0'
+  - name: nodeVersion
+    type: string
+    default: '20.x'
+  - name: installDotnet
+    type: boolean
+    default: true
+  - name: installTerraform
+    type: boolean
+    default: true
+  - name: installNode
+    type: boolean
+    default: false
+
+steps:
+  - ${{ if eq(parameters.installDotnet, true) }}:
+      - task: UseDotNet@2
+        displayName: 'Setup .NET SDK (${{ parameters.dotnetSdkVersion }})'
+        inputs:
+          packageType: 'sdk'
+          version: '${{ parameters.dotnetSdkVersion }}'
+
+  - ${{ if eq(parameters.installTerraform, true) }}:
+      - task: TerraformInstaller@1
+        displayName: 'Setup Terraform (${{ parameters.terraformVersion }})'
+        inputs:
+          terraformVersion: '${{ parameters.terraformVersion }}'
+
+  - ${{ if eq(parameters.installNode, true) }}:
+      - task: NodeTool@0
+        displayName: 'Setup Node.js (${{ parameters.nodeVersion }})'
+        inputs:
+          versionSpec: '${{ parameters.nodeVersion }}'

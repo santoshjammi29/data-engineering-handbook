@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this handbook, architecture diagrams, or reference pipelines, please cite it as below."
+title: "The Enterprise Azure DevOps, DataOps & Platform Engineering Handbook"
+authors:
+  - family-names: "Jammi"
+    given-names: "Santosh"
+version: 2.0.0
+date-released: 2026-12-02
+url: "https://github.com/santoshjammi29/dataops-cicd-handbook"
+repository-code: "https://github.com/santoshjammi29/dataops-cicd-handbook"
+keywords:
+  - azure-devops
+  - dataops
+  - platform-engineering
+  - dacpac
+  - terraform-azurerm
+  - workload-identity-federation
+  - devsecops
+license: MIT

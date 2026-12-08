@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workflowName": {
+      "value": "logic-ebdp-sit-consumption-notifier"
+    },
+    "location": {
+      "value": "uksouth"
+    },
+    "environment": {
+      "value": "sit"
+    },
+    "teamsWebhookUrl": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000001005/resourceGroups/rg-ebdp-sit-uksouth/providers/Microsoft.KeyVault/vaults/kv-ebdp-sit-01"
+        },
+        "secretName": "ebdp-ops-webhook-url"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataops-cicd-handbook"
+version = "2.0.0"
+description = "Enterprise Azure DevOps YAML pipelines, DevSecOps gates, SQL Server DACPAC, ADF, Logic Apps, Terraform AzureRM, Entra WIF, AKS GitOps, Databricks DABs, Microsoft Fabric, Power BI & SRE runbooks."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Santosh Jammi"}
+]
+keywords = [
+    "azure-devops",
+    "dataops",
+    "platform-engineering",
+    "dacpac",
+    "terraform-azurerm",
+    "workload-identity-federation",
+    "devsecops"
+]
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = ["."]

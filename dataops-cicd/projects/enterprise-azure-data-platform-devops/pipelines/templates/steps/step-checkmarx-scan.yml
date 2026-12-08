@@ -1,0 +1,53 @@
+# Step Template: Checkmarx One (CheckmarxAST@2) SAST, SCA & IaC Security Scan
+# Requires: Checkmarx One Azure DevOps Extension & Service Connection when enableCheckmarx=true
+# Note: Verify input name ('CheckmarxOneServiceConnection' vs 'CheckmarxServiceConnection') against your installed CheckmarxAST@2 task.json schema.
+# Policy: Disabled external gates MUST report Skipped (never a false green pass).
+
+parameters:
+  - name: enableCheckmarx
+    type: boolean
+    default: false
+  - name: serviceConnection
+    type: string
+    default: 'sc-checkmarx-one-ebdp'
+  - name: projectName
+    type: string
+    default: 'ebdp-enterprise-data-platform'
+  - name: tenantName
+    type: string
+    default: 'finbank-security-tenant'
+  - name: scanTypes
+    type: string
+    default: 'sast,sca,iac-security'
+  - name: highThreshold
+    type: number
+    default: 0
+
+steps:
+  - ${{ if eq(parameters.enableCheckmarx, true) }}:
+      - task: CheckmarxAST@2
+        displayName: 'Checkmarx One: Execute ${{ parameters.scanTypes }} Scan'
+        inputs:
+          CheckmarxOneServiceConnection: '${{ parameters.serviceConnection }}'
+          projectName: '${{ parameters.projectName }}'
+          branchName: '$(Build.SourceBranchName)'
+          tenantName: '${{ parameters.tenantName }}'
+          additionalParams: '--scan-types ${{ parameters.scanTypes }} --threshold sast-high=${{ parameters.highThreshold }};sca-critical=0 --sast-incremental'
+
+      - task: Bash@3
+        displayName: 'Checkmarx One: Log Scan Provenance'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            echo "Checkmarx One Scan ID: ${CHECKMARXAST_CXONESCANID:-unavailable}"
+
+  - ${{ if eq(parameters.enableCheckmarx, false) }}:
+      - task: Bash@3
+        displayName: 'Checkmarx One Gate Skipped (External License Disabled)'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            echo "##vso[task.logissue type=warning]Checkmarx One SAST/SCA gate skipped (enableCheckmarx=false, scanTypes=${{ parameters.scanTypes }}). Do not treat as a live security pass."
+            echo "##vso[task.complete result=Skipped;]Checkmarx One scan skipped because external license/connection '${{ parameters.serviceConnection }}' is disabled."

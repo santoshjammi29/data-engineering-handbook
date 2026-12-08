@@ -1,0 +1,69 @@
+bundle:
+  name: ebdp-lakehouse-platform
+
+variables:
+  catalog_prefix:
+    description: Unity Catalog environment prefix
+    default: ebdp_dev
+  cluster_node_type:
+    description: Azure VM SKU for lakehouse job compute
+    default: Standard_DS3_v2
+
+resources:
+  jobs:
+    daily_ledger_reconciliation:
+      name: "[${bundle.target}] ebdp-daily-ledger-reconciliation"
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: silver_transaction_standardization
+          notebook_task:
+            notebook_path: ./notebooks/01_silver_ledger_standardization.py
+            base_parameters:
+              catalog_name: "${var.catalog_prefix}"
+              target_env: "${bundle.target}"
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: ${var.cluster_node_type}
+            num_workers: 2
+            azure_attributes:
+              availability: ON_DEMAND_AZURE
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-0000000000000001.1.azuredatabricks.net
+    variables:
+      catalog_prefix: ebdp_dev
+
+  test:
+    mode: production
+    workspace:
+      host: https://adb-0000000000000002.2.azuredatabricks.net
+    variables:
+      catalog_prefix: ebdp_test
+
+  sit:
+    mode: production
+    workspace:
+      host: https://adb-0000000000000005.5.azuredatabricks.net
+    variables:
+      catalog_prefix: ebdp_sit
+
+  uat:
+    mode: production
+    workspace:
+      host: https://adb-0000000000000003.3.azuredatabricks.net
+    variables:
+      catalog_prefix: ebdp_uat
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-0000000000000004.4.azuredatabricks.net
+    run_as:
+      service_principal_name: "00000000-0000-0000-0000-000000000010"
+    variables:
+      catalog_prefix: ebdp_prod
+      cluster_node_type: Standard_DS4_v2

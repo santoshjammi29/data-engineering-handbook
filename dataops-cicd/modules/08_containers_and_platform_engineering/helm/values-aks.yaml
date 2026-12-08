@@ -1,0 +1,78 @@
+# Production Helm Values for DataOps Worker on Private Azure Kubernetes Service (AKS)
+# Paired with argocd/gitops-app.yaml and Entra Workload Identity Federation
+
+replicaCount: 2
+
+image:
+  repository: acrdataopsprod.azurecr.io/dataops-worker
+  # Always pin immutable build tag or SHA256 digest in GitOps; never use ':latest'
+  tag: "2026.12.01-build.42"
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  name: sa-dataops-worker-prod
+  annotations:
+    # Microsoft Entra Workload Identity client ID (passwordless access to Key Vault & ADLS)
+    azure.workload.identity/client-id: "<UAMI_CLIENT_ID>"
+
+podLabels:
+  azure.workload.identity/use: "true"
+  app.kubernetes.io/part-of: enterprise-data-platform
+  environment: prod
+
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8000"
+  prometheus.io/path: "/metrics"
+
+# Pod-level and Container-level Zero-Trust Security Context
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: "1Gi"
+  limits:
+    cpu: "2000m"
+    memory: "4Gi"
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+# Optional: Schedule stateless batch/Spark executor pods on Spot VM node pools
+nodeSelector:
+  agentpool: workloadpool
+
+tolerations:
+  - key: "kubernetes.azure.com/scalesetpriority"
+    operator: "Equal"
+    value: "spot"
+    effect: "NoSchedule"
+
+env:
+  - name: AZURE_KEYVAULT_URI
+    value: "https://kv-dataops-prod-01.vault.azure.net/"
+  - name: OTEL_EXPORTER_OTLP_ENDPOINT
+    value: "http://otel-collector.monitoring.svc.cluster.local:4317"

@@ -1,0 +1,85 @@
+parameters:
+  - name: projectRoot
+    type: string
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-latest'
+
+jobs:
+  - job: Validate_And_Build_Artifacts
+    displayName: 'Static Validation, SQL DACPAC Build & Artifact Packaging'
+    pool:
+      vmImage: ${{ parameters.vmImageName }}
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - task: UseDotNet@2
+        displayName: 'Install .NET 8 SDK for Microsoft.Build.Sql'
+        inputs:
+          packageType: 'sdk'
+          version: '8.0.x'
+
+      - task: TerraformInstaller@1
+        displayName: 'Install Terraform 1.7.x'
+        inputs:
+          terraformVersion: '1.7.5'
+
+      - task: Bash@3
+        displayName: 'Validate Terraform formatting and HCL syntax'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            cd "${{ parameters.projectRoot }}/infra/terraform"
+            terraform fmt -check -recursive
+            terraform init -backend=false
+            terraform validate
+
+      - task: Bash@3
+        displayName: 'Validate JSON files (ADF, Logic Apps, Fabric)'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            python3 -c "
+            import json, pathlib
+            root = pathlib.Path('${{ parameters.projectRoot }}')
+            for p in list(root.rglob('*.json')):
+                json.loads(p.read_text(encoding='utf-8'))
+                print('Valid JSON:', p)
+            "
+
+      - task: DotNetCoreCLI@2
+        displayName: 'Build EnterpriseBankingDwh.sqlproj -> DACPAC'
+        inputs:
+          command: 'build'
+          projects: '${{ parameters.projectRoot }}/sql/EnterpriseBankingDwh/EnterpriseBankingDwh.sqlproj'
+          arguments: '--configuration Release --output $(Build.ArtifactStagingDirectory)/dacpac'
+
+      - task: CopyFiles@2
+        displayName: 'Stage Terraform, ADF, Logic Apps & Databricks/Fabric bundles'
+        inputs:
+          SourceFolder: '${{ parameters.projectRoot }}'
+          Contents: |
+            infra/terraform/**
+            sql/EnterpriseBankingDwh/PublishProfiles/**
+            adf/**
+            logicapps/**
+            databricks-fabric/**
+            scripts/**
+          TargetFolder: '$(Build.ArtifactStagingDirectory)/platform-bundle'
+
+      - task: PublishPipelineArtifact@1
+        displayName: 'Publish Immutable DACPAC Artifact'
+        inputs:
+          targetPath: '$(Build.ArtifactStagingDirectory)/dacpac'
+          artifact: 'ebdp-dacpac'
+          publishLocation: 'pipeline'
+
+      - task: PublishPipelineArtifact@1
+        displayName: 'Publish Immutable Platform Bundle'
+        inputs:
+          targetPath: '$(Build.ArtifactStagingDirectory)/platform-bundle'
+          artifact: 'ebdp-platform-bundle'
+          publishLocation: 'pipeline'

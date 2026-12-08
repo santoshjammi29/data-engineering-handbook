@@ -1,0 +1,109 @@
+{
+  "repo": "enterprise-banking-risk-alm-lakehouse",
+  "github": "santoshjammi29/enterprise-banking-risk-alm-lakehouse",
+  "name": "Banking Risk Lakehouse",
+  "role": "European banking compliance (DNB, ECB, BCBS 239), IFRS 9 ECL calculations, and IRRBB ALM Monte Carlo simulations",
+  "last_synced": "2026-11-24T09:03:01.327521Z",
+  "entry_count": 9,
+  "entries": [
+    {
+      "id": "enterprise-banking-risk-alm-lakehouse-01_irrbb_monte_carlo_ecb_shocks",
+      "type": "notebook_recipe",
+      "title": "Irrbb Monte Carlo Ecb Shocks",
+      "difficulty": "L3",
+      "relative_path": "notebooks/01_irrbb_monte_carlo_ecb_shocks.py",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "enterprise-banking-risk-alm-lakehouse-02_ifrs9_ecl_staging_pipeline",
+      "type": "notebook_recipe",
+      "title": "Ifrs9 Ecl Staging Pipeline",
+      "difficulty": "L3",
+      "relative_path": "notebooks/02_ifrs9_ecl_staging_pipeline.py",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "enterprise-banking-risk-alm-lakehouse-agri_early_warning",
+      "type": "production_project",
+      "title": "Project: Agri Early Warning",
+      "difficulty": "L4",
+      "relative_path": "src/agri_early_warning",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "enterprise-banking-risk-alm-lakehouse-alm_irrbb",
+      "type": "production_project",
+      "title": "Project: Alm Irrbb",
+      "difficulty": "L4",
+      "relative_path": "src/alm_irrbb",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "enterprise-banking-risk-alm-lakehouse-common",
+      "type": "production_project",
+      "title": "Project: Common",
+      "difficulty": "L4",
+      "relative_path": "src/common",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "enterprise-banking-risk-alm-lakehouse-credit_risk_ifrs9",
+      "type": "production_project",
+      "title": "Project: Credit Risk Ifrs9",
+      "difficulty": "L4",
+      "relative_path": "src/credit_risk_ifrs9",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "enterprise-banking-risk-alm-lakehouse-doc-01_architecture_overview",
+      "type": "architecture_blueprint",
+      "title": "Architecture: 01 Architecture Overview",
+      "difficulty": "L4",
+      "relative_path": "docs/01_architecture_overview.md",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "enterprise-banking-risk-alm-lakehouse-doc-05_interview_talking_points",
+      "type": "architecture_blueprint",
+      "title": "Architecture: 05 Interview Talking Points",
+      "difficulty": "L4",
+      "relative_path": "docs/05_interview_talking_points.md",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Databricks Platform & Lakehouse"
+      ]
+    },
+    {
+      "id": "enterprise-banking-risk-alm-lakehouse-curriculum-topics",
+      "type": "curriculum_topics_catalog",
+      "title": "Topics Directory: Banking Risk Lakehouse",
+      "difficulty": "L2",
+      "relative_path": "topics/README.md",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Databricks Platform & Lakehouse"
+      ]
+    }
+  ]
+}

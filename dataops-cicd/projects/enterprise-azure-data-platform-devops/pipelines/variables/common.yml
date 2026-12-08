@@ -1,0 +1,46 @@
+# Common non-secret variables shared across all environments (DEV, TEST, SIT, UAT, PROD).
+# Loaded alongside environment-specific variable templates and Key Vault-linked Variable Groups:
+#   variables:
+#     - template: variables/common.yml
+#     - template: variables/environments/dev.yml
+#     - group: vg-ebdp-dev
+
+variables:
+  - name: projectCode
+    value: 'ebdp'
+  - name: projectRoot
+    value: 'projects/enterprise-azure-data-platform-devops'
+  - name: vmImageName
+    value: 'ubuntu-24.04'
+  - name: dotnetSdkVersion
+    value: '8.0.x'
+  - name: sqlPackageVersion
+    value: '170.6.60'
+  - name: terraformVersion
+    value: '1.10.0'
+  - name: nodeVersion
+    value: '20.x'
+  - name: gitleaksVersion
+    value: '8.21.2'
+  - name: sqlDatabaseName
+    value: 'EnterpriseBankingDwh'
+  - name: dacpacArtifactName
+    value: 'ebdp-dacpac'
+  - name: platformArtifactName
+    value: 'ebdp-platform-bundle'
+  - name: sbomArtifactName
+    value: 'ebdp-sbom-attestation'
+  - name: tfStateResourceGroup
+    value: 'rg-ebdp-tfstate-uksouth'
+  - name: tfStateStorageAccount
+    value: 'stebdptfstate01'
+  - name: tfStateContainer
+    value: 'tfstate'
+  - name: sonarProjectKey
+    value: 'finbank-ebdp-data-platform'
+  - name: checkmarxProjectName
+    value: 'ebdp-enterprise-data-platform'
+  - name: snykOrgSlug
+    value: 'finbank-dataops-org'
+  - name: serviceNowInstanceUrl
+    value: 'https://finbank-itsm-placeholder.service-now.com'

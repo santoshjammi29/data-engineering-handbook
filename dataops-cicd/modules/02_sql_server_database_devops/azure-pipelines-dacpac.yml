@@ -1,0 +1,250 @@
+# Executable Azure DevOps YAML Pipeline: SQL Server Database DevOps (.sqlproj -> DACPAC -> SqlPackage)
+# Uses SDK-style Microsoft.Build.Sql on Linux (ubuntu-22.04) + Microsoft Entra / WIF or SQLCMD placeholders
+# Placeholders: <SC_AZURE_DATAOPS_DEV_WIF>, <SC_AZURE_DATAOPS_PROD_WIF>, <DEV_SQL_SERVER>, <PROD_SQL_SERVER>
+
+name: 'sql-dacpac-$(Date:yyyyMMdd).$(Rev:r)'
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - modules/02_sql_server_database_devops/sqlproj/**
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - modules/02_sql_server_database_devops/sqlproj/**
+
+variables:
+  projectPath: 'modules/02_sql_server_database_devops/sqlproj/EnterpriseAnalyticsDb.sqlproj'
+  dacpacOutputDir: '$(Build.ArtifactStagingDirectory)/dacpac'
+  artifactName: 'sql-dacpac-drop'
+  sqlPackageVersion: '170.6.60'
+
+pool:
+  vmImage: 'ubuntu-24.04'
+
+stages:
+  - stage: BuildDacpac
+    displayName: 'CI: Build & Package .sqlproj into DACPAC'
+    jobs:
+      - job: BuildSqlProject
+        displayName: 'Compile SDK-Style SQL Project'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - task: UseDotNet@2
+            displayName: 'Install .NET 8 SDK'
+            inputs:
+              packageType: 'sdk'
+              version: '8.0.x'
+
+          - task: DotNetCoreCLI@2
+            displayName: 'Build EnterpriseAnalyticsDb.sqlproj'
+            inputs:
+              command: 'build'
+              projects: '$(projectPath)'
+              arguments: '--configuration Release --output $(dacpacOutputDir)'
+
+          - bash: |
+              set -euo pipefail
+              cp -r modules/02_sql_server_database_devops/sqlproj/PublishProfiles "$(dacpacOutputDir)/PublishProfiles"
+              ls -la "$(dacpacOutputDir)"
+            displayName: 'Stage Publish Profiles alongside DACPAC'
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Immutable DACPAC Artifact'
+            inputs:
+              targetPath: '$(dacpacOutputDir)'
+              artifact: '$(artifactName)'
+              publishLocation: 'pipeline'
+
+  - stage: DeployDev
+    displayName: 'CD: Preview Report & Publish to DEV'
+    dependsOn: BuildDacpac
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: PublishDevDacpac
+        displayName: 'SqlPackage Script + Publish (DEV)'
+        environment: 'env-sqldb-dev'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: none
+
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    buildType: 'current'
+                    artifactName: '$(artifactName)'
+                    targetPath: '$(Pipeline.Workspace)/dacpac'
+
+                - task: UseDotNet@2
+                  inputs:
+                    packageType: 'sdk'
+                    version: '8.0.x'
+
+                - bash: |
+                    set -euo pipefail
+                    dotnet tool install -g microsoft.sqlpackage --version "$(sqlPackageVersion)"
+                    export PATH="$PATH:$HOME/.dotnet/tools"
+                    sqlpackage /Version
+                  displayName: 'Install SqlPackage CLI'
+
+                - task: AzureCLI@2
+                  displayName: 'Generate DeployReport, Script & Publish to DEV (Entra Auth)'
+                  inputs:
+                    azureSubscription: '<SC_AZURE_DATAOPS_DEV_WIF>'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      export PATH="$PATH:$HOME/.dotnet/tools"
+                      ACCESS_TOKEN=$(az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv)
+
+                      DACPAC_FILE="$(Pipeline.Workspace)/dacpac/EnterpriseAnalyticsDb.dacpac"
+                      PROFILE_FILE="$(Pipeline.Workspace)/dacpac/PublishProfiles/dev.publish.xml"
+
+                      # 1. Generate Deployment Report & T-SQL Preview before applying
+                      sqlpackage /Action:DeployReport \
+                        /SourceFile:"${DACPAC_FILE}" \
+                        /Profile:"${PROFILE_FILE}" \
+                        /TargetServerName:"<DEV_SQL_SERVER>.database.windows.net" \
+                        /TargetDatabaseName:"EnterpriseAnalytics_DEV" \
+                        /AccessToken:"${ACCESS_TOKEN}" \
+                        /OutputPath:"$(Pipeline.Workspace)/dev-deploy-report.xml"
+
+                      sqlpackage /Action:Script \
+                        /SourceFile:"${DACPAC_FILE}" \
+                        /Profile:"${PROFILE_FILE}" \
+                        /TargetServerName:"<DEV_SQL_SERVER>.database.windows.net" \
+                        /TargetDatabaseName:"EnterpriseAnalytics_DEV" \
+                        /AccessToken:"${ACCESS_TOKEN}" \
+                        /OutputPath:"$(Pipeline.Workspace)/dev-deploy-script.sql"
+
+                      # 2. Apply Schema Changes
+                      sqlpackage /Action:Publish \
+                        /SourceFile:"${DACPAC_FILE}" \
+                        /Profile:"${PROFILE_FILE}" \
+                        /TargetServerName:"<DEV_SQL_SERVER>.database.windows.net" \
+                        /TargetDatabaseName:"EnterpriseAnalytics_DEV" \
+                        /AccessToken:"${ACCESS_TOKEN}"
+
+  - stage: GenerateProdPlan
+    displayName: 'CD: Generate PROD Drift & Deploy Script (Read-Only)'
+    dependsOn: DeployDev
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: ProdPlan
+        displayName: 'Generate PROD DeployReport & T-SQL Script'
+        steps:
+          - checkout: none
+
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              buildType: 'current'
+              artifactName: '$(artifactName)'
+              targetPath: '$(Pipeline.Workspace)/dacpac'
+
+          - task: UseDotNet@2
+            inputs:
+              packageType: 'sdk'
+              version: '8.0.x'
+
+          - bash: |
+              set -euo pipefail
+              dotnet tool install -g microsoft.sqlpackage --version "$(sqlPackageVersion)"
+            displayName: 'Install SqlPackage CLI'
+
+          - task: AzureCLI@2
+            displayName: 'Generate PROD DriftReport, DeployReport & Script'
+            inputs:
+              azureSubscription: '<SC_AZURE_DATAOPS_PROD_WIF>'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                set -euo pipefail
+                export PATH="$PATH:$HOME/.dotnet/tools"
+                ACCESS_TOKEN=$(az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv)
+                mkdir -p "$(Build.ArtifactStagingDirectory)/prod-plan"
+
+                DACPAC_FILE="$(Pipeline.Workspace)/dacpac/EnterpriseAnalyticsDb.dacpac"
+                PROFILE_FILE="$(Pipeline.Workspace)/dacpac/PublishProfiles/prod.publish.xml"
+
+                sqlpackage /Action:DeployReport \
+                  /SourceFile:"${DACPAC_FILE}" \
+                  /Profile:"${PROFILE_FILE}" \
+                  /TargetServerName:"<PROD_SQL_SERVER>.database.windows.net" \
+                  /TargetDatabaseName:"EnterpriseAnalytics_PROD" \
+                  /AccessToken:"${ACCESS_TOKEN}" \
+                  /OutputPath:"$(Build.ArtifactStagingDirectory)/prod-plan/prod-deploy-report.xml"
+
+                sqlpackage /Action:Script \
+                  /SourceFile:"${DACPAC_FILE}" \
+                  /Profile:"${PROFILE_FILE}" \
+                  /TargetServerName:"<PROD_SQL_SERVER>.database.windows.net" \
+                  /TargetDatabaseName:"EnterpriseAnalytics_PROD" \
+                  /AccessToken:"${ACCESS_TOKEN}" \
+                  /OutputPath:"$(Build.ArtifactStagingDirectory)/prod-plan/prod-deploy-script.sql"
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish PROD Deployment Plan for DBA Review'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)/prod-plan'
+              artifact: 'prod-sql-plan'
+              publishLocation: 'pipeline'
+
+  - stage: DeployProd
+    displayName: 'CD: Publish DACPAC to PROD (Approval Gated)'
+    dependsOn: GenerateProdPlan
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: PublishProdDacpac
+        displayName: 'SqlPackage Publish (PROD)'
+        # Configure manual DBA/Lead approval + branch control on env-sqldb-prod in Azure DevOps
+        environment: 'env-sqldb-prod'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: none
+
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    buildType: 'current'
+                    artifactName: '$(artifactName)'
+                    targetPath: '$(Pipeline.Workspace)/dacpac'
+
+                - task: UseDotNet@2
+                  inputs:
+                    packageType: 'sdk'
+                    version: '8.0.x'
+
+                - bash: |
+                    set -euo pipefail
+                    dotnet tool install -g microsoft.sqlpackage --version "$(sqlPackageVersion)"
+                  displayName: 'Install SqlPackage CLI'
+
+                - task: AzureCLI@2
+                  displayName: 'Execute SqlPackage Publish to PROD'
+                  inputs:
+                    azureSubscription: '<SC_AZURE_DATAOPS_PROD_WIF>'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      export PATH="$PATH:$HOME/.dotnet/tools"
+                      ACCESS_TOKEN=$(az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv)
+
+                      sqlpackage /Action:Publish \
+                        /SourceFile:"$(Pipeline.Workspace)/dacpac/EnterpriseAnalyticsDb.dacpac" \
+                        /Profile:"$(Pipeline.Workspace)/dacpac/PublishProfiles/prod.publish.xml" \
+                        /TargetServerName:"<PROD_SQL_SERVER>.database.windows.net" \
+                        /TargetDatabaseName:"EnterpriseAnalytics_PROD" \
+                        /AccessToken:"${ACCESS_TOKEN}"

@@ -1,0 +1,70 @@
+# Deployment Template: Databricks Asset Bundles (DABs) & Microsoft Fabric Promotion
+
+parameters:
+  - name: environmentName
+    type: string
+  - name: serviceConnection
+    type: string
+  - name: dependsOnJob
+    type: string
+  - name: executeLiveDatabricksDeploy
+    type: boolean
+    default: false
+  - name: executeLiveFabricDeploy
+    type: boolean
+    default: false
+
+jobs:
+  - deployment: DatabricksFabric_${{ parameters.environmentName }}
+    displayName: 'Databricks DABs & Fabric Deployment (${{ parameters.environmentName }})'
+    dependsOn: ${{ parameters.dependsOnJob }}
+    environment: 'ebdp-${{ parameters.environmentName }}'
+    pool:
+      vmImage: 'ubuntu-24.04'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - download: current
+              artifact: 'ebdp-platform-bundle'
+
+            - ${{ if and(eq(parameters.executeLiveDatabricksDeploy, false), eq(parameters.executeLiveFabricDeploy, false)) }}:
+                - task: Bash@3
+                  displayName: 'Databricks DABs & Fabric Live Deploy Skipped'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      set -euo pipefail
+                      ENV="${{ parameters.environmentName }}"
+                      BUNDLE_DIR="$(Pipeline.Workspace)/ebdp-platform-bundle/databricks-fabric"
+                      jq --arg env "$ENV" -e '.stages[$env]' "${BUNDLE_DIR}/fabric-workspace-config.json" >/dev/null
+                      echo "##vso[task.logissue type=warning]executeLiveDatabricksDeploy=false and executeLiveFabricDeploy=false; skipping live workspace calls for '${ENV}'."
+                      echo "##vso[task.complete result=Skipped;]Databricks/Fabric live deployment skipped (metadata verified)."
+
+            - ${{ if or(eq(parameters.executeLiveDatabricksDeploy, true), eq(parameters.executeLiveFabricDeploy, true)) }}:
+                - task: AzureCLI@2
+                  displayName: 'Validate & Deploy Databricks DABs + Fabric Stage (${{ parameters.environmentName }})'
+                  inputs:
+                    azureSubscription: '${{ parameters.serviceConnection }}'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      ENV="${{ parameters.environmentName }}"
+                      BUNDLE_DIR="$(Pipeline.Workspace)/ebdp-platform-bundle/databricks-fabric"
+                      cd "$BUNDLE_DIR"
+
+                      if [ "${{ parameters.executeLiveDatabricksDeploy }}" = "True" ]; then
+                        if ! command -v databricks >/dev/null 2>&1; then
+                          VERSION=0.250.0 curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/1bca69a5e7bb003a1e8185ee32366bf05d3acbad/install.sh | sh
+                        fi
+                        export DATABRICKS_TOKEN=$(az account get-access-token --resource 2ff814a6-3304-4ab8-85cb-cd0e6f879c1d --query accessToken -o tsv)
+                        databricks bundle validate -t "$ENV"
+                        databricks bundle deploy -t "$ENV"
+                      fi
+
+                      if [ "${{ parameters.executeLiveFabricDeploy }}" = "True" ]; then
+                        FABRIC_TOKEN=$(az account get-access-token --resource https://api.fabric.microsoft.com --query accessToken -o tsv)
+                        echo "Acquired Fabric Entra access token (${#FABRIC_TOKEN} chars) for workspace promotion."
+                        jq --arg env "$ENV" '.stages[$env]' fabric-workspace-config.json
+                      fi

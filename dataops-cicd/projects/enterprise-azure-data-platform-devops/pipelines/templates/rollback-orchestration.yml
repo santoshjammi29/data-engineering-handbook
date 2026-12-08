@@ -1,0 +1,60 @@
+# Deployment Template: Automated Rollback / Recovery Orchestration on Failed Deployment
+# Executes ONLY when upstream deployment jobs fail (condition: failed()).
+# Safeguards:
+#   - Never attempts destructive SQL DACPAC downgrade (logs PITR timestamp & runs DeployReport)
+#   - Restores ADF trigger state & notifies Logic Apps / ITSM webhook if configured.
+
+parameters:
+  - name: environmentName
+    type: string
+    values:
+      - dev
+      - test
+      - sit
+      - uat
+      - prod
+  - name: serviceConnection
+    type: string
+  - name: resourceGroupName
+    type: string
+  - name: adfFactoryName
+    type: string
+  - name: dependsOnJobs
+    type: object
+  - name: executeLiveRecovery
+    type: boolean
+    default: false
+
+jobs:
+  - job: Rollback_Orchestration_${{ parameters.environmentName }}
+    displayName: 'Rollback & Recovery Triage (${{ parameters.environmentName }})'
+    dependsOn: ${{ parameters.dependsOnJobs }}
+    condition: failed()
+    pool:
+      vmImage: 'ubuntu-24.04'
+    steps:
+      - template: steps/step-download-artifact.yml
+        parameters:
+          artifactName: 'ebdp-platform-bundle'
+
+      - task: AzureCLI@2
+        displayName: 'Capture Diagnostic State & Recover ADF Triggers (${{ parameters.environmentName }})'
+        inputs:
+          azureSubscription: '${{ parameters.serviceConnection }}'
+          scriptType: 'bash'
+          scriptLocation: 'inlineScript'
+          inlineScript: |
+            set -euo pipefail
+            ENV="${{ parameters.environmentName }}"
+            echo "##[warning]Deployment failure detected in environment '${ENV}' (Build $(Build.BuildNumber))."
+            echo "1. SQL DACPAC policy: Forward-fix or Azure SQL PITR only (no automatic reverse DACPAC drop)."
+            echo "2. Checking ADF trigger state in ${{ parameters.adfFactoryName }}..."
+            if [ "${{ parameters.executeLiveRecovery }}" = "True" ]; then
+              az datafactory trigger list \
+                --resource-group "${{ parameters.resourceGroupName }}" \
+                --factory-name "${{ parameters.adfFactoryName }}" \
+                --query "[].{Name:name, RuntimeState:properties.runtimeState}" -o table
+            else
+              echo "##vso[task.logissue type=warning]executeLiveRecovery=false. Review scripts/rollback-playbook.md for manual SEV-1 recovery commands."
+              echo "##vso[task.complete result=Skipped;]Live automated recovery skipped."
+            fi

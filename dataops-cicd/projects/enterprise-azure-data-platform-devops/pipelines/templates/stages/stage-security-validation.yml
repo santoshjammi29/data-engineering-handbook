@@ -1,0 +1,39 @@
+# Stage Template: DevSecOps Security Gates (Gitleaks, Checkmarx One SAST/SCA, Snyk)
+# Runs in parallel after PR_Validation to block leaked secrets and critical CVEs before Build/Deploy.
+
+parameters:
+  - name: dependsOnStage
+    type: string
+    default: 'PR_Validation'
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+  - name: gitleaksVersion
+    type: string
+    default: '8.21.2'
+  - name: scanGitHistory
+    type: boolean
+    default: false
+  - name: enableCheckmarx
+    type: boolean
+    default: false
+  - name: enableSnyk
+    type: boolean
+    default: false
+
+stages:
+  - stage: Security_Validation
+    displayName: 'DevSecOps Gates (Gitleaks, Checkmarx One, Snyk)'
+    dependsOn: ${{ parameters.dependsOnStage }}
+    jobs:
+      - template: ../jobs/job-secret-scan.yml
+        parameters:
+          vmImageName: ${{ parameters.vmImageName }}
+          gitleaksVersion: ${{ parameters.gitleaksVersion }}
+          scanHistory: ${{ parameters.scanGitHistory }}
+
+      - template: ../jobs/job-dependency-scan.yml
+        parameters:
+          vmImageName: ${{ parameters.vmImageName }}
+          enableCheckmarx: ${{ parameters.enableCheckmarx }}
+          enableSnyk: ${{ parameters.enableSnyk }}

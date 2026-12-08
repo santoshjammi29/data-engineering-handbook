@@ -1,0 +1,73 @@
+{
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "triggers": {
+      "When_an_HTTP_alert_is_received": {
+        "type": "Request",
+        "kind": "Http",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "required": ["alertId", "pipelineName", "severity", "timestampUtc"],
+            "properties": {
+              "alertId": { "type": "string" },
+              "pipelineName": { "type": "string" },
+              "severity": { "type": "string" },
+              "timestampUtc": { "type": "string" },
+              "details": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "Compose_Audit_Envelope": {
+        "type": "Compose",
+        "inputs": {
+          "alertId": "@triggerBody()?['alertId']",
+          "environment": "@parameters('environmentName')",
+          "pipelineName": "@triggerBody()?['pipelineName']",
+          "severity": "@triggerBody()?['severity']",
+          "timestampUtc": "@triggerBody()?['timestampUtc']",
+          "keyVaultSource": "@parameters('keyVaultUri')"
+        },
+        "runAfter": {}
+      },
+      "Archive_Alert_To_ADLS": {
+        "type": "ServiceProvider",
+        "inputs": {
+          "serviceProviderConfiguration": {
+            "connectionName": "AzureBlob",
+            "operationId": "uploadBlob",
+            "serviceProviderId": "/serviceProviders/AzureBlob"
+          },
+          "parameters": {
+            "containerName": "@parameters('opsContainerName')",
+            "blobName": "alerts/@{parameters('environmentName')}/@{triggerBody()?['alertId']}.json",
+            "content": "@outputs('Compose_Audit_Envelope')"
+          }
+        },
+        "runAfter": {
+          "Compose_Audit_Envelope": ["Succeeded"]
+        }
+      },
+      "Return_Dispatcher_Response": {
+        "type": "Response",
+        "kind": "Http",
+        "inputs": {
+          "statusCode": 200,
+          "body": {
+            "archived": true,
+            "environment": "@parameters('environmentName')",
+            "alertId": "@triggerBody()?['alertId']"
+          }
+        },
+        "runAfter": {
+          "Archive_Alert_To_ADLS": ["Succeeded"]
+        }
+      }
+    }
+  },
+  "kind": "Stateful"
+}

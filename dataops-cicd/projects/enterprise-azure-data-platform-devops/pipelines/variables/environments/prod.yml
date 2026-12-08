@@ -1,0 +1,41 @@
+# Environment Configuration: PROD
+# Identity: sc-ebdp-wif-prod (Entra WIF User-Assigned Managed Identity, Private VNet Pool)
+# Sensitive values are injected exclusively via Key Vault-linked Variable Group: vg-ebdp-prod.
+
+variables:
+  - name: environmentName
+    value: 'prod'
+  - name: azureEnvironmentResource
+    value: 'ebdp-prod'
+  - name: azureRegion
+    value: 'uksouth'
+  - name: subscriptionIdRef
+    value: '00000000-0000-0000-0000-000000001004'
+  - name: serviceConnectionName
+    value: 'sc-ebdp-wif-prod'
+  - name: resourceGroupName
+    value: 'rg-ebdp-prod-uksouth'
+  - name: adfFactoryName
+    value: 'adf-ebdp-prod-01'
+  - name: sqlServerName
+    value: 'sql-ebdp-prod-01.database.windows.net'
+  - name: logicAppStandardName
+    value: 'logic-ebdp-prod-alerts-01'
+  - name: logicAppConsumptionName
+    value: 'logic-ebdp-prod-consumption-notifier'
+  - name: keyVaultName
+    value: 'kv-ebdp-prod-01'
+  - name: powerBiWorkspaceId
+    value: '00000000-0000-0000-0000-000000000204'
+  - name: fabricWorkspaceId
+    value: '00000000-0000-0000-0000-000000000104'
+  - name: tfStateKey
+    value: 'ebdp-prod.tfstate'
+  - name: agentPoolName
+    value: 'pool-ebdp-private-prod'
+  - name: enableBlueGreenSwap
+    value: 'true'
+  - name: requireServiceNowGate
+    value: 'true'
+  - name: blockOnPossibleDataLoss
+    value: 'True'

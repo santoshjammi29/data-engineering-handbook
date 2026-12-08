@@ -1,0 +1,41 @@
+name: Handbook CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: santoshjammi29/.github/.github/workflows/handbook-ci.yml@2566cd88ba4bddd0ecd4cf957110282fd3d13c6f # Shared handbook CI
+    with:
+      # Keep docs/images/*.png Spark UI screenshots (up to 1.2 MB) and cleared .ipynb benchmarks.
+      max_file_kb: 1500
+      allow_notebooks: true
+
+  tests:
+    name: Notebook integrity tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run repository checks
+        run: |
+          python scripts/run_tests.py
+          python -m pytest -q tests/

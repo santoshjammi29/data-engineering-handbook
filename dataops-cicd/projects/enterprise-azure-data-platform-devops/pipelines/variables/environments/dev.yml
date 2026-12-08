@@ -1,0 +1,42 @@
+# Environment Configuration: DEV
+# Identity: sc-ebdp-wif-dev (Entra WIF User-Assigned Managed Identity)
+# Sensitive values (e.g., ServiceNow API tokens, external scanner tokens) are NOT stored here;
+# they are injected from Key Vault-linked Variable Group: vg-ebdp-dev.
+
+variables:
+  - name: environmentName
+    value: 'dev'
+  - name: azureEnvironmentResource
+    value: 'ebdp-dev'
+  - name: azureRegion
+    value: 'uksouth'
+  - name: subscriptionIdRef
+    value: '00000000-0000-0000-0000-000000001001'
+  - name: serviceConnectionName
+    value: 'sc-ebdp-wif-dev'
+  - name: resourceGroupName
+    value: 'rg-ebdp-dev-uksouth'
+  - name: adfFactoryName
+    value: 'adf-ebdp-dev-01'
+  - name: sqlServerName
+    value: 'sql-ebdp-dev-01.database.windows.net'
+  - name: logicAppStandardName
+    value: 'logic-ebdp-dev-alerts-01'
+  - name: logicAppConsumptionName
+    value: 'logic-ebdp-dev-consumption-notifier'
+  - name: keyVaultName
+    value: 'kv-ebdp-dev-01'
+  - name: powerBiWorkspaceId
+    value: '00000000-0000-0000-0000-000000000201'
+  - name: fabricWorkspaceId
+    value: '00000000-0000-0000-0000-000000000101'
+  - name: tfStateKey
+    value: 'ebdp-dev.tfstate'
+  - name: agentPoolName
+    value: 'Azure Pipelines'
+  - name: enableBlueGreenSwap
+    value: 'false'
+  - name: requireServiceNowGate
+    value: 'false'
+  - name: blockOnPossibleDataLoss
+    value: 'True'

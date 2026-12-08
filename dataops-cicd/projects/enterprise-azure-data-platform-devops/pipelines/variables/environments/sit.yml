@@ -1,0 +1,41 @@
+# Environment Configuration: SIT (System Integration Testing)
+# Identity: sc-ebdp-wif-sit (Entra WIF User-Assigned Managed Identity)
+# Sensitive values are injected via Key Vault-linked Variable Group: vg-ebdp-sit.
+
+variables:
+  - name: environmentName
+    value: 'sit'
+  - name: azureEnvironmentResource
+    value: 'ebdp-sit'
+  - name: azureRegion
+    value: 'uksouth'
+  - name: subscriptionIdRef
+    value: '00000000-0000-0000-0000-000000001005'
+  - name: serviceConnectionName
+    value: 'sc-ebdp-wif-sit'
+  - name: resourceGroupName
+    value: 'rg-ebdp-sit-uksouth'
+  - name: adfFactoryName
+    value: 'adf-ebdp-sit-01'
+  - name: sqlServerName
+    value: 'sql-ebdp-sit-01.database.windows.net'
+  - name: logicAppStandardName
+    value: 'logic-ebdp-sit-alerts-01'
+  - name: logicAppConsumptionName
+    value: 'logic-ebdp-sit-consumption-notifier'
+  - name: keyVaultName
+    value: 'kv-ebdp-sit-01'
+  - name: powerBiWorkspaceId
+    value: '00000000-0000-0000-0000-000000000205'
+  - name: fabricWorkspaceId
+    value: '00000000-0000-0000-0000-000000000105'
+  - name: tfStateKey
+    value: 'ebdp-sit.tfstate'
+  - name: agentPoolName
+    value: 'pool-ebdp-private-nonprod'
+  - name: enableBlueGreenSwap
+    value: 'false'
+  - name: requireServiceNowGate
+    value: 'false'
+  - name: blockOnPossibleDataLoss
+    value: 'True'

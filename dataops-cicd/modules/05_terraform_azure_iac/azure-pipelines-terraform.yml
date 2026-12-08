@@ -1,0 +1,231 @@
+# Executable Azure DevOps YAML Pipeline: Terraform on AzureRM with Workload Identity Federation (OIDC)
+# Zero static client secrets or Storage Account keys; authenticates via AzureCLI@2 (addSpnToEnvironment: true).
+# Placeholders: <SC_AZURE_DATAOPS_DEV_WIF>, <SC_AZURE_DATAOPS_PROD_WIF>, <TFSTATE_RG_NAME>, <TFSTATE_STORAGE_ACCOUNT>
+
+name: 'terraform-azure-$(Date:yyyyMMdd).$(Rev:r)'
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - modules/05_terraform_azure_iac/terraform/**
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - modules/05_terraform_azure_iac/terraform/**
+
+variables:
+  tfWorkingDir: '$(System.DefaultWorkingDirectory)/modules/05_terraform_azure_iac/terraform'
+  terraformVersion: '1.10.0'
+
+pool:
+  vmImage: 'ubuntu-24.04'
+
+stages:
+  - stage: ValidateAndPlanDev
+    displayName: 'CI: Format, Validate & Plan (DEV)'
+    jobs:
+      - job: TerraformPlanDev
+        displayName: 'Terraform fmt, validate & plan (OIDC)'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - task: TerraformInstaller@1
+            displayName: 'Install Terraform $(terraformVersion)'
+            inputs:
+              terraformVersion: '$(terraformVersion)'
+
+          - bash: |
+              set -euo pipefail
+              terraform -chdir="$(tfWorkingDir)" fmt -check -recursive
+            displayName: 'Check Terraform Formatting (fmt -check)'
+
+          - task: AzureCLI@2
+            displayName: 'Terraform Init, Validate & Plan (DEV via OIDC)'
+            inputs:
+              azureSubscription: '<SC_AZURE_DATAOPS_DEV_WIF>'
+              addSpnToEnvironment: true
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                set -euo pipefail
+                export ARM_CLIENT_ID="$servicePrincipalId"
+                export ARM_TENANT_ID="$tenantId"
+                export ARM_OIDC_TOKEN="$idToken"
+                export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
+                export ARM_USE_OIDC="true"
+
+                cd "$(tfWorkingDir)"
+                terraform init -reconfigure \
+                  -backend-config="backend.hcl" \
+                  -backend-config="key=dataops-platform/dev.tfstate"
+
+                terraform validate
+                terraform plan \
+                  -var="environment=dev" \
+                  -var="subscription_id=${ARM_SUBSCRIPTION_ID}" \
+                  -out="$(Build.ArtifactStagingDirectory)/dev.tfplan"
+
+                terraform show -no-color "$(Build.ArtifactStagingDirectory)/dev.tfplan" > "$(Build.ArtifactStagingDirectory)/dev-plan.txt"
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Immutable DEV tfplan Artifact'
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)'
+              artifact: 'tfplan-dev'
+              publishLocation: 'pipeline'
+
+  - stage: ApplyDev
+    displayName: 'CD: Apply Terraform Plan (DEV)'
+    dependsOn: ValidateAndPlanDev
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: TerraformApplyDev
+        displayName: 'Terraform Apply DEV'
+        environment: 'env-iac-dev'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  fetchDepth: 1
+
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    buildType: 'current'
+                    artifactName: 'tfplan-dev'
+                    targetPath: '$(Pipeline.Workspace)/tfplan'
+
+                - task: TerraformInstaller@1
+                  displayName: 'Install Terraform $(terraformVersion)'
+                  inputs:
+                    terraformVersion: '$(terraformVersion)'
+
+                - task: AzureCLI@2
+                  displayName: 'Execute Terraform Apply (DEV via OIDC)'
+                  inputs:
+                    azureSubscription: '<SC_AZURE_DATAOPS_DEV_WIF>'
+                    addSpnToEnvironment: true
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      export ARM_CLIENT_ID="$servicePrincipalId"
+                      export ARM_TENANT_ID="$tenantId"
+                      export ARM_OIDC_TOKEN="$idToken"
+                      export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
+                      export ARM_USE_OIDC="true"
+
+                      cd "$(tfWorkingDir)"
+                      terraform init -reconfigure \
+                        -backend-config="backend.hcl" \
+                        -backend-config="key=dataops-platform/dev.tfstate"
+
+                      terraform apply -input=false "$(Pipeline.Workspace)/tfplan/dev.tfplan"
+
+  - stage: PlanProd
+    displayName: 'CD: Generate PROD Terraform Plan (Read-Only)'
+    dependsOn: ApplyDev
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: TerraformPlanProd
+        displayName: 'Generate PROD Plan Artifact'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - task: TerraformInstaller@1
+            displayName: 'Install Terraform $(terraformVersion)'
+            inputs:
+              terraformVersion: '$(terraformVersion)'
+
+          - task: AzureCLI@2
+            displayName: 'Terraform Init & Plan (PROD via OIDC)'
+            inputs:
+              azureSubscription: '<SC_AZURE_DATAOPS_PROD_WIF>'
+              addSpnToEnvironment: true
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                set -euo pipefail
+                export ARM_CLIENT_ID="$servicePrincipalId"
+                export ARM_TENANT_ID="$tenantId"
+                export ARM_OIDC_TOKEN="$idToken"
+                export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
+                export ARM_USE_OIDC="true"
+
+                cd "$(tfWorkingDir)"
+                terraform init -reconfigure \
+                  -backend-config="backend.hcl" \
+                  -backend-config="key=dataops-platform/prod.tfstate"
+
+                terraform plan \
+                  -var="environment=prod" \
+                  -var="subscription_id=${ARM_SUBSCRIPTION_ID}" \
+                  -out="$(Build.ArtifactStagingDirectory)/prod.tfplan"
+
+                terraform show -no-color "$(Build.ArtifactStagingDirectory)/prod.tfplan" > "$(Build.ArtifactStagingDirectory)/prod-plan.txt"
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish PROD Plan Artifact for Approval Review'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)'
+              artifact: 'tfplan-prod'
+              publishLocation: 'pipeline'
+
+  - stage: ApplyProd
+    displayName: 'CD: Apply Terraform Plan (PROD - Approval Gated)'
+    dependsOn: PlanProd
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: TerraformApplyProd
+        displayName: 'Terraform Apply PROD'
+        # Configure manual Platform Lead approval + branch control on env-iac-prod
+        environment: 'env-iac-prod'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  fetchDepth: 1
+
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    buildType: 'current'
+                    artifactName: 'tfplan-prod'
+                    targetPath: '$(Pipeline.Workspace)/tfplan'
+
+                - task: TerraformInstaller@1
+                  displayName: 'Install Terraform $(terraformVersion)'
+                  inputs:
+                    terraformVersion: '$(terraformVersion)'
+
+                - task: AzureCLI@2
+                  displayName: 'Execute Terraform Apply (PROD via OIDC)'
+                  inputs:
+                    azureSubscription: '<SC_AZURE_DATAOPS_PROD_WIF>'
+                    addSpnToEnvironment: true
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      export ARM_CLIENT_ID="$servicePrincipalId"
+                      export ARM_TENANT_ID="$tenantId"
+                      export ARM_OIDC_TOKEN="$idToken"
+                      export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
+                      export ARM_USE_OIDC="true"
+
+                      cd "$(tfWorkingDir)"
+                      terraform init -reconfigure \
+                        -backend-config="backend.hcl" \
+                        -backend-config="key=dataops-platform/prod.tfstate"
+
+                      terraform apply -input=false "$(Pipeline.Workspace)/tfplan/prod.tfplan"

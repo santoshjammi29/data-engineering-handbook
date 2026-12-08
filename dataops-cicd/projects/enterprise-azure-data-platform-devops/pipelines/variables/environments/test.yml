@@ -1,0 +1,41 @@
+# Environment Configuration: TEST
+# Identity: sc-ebdp-wif-test (Entra WIF User-Assigned Managed Identity)
+# Sensitive values are injected via Key Vault-linked Variable Group: vg-ebdp-test.
+
+variables:
+  - name: environmentName
+    value: 'test'
+  - name: azureEnvironmentResource
+    value: 'ebdp-test'
+  - name: azureRegion
+    value: 'uksouth'
+  - name: subscriptionIdRef
+    value: '00000000-0000-0000-0000-000000001002'
+  - name: serviceConnectionName
+    value: 'sc-ebdp-wif-test'
+  - name: resourceGroupName
+    value: 'rg-ebdp-test-uksouth'
+  - name: adfFactoryName
+    value: 'adf-ebdp-test-01'
+  - name: sqlServerName
+    value: 'sql-ebdp-test-01.database.windows.net'
+  - name: logicAppStandardName
+    value: 'logic-ebdp-test-alerts-01'
+  - name: logicAppConsumptionName
+    value: 'logic-ebdp-test-consumption-notifier'
+  - name: keyVaultName
+    value: 'kv-ebdp-test-01'
+  - name: powerBiWorkspaceId
+    value: '00000000-0000-0000-0000-000000000202'
+  - name: fabricWorkspaceId
+    value: '00000000-0000-0000-0000-000000000102'
+  - name: tfStateKey
+    value: 'ebdp-test.tfstate'
+  - name: agentPoolName
+    value: 'Azure Pipelines'
+  - name: enableBlueGreenSwap
+    value: 'false'
+  - name: requireServiceNowGate
+    value: 'false'
+  - name: blockOnPossibleDataLoss
+    value: 'True'

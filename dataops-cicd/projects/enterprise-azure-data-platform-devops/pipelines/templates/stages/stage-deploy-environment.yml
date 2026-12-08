@@ -1,0 +1,133 @@
+# Stage Template: Reusable Multi-Workload Environment Deployment Stage
+# Promotes the SAME immutable artifacts across DEV -> TEST -> SIT -> UAT -> PROD.
+# Loads environment-specific variables from variables/environments/<env>.yml and vg-ebdp-<env>.
+
+parameters:
+  - name: stageName
+    type: string
+  - name: stageDisplayName
+    type: string
+  - name: dependsOnStage
+    type: string
+  - name: environmentName
+    type: string
+    values:
+      - dev
+      - test
+      - sit
+      - uat
+      - prod
+  - name: serviceConnection
+    type: string
+  - name: tfStateResourceGroup
+    type: string
+  - name: tfStateStorageAccount
+    type: string
+  - name: tfStateContainer
+    type: string
+  - name: terraformVersion
+    type: string
+    default: '1.10.0'
+  - name: sqlPackageVersion
+    type: string
+    default: '170.6.60'
+  - name: terraformApply
+    type: boolean
+    default: true
+  - name: executeLivePowerBiDeploy
+    type: boolean
+    default: false
+  - name: executeLiveAdfDeploy
+    type: boolean
+    default: false
+  - name: executeLiveFabricDeploy
+    type: boolean
+    default: false
+  - name: executeLiveDatabricksDeploy
+    type: boolean
+    default: false
+  - name: executeLiveLogicAppsDeploy
+    type: boolean
+    default: false
+
+stages:
+  - stage: ${{ parameters.stageName }}
+    displayName: '${{ parameters.stageDisplayName }}'
+    dependsOn: ${{ parameters.dependsOnStage }}
+    ${{ if eq(parameters.environmentName, 'prod') }}:
+      lockBehavior: sequential
+    variables:
+      - template: ../../variables/environments/${{ parameters.environmentName }}.yml
+      - group: vg-ebdp-${{ parameters.environmentName }}
+    jobs:
+      - template: ../terraform-deploy.yml
+        parameters:
+          environmentName: '${{ parameters.environmentName }}'
+          serviceConnection: '${{ parameters.serviceConnection }}'
+          tfStateResourceGroup: '${{ parameters.tfStateResourceGroup }}'
+          tfStateStorageAccount: '${{ parameters.tfStateStorageAccount }}'
+          tfStateContainer: '${{ parameters.tfStateContainer }}'
+          terraformVersion: '${{ parameters.terraformVersion }}'
+          terraformApply: ${{ parameters.terraformApply }}
+
+      - template: ../dacpac-deploy.yml
+        parameters:
+          environmentName: '${{ parameters.environmentName }}'
+          serviceConnection: '${{ parameters.serviceConnection }}'
+          dependsOnJob: 'Terraform_Apply_${{ parameters.environmentName }}'
+          sqlPackageVersion: '${{ parameters.sqlPackageVersion }}'
+
+      - template: ../adf-deploy.yml
+        parameters:
+          environmentName: '${{ parameters.environmentName }}'
+          serviceConnection: '${{ parameters.serviceConnection }}'
+          dependsOnJob: 'Terraform_Apply_${{ parameters.environmentName }}'
+          executeLiveAdfDeploy: ${{ parameters.executeLiveAdfDeploy }}
+
+      - template: ../logicapps-deploy.yml
+        parameters:
+          environmentName: '${{ parameters.environmentName }}'
+          serviceConnection: '${{ parameters.serviceConnection }}'
+          dependsOnJob: 'Terraform_Apply_${{ parameters.environmentName }}'
+          executeLiveLogicAppsDeploy: ${{ parameters.executeLiveLogicAppsDeploy }}
+
+      - template: ../databricks-fabric-deploy.yml
+        parameters:
+          environmentName: '${{ parameters.environmentName }}'
+          serviceConnection: '${{ parameters.serviceConnection }}'
+          dependsOnJob: 'Terraform_Apply_${{ parameters.environmentName }}'
+          executeLiveDatabricksDeploy: ${{ parameters.executeLiveDatabricksDeploy }}
+          executeLiveFabricDeploy: ${{ parameters.executeLiveFabricDeploy }}
+
+      - template: ../powerbi-deploy.yml
+        parameters:
+          environmentName: '${{ parameters.environmentName }}'
+          serviceConnection: '${{ parameters.serviceConnection }}'
+          dependsOnJob: 'Dacpac_${{ parameters.environmentName }}'
+          executeLivePowerBiDeploy: ${{ parameters.executeLivePowerBiDeploy }}
+
+      - template: ../post-deploy-verify.yml
+        parameters:
+          environmentName: '${{ parameters.environmentName }}'
+          serviceConnection: '${{ parameters.serviceConnection }}'
+          dependsOnJobs:
+            - Terraform_Apply_${{ parameters.environmentName }}
+            - Dacpac_${{ parameters.environmentName }}
+            - Adf_${{ parameters.environmentName }}
+            - LogicApps_${{ parameters.environmentName }}
+            - DatabricksFabric_${{ parameters.environmentName }}
+            - PowerBI_${{ parameters.environmentName }}
+
+      - template: ../rollback-orchestration.yml
+        parameters:
+          environmentName: '${{ parameters.environmentName }}'
+          serviceConnection: '${{ parameters.serviceConnection }}'
+          resourceGroupName: 'rg-ebdp-${{ parameters.environmentName }}-uksouth'
+          adfFactoryName: 'adf-ebdp-${{ parameters.environmentName }}-01'
+          dependsOnJobs:
+            - Terraform_Apply_${{ parameters.environmentName }}
+            - Dacpac_${{ parameters.environmentName }}
+            - Adf_${{ parameters.environmentName }}
+            - LogicApps_${{ parameters.environmentName }}
+            - DatabricksFabric_${{ parameters.environmentName }}
+            - PowerBI_${{ parameters.environmentName }}

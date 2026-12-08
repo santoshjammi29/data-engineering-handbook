@@ -1,0 +1,87 @@
+# Production Azure DevOps YAML Pipeline: Zero-Trust WIF + Key Vault + Secret Scanning
+# Prerequisites:
+#   - Service Connection 'sc-azure-dataops-prod' configured with Workload Identity Federation (OIDC)
+#   - Self-hosted private VNet agent pool 'pool-private-vnet-linux' for Private Endpoint access
+#   - Key Vault 'kv-dataops-prod-01' configured with Azure RBAC (Key Vault Secrets User for WIF UAMI)
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  name: pool-private-vnet-linux
+
+variables:
+  - name: keyVaultName
+    value: 'kv-dataops-prod-01'
+  - name: resourceGroupName
+    value: 'rg-dataops-prod-eus2'
+  - name: gitleaksVersion
+    value: '8.21.2'
+
+stages:
+  - stage: Security_Static_Gates
+    displayName: 'Stage 1: Secret Scanning & Policy Checks'
+    jobs:
+      - job: SecretAndLintGate
+        displayName: 'Gitleaks & Ruff Hygiene'
+        steps:
+          - checkout: self
+            fetchDepth: 0
+
+          - script: |
+              set -euo pipefail
+              python3 -m pip install --no-cache-dir "ruff==0.17.6" "pyyaml>=6.0"
+              ruff check .
+              VER="$(gitleaksVersion)"
+              curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+              tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+              chmod +x /tmp/gitleaks
+              /tmp/gitleaks git --config .gitleaks.toml --redact --verbose
+            displayName: 'Run Ruff Lint & Pinned Gitleaks Secret Scan'
+
+  - stage: WIF_KeyVault_Deploy
+    displayName: 'Stage 2: Passwordless WIF Auth & Key Vault Integration'
+    dependsOn: Security_Static_Gates
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: DeployWithWIF
+        displayName: 'Deploy Using Entra WIF & Private Key Vault'
+        environment: 'prod-dataops-platform'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureKeyVault@2
+                  displayName: 'Fetch Runtime Secrets via Key Vault RBAC'
+                  inputs:
+                    azureSubscription: 'sc-azure-dataops-prod'
+                    KeyVaultName: '$(keyVaultName)'
+                    SecretsFilter: 'sql-app-connstring,adf-webhook-token'
+                    RunAsPreJob: false
+
+                - task: AzureCLI@2
+                  displayName: 'Verify WIF Token & Deploy Bicep Key Vault Baseline'
+                  inputs:
+                    azureSubscription: 'sc-azure-dataops-prod'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      echo "Authenticated Identity:"
+                      az account show --query "{subscriptionId:id, tenantId:tenantId, user:user.name, type:user.type}" -o json
+
+                      az deployment group what-if \
+                        --resource-group "$(resourceGroupName)" \
+                        --template-file "modules/06_azure_identity_and_security/keyvault-rbac.bicep" \
+                        --parameters environment="prod" \
+                                     uamiPrincipalId="$(UAMI_PRINCIPAL_ID)" \
+                                     privateEndpointSubnetId="$(PE_SUBNET_ID)" \
+                                     privateDnsZoneId="$(KV_PRIVATE_DNS_ZONE_ID)" \
+                                     logAnalyticsWorkspaceId="$(LAW_WORKSPACE_ID)"

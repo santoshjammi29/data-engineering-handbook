@@ -1,0 +1,204 @@
+# Executable Azure DevOps YAML Pipeline: Azure Logic Apps (Standard ZIP & Consumption ARM)
+# Placeholders: <SC_AZURE_DATAOPS_DEV_WIF>, <SC_AZURE_DATAOPS_PROD_WIF>, <DEV_RG_NAME>, <PROD_RG_NAME>
+
+name: 'logicapps-cicd-$(Date:yyyyMMdd).$(Rev:r)'
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - modules/04_azure_logic_apps_cicd/**
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - modules/04_azure_logic_apps_cicd/**
+
+parameters:
+  - name: deploymentModel
+    displayName: 'Logic Apps Deployment Target'
+    type: string
+    default: 'both'
+    values:
+      - 'standard'
+      - 'consumption'
+      - 'both'
+
+variables:
+  standardRoot: 'modules/04_azure_logic_apps_cicd/standard'
+  consumptionRoot: 'modules/04_azure_logic_apps_cicd/consumption'
+  standardArtifactName: 'logicapp-standard-zip'
+  consumptionArtifactName: 'logicapp-consumption-arm'
+
+pool:
+  vmImage: 'ubuntu-24.04'
+
+stages:
+  - stage: ValidateAndPackage
+    displayName: 'CI: Validate JSON & Package Logic Apps Artifacts'
+    jobs:
+      - job: PackageLogicApps
+        displayName: 'Validate Workflows & Create Immutable Packages'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - bash: |
+              set -euo pipefail
+              echo "Validating JSON syntax across Standard and Consumption definitions..."
+              python3 -c "
+              import json, pathlib
+              for p in pathlib.Path('modules/04_azure_logic_apps_cicd').rglob('*.json'):
+                  json.loads(p.read_text(encoding='utf-8'))
+                  print(f'Valid JSON: {p}')
+              "
+            displayName: 'Validate All Logic Apps JSON Files'
+
+          - task: ArchiveFiles@2
+            displayName: 'Create Immutable Standard Logic App ZIP Package'
+            inputs:
+              rootFolderOrFile: '$(standardRoot)'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(Build.ArtifactStagingDirectory)/standard/logicapp-standard.zip'
+              replaceExistingArchive: true
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Standard ZIP Artifact'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)/standard'
+              artifact: '$(standardArtifactName)'
+              publishLocation: 'pipeline'
+
+          - task: CopyFiles@2
+            displayName: 'Stage Consumption ARM Template & Parameters'
+            inputs:
+              SourceFolder: '$(consumptionRoot)'
+              Contents: '*.json'
+              TargetFolder: '$(Build.ArtifactStagingDirectory)/consumption'
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Consumption ARM Artifact'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)/consumption'
+              artifact: '$(consumptionArtifactName)'
+              publishLocation: 'pipeline'
+
+  - stage: DeployDevStandard
+    displayName: 'CD: Deploy Logic App Standard (DEV)'
+    dependsOn: ValidateAndPackage
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), in('${{ parameters.deploymentModel }}', 'standard', 'both'))
+    jobs:
+      - deployment: DeployStandardDev
+        displayName: 'ZIP Deploy to Logic App Standard DEV'
+        environment: 'env-logicapps-dev'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: none
+
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    buildType: 'current'
+                    artifactName: '$(standardArtifactName)'
+                    targetPath: '$(Pipeline.Workspace)/standard'
+
+                - task: AzureCLI@2
+                  displayName: 'Sync Required Non-Secret App Settings (DEV)'
+                  inputs:
+                    azureSubscription: '<SC_AZURE_DATAOPS_DEV_WIF>'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      az webapp config appsettings set \
+                        --resource-group "<DEV_RG_NAME>" \
+                        --name "<DEV_LOGICAPP_STD_NAME>" \
+                        --settings \
+                          "ENVIRONMENT_NAME=dev" \
+                          "ALERT_SEVERITY_THRESHOLD=Warning" \
+                          "BLOB_SERVICE_URI=https://<DEV_STORAGE_ACCOUNT>.blob.core.windows.net" \
+                          "SERVICEBUS_FQDN=<DEV_SERVICEBUS_NAMESPACE>.servicebus.windows.net"
+
+                # Match appType to App Service Plan os_type: 'functionAppLinux' for Linux plans, 'functionApp' for Windows plans.
+                - task: AzureFunctionApp@2
+                  displayName: 'Deploy Logic App Standard ZIP Package (DEV)'
+                  inputs:
+                    connectedServiceNameARM: '<SC_AZURE_DATAOPS_DEV_WIF>'
+                    appType: 'functionAppLinux'
+                    isFlexConsumption: false
+                    appName: '<DEV_LOGICAPP_STD_NAME>'
+                    resourceGroupName: '<DEV_RG_NAME>'
+                    package: '$(Pipeline.Workspace)/standard/logicapp-standard.zip'
+                    deploymentMethod: 'zipDeploy'
+
+  - stage: DeployDevConsumption
+    displayName: 'CD: Deploy Logic App Consumption (DEV ARM)'
+    dependsOn: ValidateAndPackage
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), in('${{ parameters.deploymentModel }}', 'consumption', 'both'))
+    jobs:
+      - deployment: DeployConsumptionDev
+        displayName: 'ARM Deploy Logic App Consumption (DEV)'
+        environment: 'env-logicapps-dev'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: none
+
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    buildType: 'current'
+                    artifactName: '$(consumptionArtifactName)'
+                    targetPath: '$(Pipeline.Workspace)/consumption'
+
+                - task: AzureResourceManagerTemplateDeployment@3
+                  displayName: 'Deploy Consumption Workflow ARM Template (DEV)'
+                  inputs:
+                    deploymentScope: 'Resource Group'
+                    azureResourceManagerConnection: '<SC_AZURE_DATAOPS_DEV_WIF>'
+                    subscriptionId: '<DEV_SUBSCRIPTION_ID>'
+                    action: 'Create Or Update Resource Group'
+                    resourceGroupName: '<DEV_RG_NAME>'
+                    location: 'East US 2'
+                    templateLocation: 'Linked artifact'
+                    csmFile: '$(Pipeline.Workspace)/consumption/template.json'
+                    csmParametersFile: '$(Pipeline.Workspace)/consumption/parameters.dev.json'
+                    deploymentMode: 'Incremental'
+
+  - stage: DeployProdStandard
+    displayName: 'CD: Deploy Logic App Standard (PROD - Approval Gated)'
+    dependsOn: DeployDevStandard
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), in('${{ parameters.deploymentModel }}', 'standard', 'both'))
+    jobs:
+      - deployment: DeployStandardProd
+        displayName: 'ZIP Deploy to Logic App Standard PROD'
+        environment: 'env-logicapps-prod'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: none
+
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    buildType: 'current'
+                    artifactName: '$(standardArtifactName)'
+                    targetPath: '$(Pipeline.Workspace)/standard'
+
+                - task: AzureFunctionApp@2
+                  displayName: 'Deploy Immutable Standard ZIP Package (PROD)'
+                  inputs:
+                    connectedServiceNameARM: '<SC_AZURE_DATAOPS_PROD_WIF>'
+                    appType: 'functionAppLinux'
+                    isFlexConsumption: false
+                    appName: '<PROD_LOGICAPP_STD_NAME>'
+                    resourceGroupName: '<PROD_RG_NAME>'
+                    package: '$(Pipeline.Workspace)/standard/logicapp-standard.zip'
+                    deploymentMethod: 'zipDeploy'

@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter & Notebook Exports
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+*.ipynb
+jupyter_exports/
+
+# Testing & Linting Caches
+.pytest_cache/
+.ruff_cache/
+
+# Spark, Hadoop & Warehouse Artifacts
+derby.log
+metastore_db/
+spark-warehouse/
+_spark_metadata/
+checkpoint/
+checkpoints/
+checkpoint*/
+.checkpoint/
+
+# Generated / Sample Data Artifacts
+*.csv
+*.parquet
+*.orc
+*.avro
+
+# Delta Lake temp paths
+/tmp/delta_*
+/tmp/lakehouse_*
+/tmp/parquet_*
+/tmp/csv_*
+/tmp/autoloader_*
+/tmp/stream_*
+/tmp/pipeline_*
+/tmp/project_*
+/tmp/zip_*
+
+# OS & IDE
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Personal practice work
+/.practice/

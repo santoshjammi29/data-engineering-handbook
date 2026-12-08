@@ -1,0 +1,176 @@
+# Enterprise Azure DevOps YAML Pipeline: Azure Databricks DABs + Microsoft Fabric Promotion
+# Demonstrates:
+#   - Passwordless Entra WIF token acquisition for Databricks CLI & Fabric REST API
+#   - Multi-target DABs validate -> plan -> deploy
+#   - Microsoft Fabric Deployment Pipeline stage promotion (DEV -> TEST -> PROD)
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - modules/09_data_platform_deployment_engineering/*
+
+pr:
+  branches:
+    include:
+      - main
+
+variables:
+  - name: dabDirectory
+    value: 'modules/09_data_platform_deployment_engineering'
+  # Global Azure Databricks Entra ID Resource Application ID
+  - name: databricksResourceId
+    value: '2ff814a6-3304-4ab8-85cb-cd0e6f879c1d'
+  - name: fabricPipelineId
+    value: '$(FABRIC_DEPLOYMENT_PIPELINE_ID)'
+
+pool:
+  name: pool-private-vnet-linux
+
+stages:
+  # ---------------------------------------------------------------------------
+  # Stage 1: Validate DABs & Fabric Artifacts
+  # ---------------------------------------------------------------------------
+  - stage: Validate_Lakehouse_Bundles
+    displayName: 'CI: Validate DABs & Python Quality'
+    jobs:
+      - job: ValidateDABs
+        displayName: 'Install Databricks CLI & Validate Targets'
+        steps:
+          - checkout: self
+
+          - script: |
+              set -euo pipefail
+              VERSION=0.250.0 curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/1bca69a5e7bb003a1e8185ee32366bf05d3acbad/install.sh | sh
+              databricks --version
+            displayName: 'Install Databricks CLI'
+
+          - task: AzureCLI@2
+            displayName: 'Validate DABs Bundle Configuration (DEV)'
+            inputs:
+              azureSubscription: 'sc-azure-dataops-dev'
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                set -euo pipefail
+                export DATABRICKS_TOKEN=$(az account get-access-token \
+                  --resource "$(databricksResourceId)" \
+                  --query accessToken -o tsv)
+                cd "$(dabDirectory)"
+                databricks bundle validate -t dev --var="sp_application_id=$(DEV_SP_APP_ID)"
+
+  # ---------------------------------------------------------------------------
+  # Stage 2: Deploy Databricks DABs (STAGING) & Promote Fabric DEV -> TEST
+  # ---------------------------------------------------------------------------
+  - stage: Deploy_Staging_And_Fabric_Test
+    displayName: 'CD: Deploy DABs STAGING & Fabric TEST'
+    dependsOn: Validate_Lakehouse_Bundles
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: DeployStagingLakehouse
+        displayName: 'Deploy DABs Staging + Fabric DEV->TEST'
+        environment: 'env-lakehouse-staging'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - task: AzureCLI@2
+                  displayName: 'Deploy Databricks Asset Bundle (staging)'
+                  inputs:
+                    azureSubscription: 'sc-azure-dataops-staging'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      if ! command -v databricks >/dev/null 2>&1; then
+                        VERSION=0.250.0 curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/1bca69a5e7bb003a1e8185ee32366bf05d3acbad/install.sh | sh
+                      fi
+                      export DATABRICKS_TOKEN=$(az account get-access-token \
+                        --resource "$(databricksResourceId)" \
+                        --query accessToken -o tsv)
+                      cd "$(dabDirectory)"
+                      databricks bundle deploy -t staging --var="sp_application_id=$(STG_SP_APP_ID)"
+
+                - task: AzureCLI@2
+                  displayName: 'Promote Fabric Deployment Pipeline (DEV -> TEST)'
+                  inputs:
+                    azureSubscription: 'sc-azure-dataops-staging'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      FABRIC_TOKEN=$(az account get-access-token \
+                        --resource "https://api.fabric.microsoft.com" \
+                        --query accessToken -o tsv)
+                      echo "Triggering Fabric Deployment Pipeline $(fabricPipelineId): Stage 0 (DEV) -> Stage 1 (TEST)..."
+                      curl -fsSX POST \
+                        "https://api.fabric.microsoft.com/v1/deploymentPipelines/$(fabricPipelineId)/deploy" \
+                        -H "Authorization: Bearer ${FABRIC_TOKEN}" \
+                        -H "Content-Type: application/json" \
+                        -d '{
+                          "sourceStageId": "$(FABRIC_STAGE_DEV_ID)",
+                          "targetStageId": "$(FABRIC_STAGE_TEST_ID)",
+                          "note": "Automated promotion from Azure DevOps Build $(Build.BuildId)",
+                          "isBackwardDeployment": false
+                        }'
+
+  # ---------------------------------------------------------------------------
+  # Stage 3: Deploy Databricks DABs (PROD) & Promote Fabric TEST -> PROD
+  # ---------------------------------------------------------------------------
+  - stage: Deploy_Prod_Lakehouse
+    displayName: 'CD: Deploy DABs PROD & Fabric PROD'
+    dependsOn: Deploy_Staging_And_Fabric_Test
+    lockBehavior: sequential
+    jobs:
+      - deployment: DeployProdLakehouse
+        displayName: 'Deploy DABs PROD + Fabric TEST->PROD'
+        environment: 'env-lakehouse-prod'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - task: AzureCLI@2
+                  displayName: 'Plan & Deploy Databricks Asset Bundle (prod)'
+                  inputs:
+                    azureSubscription: 'sc-azure-dataops-prod'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      if ! command -v databricks >/dev/null 2>&1; then
+                        VERSION=0.250.0 curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/1bca69a5e7bb003a1e8185ee32366bf05d3acbad/install.sh | sh
+                      fi
+                      export DATABRICKS_TOKEN=$(az account get-access-token \
+                        --resource "$(databricksResourceId)" \
+                        --query accessToken -o tsv)
+                      cd "$(dabDirectory)"
+                      databricks bundle deploy -t prod --var="sp_application_id=$(PROD_SP_APP_ID)"
+
+                - task: AzureCLI@2
+                  displayName: 'Promote Fabric Deployment Pipeline (TEST -> PROD)'
+                  inputs:
+                    azureSubscription: 'sc-azure-dataops-prod'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      FABRIC_TOKEN=$(az account get-access-token \
+                        --resource "https://api.fabric.microsoft.com" \
+                        --query accessToken -o tsv)
+                      echo "Triggering Fabric Deployment Pipeline $(fabricPipelineId): Stage 1 (TEST) -> Stage 2 (PROD)..."
+                      curl -fsSX POST \
+                        "https://api.fabric.microsoft.com/v1/deploymentPipelines/$(fabricPipelineId)/deploy" \
+                        -H "Authorization: Bearer ${FABRIC_TOKEN}" \
+                        -H "Content-Type: application/json" \
+                        -d '{
+                          "sourceStageId": "$(FABRIC_STAGE_TEST_ID)",
+                          "targetStageId": "$(FABRIC_STAGE_PROD_ID)",
+                          "note": "Approved PROD release $(Build.BuildId)",
+                          "isBackwardDeployment": false
+                        }'

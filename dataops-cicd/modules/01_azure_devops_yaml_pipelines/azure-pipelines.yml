@@ -1,0 +1,121 @@
+# Executable Azure DevOps Multi-Stage YAML Pipeline
+# Target Platform: Azure DevOps Services (YAML Schema)
+# Authentication: Workload Identity Federation (OIDC) Service Connections (placeholders only)
+# Assumes: templates/build-and-deploy.yml exists in the same repository
+
+name: '$(Date:yyyyMMdd).$(Rev:r)-$(Build.SourceBranchName)'
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    exclude:
+      - docs/**
+      - '*.md'
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    exclude:
+      - docs/**
+      - '*.md'
+
+parameters:
+  - name: deployToUat
+    displayName: 'Promote to UAT after DEV succeeds'
+    type: boolean
+    default: true
+  - name: deployToProd
+    displayName: 'Promote to PROD (requires Environment approval & main branch)'
+    type: boolean
+    default: false
+  - name: agentPoolImage
+    displayName: 'Microsoft-hosted VM Image'
+    type: string
+    default: 'ubuntu-24.04'
+    values:
+      - 'ubuntu-24.04'
+      - 'ubuntu-22.04'
+
+variables:
+  artifactName: 'platform-release-drop'
+  isMainBranch: $[eq(variables['Build.SourceBranch'], 'refs/heads/main')]
+  # Placeholder resource naming convention; override via Azure DevOps Variable Groups per environment
+  workloadPrefix: 'entdata'
+
+pool:
+  vmImage: ${{ parameters.agentPoolImage }}
+
+stages:
+  - stage: ValidateAndBuild
+    displayName: 'CI: Lint, Validate & Package Artifact'
+    jobs:
+      - job: ValidateAndPackage
+        displayName: 'Static Checks & Immutable Packaging'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - bash: |
+              set -euo pipefail
+              echo "Validating repository structure and pipeline metadata..."
+              mkdir -p "$(Build.ArtifactStagingDirectory)/manifest"
+              cat <<EOF > "$(Build.ArtifactStagingDirectory)/manifest/release-metadata.json"
+              {
+                "buildId": "$(Build.BuildId)",
+                "buildNumber": "$(Build.BuildNumber)",
+                "commitSha": "$(Build.SourceVersion)",
+                "sourceBranch": "$(Build.SourceBranch)",
+                "workloadPrefix": "$(workloadPrefix)"
+              }
+              EOF
+              cat "$(Build.ArtifactStagingDirectory)/manifest/release-metadata.json"
+            displayName: 'Generate Immutable Release Metadata'
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Immutable Release Artifact'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)'
+              artifact: '$(artifactName)'
+              publishLocation: 'pipeline'
+
+  - template: templates/build-and-deploy.yml
+    parameters:
+      stageName: 'Deploy_DEV'
+      stageDisplayName: 'CD: Deploy to DEV'
+      dependsOnStage: 'ValidateAndBuild'
+      conditionExpression: "and(succeeded(), eq(variables['isMainBranch'], 'true'))"
+      environmentName: 'env-dataops-dev'
+      azureServiceConnection: '<SC_AZURE_DATAOPS_DEV_WIF>'
+      resourceGroupName: 'rg-$(workloadPrefix)-dev-eus2'
+      artifactName: '$(artifactName)'
+      agentPoolImage: ${{ parameters.agentPoolImage }}
+
+  - ${{ if eq(parameters.deployToUat, true) }}:
+      - template: templates/build-and-deploy.yml
+        parameters:
+          stageName: 'Deploy_UAT'
+          stageDisplayName: 'CD: Deploy to UAT'
+          dependsOnStage: 'Deploy_DEV'
+          conditionExpression: "and(succeeded(), eq(variables['isMainBranch'], 'true'))"
+          environmentName: 'env-dataops-uat'
+          azureServiceConnection: '<SC_AZURE_DATAOPS_UAT_WIF>'
+          resourceGroupName: 'rg-$(workloadPrefix)-uat-eus2'
+          artifactName: '$(artifactName)'
+          agentPoolImage: ${{ parameters.agentPoolImage }}
+
+  - ${{ if eq(parameters.deployToProd, true) }}:
+      - template: templates/build-and-deploy.yml
+        parameters:
+          stageName: 'Deploy_PROD'
+          stageDisplayName: 'CD: Deploy to PROD (Gated)'
+          dependsOnStage: 'Deploy_UAT'
+          conditionExpression: "and(succeeded(), eq(variables['isMainBranch'], 'true'))"
+          environmentName: 'env-dataops-prod'
+          azureServiceConnection: '<SC_AZURE_DATAOPS_PROD_WIF>'
+          resourceGroupName: 'rg-$(workloadPrefix)-prod-eus2'
+          artifactName: '$(artifactName)'
+          agentPoolImage: ${{ parameters.agentPoolImage }}

@@ -1,0 +1,38 @@
+# Job Template: Validate Power BI Deployment Config, Fabric Workspace Rules & Databricks DABs
+# Called by: stage-pr-validation.yml
+
+parameters:
+  - name: projectRoot
+    type: string
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+
+jobs:
+  - job: PowerBI_Fabric_Validation
+    displayName: 'Validate Power BI, Fabric & DABs Deployment Metadata'
+    pool:
+      vmImage: ${{ parameters.vmImageName }}
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - task: Bash@3
+        displayName: 'Validate Power BI, Fabric & Databricks Configurations'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            DF_DIR="${{ parameters.projectRoot }}/databricks-fabric"
+            python3 -c "
+            import json, pathlib, yaml
+            df = pathlib.Path('${DF_DIR}')
+            dab = yaml.safe_load((df / 'databricks.yml').read_text(encoding='utf-8'))
+            fab = json.loads((df / 'fabric-workspace-config.json').read_text(encoding='utf-8'))
+            pbi = json.loads((df / 'powerbi-deployment-config.json').read_text(encoding='utf-8'))
+            for env in ['dev', 'test', 'sit', 'uat', 'prod']:
+                assert env in dab['targets'], f'DABs missing target {env}'
+                assert env in fab['stages'], f'Fabric config missing stage {env}'
+                assert env in pbi['environments'], f'Power BI config missing env {env}'
+            print('Validated 5-environment parity across DABs, Fabric, and Power BI metadata.')
+            "

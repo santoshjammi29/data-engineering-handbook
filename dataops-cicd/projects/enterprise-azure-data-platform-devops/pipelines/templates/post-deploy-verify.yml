@@ -1,0 +1,29 @@
+parameters:
+  - name: environmentName
+    type: string
+  - name: serviceConnection
+    type: string
+  - name: dependsOnJobs
+    type: object
+
+jobs:
+  - job: PostDeployVerify_${{ parameters.environmentName }}
+    displayName: 'Post-Deployment Smoke Tests (${{ parameters.environmentName }})'
+    dependsOn: ${{ parameters.dependsOnJobs }}
+    pool:
+      vmImage: 'ubuntu-24.04'
+    steps:
+      - download: current
+        artifact: 'ebdp-platform-bundle'
+
+      - task: AzurePowerShell@5
+        displayName: 'Run Platform Smoke Verification Script'
+        inputs:
+          azureSubscription: '${{ parameters.serviceConnection }}'
+          ScriptType: 'FilePath'
+          ScriptPath: '$(Pipeline.Workspace)/ebdp-platform-bundle/scripts/verify-deployment.ps1'
+          ScriptArguments: >
+            -Environment "${{ parameters.environmentName }}"
+            -ResourceGroupName "rg-ebdp-${{ parameters.environmentName }}-uksouth"
+          azurePowerShellVersion: 'LatestVersion'
+          pwsh: true

@@ -1,0 +1,19 @@
+# Step Template: Compile SDK-style SQL Server Database Project (.sqlproj) into immutable DACPAC
+
+parameters:
+  - name: sqlprojPath
+    type: string
+  - name: outputPath
+    type: string
+    default: '$(Build.ArtifactStagingDirectory)/dacpac'
+  - name: buildConfiguration
+    type: string
+    default: 'Release'
+
+steps:
+  - task: DotNetCoreCLI@2
+    displayName: 'Build SQL Server DACPAC (${{ parameters.buildConfiguration }})'
+    inputs:
+      command: 'build'
+      projects: '${{ parameters.sqlprojPath }}'
+      arguments: '--configuration ${{ parameters.buildConfiguration }} --output ${{ parameters.outputPath }}'

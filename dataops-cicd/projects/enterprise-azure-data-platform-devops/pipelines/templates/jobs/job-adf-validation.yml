@@ -1,0 +1,38 @@
+# Job Template: Validate Azure Data Factory Parameter Definitions, 5-Env Overrides & Trigger Script
+# Called by: stage-pr-validation.yml
+
+parameters:
+  - name: projectRoot
+    type: string
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+
+jobs:
+  - job: Adf_Validation
+    displayName: 'Validate ADF ARM Definitions & Env Parameters'
+    pool:
+      vmImage: ${{ parameters.vmImageName }}
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - task: Bash@3
+        displayName: 'Validate ADF JSON & 5-Environment Parameter Parity'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            ADF_DIR="${{ parameters.projectRoot }}/adf"
+            python3 -c "
+            import json, pathlib
+            adf = pathlib.Path('${ADF_DIR}')
+            json.loads((adf / 'arm-template-parameters-definition.json').read_text(encoding='utf-8'))
+            for env in ['dev', 'test', 'sit', 'uat', 'prod']:
+                p = adf / 'parameters' / f'{env}.parameters.json'
+                assert p.exists(), f'Missing ADF param file: {p}'
+                data = json.loads(p.read_text(encoding='utf-8'))
+                assert data['parameters']['factoryName']['value'] == f'adf-ebdp-{env}-01'
+                print('Validated ADF parameters:', p)
+            "
+            test -f "${ADF_DIR}/scripts/Manage-AdfTriggers.ps1"

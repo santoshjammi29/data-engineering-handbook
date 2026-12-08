@@ -1,0 +1,45 @@
+# Argo CD GitOps Application Manifest targeting Private AKS Cluster
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dataops-worker-prod
+  namespace: argocd
+  labels:
+    environment: prod
+    team: data-platform
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: enterprise-data-platform
+
+  source:
+    repoURL: https://dev.azure.com/contoso-data/enterprise-data-platform/_git/dataops-gitops-config
+    targetRevision: main
+    path: charts/dataops-worker
+    helm:
+      releaseName: dataops-worker-prod
+      valueFiles:
+        - values-aks.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dataops-prod
+
+  syncPolicy:
+    automated:
+      # Automatically delete orphaned resources removed from Git
+      prune: true
+      # Revert any manual out-of-band kubectl edits back to declared Git state
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - CreateNamespace=true
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m

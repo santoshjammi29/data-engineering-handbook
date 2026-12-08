@@ -1,0 +1,18 @@
+{
+  "environmentName": {
+    "type": "String",
+    "value": "@appsetting('ENVIRONMENT_NAME')"
+  },
+  "alertSeverityThreshold": {
+    "type": "String",
+    "value": "@appsetting('ALERT_SEVERITY_THRESHOLD')"
+  },
+  "auditBlobContainer": {
+    "type": "String",
+    "value": "pipeline-audit-events"
+  },
+  "deadLetterQueueName": {
+    "type": "String",
+    "value": "q-dataops-dlq"
+  }
+}

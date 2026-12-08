@@ -1,0 +1,79 @@
+# Standalone Reference Pipeline: Enterprise DevSecOps Quality Gates
+# Demonstrates SonarQube Server/Cloud, Checkmarx One, Snyk, Gitleaks, CycloneDX SBOM & SHA256 verification.
+# External licensed scanners default to false so the YAML can be safely dry-run tested without licenses.
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+parameters:
+  - name: enableLiveSonarQube
+    type: boolean
+    default: false
+  - name: enableLiveCheckmarx
+    type: boolean
+    default: false
+  - name: enableLiveSnyk
+    type: boolean
+    default: false
+
+pool:
+  vmImage: 'ubuntu-24.04'
+
+stages:
+  - stage: DevSecOps_Quality_Gates
+    displayName: 'DevSecOps Gates: Secrets, Quality, SAST, SCA, IaC & SBOM'
+    jobs:
+      - job: Secret_And_Quality_Gates
+        displayName: 'Gitleaks + SonarQube Quality Gate'
+        steps:
+          - checkout: self
+            fetchDepth: 0
+
+          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-gitleaks-scan.yml
+            parameters:
+              scanHistory: true
+
+          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-sonarqube-scan.yml
+            parameters:
+              enableSonarQube: ${{ parameters.enableLiveSonarQube }}
+              sonarFlavor: 'server'
+              projectKey: 'finbank-ebdp-data-platform'
+
+      - job: AppSec_SAST_SCA_IaC
+        displayName: 'Checkmarx One + Snyk Gates'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-checkmarx-scan.yml
+            parameters:
+              enableCheckmarx: ${{ parameters.enableLiveCheckmarx }}
+
+          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-snyk-scan.yml
+            parameters:
+              enableSnyk: ${{ parameters.enableLiveSnyk }}
+              testType: 'app'
+              severityThreshold: 'high'
+
+      - job: Package_And_Attest_SBOM
+        displayName: 'Generate SBOM & SHA256 Provenance'
+        dependsOn:
+          - Secret_And_Quality_Gates
+          - AppSec_SAST_SCA_IaC
+        steps:
+          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-generate-release-manifest.yml
+            parameters:
+              artifactStagingRoot: '$(Build.ArtifactStagingDirectory)'
+              sbomOutputDir: '$(Build.ArtifactStagingDirectory)/sbom'
+
+          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-publish-artifact.yml
+            parameters:
+              targetPath: '$(Build.ArtifactStagingDirectory)/sbom'
+              artifactName: 'devsecops-sbom-drop'

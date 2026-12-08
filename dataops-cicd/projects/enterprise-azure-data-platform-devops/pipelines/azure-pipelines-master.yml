@@ -1,0 +1,178 @@
+# Enterprise Banking Data Platform (EBDP) — Master Multi-Stage CI/CD Pipeline
+# Architecture:
+#   1. PR_Validation -> Security_Validation -> Build_Immutable_Artifacts (Build Once)
+#   2. Promote identical immutable artifacts across DEV -> TEST -> SIT -> UAT -> PROD
+#   3. Environment-specific variables loaded via variables/common.yml + variables/environments/<env>.yml + vg-ebdp-<env>
+#   4. Protected by Azure DevOps Environment Approvals, Branch Control, Exclusive Locks & WIF (OIDC)
+
+name: ebdp-$(Date:yyyyMMdd)$(Rev:.r)
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - projects/enterprise-azure-data-platform-devops/**
+    exclude:
+      - projects/enterprise-azure-data-platform-devops/README.md
+      - projects/enterprise-azure-data-platform-devops/scripts/rollback-playbook.md
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - projects/enterprise-azure-data-platform-devops/**
+
+parameters:
+  - name: deployDev
+    displayName: 'Deploy to DEV'
+    type: boolean
+    default: true
+  - name: deployTest
+    displayName: 'Promote to TEST'
+    type: boolean
+    default: true
+  - name: deploySit
+    displayName: 'Promote to SIT'
+    type: boolean
+    default: true
+  - name: deployUat
+    displayName: 'Promote to UAT'
+    type: boolean
+    default: true
+  - name: deployProd
+    displayName: 'Promote to PROD (Approval + CRQ Gated)'
+    type: boolean
+    default: true
+  - name: terraformApply
+    displayName: 'Apply Terraform IaC changes (false = plan-only)'
+    type: boolean
+    default: true
+  - name: enableSonarQube
+    displayName: 'Enable live SonarQube Quality Gate (requires service connection)'
+    type: boolean
+    default: false
+  - name: enableCheckmarx
+    displayName: 'Enable live Checkmarx One SAST/SCA scan (requires license)'
+    type: boolean
+    default: false
+  - name: enableSnyk
+    displayName: 'Enable live Snyk dependency scan (requires API token)'
+    type: boolean
+    default: false
+
+variables:
+  - template: variables/common.yml
+
+stages:
+  - template: templates/stages/stage-pr-validation.yml
+    parameters:
+      projectRoot: $(projectRoot)
+      vmImageName: $(vmImageName)
+      terraformVersion: $(terraformVersion)
+      enableSonarQube: ${{ parameters.enableSonarQube }}
+
+  - template: templates/stages/stage-security-validation.yml
+    parameters:
+      dependsOnStage: 'PR_Validation'
+      vmImageName: $(vmImageName)
+      gitleaksVersion: $(gitleaksVersion)
+      enableCheckmarx: ${{ parameters.enableCheckmarx }}
+      enableSnyk: ${{ parameters.enableSnyk }}
+
+  - template: templates/stages/stage-build.yml
+    parameters:
+      projectRoot: $(projectRoot)
+      dependsOnStage: 'Security_Validation'
+      vmImageName: $(vmImageName)
+      dotnetSdkVersion: $(dotnetSdkVersion)
+      dacpacArtifactName: $(dacpacArtifactName)
+      platformArtifactName: $(platformArtifactName)
+      sbomArtifactName: $(sbomArtifactName)
+
+  - ${{ if and(eq(parameters.deployDev, true), eq(variables['Build.SourceBranch'], 'refs/heads/main')) }}:
+      - template: templates/stages/stage-deploy-environment.yml
+        parameters:
+          stageName: 'Deploy_Dev'
+          stageDisplayName: 'Deploy DEV'
+          dependsOnStage: 'Build_Immutable_Artifacts'
+          environmentName: 'dev'
+          serviceConnection: 'sc-ebdp-wif-dev'
+          tfStateResourceGroup: $(tfStateResourceGroup)
+          tfStateStorageAccount: $(tfStateStorageAccount)
+          tfStateContainer: $(tfStateContainer)
+          terraformVersion: $(terraformVersion)
+          sqlPackageVersion: $(sqlPackageVersion)
+          terraformApply: ${{ parameters.terraformApply }}
+
+  - ${{ if and(eq(parameters.deployTest, true), eq(variables['Build.SourceBranch'], 'refs/heads/main')) }}:
+      - template: templates/stages/stage-deploy-environment.yml
+        parameters:
+          stageName: 'Deploy_Test'
+          stageDisplayName: 'Promote TEST'
+          dependsOnStage: 'Deploy_Dev'
+          environmentName: 'test'
+          serviceConnection: 'sc-ebdp-wif-test'
+          tfStateResourceGroup: $(tfStateResourceGroup)
+          tfStateStorageAccount: $(tfStateStorageAccount)
+          tfStateContainer: $(tfStateContainer)
+          terraformVersion: $(terraformVersion)
+          sqlPackageVersion: $(sqlPackageVersion)
+          terraformApply: ${{ parameters.terraformApply }}
+
+  - ${{ if and(eq(parameters.deploySit, true), eq(variables['Build.SourceBranch'], 'refs/heads/main')) }}:
+      - template: templates/stages/stage-deploy-environment.yml
+        parameters:
+          stageName: 'Deploy_Sit'
+          stageDisplayName: 'Promote SIT (System Integration)'
+          dependsOnStage: 'Deploy_Test'
+          environmentName: 'sit'
+          serviceConnection: 'sc-ebdp-wif-sit'
+          tfStateResourceGroup: $(tfStateResourceGroup)
+          tfStateStorageAccount: $(tfStateStorageAccount)
+          tfStateContainer: $(tfStateContainer)
+          terraformVersion: $(terraformVersion)
+          sqlPackageVersion: $(sqlPackageVersion)
+          terraformApply: ${{ parameters.terraformApply }}
+
+  - ${{ if and(eq(parameters.deployUat, true), eq(variables['Build.SourceBranch'], 'refs/heads/main')) }}:
+      - template: templates/stages/stage-deploy-environment.yml
+        parameters:
+          stageName: 'Deploy_Uat'
+          stageDisplayName: 'Promote UAT (Business Sign-Off)'
+          dependsOnStage: 'Deploy_Sit'
+          environmentName: 'uat'
+          serviceConnection: 'sc-ebdp-wif-uat'
+          tfStateResourceGroup: $(tfStateResourceGroup)
+          tfStateStorageAccount: $(tfStateStorageAccount)
+          tfStateContainer: $(tfStateContainer)
+          terraformVersion: $(terraformVersion)
+          sqlPackageVersion: $(sqlPackageVersion)
+          terraformApply: ${{ parameters.terraformApply }}
+
+  - ${{ if and(eq(parameters.deployProd, true), eq(variables['Build.SourceBranch'], 'refs/heads/main')) }}:
+      - template: templates/stages/stage-deploy-environment.yml
+        parameters:
+          stageName: 'Deploy_Prod'
+          stageDisplayName: 'Promote PROD (CAB + Exclusive Lock)'
+          dependsOnStage: 'Deploy_Uat'
+          environmentName: 'prod'
+          serviceConnection: 'sc-ebdp-wif-prod'
+          tfStateResourceGroup: $(tfStateResourceGroup)
+          tfStateStorageAccount: $(tfStateStorageAccount)
+          tfStateContainer: $(tfStateContainer)
+          terraformVersion: $(terraformVersion)
+          sqlPackageVersion: $(sqlPackageVersion)
+          terraformApply: ${{ parameters.terraformApply }}
+
+      - template: templates/stages/stage-post-deploy.yml
+        parameters:
+          stageName: 'Post_Deploy_Prod'
+          dependsOnStage: 'Deploy_Prod'
+          environmentName: 'prod'
+          serviceConnection: 'sc-ebdp-wif-prod'
+          resourceGroupName: 'rg-ebdp-prod-uksouth'
+          agentPoolName: 'pool-ebdp-private-prod'

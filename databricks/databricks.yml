@@ -1,0 +1,97 @@
+# Databricks Asset Bundle (DAB) Configuration
+# Project: The Databricks Handbook: Enterprise Data Intelligence Platform
+# Specification: https://docs.databricks.com/dev-tools/bundles/index.html
+
+bundle:
+  name: databricks-handbook
+  databricks_cli_version: ">=0.220.0"
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: "Target Unity Catalog name"
+    default: "main"
+  schema:
+    description: "Target Unity Catalog schema name"
+    default: "databricks_handbook"
+  notification_email:
+    description: "Primary notification email for job alerts"
+    default: "databricks-platform-alerts@example.com"
+  compute_spark_version:
+    description: "Databricks Runtime version for workflow job clusters"
+    default: "15.4.x-scala2.12"
+  node_type_id:
+    # Cloud-equivalent general-purpose 4-vCPU/16GB nodes:
+    #   Azure: Standard_D4ds_v5 | AWS: m6i.xlarge (or r6gd.xlarge Graviton) | GCP: n2-standard-4
+    description: "Worker and driver cloud VM node type (override for AWS/GCP)"
+    default: "Standard_D4ds_v5"
+  prod_service_principal_id:
+    description: "Application ID / Client ID of the production CI/CD Service Principal (must be supplied for production deployment)"
+  default_sql_warehouse_id:
+    description: "SQL Warehouse ID for AI/BI Lakeview Dashboards"
+    default: "sql_warehouse_placeholder_id"
+
+targets:
+  # --------------------------------------------------------------------------
+  # 1. Developer Sandbox (Personal Workspace Deployments)
+  # --------------------------------------------------------------------------
+  dev:
+    mode: development
+    default: true
+    workspace:
+      root_path: /Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: "dev_catalog"
+      schema: "dev_${workspace.current_user.short_name}"
+    resources:
+      pipelines:
+        databricks_handbook_dlt_pipeline:
+          development: true
+    sync:
+      include:
+        - notebooks/**
+        - apps/**
+        - resources/**
+
+  # --------------------------------------------------------------------------
+  # 2. Staging / Pre-Production Environment
+  # --------------------------------------------------------------------------
+  staging:
+    mode: production
+    workspace:
+      root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: "staging_catalog"
+      schema: "staging_lakehouse"
+    permissions:
+      - level: CAN_MANAGE
+        group_name: "data-engineers"
+      - level: CAN_VIEW
+        group_name: "qa-engineers"
+
+  # --------------------------------------------------------------------------
+  # 3. Production Environment (Deployed via CI/CD Service Principal)
+  # --------------------------------------------------------------------------
+  prod:
+    mode: production
+    workspace:
+      root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: "prod_lakehouse"
+      schema: "gold_analytics"
+    permissions:
+      - level: CAN_MANAGE
+        service_principal_name: "${var.prod_service_principal_id}"
+      - level: CAN_VIEW
+        group_name: "all-users"
+    run_as:
+      service_principal_name: "${var.prod_service_principal_id}"
+    resources:
+      jobs:
+        databricks_handbook_master_pipeline:
+          schedule:
+            quartz_cron_expression: "0 0 4 * * ?"
+            timezone_id: "UTC"
+            pause_status: "UNPAUSED"
