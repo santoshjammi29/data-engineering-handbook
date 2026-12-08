@@ -91,6 +91,48 @@ assert reasons == {"TX-2": "NULL_ACCOUNT_ID", "TX-3": "NON_POSITIVE_AMOUNT"}
 # COMMAND ----------
 
 # MAGIC %md
+# MAGIC ### 2. Lakeflow SDP `@dp.foreach_batch_sink` Alert Routing & Databricks Labs DQX
+# MAGIC
+# MAGIC Combine declarative YAML quality rules via `databricks.labs.dqx` (`DQEngine.apply_checks_and_split`) with Lakeflow SDP `@dp.foreach_batch_sink` + `@dp.append_flow` for asynchronous alert egress (never calling `df.collect()` + synchronous SMTP inside a micro-batch sink).
+# COMMAND ----------
+
+lakeflow_dqx_and_sink_template = """
+from pyspark import pipelines as dp
+from databricks.labs.dqx.engine import DQEngine
+from databricks.sdk import WorkspaceClient
+
+# 1. Declarative YAML data quality split with Databricks Labs DQX
+dq_engine = DQEngine(WorkspaceClient())
+dq_checks = [
+    {"name": "account_not_null", "criticality": "error", "check": {"function": "is_not_null", "arguments": {"column": "account_id"}}},
+    {"name": "positive_amount", "criticality": "error", "check": {"function": "is_greater_than", "arguments": {"column": "transaction_amount", "limit": 0}}},
+]
+valid_df, quarantine_df = dq_engine.apply_checks_by_metadata_and_split(raw_df, dq_checks)
+
+# 2. Lakeflow SDP custom micro-batch alert sink (async Event Hubs / Webhook, never driver .collect() + SMTP)
+@dp.foreach_batch_sink(name="quarantine_alert_sink")
+def emit_quarantine_alerts(batch_df, batch_id):
+    if batch_df.isEmpty():
+        return
+    (
+        batch_df.selectExpr("tx_id AS partitionKey", "to_json(struct(*)) AS body")
+        .write.format("azureEventHubs")
+        .options(**event_hub_conf)
+        .save()
+    )
+
+@dp.append_flow(target="quarantine_alert_sink")
+def route_quarantine_alerts():
+    return spark.readStream.table("prod_lakehouse.silver.transactions_quarantine")
+"""
+
+assert "@dp.foreach_batch_sink" in lakeflow_dqx_and_sink_template
+assert "@dp.append_flow" in lakeflow_dqx_and_sink_template
+assert "DQEngine" in lakeflow_dqx_and_sink_template
+print("Lakeflow SDP foreach_batch_sink and Databricks Labs DQX quarantine template verified.")
+# COMMAND ----------
+
+# MAGIC %md
 # MAGIC ### 📌 Production Invariants & Key Takeaways
 # MAGIC
 # MAGIC - **Zero Silent Drops**: Every invalid record is preserved in the quarantine table with diagnostic metadata.

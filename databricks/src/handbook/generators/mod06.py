@@ -480,6 +480,33 @@ print(f"Curated Benchmarks: {len(genie_space_config['curated_sql_assets'])}")
 print(f"Semantic Guardrails: {len(genie_space_config['semantic_guidelines'])}")
 assert len(genie_space_config["semantic_guidelines"]) == 2
 """
+                },
+                {
+                    "title": "2. Genie Ontology Context Hierarchy & Cross-Fact KPI Governance",
+                    "explanation": "Separate inferred schema context (PK/FK + column `COMMENT`s) from modeled context (UC Metric Views attached exclusively to Genie), govern cross-fact KPIs (e.g., Return Rate across sales and returns facts) via UC Discover Pages, and track SQL-automatable vs. UI-only setup steps.",
+                    "code": """genie_ontology_governance = {
+    "context_hierarchy": {
+        "inferred_context": "Table/column COMMENTs + informational PRIMARY KEY / FOREIGN KEY constraints",
+        "modeled_context": "Attach ONLY certified Unity Catalog Metric Views to Genie (exclude raw fact tables to avoid formula drift)",
+        "cross_fact_kpis": "Govern ratios spanning two fact tables (e.g. return_amount / total_revenue) via a UC Discover Page + Genie custom instructions",
+    },
+    "automation_matrix": {
+        "sql_automatable": [
+            "Catalog/schema/table DDL + informational PK/FK constraints",
+            "Unity Catalog Metric Views (WITH METRICS LANGUAGE YAML)",
+            "Domain tags (SET TAG ON TABLE/VIEW) & Certification (system.certification_status = 'certified')",
+        ],
+        "ui_only": [
+            "Creating Catalog Explorer Domains",
+            "Creating/certifying Genie Spaces & authoring UC Discover Pages",
+        ],
+    },
+}
+
+assert len(genie_ontology_governance["automation_matrix"]["sql_automatable"]) == 3
+assert "cross_fact_kpis" in genie_ontology_governance["context_hierarchy"]
+print("Genie Ontology context hierarchy and automation matrix verified.")
+"""
                 }
             ],
             "key_takeaways": [
@@ -588,7 +615,7 @@ measures:
     expr: COUNT(DISTINCT source.tx_id)
     display_name: Order Volume
   - name: avg_order_value
-    expr: MEASURE(net_revenue) / MEASURE(order_volume)
+    expr: MEASURE(net_revenue) / NULLIF(MEASURE(order_volume), 0)
     display_name: Average Order Value
 $$;
 
@@ -605,7 +632,7 @@ GROUP BY ALL;
 
 assert "WITH METRICS" in uc_metric_view_ddl
 assert "LANGUAGE YAML" in uc_metric_view_ddl
-assert "MEASURE(net_revenue) / MEASURE(order_volume)" in uc_metric_view_ddl
+assert "MEASURE(net_revenue) / NULLIF(MEASURE(order_volume), 0)" in uc_metric_view_ddl
 print("Unity Catalog Metric View v1.1 YAML DDL and MEASURE() query verified.")
 """,
                 },

@@ -47,6 +47,36 @@ assert len(genie_space_config["semantic_guidelines"]) == 2
 # COMMAND ----------
 
 # MAGIC %md
+# MAGIC ### 2. Genie Ontology Context Hierarchy & Cross-Fact KPI Governance
+# MAGIC
+# MAGIC Separate inferred schema context (PK/FK + column `COMMENT`s) from modeled context (UC Metric Views attached exclusively to Genie), govern cross-fact KPIs (e.g., Return Rate across sales and returns facts) via UC Discover Pages, and track SQL-automatable vs. UI-only setup steps.
+# COMMAND ----------
+
+genie_ontology_governance = {
+    "context_hierarchy": {
+        "inferred_context": "Table/column COMMENTs + informational PRIMARY KEY / FOREIGN KEY constraints",
+        "modeled_context": "Attach ONLY certified Unity Catalog Metric Views to Genie (exclude raw fact tables to avoid formula drift)",
+        "cross_fact_kpis": "Govern ratios spanning two fact tables (e.g. return_amount / total_revenue) via a UC Discover Page + Genie custom instructions",
+    },
+    "automation_matrix": {
+        "sql_automatable": [
+            "Catalog/schema/table DDL + informational PK/FK constraints",
+            "Unity Catalog Metric Views (WITH METRICS LANGUAGE YAML)",
+            "Domain tags (SET TAG ON TABLE/VIEW) & Certification (system.certification_status = 'certified')",
+        ],
+        "ui_only": [
+            "Creating Catalog Explorer Domains",
+            "Creating/certifying Genie Spaces & authoring UC Discover Pages",
+        ],
+    },
+}
+
+assert len(genie_ontology_governance["automation_matrix"]["sql_automatable"]) == 3
+assert "cross_fact_kpis" in genie_ontology_governance["context_hierarchy"]
+print("Genie Ontology context hierarchy and automation matrix verified.")
+# COMMAND ----------
+
+# MAGIC %md
 # MAGIC ### 📌 Production Invariants & Key Takeaways
 # MAGIC
 # MAGIC - **Grounded in SQL**: Genie always presents the exact SQL query executed, allowing human verification.

@@ -67,6 +67,8 @@ env:
     value: "production"
   - name: "TARGET_CATALOG"
     value: "prod_lakehouse"
+  - name: "VOLUME_PATH"
+    valueFrom: "volume"
 
 resources:
   sql_warehouse:
@@ -75,10 +77,16 @@ resources:
   serving_endpoint:
     name: "mosaic-rag-serving-endpoint"
     permission: "CAN_QUERY"
+  job:
+    id: "job-lakeflow-pipeline-001"
+    permission: "CAN_MANAGE_RUN"
 \"\"\"
 
+# Production guardrail: never hardcode DATABRICKS_HOST, JOB_ID, or tokens in app.py or commit .env to git.
+# Trigger bound Lakeflow Jobs via POST /api/2.1/jobs/run-now using auto-injected App Service Principal OAuth.
 print("Databricks App manifest validated.")
 assert "streamlit" in app_manifest_yaml and "app.py" in app_manifest_yaml
+assert 'valueFrom: "volume"' in app_manifest_yaml
 """
                 }
             ],

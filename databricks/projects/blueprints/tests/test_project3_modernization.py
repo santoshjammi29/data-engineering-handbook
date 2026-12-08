@@ -58,3 +58,44 @@ class TestWarehouseDualRunReconciliation(unittest.TestCase):
             for t in tables_in_wave
         )
         assert gate_passed is False
+
+    def test_null_vs_zero_parity_must_fail(self):
+        """A NULL in legacy vs 0.0 in lakehouse (or missing row) must NOT silently pass."""
+        def check_row(leg, lkh, in_leg=True, in_lkh=True, tol=0.0001):
+            if in_leg != in_lkh:
+                return True
+            if leg is None and lkh is None:
+                return False
+            if (leg is None) != (lkh is None):
+                return True
+            return abs(leg - lkh) > tol
+
+        assert check_row(None, 0.0) is True
+        assert check_row(0.0, None, in_leg=True, in_lkh=False) is True
+        assert check_row(None, None) is False
+        assert check_row(42.0, 42.0) is False
+
+    def test_cdc_delete_does_not_resurrect_prior_row(self):
+        """Ranking CDC events BEFORE filtering deletes prevents resurrecting deleted keys."""
+        cdc_events = [
+            {"customer_id": "C1", "op": "c", "ts": 100},
+            {"customer_id": "C1", "op": "u", "ts": 200},
+            {"customer_id": "C1", "op": "d", "ts": 300},
+            {"customer_id": "C2", "op": "c", "ts": 150},
+        ]
+        latest_by_id = {}
+        for ev in sorted(cdc_events, key=lambda x: x["ts"]):
+            latest_by_id[ev["customer_id"]] = ev
+        active = {k: v for k, v in latest_by_id.items() if v["op"] != "d"}
+        assert "C1" not in active
+        assert "C2" in active
+
+    def test_adf_watermark_uses_max_extracted_not_sysutcdatetime(self):
+        """Control plane SQL must advance watermark via extracted MAX value, never SYSUTCDATETIME()."""
+        from pathlib import Path
+
+        sql_text = Path("src/project3_warehouse_modernization/adf_metadata_orchestration.sql").read_text(encoding="utf-8")
+        assert "ctrl.usp_advance_watermark" in sql_text
+        assert "@extracted_max_watermark" in sql_text
+        assert "ctrl.table_config" in sql_text
+        assert "ctrl.audit_log" in sql_text

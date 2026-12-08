@@ -87,6 +87,38 @@ assert len(commit_batches) == 4
 # COMMAND ----------
 
 # MAGIC %md
+# MAGIC ### 2. Native Spark Excel Reader (`spark.read.excel`) & Sheet Discovery
+# MAGIC
+# MAGIC Ingest enterprise Excel workbooks directly from Unity Catalog Volumes using the native `spark.read.excel()` API with sheet discovery (`operation='listSheets'`), bounded `dataAddress` ranges, and `_metadata.file_name` provenance.
+# COMMAND ----------
+
+native_excel_ingestion_template = """
+# Discover all worksheet names before loading a targeted range
+volume_excel_dir = "/Volumes/prod_lakehouse/landing/finance_workbooks/"
+sheets_df = (
+    spark.read.excel(volume_excel_dir)
+    .option("operation", "listSheets")
+    .load()
+)
+
+# Load a specific sheet/range with header detection and file-name provenance
+transactions_df = (
+    spark.read.excel(volume_excel_dir)
+    .option("headerRows", 1)
+    .option("dataAddress", "transactions!A1:M5000")
+    .load()
+    .withColumn("_source_file_name", F.col("_metadata.file_name"))
+    .withColumn("_ingested_at", F.current_timestamp())
+)
+"""
+
+assert "spark.read.excel(" in native_excel_ingestion_template
+assert 'option("operation", "listSheets")' in native_excel_ingestion_template
+assert "_metadata.file_name" in native_excel_ingestion_template
+print("Native Spark Excel reader template verified.")
+# COMMAND ----------
+
+# MAGIC %md
 # MAGIC ### 📌 Production Invariants & Key Takeaways
 # MAGIC
 # MAGIC - **Rate Limiting**: Set `maxFilesPerTrigger` / `maxBytesPerTrigger` so historical backfills do not trigger Executor OOM.

@@ -69,6 +69,24 @@ def enrich_ride_timings(df: DataFrame) -> DataFrame:
     )
 
 
+def standardize_mixed_dates(df: DataFrame, source_col: str, target_col: str = "parsed_date") -> DataFrame:
+    """Standardize messy multi-format date strings safely under ANSI mode.
+
+    Handles extra whitespace, mixed formats (`yyyy-MM-dd`, `dd/MM/yyyy`, `MM-dd-yyyy`),
+    and impossible calendar dates (`2025-02-30`, `'unknown'`) by returning `NULL`
+    instead of throwing `CAST_INVALID_INPUT` / `CANNOT_PARSE_TIMESTAMP`.
+    """
+    cleaned = F.trim(F.col(source_col))
+    return df.withColumn(
+        target_col,
+        F.coalesce(
+            F.try_to_date(cleaned, "yyyy-MM-dd"),
+            F.try_to_date(cleaned, "dd/MM/yyyy"),
+            F.try_to_date(cleaned, "MM-dd-yyyy"),
+        ),
+    )
+
+
 def main() -> None:
     spark = build_spark()
 

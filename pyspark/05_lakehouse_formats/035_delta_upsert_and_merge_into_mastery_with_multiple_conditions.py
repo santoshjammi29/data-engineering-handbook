@@ -148,6 +148,52 @@ def good_practice_pruned_merge(spark: SparkSession, delta_dir: Path) -> None:
     target_table.toDF().orderBy("sku").show(truncate=False)
 
 
+def good_practice_soft_delete_snapshot_merge(
+    target: DeltaTable,
+    dedup_snapshot: DataFrame,
+) -> None:
+    """Full-snapshot MERGE with null-safe `<=>` change detection and soft deletes.
+
+    - Uses `NOT (t.unit_price <=> s.unit_price)` so `NULL <-> value` updates are not skipped.
+    - Explicitly updates mutable columns to preserve original `insert_timestamp`
+      (avoiding `whenMatchedUpdateAll()` which overwrites audit creation timestamps).
+    - Uses `whenNotMatchedBySourceUpdate` to soft-delete vanished keys (`is_active = false`)
+      without losing historical referential integrity.
+    """
+    (
+        target.alias("t")
+        .merge(dedup_snapshot.alias("s"), "t.sku = s.sku")
+        .whenMatchedUpdate(
+            condition="NOT (t.quantity <=> s.quantity) OR NOT (t.unit_price <=> s.unit_price)",
+            set={
+                "quantity": F.col("s.quantity"),
+                "unit_price": F.col("s.unit_price"),
+                "is_active": F.lit(True),
+                "updated_at": F.col("s.updated_at"),
+            },
+        )
+        .whenNotMatchedInsert(
+            values={
+                "sku": F.col("s.sku"),
+                "region": F.col("s.region"),
+                "product_name": F.col("s.product_name"),
+                "quantity": F.col("s.quantity"),
+                "unit_price": F.col("s.unit_price"),
+                "is_active": F.lit(True),
+                "updated_at": F.col("s.updated_at"),
+            }
+        )
+        .whenNotMatchedBySourceUpdate(
+            condition="t.is_active = true",
+            set={
+                "is_active": F.lit(False),
+                "updated_at": F.current_timestamp(),
+            },
+        )
+        .execute()
+    )
+
+
 # ---------------------------------------------------------------------------
 # (4) explain("formatted") & Spark UI Diagnostic Notes (Comments Only)
 # ---------------------------------------------------------------------------

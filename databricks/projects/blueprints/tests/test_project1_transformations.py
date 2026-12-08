@@ -80,6 +80,39 @@ class TestSCDType2Transformations(unittest.TestCase):
         result = self._apply_scd2_merge(same_customer, [existing])
         assert len(result) == 1  # no new version created
 
+    def test_scd2_null_to_value_transition_triggers_new_version(self):
+        """NULL -> value transition must be treated as a real attribute change (null-safe `<=>`)."""
+        existing = {
+            "customer_id": "CUST_002",
+            "email": None,
+            "loyalty_tier": "Silver",
+            "is_current": True,
+            "end_date": None,
+        }
+        updated_customer = {
+            "customer_id": "CUST_002",
+            "email": "verified@example.com",
+            "loyalty_tier": "Silver",
+        }
+
+        result = self._apply_scd2_merge(updated_customer, [existing])
+        current = [r for r in result if r["is_current"]]
+        expired = [r for r in result if not r["is_current"]]
+        assert len(current) == 1
+        assert current[0]["email"] == "verified@example.com"
+        assert len(expired) == 1
+        assert expired[0]["email"] is None
+
+    def test_atomic_scd2_merge_sql_uses_null_safe_equality_and_preserves_insert_ts(self):
+        """Verify generated SCD2 MERGE SQL uses `<=>` and does not overwrite `insert_timestamp`."""
+        from pathlib import Path
+
+        source_text = Path("src/project1_omnichannel_retail/auto_loader_bronze.py").read_text(encoding="utf-8")
+        assert "NOT (t.{col} <=> s.{col})" in source_text
+        assert "awaitTermination()" in source_text
+        assert ".whenMatchedUpdateAll(" not in source_text
+        assert "read.excel" in source_text
+
     @staticmethod
     def _apply_scd2_merge(incoming: dict, existing: list) -> list:
         """Simplified SCD Type 2 merge logic for unit testing without Spark."""

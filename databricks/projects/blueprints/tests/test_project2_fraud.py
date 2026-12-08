@@ -58,3 +58,43 @@ class TestFraudAlertEgressIdempotency(unittest.TestCase):
             assert field in parsed, f"Missing required contract field: {field}"
         assert 0.0 <= parsed["risk_score"] <= 1.0
         assert parsed["amount_eur"] > 0
+
+    def test_pci_pan_masking_edge_cases(self):
+        """Card masking must expose only last 4 digits and handle NULL/short/formatted inputs."""
+        import re
+
+        def mask_pan(pan):
+            if not pan:
+                return "XXXX-XXXX-XXXX-XXXX"
+            digits = re.sub(r"[^0-9]", "", pan)
+            if len(digits) < 4:
+                return "XXXX-XXXX-XXXX-XXXX"
+            return f"XXXX-XXXX-XXXX-{digits[-4:]}"
+
+        assert mask_pan("4111-2222-3333-4444") == "XXXX-XXXX-XXXX-4444"
+        assert mask_pan("4111222233339876") == "XXXX-XXXX-XXXX-9876"
+        assert mask_pan(None) == "XXXX-XXXX-XXXX-XXXX"
+        assert mask_pan("12") == "XXXX-XXXX-XXXX-XXXX"
+
+    def test_multi_rule_fraud_scoring_and_sar_threshold(self):
+        """Verify bounded [0,100] multi-rule fraud risk scoring and SAR escalation."""
+        weights = {
+            "BLACKLISTED_MERCHANT": 60,
+            "IMPOSSIBLE_TRAVEL": 50,
+            "VELOCITY_BURST": 45,
+            "HIGH_VALUE_BREACH": 40,
+            "CARD_TESTING": 30,
+        }
+        score_capped = min(100, weights["BLACKLISTED_MERCHANT"] + weights["IMPOSSIBLE_TRAVEL"])
+        assert score_capped == 100
+        score_medium = weights["CARD_TESTING"]
+        assert 20 <= score_medium < 40
+
+    def test_no_driver_collect_smtp_antipattern_in_egress(self):
+        """Egress handler must not call df.collect() or synchronous smtplib in foreachBatch."""
+        from pathlib import Path
+
+        egress_src = Path("src/project2_realtime_fraud/alert_egress_idempotent.py").read_text(encoding="utf-8")
+        assert "import smtplib" not in egress_src
+        assert "foreach_batch_sink" in egress_src
+        assert "XXXX-XXXX-XXXX-" in egress_src

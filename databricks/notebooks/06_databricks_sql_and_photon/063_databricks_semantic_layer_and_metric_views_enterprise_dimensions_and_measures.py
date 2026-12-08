@@ -111,7 +111,7 @@ measures:
     expr: COUNT(DISTINCT source.tx_id)
     display_name: Order Volume
   - name: avg_order_value
-    expr: MEASURE(net_revenue) / MEASURE(order_volume)
+    expr: MEASURE(net_revenue) / NULLIF(MEASURE(order_volume), 0)
     display_name: Average Order Value
 $$;
 
@@ -128,7 +128,7 @@ GROUP BY ALL;
 
 assert "WITH METRICS" in uc_metric_view_ddl
 assert "LANGUAGE YAML" in uc_metric_view_ddl
-assert "MEASURE(net_revenue) / MEASURE(order_volume)" in uc_metric_view_ddl
+assert "MEASURE(net_revenue) / NULLIF(MEASURE(order_volume), 0)" in uc_metric_view_ddl
 print("Unity Catalog Metric View v1.1 YAML DDL and MEASURE() query verified.")
 # COMMAND ----------
 

@@ -229,6 +229,35 @@ assert first_run_count == 8 and second_run_count == 8
 assert len(commit_batches) == 4
 """,
                 },
+                {
+                    "title": "2. Native Spark Excel Reader (`spark.read.excel`) & Sheet Discovery",
+                    "explanation": "Ingest enterprise Excel workbooks directly from Unity Catalog Volumes using the native `spark.read.excel()` API with sheet discovery (`operation='listSheets'`), bounded `dataAddress` ranges, and `_metadata.file_name` provenance.",
+                    "code": """native_excel_ingestion_template = \"\"\"
+# Discover all worksheet names before loading a targeted range
+volume_excel_dir = "/Volumes/prod_lakehouse/landing/finance_workbooks/"
+sheets_df = (
+    spark.read.excel(volume_excel_dir)
+    .option("operation", "listSheets")
+    .load()
+)
+
+# Load a specific sheet/range with header detection and file-name provenance
+transactions_df = (
+    spark.read.excel(volume_excel_dir)
+    .option("headerRows", 1)
+    .option("dataAddress", "transactions!A1:M5000")
+    .load()
+    .withColumn("_source_file_name", F.col("_metadata.file_name"))
+    .withColumn("_ingested_at", F.current_timestamp())
+)
+\"\"\"
+
+assert "spark.read.excel(" in native_excel_ingestion_template
+assert 'option("operation", "listSheets")' in native_excel_ingestion_template
+assert "_metadata.file_name" in native_excel_ingestion_template
+print("Native Spark Excel reader template verified.")
+""",
+                },
             ],
             "key_takeaways": [
                 "Rate Limiting: Set `maxFilesPerTrigger` / `maxBytesPerTrigger` so historical backfills do not trigger Executor OOM.",
@@ -440,6 +469,45 @@ reasons = {r["tx_id"]: r["_quarantine_reason"] for r in dlq_rows}
 print(f"DLQ Split -> Clean: {clean_cnt}, Quarantined: {reasons}")
 assert clean_cnt == 2
 assert reasons == {"TX-2": "NULL_ACCOUNT_ID", "TX-3": "NON_POSITIVE_AMOUNT"}
+""",
+                },
+                {
+                    "title": "2. Lakeflow SDP `@dp.foreach_batch_sink` Alert Routing & Databricks Labs DQX",
+                    "explanation": "Combine declarative YAML quality rules via `databricks.labs.dqx` (`DQEngine.apply_checks_and_split`) with Lakeflow SDP `@dp.foreach_batch_sink` + `@dp.append_flow` for asynchronous alert egress (never calling `df.collect()` + synchronous SMTP inside a micro-batch sink).",
+                    "code": """lakeflow_dqx_and_sink_template = \"\"\"
+from pyspark import pipelines as dp
+from databricks.labs.dqx.engine import DQEngine
+from databricks.sdk import WorkspaceClient
+
+# 1. Declarative YAML data quality split with Databricks Labs DQX
+dq_engine = DQEngine(WorkspaceClient())
+dq_checks = [
+    {"name": "account_not_null", "criticality": "error", "check": {"function": "is_not_null", "arguments": {"column": "account_id"}}},
+    {"name": "positive_amount", "criticality": "error", "check": {"function": "is_greater_than", "arguments": {"column": "transaction_amount", "limit": 0}}},
+]
+valid_df, quarantine_df = dq_engine.apply_checks_by_metadata_and_split(raw_df, dq_checks)
+
+# 2. Lakeflow SDP custom micro-batch alert sink (async Event Hubs / Webhook, never driver .collect() + SMTP)
+@dp.foreach_batch_sink(name="quarantine_alert_sink")
+def emit_quarantine_alerts(batch_df, batch_id):
+    if batch_df.isEmpty():
+        return
+    (
+        batch_df.selectExpr("tx_id AS partitionKey", "to_json(struct(*)) AS body")
+        .write.format("azureEventHubs")
+        .options(**event_hub_conf)
+        .save()
+    )
+
+@dp.append_flow(target="quarantine_alert_sink")
+def route_quarantine_alerts():
+    return spark.readStream.table("prod_lakehouse.silver.transactions_quarantine")
+\"\"\"
+
+assert "@dp.foreach_batch_sink" in lakeflow_dqx_and_sink_template
+assert "@dp.append_flow" in lakeflow_dqx_and_sink_template
+assert "DQEngine" in lakeflow_dqx_and_sink_template
+print("Lakeflow SDP foreach_batch_sink and Databricks Labs DQX quarantine template verified.")
 """,
                 }
             ],

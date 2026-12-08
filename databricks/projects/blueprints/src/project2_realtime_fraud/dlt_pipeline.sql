@@ -1,98 +1,108 @@
 -- =============================================================================
--- Project 2: Real-Time Payments Fraud Detection — DLT Pipeline
+-- Project 2: Real-Time Payments Fraud Detection — Lakeflow Declarative Pipeline
 -- Handbook: R11 azure-databricks-project-blueprints
--- Architecture: Kafka → Event Hubs → Databricks DLT → Delta Gold
+-- Architecture: Kafka / Event Hubs → Lakeflow SDP (Bronze/Silver/Gold) → Async Egress
+-- =============================================================================
+-- Production Hardening:
+--   - Uses DECIMAL(18,2) for monetary amounts (never DOUBLE/FLOAT).
+--   - Uses Liquid Clustering (`CLUSTER BY`) instead of legacy Z-ORDER table props.
+--   - Separates Streaming Table ingestion (`bronze`/`silver`) from Materialized
+--     View windowed velocity aggregations (`gold`) so streaming pipelines never
+--     fail on unbounded non-watermarked SQL window functions.
 -- =============================================================================
 
--- 🧭 Navigation:
--- Architecture: https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/06_realtime_event_driven_lakehouse
--- Streaming: https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming/modules/09_end_to_end_exactly_once
--- Interview: https://github.com/santoshjammi29/data-system-design-handbook/blob/main/interview-preparation/pillars/16_apache_flink_streaming.md
-
--- ── BRONZE: Raw Event Hub ingest ─────────────────────────────────────────────
+-- ── BRONZE: Raw Payment Events + Watchlist Feed ──────────────────────────────
 CREATE OR REFRESH STREAMING TABLE bronze_raw_transactions
-COMMENT "Raw payment transactions from Azure Event Hubs (Kafka protocol)"
+COMMENT "Raw payment transactions from Azure Event Hubs / Kafka capture"
+CLUSTER BY (event_time)
 TBLPROPERTIES (
   "quality" = "bronze",
-  "pipelines.autoOptimize.zOrderCols" = "event_time"
-)
-AS SELECT
-  body:transaction_id::STRING   AS transaction_id,
-  body:account_id::STRING       AS account_id,
-  body:merchant_id::STRING      AS merchant_id,
-  body:amount::DOUBLE           AS amount,
-  body:currency::STRING         AS currency,
-  body:event_time::TIMESTAMP    AS event_time,
-  body:ip_address::STRING       AS ip_address,
-  body:device_fingerprint::STRING AS device_fingerprint,
-  current_timestamp()           AS _ingested_at,
-  _metadata.file_path           AS _source_file,
-  _metadata.file_modification_time AS _batch_id
-FROM cloud_files(
-  "abfss://eventhub-capture@${storage_account}.dfs.core.windows.net/payments/",
-  "avro",
-  map("cloudFiles.inferColumnTypes", "true")
-);
-
--- ── SILVER: Cleansed + Enriched Transactions ─────────────────────────────────
-CREATE OR REFRESH STREAMING TABLE silver_transactions (
-  CONSTRAINT valid_transaction_id EXPECT (transaction_id IS NOT NULL) ON VIOLATION DROP ROW,
-  CONSTRAINT valid_amount         EXPECT (amount > 0)                  ON VIOLATION DROP ROW,
-  CONSTRAINT valid_account        EXPECT (account_id IS NOT NULL)      ON VIOLATION DROP ROW
-)
-COMMENT "Cleansed and enriched transactions with velocity features"
-TBLPROPERTIES (
-  "quality" = "silver",
   "delta.enableChangeDataFeed" = "true"
 )
 AS SELECT
-  t.transaction_id,
-  t.account_id,
-  t.merchant_id,
-  t.amount,
-  t.currency,
-  t.event_time,
-  t.ip_address,
-  t.device_fingerprint,
-  -- Velocity feature: 1-hour rolling transaction count per account
-  count(*) OVER (
-    PARTITION BY t.account_id
-    ORDER BY t.event_time
-    RANGE BETWEEN INTERVAL 1 HOUR PRECEDING AND CURRENT ROW
-  ) AS txn_count_1h,
-  -- Velocity feature: 1-hour rolling amount per account
-  sum(t.amount) OVER (
-    PARTITION BY t.account_id
-    ORDER BY t.event_time
-    RANGE BETWEEN INTERVAL 1 HOUR PRECEDING AND CURRENT ROW
-  ) AS amount_sum_1h,
-  t._ingested_at
-FROM STREAM(LIVE.bronze_raw_transactions) t;
+  body:transaction_id::STRING        AS transaction_id,
+  body:account_id::STRING            AS account_id,
+  body:card_number::STRING           AS card_number,
+  body:merchant_id::STRING           AS merchant_id,
+  body:amount::DECIMAL(18,2)         AS amount,
+  body:currency::STRING              AS currency,
+  body:event_time::TIMESTAMP         AS event_time,
+  body:ip_address::STRING            AS ip_address,
+  body:device_fingerprint::STRING    AS device_fingerprint,
+  _rescued_data,
+  current_timestamp()                AS _ingested_at,
+  _metadata.file_path                AS _source_file,
+  _metadata.file_modification_time   AS _batch_id
+FROM STREAM read_files(
+  "abfss://eventhub-capture@${storage_account}.dfs.core.windows.net/payments/",
+  format => "avro",
+  inferColumnTypes => "true",
+  rescuedDataColumn => "_rescued_data"
+);
 
--- ── GOLD: Fraud Alerts (rule-based detection) ─────────────────────────────────
-CREATE OR REFRESH STREAMING TABLE gold_fraud_alerts
-COMMENT "High-confidence fraud alerts for real-time AML monitoring"
+-- ── SILVER: Cleansed & Contract-Validated Transactions ───────────────────────
+CREATE OR REFRESH STREAMING TABLE silver_transactions (
+  CONSTRAINT valid_transaction_id EXPECT (transaction_id IS NOT NULL) ON VIOLATION DROP ROW,
+  CONSTRAINT valid_account        EXPECT (account_id IS NOT NULL)     ON VIOLATION DROP ROW,
+  CONSTRAINT valid_merchant       EXPECT (merchant_id IS NOT NULL)    ON VIOLATION DROP ROW,
+  CONSTRAINT valid_amount         EXPECT (amount > 0)                 ON VIOLATION DROP ROW,
+  CONSTRAINT valid_payload        EXPECT (_rescued_data IS NULL)      ON VIOLATION DROP ROW
+)
+COMMENT "Contract-validated payment transactions with CDF enabled for downstream joins"
+CLUSTER BY (account_id, event_time)
 TBLPROPERTIES (
-  "quality" = "gold",
-  "pipelines.autoOptimize.zOrderCols" = "account_id,event_time"
+  "quality" = "silver",
+  "delta.enableChangeDataFeed" = "true",
+  "delta.enableDeletionVectors" = "true"
 )
 AS SELECT
   transaction_id,
   account_id,
+  card_number,
   merchant_id,
   amount,
+  currency,
   event_time,
-  txn_count_1h,
-  amount_sum_1h,
+  ip_address,
+  device_fingerprint,
+  _ingested_at
+FROM STREAM(LIVE.bronze_raw_transactions);
+
+-- ── GOLD: Tumbling (1-min) & Sliding (5-min/1-min) Velocity Fraud Alerts ────
+CREATE OR REFRESH MATERIALIZED VIEW gold_fraud_alerts
+COMMENT "Windowed velocity and high-value fraud alerts for real-time AML monitoring"
+CLUSTER BY (account_id, window_start)
+TBLPROPERTIES (
+  "quality" = "gold",
+  "delta.enableChangeDataFeed" = "true"
+)
+WITH velocity_5m AS (
+  SELECT
+    account_id,
+    window.start                             AS window_start,
+    window.end                               AS window_end,
+    COUNT(DISTINCT transaction_id)           AS txn_count_5m,
+    CAST(SUM(amount) AS DECIMAL(18,2))       AS amount_sum_5m,
+    CAST(MIN(amount) AS DECIMAL(18,2))       AS min_txn_amount,
+    CAST(MAX(amount) AS DECIMAL(18,2))       AS max_txn_amount
+  FROM LIVE.silver_transactions
+  GROUP BY account_id, window(event_time, '5 minutes', '1 minute')
+)
+SELECT
+  account_id,
+  window_start,
+  window_end,
+  txn_count_5m,
+  amount_sum_5m,
   CASE
-    WHEN txn_count_1h > 20                    THEN 'HIGH_VELOCITY_COUNT'
-    WHEN amount_sum_1h > 50000                THEN 'HIGH_VELOCITY_AMOUNT'
-    WHEN amount > 10000 AND txn_count_1h > 5  THEN 'LARGE_AMOUNT_BURST'
+    WHEN txn_count_5m >= 5 AND min_txn_amount <= 2.00 THEN 'CARD_TESTING'
+    WHEN txn_count_5m > 20                            THEN 'HIGH_VELOCITY_COUNT'
+    WHEN amount_sum_5m > 50000.00                     THEN 'HIGH_VELOCITY_AMOUNT'
+    WHEN max_txn_amount > 10000.00 AND txn_count_5m >= 5 THEN 'LARGE_AMOUNT_BURST'
     ELSE 'PATTERN_ANOMALY'
   END AS fraud_signal_type,
   current_timestamp() AS alert_generated_at
-FROM STREAM(LIVE.silver_transactions)
+FROM velocity_5m
 WHERE
-  txn_count_1h > 20
-  OR amount_sum_1h > 50000
-  OR (amount > 10000 AND txn_count_1h > 5);
+  txn_count_5m >= 5
+  OR amount_sum_5m > 50000.00;

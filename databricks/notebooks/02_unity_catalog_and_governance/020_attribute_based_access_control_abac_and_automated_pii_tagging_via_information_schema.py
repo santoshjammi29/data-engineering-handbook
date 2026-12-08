@@ -75,6 +75,36 @@ print("Unity Catalog PII column tagging and Information Schema audit SQL verifie
 # COMMAND ----------
 
 # MAGIC %md
+# MAGIC ### 3. Catalog Explorer Domain Tagging (Key-Only) vs. Asset Certification DDL
+# MAGIC
+# MAGIC Contrast key-only Domain tags (`SET TAG ON TABLE/VIEW`, stored with `tag_value = ''` in `information_schema.table_tags`) against key-value Certification tags (`system.certification_status = 'certified'`) used by Genie and Catalog Explorer.
+# COMMAND ----------
+
+uc_domain_and_cert_sql = """
+-- 1. Domain tagging (key-only governed tags; supports multi-domain on tables/views)
+SET TAG ON TABLE prod_lakehouse.gold.fact_sales `Sales`;
+SET TAG ON VIEW  prod_lakehouse.gold.mv_sales_performance `Finance`;
+UNSET TAG ON TABLE prod_lakehouse.gold.fact_sales `Sales`;
+
+-- 2. Asset certification (key=value tag for Genie & Catalog Explorer trust badges)
+ALTER TABLE prod_lakehouse.gold.fact_sales
+  SET TAGS ('system.certification_status' = 'certified');
+ALTER VIEW prod_lakehouse.gold.mv_sales_performance
+  SET TAGS ('system.certification_status' = 'certified');
+
+-- 3. Audit both domain tags (tag_value = '') and certified assets via Information Schema
+SELECT table_catalog, table_schema, table_name, tag_name, tag_value
+FROM system.information_schema.table_tags
+WHERE table_catalog = 'prod_lakehouse'
+  AND (tag_name = 'system.certification_status' OR tag_value = '');
+"""
+
+assert "SET TAG ON TABLE" in uc_domain_and_cert_sql
+assert "system.certification_status" in uc_domain_and_cert_sql
+print("Unity Catalog Domain Tagging and Asset Certification DDL verified.")
+# COMMAND ----------
+
+# MAGIC %md
 # MAGIC ### 📌 Production Invariants & Key Takeaways
 # MAGIC
 # MAGIC - **Scalable Governance**: Manage policies across thousands of tables using metadata tags instead of individual table grants.
