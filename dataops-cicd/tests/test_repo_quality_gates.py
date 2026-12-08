@@ -557,8 +557,11 @@ def test_security_gates_never_fake_green(base_dir=None):
         base_dir = BASE_DIR
     gated_templates = [
         "projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-sonarqube-scan.yml",
+        "projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-fortify-scan.yml",
         "projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-checkmarx-scan.yml",
         "projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-snyk-scan.yml",
+        "projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-iac-policy-scan.yml",
+        "modules/15_ansible_configuration_management_and_automation/azure-pipelines-ansible.yml",
         "projects/enterprise-azure-data-platform-devops/pipelines/templates/adf-deploy.yml",
         "projects/enterprise-azure-data-platform-devops/pipelines/templates/logicapps-deploy.yml",
         "projects/enterprise-azure-data-platform-devops/pipelines/templates/databricks-fabric-deploy.yml",

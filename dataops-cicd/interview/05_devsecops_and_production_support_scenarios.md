@@ -1,7 +1,7 @@
 # Tier 5: DevSecOps, Production Support, SRE & Power BI Scenario Bank
 
 > **Target Roles**: DevSecOps Engineer • DataOps Engineer • Production Support / SRE Engineer • DevOps Technical Lead • Azure DevOps / Platform Architect  
-> **Scope**: 13 real-world enterprise delivery, security, recovery, and multi-service outage scenarios built around Azure DevOps YAML, Entra WIF, DevSecOps gates (SonarQube, Checkmarx One, Snyk, Gitleaks), SQL DACPAC, ADF, Logic Apps, and Power BI / Fabric.
+> **Scope**: 20 real-world enterprise delivery, security, configuration-management, recovery, and multi-service outage scenarios built around Azure DevOps YAML, GitLab CI/GitHub Actions, Entra WIF, DevSecOps gates (SonarQube, OpenText Fortify, Checkmarx One, Snyk, Gitleaks, TruffleHog, GHAS, Trivy, Checkov, Semgrep, OPA, JFrog Artifactory/Xray), Ansible/Packer/Terraform, SQL DACPAC, ADF, Logic Apps, and Power BI / Fabric.
 
 ---
 
@@ -85,3 +85,48 @@ Follow the 12-step methodology:
 1. Publish versioned templates (`stages/`, `jobs/`, `steps/`) in a protected central `platform-templates` repo pinned via immutable Git tags (`refs/tags/v2.4.0`).
 2. Start with a voluntary **Golden Path** for 2 pilot teams (providing immediate value: built-in WIF, DACPAC, ADF trigger management, Gitleaks, and SonarQube so teams delete 400 lines of duplicate YAML).
 3. Once proven, migrate `extends:` templates and enforce the **Required Template** check on `UAT`/`PROD` Azure DevOps Environments with a published 90-day `v1` deprecation policy and inner-source PR workflow.
+
+### S14. When should an organization run OpenText Fortify, SonarQube, Checkmarx One, and Semgrep together—and how do you avoid slowing down PRs?
+**Model Answer**:
+- **Distinct Strengths**: **SonarQube** owns developer code quality (Clean as You Code, cognitive complexity, duplication, coverage) + baseline SAST; **Semgrep** provides sub-minute custom AST security rules on PRs; **OpenText Fortify (SCA/FoD)** and **Checkmarx One** provide deep inter-procedural taint analysis and compliance audit trails (Audit Workbench / SSC).
+- **Two-Tier Gate Strategy**: Run fast gates (**Gitleaks + SonarQube New Code + Semgrep**) in parallel on every PR (< 5 min SLA), and run deep **Fortify SCA/FoD** (or Checkmarx One full scan) on `main` merge, nightly schedules, and release candidates as a mandatory `UAT`/`PROD` promotion gate. Never duplicate two enterprise SAST vendors on the same repo unless migrating between them.
+
+### S15. How do you design defense-in-depth secret scanning across Gitleaks, TruffleHog, GHAS Push Protection, and `detect-secrets`?
+**Model Answer**:
+Layer four controls so secrets are caught as early as possible with minimal false-positive fatigue:
+1. **Local Pre-Commit**: `gitleaks` (or `detect-secrets` with `.secrets.baseline` for legacy repos) blocks accidental commits before they reach local Git history.
+2. **Server Pre-Receive (Push Protection)**: Enable GitHub Push Protection or **GHAS for Azure DevOps** so `git push` is rejected before objects ever land on the remote server.
+3. **PR & Scheduled Full-History CI**: Run `gitleaks` (`--redact`) on PR diffs and weekly `fetch-depth: 0` sweeps, paired with **TruffleHog (`--only-verified --fail`)** to prove whether a detected token is *live* and prioritize immediate P0 rotation.
+4. **Incident SLA**: Any confirmed leak triggers immediate credential revocation (< 15 min), `git filter-repo` history purge, and Cloud/Key Vault audit log inspection.
+
+### S16. Where is the exact boundary between Terraform, Packer, and Ansible in a regulated data platform?
+**Model Answer**:
+- **Terraform / OpenTofu**: Declaratively provisions cloud control-plane infrastructure (VNets, Subnets, Private Endpoints, VMSS, Key Vault, Databricks, ADF, SQL) with remote state locking.
+- **Packer (+ Ansible Provisioner)**: Bakes immutable, CIS-hardened golden VM images (with pinned Azure CLI, Docker, Trivy, Gitleaks, SHIR prerequisites) published to Azure Compute Gallery.
+- **Ansible (+ AAP/AWX)**: Handles OS-level configuration, dynamic inventory discovery (`azure.azcollection.azure_rm`), Day-2 security patching, certificate rotation, and rolling updates (`serial: 1`, `max_fail_percentage: 0`) on private CI/CD runners and SHIR/Power BI Gateway nodes.
+
+### S17. How do you handle secrets in Ansible at scale without committing encrypted files to Git?
+**Model Answer**:
+Avoid relying on static `ansible-vault` files for rotatable cloud or database credentials. Instead:
+1. Authenticate the Ansible control node (or AAP Execution Environment) via **Entra Managed Identity / OIDC** to **Azure Key Vault** or **HashiCorp Vault** (dynamic short-lived credentials) at playbook runtime.
+2. Enforce `no_log: true` on every task touching secret variables so values never appear in CI logs or AWX stdout.
+3. Restrict credential visibility via AAP/AWX RBAC so operators can execute approved Job Templates without ever reading the underlying SSH keys or API tokens.
+
+### S18. How do you secure the software supply chain with JFrog Artifactory/Xray, Trivy, CycloneDX SBOM, and Cosign?
+**Model Answer**:
+1. **Single Approved Ingress**: Configure build agents to pull all PyPI, npm, Maven, and Docker dependencies exclusively through **JFrog Artifactory** (or Sonatype Nexus) remote proxy repos—blocking direct public internet downloads.
+2. **Continuous Quarantine**: **JFrog Xray** and **Trivy** scan packages and container images for `Critical`/`High` CVEs and banned OSS licenses (GPL/AGPL in proprietary runtimes) before promotion.
+3. **Attestation**: Generate a **CycloneDX SBOM** (`ebdp-sbom.cdx.json`) + `checksums.sha256` during the single `Build` stage, sign container images with keyless OIDC **Sigstore Cosign**, and verify signatures/checksums via Admission Controller (Kyverno/OPA) before `PROD` deploy.
+
+### S19. How do you enforce Policy-as-Code with OPA/Conftest and Checkov before Terraform Apply or AKS Deploy?
+**Model Answer**:
+- Run **Checkov** (or `trivy config`) on raw Terraform/Bicep/Kubernetes files during PR validation to catch CIS/NIST misconfigurations early.
+- For custom organizational guardrails (e.g., mandatory cost-center tags, prohibited public IPs, Private Endpoint requirement in `PROD`, approved container registries), export `terraform show -json tfplan.binary > tfplan.json` and evaluate Rego rules with **OPA / Conftest** (`conftest test tfplan.json --policy policy/`).
+- Mirror the same policies at Kubernetes runtime with **OPA Gatekeeper** or **Kyverno** so out-of-band `kubectl` changes are blocked too.
+
+### S20. How do you compare Azure DevOps, GitLab CI/CD, GitHub Actions, and Jenkins in global enterprise migrations?
+**Model Answer**:
+- **Azure DevOps**: Deepest native integration with Entra WIF, Environments (Approvals, Exclusive Lock, Business Hours, Required Templates), and Azure Boards/ServiceNow CAB gates.
+- **GitLab CI/CD**: Popular across European regulated enterprises for its unified single-application model (self-hosted runners, built-in SAST/DAST/Secret Detection, compliance pipelines).
+- **GitHub Actions**: Best ecosystem velocity, reusable workflows, OIDC federation, and native GHAS Push Protection.
+- **Jenkins Migration**: When modernizing legacy Jenkins setups, eliminate static credentials and shared mutable agents first—extract Groovy shared-library steps into containerized CLI scripts (`step-*.yml`), adopt ephemeral agents + OIDC, and migrate teams incrementally via Golden Path templates.

@@ -1,6 +1,6 @@
 # Core Curriculum Modules Index
 
-> **Total Modules**: `14` (generated from [`../manifest.json`](../manifest.json))
+> **Total Modules**: `15` (generated from [`../manifest.json`](../manifest.json))
 
 | Module | Level | Directory & Guide | Primary Pillars |
 |---|:---:|---|---|
@@ -14,10 +14,11 @@
 | **Module H: Containers, AKS, Helm, GitOps & Internal Developer Platforms** | `L3` | [`08_containers_and_platform_engineering/README.md`](08_containers_and_platform_engineering/README.md) | Kubernetes & Platform Engineering, DevOps, CI/CD & Orchestration |
 | **Module I: Data Platform Deployment Engineering (Databricks DABs & Microsoft Fabric)** | `L3` | [`09_data_platform_deployment_engineering/README.md`](09_data_platform_deployment_engineering/README.md) | Databricks Platform & Lakehouse, Microsoft Fabric & OneLake |
 | **Module J: DevOps Leadership, Enterprise Architecture, FinOps & SRE** | `L4` | [`10_devops_leadership_and_architecture/README.md`](10_devops_leadership_and_architecture/README.md) | Enterprise Platform Engineering & Leadership, SRE & FinOps |
-| **Module K: Enterprise DevSecOps Quality Gates (SonarQube, Checkmarx One, Snyk, Gitleaks, SBOM)** | `L3` | [`11_enterprise_devsecops_and_security_gates/README.md`](11_enterprise_devsecops_and_security_gates/README.md) | Zero-Trust Security & Identity, DevOps, CI/CD & Orchestration |
+| **Module K: Enterprise DevSecOps Quality Gates (SonarQube, Fortify, Checkmarx One, Snyk, Secret Scanners, Trivy, OPA & SBOM)** | `L3` | [`11_enterprise_devsecops_and_security_gates/README.md`](11_enterprise_devsecops_and_security_gates/README.md) | Zero-Trust Security & Identity, DevOps, CI/CD & Orchestration |
 | **Module L: Enterprise Git Workflows, Commit Graphs & Production Recovery** | `L2` | [`12_enterprise_git_workflows_and_recovery/README.md`](12_enterprise_git_workflows_and_recovery/README.md) | DevOps, CI/CD & Orchestration |
 | **Module M: Multi-Workload Production Support, Cross-Service Incidents & KQL Observability** | `L3` | [`13_enterprise_data_platform_production_support/README.md`](13_enterprise_data_platform_production_support/README.md) | SRE & Observability, Platform Reliability & Governance |
 | **Module N: Power BI & Microsoft Fabric CI/CD and Production Incident Playbooks** | `L3` | [`14_powerbi_fabric_cicd_and_production_support/README.md`](14_powerbi_fabric_cicd_and_production_support/README.md) | Power BI & Semantic Layer, Microsoft Fabric & OneLake |
+| **Module O: Ansible Configuration Management, Hardening & Data Platform Automation** | `L3` | [`15_ansible_configuration_management_and_automation/README.md`](15_ansible_configuration_management_and_automation/README.md) | DevOps, CI/CD & Orchestration, Zero-Trust Security & Identity |
 
 ---
 

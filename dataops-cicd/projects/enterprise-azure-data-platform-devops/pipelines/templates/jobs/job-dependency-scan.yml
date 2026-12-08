@@ -23,15 +23,33 @@ parameters:
   - name: snykOrg
     type: string
     default: 'finbank-dataops-org'
+  - name: enableFortify
+    type: boolean
+    default: false
+  - name: enableTruffleHogVerified
+    type: boolean
+    default: false
+  - name: enableTrivy
+    type: boolean
+    default: false
 
 jobs:
   - job: Dependency_And_SAST_Scan
-    displayName: 'SAST, SCA & Dependency Security Gate (Checkmarx / Snyk)'
+    displayName: 'SAST, SCA, Secret & IaC Security Gate (Fortify / Checkmarx / Snyk / Trivy)'
     pool:
       vmImage: ${{ parameters.vmImageName }}
     steps:
       - checkout: self
         fetchDepth: 1
+
+      - template: ../steps/step-secret-scanners.yml
+        parameters:
+          scanHistory: false
+          enableTruffleHogVerified: ${{ parameters.enableTruffleHogVerified }}
+
+      - template: ../steps/step-fortify-scan.yml
+        parameters:
+          enableFortify: ${{ parameters.enableFortify }}
 
       - template: ../steps/step-checkmarx-scan.yml
         parameters:
@@ -47,3 +65,7 @@ jobs:
           testType: 'app'
           severityThreshold: 'high'
           failOnIssues: true
+
+      - template: ../steps/step-iac-policy-scan.yml
+        parameters:
+          enableTrivy: ${{ parameters.enableTrivy }}

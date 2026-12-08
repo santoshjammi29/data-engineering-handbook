@@ -1,5 +1,6 @@
 # Standalone Reference Pipeline: Enterprise DevSecOps Quality Gates
-# Demonstrates SonarQube Server/Cloud, Checkmarx One, Snyk, Gitleaks, CycloneDX SBOM & SHA256 verification.
+# Demonstrates Layered Secret Scanners (Gitleaks/TruffleHog/detect-secrets), SonarQube,
+# OpenText Fortify (SCA/FoD), Checkmarx One, Snyk, Trivy/Checkov/Semgrep/OPA, CycloneDX SBOM & SHA256 verification.
 # External licensed scanners default to false so the YAML can be safely dry-run tested without licenses.
 
 trigger:
@@ -16,10 +17,37 @@ parameters:
   - name: enableLiveSonarQube
     type: boolean
     default: false
+  - name: enableLiveFortify
+    type: boolean
+    default: false
+  - name: fortifyMode
+    type: string
+    default: 'fod'
+    values:
+      - fod
+      - sca
   - name: enableLiveCheckmarx
     type: boolean
     default: false
   - name: enableLiveSnyk
+    type: boolean
+    default: false
+  - name: enableTruffleHogVerified
+    type: boolean
+    default: false
+  - name: enableDetectSecrets
+    type: boolean
+    default: false
+  - name: enableTrivy
+    type: boolean
+    default: false
+  - name: enableCheckov
+    type: boolean
+    default: false
+  - name: enableSemgrep
+    type: boolean
+    default: false
+  - name: enableConftestOpa
     type: boolean
     default: false
 
@@ -28,17 +56,19 @@ pool:
 
 stages:
   - stage: DevSecOps_Quality_Gates
-    displayName: 'DevSecOps Gates: Secrets, Quality, SAST, SCA, IaC & SBOM'
+    displayName: 'DevSecOps Gates: Secrets, Quality, SAST, SCA, IaC, Policy & SBOM'
     jobs:
       - job: Secret_And_Quality_Gates
-        displayName: 'Gitleaks + SonarQube Quality Gate'
+        displayName: 'Layered Secret Scanners + SonarQube Quality Gate'
         steps:
           - checkout: self
             fetchDepth: 0
 
-          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-gitleaks-scan.yml
+          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-secret-scanners.yml
             parameters:
               scanHistory: true
+              enableTruffleHogVerified: ${{ parameters.enableTruffleHogVerified }}
+              enableDetectSecrets: ${{ parameters.enableDetectSecrets }}
 
           - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-sonarqube-scan.yml
             parameters:
@@ -47,10 +77,15 @@ stages:
               projectKey: 'finbank-ebdp-data-platform'
 
       - job: AppSec_SAST_SCA_IaC
-        displayName: 'Checkmarx One + Snyk Gates'
+        displayName: 'Fortify + Checkmarx One + Snyk + Trivy/Checkov/Semgrep/OPA'
         steps:
           - checkout: self
             fetchDepth: 1
+
+          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-fortify-scan.yml
+            parameters:
+              enableFortify: ${{ parameters.enableLiveFortify }}
+              fortifyMode: '${{ parameters.fortifyMode }}'
 
           - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-checkmarx-scan.yml
             parameters:
@@ -61,6 +96,13 @@ stages:
               enableSnyk: ${{ parameters.enableLiveSnyk }}
               testType: 'app'
               severityThreshold: 'high'
+
+          - template: ../../projects/enterprise-azure-data-platform-devops/pipelines/templates/steps/step-iac-policy-scan.yml
+            parameters:
+              enableTrivy: ${{ parameters.enableTrivy }}
+              enableCheckov: ${{ parameters.enableCheckov }}
+              enableSemgrep: ${{ parameters.enableSemgrep }}
+              enableConftestOpa: ${{ parameters.enableConftestOpa }}
 
       - job: Package_And_Attest_SBOM
         displayName: 'Generate SBOM & SHA256 Provenance'

@@ -1,0 +1,96 @@
+# Step Template: IaC, Container, Lightweight SAST & Policy-as-Code Gates
+# Covers Trivy (FS/IaC/Container), Checkov (Terraform/Bicep/K8s), Semgrep (SAST), and OPA/Conftest.
+# Policy: Disabled optional gates emit Skipped (never a fake green pass).
+
+parameters:
+  - name: enableTrivy
+    type: boolean
+    default: false
+  - name: enableCheckov
+    type: boolean
+    default: false
+  - name: enableSemgrep
+    type: boolean
+    default: false
+  - name: enableConftestOpa
+    type: boolean
+    default: false
+  - name: targetDirectory
+    type: string
+    default: '.'
+  - name: severityThreshold
+    type: string
+    default: 'CRITICAL,HIGH'
+
+steps:
+  - ${{ if eq(parameters.enableTrivy, true) }}:
+      - task: Bash@3
+        displayName: 'Trivy: Filesystem & IaC Misconfiguration Scan'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            trivy fs --scanners vuln,misconfig,secret --severity "${{ parameters.severityThreshold }}" --exit-code 1 "${{ parameters.targetDirectory }}"
+
+  - ${{ if eq(parameters.enableTrivy, false) }}:
+      - task: Bash@3
+        displayName: 'Trivy Gate Skipped (Disabled)'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            echo "##vso[task.complete result=Skipped;]Trivy scan disabled (enableTrivy=false, target=${{ parameters.targetDirectory }}, severity=${{ parameters.severityThreshold }})."
+
+  - ${{ if eq(parameters.enableCheckov, true) }}:
+      - task: Bash@3
+        displayName: 'Checkov: IaC Security & Compliance Scan'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            checkov -d "${{ parameters.targetDirectory }}" --framework terraform,arm,bicep,kubernetes --compact --quiet
+
+  - ${{ if eq(parameters.enableCheckov, false) }}:
+      - task: Bash@3
+        displayName: 'Checkov Gate Skipped (Disabled)'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            echo "##vso[task.complete result=Skipped;]Checkov IaC gate disabled (enableCheckov=false)."
+
+  - ${{ if eq(parameters.enableSemgrep, true) }}:
+      - task: Bash@3
+        displayName: 'Semgrep: Lightweight PR SAST Scan'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            semgrep ci --config auto --error "${{ parameters.targetDirectory }}"
+
+  - ${{ if eq(parameters.enableSemgrep, false) }}:
+      - task: Bash@3
+        displayName: 'Semgrep Gate Skipped (Disabled)'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            echo "##vso[task.complete result=Skipped;]Semgrep SAST gate disabled (enableSemgrep=false)."
+
+  - ${{ if eq(parameters.enableConftestOpa, true) }}:
+      - task: Bash@3
+        displayName: 'OPA / Conftest: Policy-as-Code Evaluation'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            conftest test "${{ parameters.targetDirectory }}" --policy policy/
+
+  - ${{ if eq(parameters.enableConftestOpa, false) }}:
+      - task: Bash@3
+        displayName: 'OPA / Conftest Gate Skipped (Disabled)'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            echo "##vso[task.complete result=Skipped;]OPA/Conftest policy gate disabled (enableConftestOpa=false)."

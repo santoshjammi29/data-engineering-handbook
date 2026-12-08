@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-moderndataengineer.uk-0078D4?style=flat-square)](https://moderndataengineer.uk)
 
-> **Primary Stack**: Azure Pipelines YAML • DevSecOps (SonarQube, Checkmarx One, Snyk, Gitleaks, SBOM) • SQL `.sqlproj`/DACPAC (`SqlPackage`) • Azure Data Factory • Azure Logic Apps • Power BI & Fabric • Terraform (`azurerm ~> 4.0`) • Entra WIF • AKS GitOps • Databricks DABs • Azure Monitor KQL  
+> **Primary Stack**: Azure Pipelines YAML • DevSecOps (SonarQube, OpenText Fortify, Checkmarx One, Snyk, Gitleaks, TruffleHog, Trivy, Checkov, OPA, SBOM) • Ansible & Packer • SQL `.sqlproj`/DACPAC (`SqlPackage`) • Azure Data Factory • Azure Logic Apps • Power BI & Fabric • Terraform (`azurerm ~> 4.0`) • Entra WIF • AKS GitOps • Databricks DABs • Azure Monitor KQL  
 > **Secondary Cross-Platform Track**: GitHub Actions • Apache Airflow • dbt Slim CI • Multi-Cloud IaC Comparison
 
 <a id="start-here-3-paths"></a>
@@ -36,7 +36,7 @@
 | Section | Count | Canonical Entry Point | Scope |
 |---|:---:|---|---|
 | **Curriculum (`L1`–`L4`)** | 4 levels | [`curriculum/README.md`](curriculum/README.md) | 43 Azure-first topics (11-section spec) + [cross-platform extended track](curriculum/extended/cross_platform_topics.md) |
-| **Core Modules (`A`–`N`)** | 14 modules | [`modules/README.md`](modules/README.md) | Pipelines, SQL DACPAC, ADF, Logic Apps, Terraform, WIF, Release, AKS, DABs/Fabric, DevSecOps, Git, SRE, Power BI |
+| **Core Modules (`A`–`O`)** | 15 modules | [`modules/README.md`](modules/README.md) | Pipelines, SQL DACPAC, ADF, Logic Apps, Terraform, WIF, Release, AKS, DABs/Fabric, DevSecOps, Git, SRE, Power BI, Ansible |
 | **Flagship Project (EBDP)** | 1 platform | [`projects/enterprise-azure-data-platform-devops/`](projects/enterprise-azure-data-platform-devops/README.md) | Multi-stage YAML templates, Terraform, `.sqlproj`, ADF, Logic Apps, DABs, Fabric/Power BI & rollback |
 | **Hands-On Labs** | 21 labs | [`exercises/README.md`](exercises/README.md) | Guided `L1`–`L4` dry-run & test-subscription drills |
 | **Architecture Blueprints** | 6 specs | [`architectures/README.md`](architectures/README.md) | IaC, AKS GitOps, WAP quality gates, KQL observability, ADO control plane, SQL/ADF/LA delivery |

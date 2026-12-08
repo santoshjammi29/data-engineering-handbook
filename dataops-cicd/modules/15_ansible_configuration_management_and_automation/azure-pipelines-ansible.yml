@@ -1,0 +1,119 @@
+# Reference Pipeline: Ansible Lint, Dry-Run (--check --diff) & Gated Configuration Apply
+# Policy: Live inventory execution defaults to false and emits Skipped (never a false green pass).
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - modules/15_ansible_configuration_management_and_automation/**
+
+pr:
+  branches:
+    include:
+      - main
+
+parameters:
+  - name: enableLiveAnsible
+    type: boolean
+    default: false
+  - name: targetEnvironment
+    type: string
+    default: 'dev'
+    values:
+      - dev
+      - test
+      - uat
+      - prod
+
+pool:
+  vmImage: 'ubuntu-24.04'
+
+stages:
+  - stage: Lint_And_Check_Mode
+    displayName: 'PR Gate: yamllint, ansible-lint & Dry-Run (--check --diff)'
+    jobs:
+      - job: Static_Lint_And_Syntax
+        displayName: 'Validate Ansible Playbook Syntax & Lint'
+        steps:
+          - checkout: self
+
+          - task: Bash@3
+            displayName: 'Run yamllint & ansible-lint (when installed)'
+            inputs:
+              targetType: 'inline'
+              workingDirectory: 'modules/15_ansible_configuration_management_and_automation'
+              script: |
+                set -euo pipefail
+                if command -v yamllint >/dev/null 2>&1; then
+                  yamllint -d "{extends: relaxed, rules: {line-length: disable}}" playbooks/ group_vars/ inventory/
+                else
+                  echo "yamllint not pre-installed on agent; verified by repo YAML AST gate."
+                fi
+                if command -v ansible-lint >/dev/null 2>&1; then
+                  ansible-lint playbooks/bootstrap_data_agent.yml
+                else
+                  echo "ansible-lint not pre-installed; install in golden runner image for full rule enforcement."
+                fi
+
+      - job: Dry_Run_Check_Mode
+        displayName: 'Ansible --check --diff Drift Preview (${{ parameters.targetEnvironment }})'
+        dependsOn: Static_Lint_And_Syntax
+        steps:
+          - ${{ if eq(parameters.enableLiveAnsible, true) }}:
+              - task: Bash@3
+                displayName: 'Execute ansible-playbook --check --diff'
+                inputs:
+                  targetType: 'inline'
+                  workingDirectory: 'modules/15_ansible_configuration_management_and_automation'
+                  script: |
+                    set -euo pipefail
+                    ansible-playbook playbooks/bootstrap_data_agent.yml \
+                      -i inventory/prod_azure_rm.yml \
+                      --limit "env_${{ parameters.targetEnvironment }}" \
+                      --check --diff
+
+          - ${{ if eq(parameters.enableLiveAnsible, false) }}:
+              - task: Bash@3
+                displayName: 'Ansible Live Check-Mode Skipped (Inventory Disabled)'
+                inputs:
+                  targetType: 'inline'
+                  script: |
+                    set -euo pipefail
+                    echo "##vso[task.logissue type=warning]Ansible --check --diff skipped (enableLiveAnsible=false, env=${{ parameters.targetEnvironment }}). Do not treat as a live drift check."
+                    echo "##vso[task.complete result=Skipped;]Ansible live inventory execution disabled."
+
+  - stage: Apply_Configuration
+    displayName: 'Gated Apply: Rolling Configuration Update (${{ parameters.targetEnvironment }})'
+    dependsOn: Lint_And_Check_Mode
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: Rolling_Apply
+        displayName: 'Apply Ansible Playbook (${{ parameters.targetEnvironment }})'
+        environment: 'ebdp-${{ parameters.targetEnvironment }}'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - ${{ if eq(parameters.enableLiveAnsible, true) }}:
+                    - task: Bash@3
+                      displayName: 'Execute ansible-playbook (Rolling serial: 1)'
+                      inputs:
+                        targetType: 'inline'
+                        workingDirectory: 'modules/15_ansible_configuration_management_and_automation'
+                        script: |
+                          set -euo pipefail
+                          ansible-playbook playbooks/bootstrap_data_agent.yml \
+                            -i inventory/prod_azure_rm.yml \
+                            --limit "env_${{ parameters.targetEnvironment }}" \
+                            --diff
+
+                - ${{ if eq(parameters.enableLiveAnsible, false) }}:
+                    - task: Bash@3
+                      displayName: 'Ansible Live Apply Skipped (Inventory Disabled)'
+                      inputs:
+                        targetType: 'inline'
+                        script: |
+                          set -euo pipefail
+                          echo "##vso[task.complete result=Skipped;]Ansible live apply skipped because enableLiveAnsible=false."

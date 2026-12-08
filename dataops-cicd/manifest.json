@@ -4,8 +4,8 @@
   "name": "The Enterprise Azure DevOps, DataOps & Platform Engineering Handbook",
   "subtitle": "CI/CD Engineering | Database DevOps | Azure Infrastructure as Code | Enterprise Release Management | Cloud Security | Platform Reliability | DevOps Leadership",
   "role": "Enterprise Azure DevOps, SQL Server DACPAC, ADF, Logic Apps, Terraform AzureRM, Entra WIF, AKS GitOps, Databricks DABs, Microsoft Fabric, SRE & Platform Engineering",
-  "last_synced": "2026-12-01T20:05:00Z",
-  "entry_count": 73,
+  "last_synced": "2026-12-08T16:45:00Z",
+  "entry_count": 74,
   "entries": [
     {
       "id": "dataops-cicd-handbook-curriculum-l1",
@@ -573,7 +573,7 @@
     {
       "id": "dataops-cicd-handbook-11_enterprise_devsecops_and_security_gates",
       "type": "curriculum_module",
-      "title": "Module K: Enterprise DevSecOps Quality Gates (SonarQube, Checkmarx One, Snyk, Gitleaks, SBOM)",
+      "title": "Module K: Enterprise DevSecOps Quality Gates (SonarQube, Fortify, Checkmarx One, Snyk, Secret Scanners, Trivy, OPA & SBOM)",
       "module": "11_enterprise_devsecops_and_security_gates",
       "difficulty": "L3",
       "relative_path": "modules/11_enterprise_devsecops_and_security_gates/README.md",
@@ -615,6 +615,18 @@
       "pillars": [
         "Power BI & Semantic Layer",
         "Microsoft Fabric & OneLake"
+      ]
+    },
+    {
+      "id": "dataops-cicd-handbook-15_ansible_configuration_management_and_automation",
+      "type": "curriculum_module",
+      "title": "Module O: Ansible Configuration Management, Hardening & Data Platform Automation",
+      "module": "15_ansible_configuration_management_and_automation",
+      "difficulty": "L3",
+      "relative_path": "modules/15_ansible_configuration_management_and_automation/README.md",
+      "pillars": [
+        "DevOps, CI/CD & Orchestration",
+        "Zero-Trust Security & Identity"
       ]
     },
     {

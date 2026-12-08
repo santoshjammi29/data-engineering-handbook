@@ -113,13 +113,13 @@ def test_azure_devops_diagrams_present(base_dir=None):
         assert f"## {idx}." in diag_text, f"Missing diagram #{idx} in AZURE_DEVOPS_ARCHITECTURE_DIAGRAMS.md"
 
 
-def test_all_fourteen_modules_present(base_dir=None):
+def test_all_fifteen_modules_present(base_dir=None):
     if base_dir is None:
         base_dir = BASE_DIR
     modules_dir = base_dir / "modules"
     assert modules_dir.exists() and modules_dir.is_dir()
     subdirs = sorted([d for d in modules_dir.iterdir() if d.is_dir()])
-    assert len(subdirs) == 14, f"Expected 14 modules, found {len(subdirs)}"
+    assert len(subdirs) == 15, f"Expected 15 modules, found {len(subdirs)}"
     for d in subdirs:
         readme = d / "README.md"
         assert readme.exists(), f"Module {d.name} missing README.md"
