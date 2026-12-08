@@ -18,6 +18,15 @@
 
 [Curriculum Overview](#-curriculum-modules-overview) • [Zero-Trust Architecture](#zero-trust-architecture) • [Whiteboard Blueprints](docs/whiteboard_diagrams/README.md) • [Modules Directory](#-curriculum-modules-overview) • [Production Runbooks](#-battle-tested-production-runbooks) • [Interview Matrix](#-4-tier-interview-preparation-matrix)
 
+> **Navigation:** [Monorepo Hub](../../README.md) · [DataOps & CI/CD Track](../README.md) · [80 Master Talking Points](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../../assets/whiteboards/README.md)
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Tech Interview Prep** | [L1 Junior Security](interview/01_junior_security_and_cloud_foundations.md) · [L2 Mid Data Security](interview/02_mid_level_data_security_engineer.md) · [L3 Senior Lakehouse Sec](interview/03_senior_cloud_and_lakehouse_security_architect.md) · [**L4 Principal/CISO + Talking Points**](interview/04_principal_security_architect_and_ciso_defense.md) · [50 Flashcards](interview/05_flashcards_deck_50.md) |
+| **Visual Diagrams** | [Track Diagrams Catalog](docs/whiteboard_diagrams/README.md) · [Zero-Trust Security](../../assets/whiteboards/zero_trust_lakehouse_security_architecture.webp) · [Access & Masking](../../assets/whiteboards/lakehouse_access_masking_lifecycle_architecture.webp) · [4-Layer Secret Scanning](../../assets/whiteboards/secret_scanning_defense_in_depth.webp) · [DevSecOps Pipeline](../../assets/whiteboards/enterprise_devsecops_scanner_pipeline.webp) |
+
 ---
 
 ## Start here

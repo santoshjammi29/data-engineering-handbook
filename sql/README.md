@@ -1,6 +1,15 @@
 # ⚡ The SQL Handbook
 
+> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [dbt Handbook](dbt/README.md) · [Topic Index](topics/README.md)
+
 Practice SQL with exercises covering query execution, windows, data modeling, and performance troubleshooting.
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Tech Interview Prep** | [L1 Junior Analyst/DE](interview/01_junior_analyst_and_data_engineer.md) · [L2 Mid-Level DE](interview/02_mid_level_data_engineer.md) · [L3 Senior Distributed](interview/03_senior_distributed_data_engineer.md) · [**L4 Staff/Lakehouse + Talking Points**](interview/04_staff_and_lakehouse_architect.md) · [50 Flashcards](interview/05_flashcards_deck_50.md) |
+| **Visual Diagrams** | [Track Diagrams Catalog](docs/whiteboard_diagrams/README.md) · [SQL Query Engine](../assets/whiteboards/sql_server_query_engine_optimization.webp) · [SCD Types](../assets/whiteboards/scd_types_lakehouse.webp) · [Kimball Star Schema](../assets/whiteboards/kimball_dimensional_star_schema.webp) · [Data Vault 2.0](../assets/whiteboards/data_vault_enterprise_architecture.webp) |
 
 <a id="start-here"></a>
 

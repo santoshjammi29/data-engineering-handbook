@@ -15,6 +15,15 @@
 > **The Definitive Production Reference Manual & Architectural Defense Playbook for Staff & Principal Data Engineers, Lakehouse Architects, and Big Data Leads.**  
 > Real-world technical explanations, production code implementations (SQL, PySpark, Python), performance triage runbooks, 28 Dual-Plane & 3-Panel architectural whiteboard diagrams, visual cheatsheets, and enterprise system designs across **595 problems and interview questions**.
 
+> **Navigation:** [Monorepo Hub](../../README.md) · [System Design Track](../README.md) · [80 Master Talking Points](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../../assets/whiteboards/README.md)
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Interview Materials** | [80 Cross-Track Talking Points](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [20 Core Pillars](pillars/) · [10 Interview Playbooks](playbooks/) · [Visual Cheatsheets](cheatsheets/) · [921 Concepts](topics/) |
+| **Visual Diagrams** | [All 58 Monorepo Diagrams](../../assets/whiteboards/README.md) · [Local Whiteboards](whiteboards/) · [Delta vs Iceberg](../../assets/whiteboards/delta_lake_vs_iceberg_architecture.webp) · [Flink Streaming](../../assets/whiteboards/flink_stateful_streaming_architecture.webp) · [DevSecOps Pipeline](../../assets/whiteboards/enterprise_devsecops_scanner_pipeline.webp) |
+
 ---
 
 ## Start here

@@ -4,12 +4,21 @@
 
 # Apache Spark Performance Experiments & Tuning Lab
 
+> **Navigation:** [Monorepo Hub](../../README.md) · [PySpark Handbook](../README.md) · [80 Master Talking Points](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../../assets/whiteboards/README.md)
+
 <p align="center">
   <a href="https://github.com/santoshjammi29/data-engineering-handbook/actions"><img src="https://img.shields.io/badge/CI-Passing-emerald?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"></a>
   <a href="https://spark.apache.org/"><img src="https://img.shields.io/badge/Apache_Spark-3.5%2B_%2F_4.0-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="Spark 3.5+"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://moderndataengineer.uk"><img src="https://img.shields.io/badge/Ecosystem-Modern_Data_Engineer-blueviolet?style=flat-square" alt="Ecosystem Platform"></a>
 </p>
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Tech Interview Prep** | [Spark Staff/Principal Talking Points](../interview/04_staff_and_principal_spark_architect.md) · [PySpark 50 Flashcards](../interview/05_flashcards_deck_50.md) · [30 Core Spark Concepts](docs/spark_30_concepts/README.md) |
+| **Visual Diagrams** | [Data Skew & AQE](../../assets/whiteboards/spark_data_skew_aqe_optimization.webp) · [Memory & Spill](../../assets/whiteboards/spark_memory_management_spill_diagram.webp) · [Shuffle Execution](../../assets/whiteboards/spark_shuffle_memory_execution.webp) · [Join Decision Tree](../../assets/whiteboards/spark_join_decision_tree.webp) · [Broadcast & Accumulators](../../assets/whiteboards/spark_broadcast_accumulators.webp) |
 
 ## Start here
 

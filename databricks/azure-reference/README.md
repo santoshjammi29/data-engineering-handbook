@@ -15,6 +15,15 @@
 > The definitive, production-tested reference guide to **300+ Microsoft Azure services**, modern architectures (**Microsoft Fabric**, **Azure Databricks**, **GenAI / RAG**, **Entra ID**), CLI commands, Bicep IaC, decision trees, and FinOps runbooks.  
 > Grounded in real-world enterprise architectures from [**Lakehouse Architect**](https://santoshjammi.in) and the interactive [**azurecheatsheet.com**](https://azurecheatsheet.com).
 
+> **Navigation:** [Monorepo Hub](../../README.md) · [Databricks Track](../README.md) · [80 Master Talking Points](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../../assets/whiteboards/README.md)
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Tech Interview Prep** | [L1 Junior Cloud](interview/01_junior_cloud_engineer.md) · [L2 Mid Data/Cloud](interview/02_mid_level_data_and_cloud_engineer.md) · [L3 Senior Architect](interview/03_senior_azure_architect.md) · [**L4 Staff/Principal + Talking Points**](interview/04_staff_and_principal_solutions_architect.md) · [50 Flashcards](interview/05_flashcards_deck_50.md) |
+| **Visual Diagrams** | [Track Diagrams Catalog](docs/whiteboard_diagrams/README.md) · [ADF Hybrid](../../assets/whiteboards/adf_hybrid_architecture.webp) · [Fabric OneLake](../../assets/whiteboards/fabric_onelake_architecture.webp) · [Direct Lake VertiPaq](../../assets/whiteboards/powerbi_direct_lake_vertipaq.webp) · [Purview Governance](../../assets/whiteboards/purview_governance_catalog.webp) · [BCDR Failover](../../assets/whiteboards/lakehouse_bcdr_failover_architecture.webp) |
+
 ---
 
 ## Start here

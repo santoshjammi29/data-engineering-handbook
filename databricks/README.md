@@ -1,6 +1,15 @@
 # ⚡ The Databricks Handbook
 
+> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [Azure Reference](azure-reference/README.md) · [Blueprints](projects/blueprints/README.md) · [Banking Risk](projects/banking-risk/README.md)
+
 Explore Databricks recipes for Delta Lake, Unity Catalog and Lakeflow. Choose a route below based on the compute you have available. To change a recipe, start with the [generator guide](CONTRIBUTING.md).
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Tech Interview Prep** | [L1 Junior/Associate](interview/01_junior_and_associate_databricks_engineer.md) · [L2 Mid-Level](interview/02_mid_level_lakehouse_engineer.md) · [L3 Senior Perf](interview/03_senior_databricks_performance_engineer.md) · [**L4 Staff/Principal + Talking Points**](interview/04_staff_and_principal_lakehouse_architect.md) · [50 Flashcards](interview/05_flashcards_deck_50.md) |
+| **Visual Diagrams** | [Track Whiteboard Index](docs/whiteboards/index.md) · [Medallion](../assets/whiteboards/databricks_medallion_architecture.webp) · [Delta Mechanism](../assets/whiteboards/delta_lake_mechanism.webp) · [Lakeflow DLT](../assets/whiteboards/databricks_dlt_pipeline.webp) · [Unity Catalog](../assets/whiteboards/unity_catalog_architecture.webp) · [DABs CI/CD](../assets/whiteboards/databricks_dabs_devops_pipeline.webp) · [FinOps](../assets/whiteboards/lakehouse_finops_cost_optimization.webp) |
 
 <a id="start-here"></a>
 

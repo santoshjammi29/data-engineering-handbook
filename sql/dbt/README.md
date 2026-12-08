@@ -15,6 +15,15 @@
 
 [Platform Architecture](#️-platform-architecture) • [Whiteboard Blueprints](docs/whiteboard_diagrams/README.md) • [Interactive CLI](#-interactive-cli-explorer) • [Architectures](#️-architectural-deep-dives) • [Runbooks](#-production-incident-runbooks) • [Interview Matrix](#-4-tier-interview-preparation-matrix)  • [Core Concepts (57 Topics)](topics/README.md) • [Sister Repositories](#-ecosystem-interlinking--sister-repositories)
 
+> **Navigation:** [Monorepo Hub](../../README.md) · [SQL Track](../README.md) · [80 Master Talking Points](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../../assets/whiteboards/README.md)
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Tech Interview Prep** | [L1 Junior AE](interview/01_junior_analytics_engineer.md) · [L2 Mid-Level AE](interview/02_mid_level_analytics_engineer.md) · [L3 Senior AE](interview/03_senior_analytics_engineer.md) · [**L4 Staff/Principal + Talking Points**](interview/04_staff_principal_data_architect.md) · [50 Flashcards](interview/05_flashcards_deck_50.md) |
+| **Visual Diagrams** | [Track Diagrams Catalog](docs/whiteboard_diagrams/README.md) · [dbt Analytics DAG](../../assets/whiteboards/dbt_analytics_engineering_dag.webp) · [SCD Types](../../assets/whiteboards/scd_types_lakehouse.webp) · [WAP & Quarantine](../../assets/whiteboards/data_quality_wap_quarantine_architecture.webp) · [Lakehouse CI/CD](../../assets/whiteboards/lakehouse_cicd_promotion_lifecycle_architecture.webp) |
+
 ---
 
 ## Start here

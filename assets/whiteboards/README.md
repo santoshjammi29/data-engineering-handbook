@@ -1,0 +1,104 @@
+# Visual Architecture Whiteboards Gallery (58 Canonical Diagrams)
+
+> **Back to Hub:** [`../../README.md`](../../README.md) · **Master Interview Bank:** [`../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)  
+> All **58** deduplicated high-resolution `1376×768` (16:9) `.webp` engineering whiteboards live in this single root directory and are linked via relative paths across all 5 tracks.
+
+---
+
+## 1. Databricks, Delta Lake & Lakehouse (13)
+
+| Diagram | File | Related Track |
+| :--- | :--- | :--- |
+| **Databricks Ecosystem Landscape** | [`databricks_ecosystem_landscape.webp`](databricks_ecosystem_landscape.webp) | [Databricks](../../databricks/README.md) |
+| **Databricks Medallion Architecture** | [`databricks_medallion_architecture.webp`](databricks_medallion_architecture.webp) | [Databricks](../../databricks/README.md) |
+| **Delta Lake Transaction Log & Mechanism** | [`delta_lake_mechanism.webp`](delta_lake_mechanism.webp) | [Databricks](../../databricks/README.md) |
+| **Lakeflow Declarative Pipelines (DLT)** | [`databricks_dlt_pipeline.webp`](databricks_dlt_pipeline.webp) | [Databricks](../../databricks/README.md) |
+| **Auto Loader & Lakehouse Ingestion** | [`lakehouse_ingestion_autoloader_architecture.webp`](lakehouse_ingestion_autoloader_architecture.webp) | [Databricks](../../databricks/README.md) |
+| **Unity Catalog Governance Architecture** | [`unity_catalog_architecture.webp`](unity_catalog_architecture.webp) | [Databricks](../../databricks/README.md) |
+| **Databricks Optimization Techniques** | [`databricks_optimization_techniques_architecture.webp`](databricks_optimization_techniques_architecture.webp) | [Databricks](../../databricks/README.md) |
+| **Table Maintenance, Compaction & VACUUM** | [`table_maintenance_compaction_vacuum_architecture.webp`](table_maintenance_compaction_vacuum_architecture.webp) | [Databricks](../../databricks/README.md) |
+| **Databricks Asset Bundles (DABs) DevOps** | [`databricks_dabs_devops_pipeline.webp`](databricks_dabs_devops_pipeline.webp) | [Databricks](../../databricks/README.md) |
+| **Lakehouse CI/CD Promotion Lifecycle** | [`lakehouse_cicd_promotion_lifecycle_architecture.webp`](lakehouse_cicd_promotion_lifecycle_architecture.webp) | [DataOps CI/CD](../../dataops-cicd/README.md) |
+| **Lakehouse FinOps & Cost Optimization** | [`lakehouse_finops_cost_optimization.webp`](lakehouse_finops_cost_optimization.webp) | [Databricks](../../databricks/README.md) |
+| **Lakehouse ACID Concurrency Control** | [`lakehouse_acid_concurrency.webp`](lakehouse_acid_concurrency.webp) | [System Design](../../data-system-design/README.md) |
+| **Banking Risk, ALM & BCBS 239 Lakehouse** | [`banking_risk_alm_bcbs239_architecture.webp`](banking_risk_alm_bcbs239_architecture.webp) | [Banking Risk](../../databricks/projects/banking-risk/README.md) |
+
+---
+
+## 2. PySpark, Catalyst, AQE & Compute Internals (10)
+
+| Diagram | File | Related Track |
+| :--- | :--- | :--- |
+| **Catalyst Optimizer & Photon Engine** | [`catalyst_photon_engine.webp`](catalyst_photon_engine.webp) | [PySpark](../../pyspark/README.md) |
+| **Photon Vectorized Engine vs. JVM** | [`photon_engine_vs_jvm.webp`](photon_engine_vs_jvm.webp) | [PySpark](../../pyspark/README.md) |
+| **Spark Adaptive Query Execution (AQE)** | [`spark_aqe_architecture_diagram.webp`](spark_aqe_architecture_diagram.webp) | [PySpark](../../pyspark/README.md) |
+| **Spark Data Skew & AQE Optimization** | [`spark_data_skew_aqe_optimization.webp`](spark_data_skew_aqe_optimization.webp) | [PySpark](../../pyspark/README.md) |
+| **Spark Join Strategy Decision Tree** | [`spark_join_decision_tree.webp`](spark_join_decision_tree.webp) | [PySpark](../../pyspark/README.md) |
+| **Spark Memory Management & Shuffle Spill** | [`spark_memory_management_spill_diagram.webp`](spark_memory_management_spill_diagram.webp) | [PySpark](../../pyspark/README.md) |
+| **Spark Shuffle & Memory Execution** | [`spark_shuffle_memory_execution.webp`](spark_shuffle_memory_execution.webp) | [PySpark](../../pyspark/README.md) |
+| **Spark Broadcast Variables & Accumulators** | [`spark_broadcast_accumulators.webp`](spark_broadcast_accumulators.webp) | [PySpark](../../pyspark/README.md) |
+| **Spark SaveMode Semantics & Pitfalls** | [`spark_savemode_architecture_diagram.webp`](spark_savemode_architecture_diagram.webp) | [PySpark](../../pyspark/README.md) |
+| **Python, Apache Arrow & Polars Architecture** | [`python_arrow_polars_architecture.webp`](python_arrow_polars_architecture.webp) | [PySpark](../../pyspark/README.md) |
+
+---
+
+## 3. SQL, dbt & Data Modeling (7)
+
+| Diagram | File | Related Track |
+| :--- | :--- | :--- |
+| **SQL Server Query Engine Optimization** | [`sql_server_query_engine_optimization.webp`](sql_server_query_engine_optimization.webp) | [SQL](../../sql/README.md) |
+| **dbt Analytics Engineering DAG** | [`dbt_analytics_engineering_dag.webp`](dbt_analytics_engineering_dag.webp) | [dbt](../../sql/dbt/README.md) |
+| **SCD Types in the Lakehouse (Type 1–6)** | [`scd_types_lakehouse.webp`](scd_types_lakehouse.webp) | [SQL](../../sql/README.md) · [dbt](../../sql/dbt/README.md) |
+| **Kimball Dimensional Star Schema** | [`kimball_dimensional_star_schema.webp`](kimball_dimensional_star_schema.webp) | [System Design](../../data-system-design/README.md) |
+| **Data Vault 2.0 Enterprise Architecture** | [`data_vault_enterprise_architecture.webp`](data_vault_enterprise_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **Power BI DAX Engine & Evaluation Context** | [`powerbi_dax_engine_context.webp`](powerbi_dax_engine_context.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Power BI Direct Lake & VertiPaq Engine** | [`powerbi_direct_lake_vertipaq.webp`](powerbi_direct_lake_vertipaq.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+
+---
+
+## 4. Data System Design, Open Table Formats & Orchestration (10)
+
+| Diagram | File | Related Track |
+| :--- | :--- | :--- |
+| **Delta Lake vs. Apache Iceberg** | [`delta_lake_vs_iceberg_architecture.webp`](delta_lake_vs_iceberg_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **Apache Iceberg Open Table Format** | [`apache_iceberg_open_table_format.webp`](apache_iceberg_open_table_format.webp) | [System Design](../../data-system-design/README.md) |
+| **Open Table Formats Lakehouse Comparison** | [`open_table_formats_lakehouse_architecture.webp`](open_table_formats_lakehouse_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **Open File Formats & Storage Layout** | [`open_file_formats_storage_architecture.webp`](open_file_formats_storage_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **Data Ingestion Strategy Matrix** | [`data_ingestion_strategy_matrix_architecture.webp`](data_ingestion_strategy_matrix_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **Data Mesh Enterprise Architecture** | [`data_mesh_enterprise_architecture.webp`](data_mesh_enterprise_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **Data Quality WAP & Quarantine Pattern** | [`data_quality_wap_quarantine_architecture.webp`](data_quality_wap_quarantine_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **Orchestration & Backfill Lifecycle** | [`orchestration_backfill_lifecycle_architecture.webp`](orchestration_backfill_lifecycle_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **Apache Airflow Architecture** | [`apache_airflow_architecture.webp`](apache_airflow_architecture.webp) | [DataOps CI/CD](../../dataops-cicd/README.md) |
+| **Distributed Systems Resilience** | [`distributed_systems_resilience_architecture.webp`](distributed_systems_resilience_architecture.webp) | [System Design](../../data-system-design/README.md) |
+
+---
+
+## 5. Real-Time Streaming, Kafka, Flink & CDC (5)
+
+| Diagram | File | Related Track |
+| :--- | :--- | :--- |
+| **Apache Flink Stateful Streaming & Checkpointing** | [`flink_stateful_streaming_architecture.webp`](flink_stateful_streaming_architecture.webp) | [Streaming](../../data-system-design/streaming/README.md) |
+| **Apache Kafka Event Streaming Pipeline** | [`kafka_event_streaming_pipeline.webp`](kafka_event_streaming_pipeline.webp) | [Streaming](../../data-system-design/streaming/README.md) |
+| **Debezium Log-Based CDC Lakehouse Pipeline** | [`cdc_debezium_lakehouse_pipeline.webp`](cdc_debezium_lakehouse_pipeline.webp) | [Streaming](../../data-system-design/streaming/README.md) |
+| **Spark Structured Streaming State Store** | [`spark_streaming_state_store.webp`](spark_streaming_state_store.webp) | [PySpark](../../pyspark/README.md) · [Streaming](../../data-system-design/streaming/README.md) |
+| **Streaming DLQ & Poison-Pill Recovery** | [`streaming_dlq_recovery_flow_architecture.webp`](streaming_dlq_recovery_flow_architecture.webp) | [Streaming](../../data-system-design/streaming/README.md) |
+
+---
+
+## 6. DevOps, DevSecOps, Ansible, Cloud Security & Azure/Fabric (13)
+
+| Diagram | File | Related Track |
+| :--- | :--- | :--- |
+| **Enterprise DevSecOps Quality Gates Pipeline** | [`enterprise_devsecops_scanner_pipeline.webp`](enterprise_devsecops_scanner_pipeline.webp) | [DataOps CI/CD](../../dataops-cicd/modules/11_enterprise_devsecops_and_security_gates/README.md) |
+| **4-Layer Secret Scanning & Incident Lifecycle** | [`secret_scanning_defense_in_depth.webp`](secret_scanning_defense_in_depth.webp) | [DataOps CI/CD](../../dataops-cicd/modules/11_enterprise_devsecops_and_security_gates/README.md) |
+| **Ansible, Packer & Terraform Automation** | [`ansible_data_platform_automation_architecture.webp`](ansible_data_platform_automation_architecture.webp) | [DataOps CI/CD](../../dataops-cicd/modules/15_ansible_configuration_management_and_automation/README.md) |
+| **Zero-Trust Lakehouse Security Architecture** | [`zero_trust_lakehouse_security_architecture.webp`](zero_trust_lakehouse_security_architecture.webp) | [Security](../../dataops-cicd/security/README.md) |
+| **Lakehouse Access & Masking Lifecycle** | [`lakehouse_access_masking_lifecycle_architecture.webp`](lakehouse_access_masking_lifecycle_architecture.webp) | [Security](../../dataops-cicd/security/README.md) |
+| **Lakehouse BCDR & Cross-Region Failover** | [`lakehouse_bcdr_failover_architecture.webp`](lakehouse_bcdr_failover_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Azure Data Factory (ADF) Hybrid Architecture** | [`adf_hybrid_architecture.webp`](adf_hybrid_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Microsoft Fabric OneLake Architecture** | [`fabric_onelake_architecture.webp`](fabric_onelake_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Fabric OneLake & Direct Lake Architecture** | [`fabric_onelake_direct_lake_architecture.webp`](fabric_onelake_direct_lake_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Microsoft Purview Governance Catalog** | [`purview_governance_catalog.webp`](purview_governance_catalog.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Enterprise Edge Architecture** | [`enterprise_edge_architecture.webp`](enterprise_edge_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **Governed Agentic RAG Pipeline** | [`governed_agentic_rag_pipeline_architecture.webp`](governed_agentic_rag_pipeline_architecture.webp) | [Databricks](../../databricks/README.md) |
+| **RAG & Vector Search Data Pipeline** | [`rag_vector_search_data_pipeline.webp`](rag_vector_search_data_pipeline.webp) | [Databricks](../../databricks/README.md) |

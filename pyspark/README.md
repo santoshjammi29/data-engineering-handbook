@@ -1,6 +1,15 @@
 # ⚡ The PySpark Handbook
 
+> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [Spark Experiments](experiments/README.md) · [Module Catalog](MODULES.md)
+
 Find a PySpark pattern, inspect its source, and follow the matching performance or recovery guide. Start with the [module catalog](MODULES.md), [performance experiments](experiments/README.md), or [contributor guide](CONTRIBUTING.md).
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Tech Interview Prep** | [L1 Junior/Associate](interview/01_junior_and_associate_pyspark_engineer.md) · [L2 Mid-Level](interview/02_mid_level_data_engineer.md) · [L3 Senior Distributed](interview/03_senior_distributed_systems_engineer.md) · [**L4 Staff/Principal + Talking Points**](interview/04_staff_and_principal_spark_architect.md) · [50 Flashcards](interview/05_flashcards_deck_50.md) |
+| **Visual Diagrams** | [Track Diagrams Catalog](docs/whiteboard_diagrams/README.md) · [Catalyst & Photon](../assets/whiteboards/catalyst_photon_engine.webp) · [AQE](../assets/whiteboards/spark_aqe_architecture_diagram.webp) · [Data Skew](../assets/whiteboards/spark_data_skew_aqe_optimization.webp) · [Memory & Spill](../assets/whiteboards/spark_memory_management_spill_diagram.webp) · [Join Decision Tree](../assets/whiteboards/spark_join_decision_tree.webp) |
 
 <a id="-goal-based-paths"></a>
 

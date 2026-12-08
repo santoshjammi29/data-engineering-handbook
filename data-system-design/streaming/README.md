@@ -15,6 +15,15 @@
 
 [Platform Architecture](#️-platform-architecture) • [Whiteboard Blueprints](docs/whiteboard_diagrams/README.md) • [Interactive CLI](#-interactive-cli-explorer) • [Architectures](#️-architectural-deep-dives) • [Runbooks](#-production-incident-runbooks) • [Interview Matrix](#-4-tier-interview-preparation-matrix)  • [Core Concepts (76 Topics)](topics/README.md) • [Sister Repositories](#-ecosystem-interlinking--sister-repositories)
 
+> **Navigation:** [Monorepo Hub](../../README.md) · [System Design Track](../README.md) · [80 Master Talking Points](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../../assets/whiteboards/README.md)
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Tech Interview Prep** | [L1 Junior Streaming](interview/01_junior_streaming_engineer.md) · [L2 Mid Streaming](interview/02_mid_level_streaming_engineer.md) · [L3 Senior Distributed](interview/03_senior_distributed_streaming_engineer.md) · [**L4 Staff/Principal + Talking Points**](interview/04_staff_principal_streaming_architect.md) · [50 Flashcards](interview/05_flashcards_deck_50.md) |
+| **Visual Diagrams** | [Track Diagrams Catalog](docs/whiteboard_diagrams/README.md) · [Flink Stateful Streaming](../../assets/whiteboards/flink_stateful_streaming_architecture.webp) · [Kafka Pipeline](../../assets/whiteboards/kafka_event_streaming_pipeline.webp) · [Debezium CDC](../../assets/whiteboards/cdc_debezium_lakehouse_pipeline.webp) · [DLQ Recovery](../../assets/whiteboards/streaming_dlq_recovery_flow_architecture.webp) · [Spark Streaming State](../../assets/whiteboards/spark_streaming_state_store.webp) |
+
 ---
 
 ## Start here

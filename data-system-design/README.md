@@ -1,6 +1,15 @@
 # The Data Engineering & Lakehouse System Design Handbook
 
+> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [Streaming & CDC](streaming/README.md) · [Interview Prep Hub](interview-preparation/README.md)
+
 Study a design, compare its trade-offs, then use a runbook to reason through a failure.
+
+### Quick Access: Interview Prep & Visual Diagrams
+
+| Resource | Direct Links |
+| :--- | :--- |
+| **Tech Interview Prep** | [L1 Senior DE](interview/01_senior_data_engineer.md) · [L2 Lead Lakehouse](interview/02_lead_lakehouse_architect.md) · [L3 Principal Systems](interview/03_principal_systems_architect.md) · [**L4 Distinguished + Talking Points**](interview/04_distinguished_enterprise_architect.md) · [50 Flashcards](interview/05_flashcards_deck_50.md) |
+| **Visual Diagrams** | [Track Diagrams Catalog](docs/whiteboard_diagrams/README.md) · [Delta vs Iceberg](../assets/whiteboards/delta_lake_vs_iceberg_architecture.webp) · [Iceberg Format](../assets/whiteboards/apache_iceberg_open_table_format.webp) · [Data Mesh](../assets/whiteboards/data_mesh_enterprise_architecture.webp) · [WAP Quarantine](../assets/whiteboards/data_quality_wap_quarantine_architecture.webp) · [Backfill Lifecycle](../assets/whiteboards/orchestration_backfill_lifecycle_architecture.webp) |
 
 <a id="start-here"></a>
 
