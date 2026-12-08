@@ -74,7 +74,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the code-only PR rules and the [org
 
 ## 📚 Complete 119-Module Catalog
 
-[Browse modules by directory](MODULES.md) or look up their paths in the [structured catalog](manifest.json). Reading examples requires no setup. Executing DataFrame examples requires a compatible Spark runtime. Run the [static checks](.github/workflows/ci.yml) with Python alone.
+[Browse modules by directory](MODULES.md) or look up their paths in the [structured catalog](manifest.json). Reading examples requires no setup. Executing DataFrame examples requires a compatible Spark runtime. Run the [static checks](../.github/workflows/ci.yml) with Python alone.
 
 ## 🏗️ Architectures, Runbooks & Interview Prep
 

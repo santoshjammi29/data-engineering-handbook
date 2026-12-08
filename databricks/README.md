@@ -107,7 +107,7 @@ Explore the complete curriculum breakdown in the [**Full Curriculum Catalog**](d
 <a id="whiteboard-blueprints"></a>
 ## 📐 55 Whiteboard Architecture Blueprints
 
-The repository provides **55 hand-drawn digital whiteboard blueprints** mirrored under [`assets/whiteboards/`](assets/whiteboards) (alongside 3 reference cheatsheets). Explore the [**Whiteboards Catalog**](docs/whiteboards/index.md).
+The repository provides **55 hand-drawn digital whiteboard blueprints** mirrored under [`assets/whiteboards/`](../assets/whiteboards) (alongside 3 reference cheatsheets). Explore the [**Whiteboards Catalog**](docs/whiteboards/index.md).
 
 | Platform & Lakehouse Master | Unity Catalog Governance | Delta Lake 3.x Storage Engine |
 |:---:|:---:|:---:|
@@ -196,7 +196,7 @@ Contributions must strictly satisfy the **Code-Test-Doc Triad**. Review our cont
 - 🛠️ [**Developer Guide**](docs/development.md): Deterministic generator architecture and testing procedures.
 - 🗺️ [**Curriculum Roadmap**](docs/ROADMAP.md): Milestones and 4-tier tracking checklist.
 - 🏷️ [**Curriculum Taxonomy**](docs/TAXONOMY.md): Canonical controlled vocabulary and domain standards.
-- 🔒 [**Security Policy**](.github/SECURITY.md) & 🤝 [**Code of Conduct**](.github/CODE_OF_CONDUCT.md)
+- 🔒 [**Security Policy**](../SECURITY.md) & 🤝 [**Contributing Guidelines**](../CONTRIBUTING.md)
 
 ---
 

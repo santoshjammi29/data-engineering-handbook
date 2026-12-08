@@ -54,5 +54,8 @@ def test_databricks_app_integrity(base_dir):
 
 
 def test_github_actions_ci_workflow_exists(base_dir):
-    workflow_file = base_dir / ".github" / "workflows" / "ci.yml"
+    repo_root = base_dir
+    while repo_root != repo_root.parent and not (repo_root / ".git").exists():
+        repo_root = repo_root.parent
+    workflow_file = repo_root / ".github" / "workflows" / "ci.yml"
     assert workflow_file.exists(), ".github/workflows/ci.yml is missing"

@@ -2,7 +2,7 @@
 
 > **Repository Master Index**: 55 architect-grade, hand-drawn digital whiteboard schematics across 7 enterprise domains with 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
 >
-> All 55 visual blueprint image files are located under [`assets/whiteboards/`](../../assets/whiteboards).
+> All 55 visual blueprint image files are located under [`assets/whiteboards/`](../../../assets/whiteboards).
 
 ---
 
