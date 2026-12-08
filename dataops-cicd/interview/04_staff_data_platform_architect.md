@@ -265,3 +265,38 @@ flowchart LR
 - **Q2 (Automate Delivery)**: Deploy shared `extends` YAML templates, migrate Terraform to layered `azurerm` Blob state, move Logic Apps to Standard parameterized `connections.json`, launch ephemeral private VNet agent pools. *KPI: Lead time cut from 2 weeks to < 2 days.*
 - **Q3 (Harden & Observe)**: Enforce `public_network_access_enabled = false` + Private DNS across `PROD`, integrate `gitleaks`/`checkov`/`trivy` SARIF gates, unify Azure Monitor KQL alerting & Databricks DABs/Fabric CI/CD. *KPI: 100% Private Link coverage, MTTR < 30 min.*
 - **Q4 (Scale as a Product)**: Launch IDP Golden Path repo/workspace vending (< 15 min onboarding), enforce Error Budget policies and automated FinOps cost-attribution dashboards across all CAF Landing Zone subscriptions. *KPI: > 85% Golden Path adoption, 25%+ cloud waste reduction.*
+
+
+---
+
+## Interview & Architecture Talking Points (DevOps, DevSecOps, Ansible & CI/CD — Q63–Q72)
+
+### TP-OPS-01: Why is "Build Once, Promote Everywhere" non-negotiable in regulated CI/CD pipelines?
+**Talking Point**: Recompiling source code per environment (`DEV`, `UAT`, `PROD`) means you are deploying an untested binary to `PROD` (drifted transitive dependencies, compiler patches, or tampered packages). Compile `.sqlproj` -> `.dacpac`, Python wheels, and container images **once** in the `Build` stage, attach a **CycloneDX SBOM + SHA256 checksum manifest**, sign with **Cosign**, and promote the exact immutable artifact across every environment.
+
+### TP-OPS-02: How do you layer SonarQube, OpenText Fortify, Checkmarx One, and Semgrep without killing PR velocity?
+**Talking Point**: Run **fast PR gates (< 5 min)** in parallel fan-out jobs: **SonarQube (`Clean as You Code`)** for maintainability/coverage/new-code bugs + **Semgrep** for fast custom AST security rules + **Gitleaks** for secrets. Run **deep inter-procedural SAST** (**OpenText Fortify SCA/FoD** or **Checkmarx One**) on `main` merge, nightly schedules, and release candidates as a mandatory `UAT`/`PROD` promotion gate with time-boxed (`<= 90d`) AppSec exceptions.
+
+### TP-OPS-03: How do Gitleaks, TruffleHog, GHAS Push Protection, and `detect-secrets` complement each other?
+**Talking Point**: Layer all four: (1) **Local pre-commit** (`gitleaks` or `detect-secrets` with `.secrets.baseline` for legacy repos) catches secrets before commit; (2) **GHAS / AzDO Push Protection** blocks `git push` at the server before credentials enter remote history; (3) **TruffleHog (`--only-verified`)** proves whether a detected token is *actively valid* to eliminate false-positive fatigue; (4) **Weekly `fetch-depth: 0` sweeps** catch historical leaks when new detectors ship.
+
+### TP-OPS-04: Where is the exact boundary between Terraform, Packer, and Ansible in a data platform?
+**Talking Point**: **Terraform / OpenTofu** provisions cloud control-plane resources (VNets, Private Endpoints, VMSS, Key Vault, Databricks, ADF, SQL) with remote state locking. **Packer (+ Ansible provisioner)** bakes CIS-hardened immutable golden VM images into Azure Compute Gallery. **Ansible (+ AAP/AWX)** handles dynamic inventory (`azure.azcollection.azure_rm`), OS hardening, Day-2 patching, and rolling updates (`serial: 1`, `max_fail_percentage: 0`) on private CI/CD runners and SHIR/Power BI Gateways.
+
+### TP-OPS-05: How do you manage Ansible secrets at enterprise scale without committing vault files to Git?
+**Talking Point**: Authenticate the Ansible control node or AAP Execution Environment via **Entra Managed Identity / OIDC** to **Azure Key Vault** or **HashiCorp Vault** (short-lived dynamic credentials) at runtime, set `no_log: true` on every task touching secret variables so values never hit CI logs, and enforce AAP/AWX RBAC credential isolation so operators can trigger Job Templates without viewing underlying SSH keys or tokens.
+
+### TP-OPS-06: How do you enforce Policy-as-Code with Checkov and OPA/Conftest before `terraform apply` or AKS deploy?
+**Talking Point**: Run **Checkov** (or `trivy config`) on raw HCL/Bicep/K8s manifests during PR validation for out-of-the-box CIS/NIST checks. For custom enterprise guardrails (mandatory `cost_center` tags, zero public Storage Accounts, Private Endpoints required in `PROD`), convert the plan via `terraform show -json tfplan.bin > tfplan.json` and evaluate Rego rules with **OPA / Conftest** (`conftest test`)—and mirror runtime policies in AKS via **Kyverno / OPA Gatekeeper**.
+
+### TP-OPS-07: How do JFrog Artifactory / Xray, Trivy, CycloneDX SBOM, and Cosign harden the software supply chain?
+**Talking Point**: Route all PyPI, npm, Maven, and Docker pulls through **JFrog Artifactory** (or Sonatype Nexus) internal proxy repos so build agents never pull unvetted public packages directly. Gate builds with **JFrog Xray** and **Trivy** (`CRITICAL`/`HIGH` CVEs + banned OSS licenses), emit a **CycloneDX SBOM** + SHA256 manifest, sign container images with keyless OIDC **Sigstore Cosign**, and verify signatures at deployment time.
+
+### TP-OPS-08: Why should you never roll back a failed SQL DACPAC deployment by re-publishing an older `.dacpac`?
+**Talking Point**: Re-publishing an older `.dacpac` with `BlockOnPossibleDataLoss=False` can permanently drop new tables/columns and destroy production data written after the release! For failed stored procedures/views, ship a **forward-fix `git revert` `.dacpac`**. For destructive DDL/corrupt backfill, perform **Azure SQL Point-in-Time Restore (PITR)** to the logged `PRE_DEPLOY` UTC timestamp—and prevent breaking drops via 3-phase **Expand-and-Contract**.
+
+### TP-OPS-09: How do you prevent engineers from bypassing `PROD` controls by editing `azure-pipelines.yml` on a feature branch?
+**Talking Point**: Never rely on YAML `condition:` alone! Enforce **server-side Protected Resource checks** in Azure DevOps UI: (1) Branch policy on `main` (2 reviewers, required build validation), (2) Service Connection `Branch control` (`refs/heads/main`) with *"Grant access to all pipelines"* unchecked, (3) Environment `Required Template` pinned to an immutable SemVer tag + 2-person approvals (no self-approval) + `Exclusive Lock` + ServiceNow CAB API check.
+
+### TP-OPS-10: How do you compare Azure DevOps, GitLab CI/CD, GitHub Actions, and legacy Jenkins in enterprise migrations?
+**Talking Point**: **Azure DevOps** offers deep native Entra WIF, Environments (Approvals, Exclusive Lock, Business Hours, Required Templates), and Boards/ServiceNow governance. **GitLab CI/CD** dominates many European regulated enterprises for its unified single-platform compliance & built-in scanners. **GitHub Actions** leads ecosystem velocity, reusable workflows, and GHAS Push Protection. For **Jenkins migrations**, containerize Groovy shared-library steps into portable CLI templates first, replace static creds with OIDC, and onboard teams via voluntary Golden Path templates.

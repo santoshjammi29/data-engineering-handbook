@@ -57,3 +57,32 @@ When threat-modeling an end-to-end ingestion pipeline (e.g. Kafka $\rightarrow$ 
 - **Single Loss Expectancy (SLE)**: Fines (up to 4% of global turnover under GDPR), regulatory penalties (SEC/OCC enforcement), class-action litigation, and customer churn ($>\$20\text{M}$ for an enterprise).
 - **Control Benefit**: With HSM-backed Customer-Managed Keys (FIPS 140-2 Level 3), data is encrypted under an asymmetric root key that the cloud provider cannot decrypt without explicit HSM authorization. If a rogue entity accesses physical storage media, the data is mathematically unreadable.
 - *Justification*: The annualized cost of dedicated Cloud HSM / KMS infrastructure ($\approx \$50,000/\text{year}$) is an order of magnitude lower than the reduction in probabilistic exposure ($ALE \Delta > \$500,000/\text{year}$).
+
+
+---
+
+## Interview & Architecture Talking Points (Cloud, Lakehouse & Supply-Chain Security — Q73–Q80)
+
+### TP-SEC-01: How does Split-Horizon Private DNS prevent data exfiltration over public endpoints in a Zero-Trust Lakehouse?
+**Talking Point**: Disabling public access on ADLS/SQL/Key Vault isn't enough if compromised workloads can still resolve and exfiltrate to *attacker-controlled* public storage accounts! Pair **Private Endpoints + Private DNS Zones** (`privatelink.*`) with **egress Azure Firewall / FQDN allowlists** and **ADLS/Storage Network Security Perimeters** so private workloads can resolve *only* approved corporate PaaS endpoints and all other outbound traffic is default-denied.
+
+### TP-SEC-02: Why is Keyless OIDC / Workload Identity Federation mathematically safer than rotated static secrets?
+**Talking Point**: Even 30-day rotated secrets exist as bearer strings in memory, Key Vaults, or CI variables that can be copied and replayed from anywhere until revoked. **OIDC / WIF** binds a short-lived (minutes) cryptographically signed JWT to an exact `issuer`, `subject` (e.g., `repo:org/app:ref:refs/heads/main`), and `audience`—so a token stolen from a PR or non-prod branch cannot authenticate to `PROD`, and zero long-lived secrets exist to leak.
+
+### TP-SEC-03: How does Envelope Encryption with HSM-backed Customer-Managed Keys (CMK) work in cloud storage and Key Vault?
+**Talking Point**: Cloud storage never encrypts terabytes directly with an HSM key (too slow). Instead, each file/block is encrypted with a fast symmetric **Data Encryption Key (DEK)** (AES-256-GCM), and the DEK is wrapped (encrypted) by a **Key Encryption Key (KEK / CMK)** stored inside a FIPS 140-2 Level 3 HSM (Azure Key Vault Managed HSM / AWS KMS). Rotating the CMK re-wraps DEKs without rewriting petabytes, and revoking CMK access renders storage cryptographically unreadable.
+
+### TP-SEC-04: How do you enforce Unity Catalog Row-Level Security (RLS) and Dynamic Column Masking without duplicating tables?
+**Talking Point**: Attach SQL UDF-based **`ROW FILTER`** predicates (checking `is_account_group_member('eu_analysts')`) and **`COLUMN MASK`** functions (returning masked/hashed PII for non-privileged groups and plaintext only for `pii_authorized_group`) directly on the canonical Silver/Gold tables in Unity Catalog. Every compute engine (DBSQL, Spark, BI, Genie) evaluates the exact same policy transparently with zero copy sprawl.
+
+### TP-SEC-05: What is the mandatory < 15-minute incident response when a live credential is pushed to Git?
+**Talking Point**: Never start by running `git revert` (the secret stays permanently in `.git/objects`). Execute in strict order: (1) **Revoke & rotate immediately (< 15 min)** at the cloud/SaaS provider, (2) **Purge Git history** via `git filter-repo --replace-text` across all branches/tags and coordinate fresh clones, (3) **Forensic audit** (`AzureActivity`, `SigninLogs`, Key Vault `AuditEvent`) for unauthorized access during the exposure window, and (4) **Prevent recurrence** with Push Protection + Gitleaks/TruffleHog CI gates.
+
+### TP-SEC-06: How do SLSA Provenance, CycloneDX SBOM, and Sigstore Cosign defend against software supply-chain attacks (SolarWinds / XZ-style)?
+**Talking Point**: **CycloneDX SBOM** provides an exact machine-readable inventory of every direct and transitive dependency so you can answer *"Are we affected by CVE-X?"* in seconds. **SLSA Provenance** cryptographically attests *which* isolated CI builder built the artifact from *which* Git commit. **Sigstore Cosign** signs images using keyless OIDC certificates logged in Rekor—allowing Kubernetes admission controllers (Kyverno/OPA) to reject any unsigned or tampered image before launch.
+
+### TP-SEC-07: How do you secure Python/PySpark data pipelines against dependency confusion, Pickle RCE, and SQL injection?
+**Talking Point**: (1) Pin exact package hashes (`requirements.txt` / lockfiles) pulled exclusively from an internal **Artifactory/Nexus** proxy to block dependency confusion; (2) Ban `pickle.loads()` / `yaml.load()` on untrusted data (use `json`, `parquet`, `yaml.safe_load`, `safetensors`); (3) Use parameterized queries or PySpark Column APIs (never f-string SQL interpolation); and (4) Gate every PR with **Bandit/Semgrep + Fortify/Checkmarx + Snyk/Trivy**.
+
+### TP-SEC-08: How do you prove continuous compliance for ISO 27001, SOC 2, and DORA without manual screenshot audits?
+**Talking Point**: Shift from manual quarterly evidence gathering to **Compliance-as-Code**: store immutable CI/CD logs, SARIF security scan artifacts, Fortify/Checkmarx Scan IDs, CycloneDX SBOMs, OPA/Conftest policy evaluation outputs, ServiceNow CAB approval records, and Azure Policy compliance states in WORM/immutable audit storage linked by `Build.BuildId` and Git commit SHA—giving auditors end-to-end cryptographic traceability from PR to `PROD`.

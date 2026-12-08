@@ -1910,3 +1910,38 @@ Enterprise Lakehouse Scale
 -
 
 ---
+
+
+---
+
+## Interview & Architecture Talking Points (PySpark & Distributed Compute — Q19–Q28)
+
+### TP-SPK-01: How does Adaptive Query Execution (AQE) handle data skew and shuffle partition sizing at runtime?
+**Talking Point**: Instead of relying on stale static table statistics, **AQE** inspects actual shuffle map output statistics between stages to (1) **dynamically coalesce** thousands of tiny post-shuffle partitions into right-sized ~128 MB partitions (`spark.sql.adaptive.coalescePartitions.enabled`), (2) **convert Sort-Merge Joins to Broadcast Hash Joins** if a filtered side shrinks below the broadcast threshold, and (3) **split skewed partitions** (`skewJoin.enabled`) into smaller sub-tasks and replicate the matching non-skewed side.
+
+### TP-SPK-02: How do you systematically triage an Executor OOM (`Exit Code 137` / `SIGKILL`) vs. Driver OOM?
+**Talking Point**: **Exit Code 137** means the Linux kernel OOM-killer / YARN / K8s terminated the container for exceeding **total memory** (`executor.memory` + `memoryOverhead` + `pyspark.memory`), often caused by Python UDF worker memory, Arrow batches, or oversized off-heap Tungsten buffers—not just JVM heap! Inspect the Spark UI Storage/Executors tab for peak execution memory & spill, eliminate `.collect()` / `.toPandas()` on the driver (which causes Driver OOM), increase `memoryOverhead`, or reduce cores per executor to give each task more RAM.
+
+### TP-SPK-03: Why are Python row-at-a-time UDFs a major anti-pattern, and what is your optimization hierarchy?
+**Talking Point**: Standard Python UDFs serialize every JVM Tungsten row via pickle across a socket to a forked Python worker process, destroying Catalyst predicate pushdown and Photon vectorization. Always follow the hierarchy: (1) **Built-in Spark SQL / Higher-Order Functions** (`transform`, `filter`, `aggregate`), (2) **Spark SQL expressions / `expr()`**, (3) **Pandas / Arrow Vectorized UDFs** (`@pandas_udf` transferring columnar Arrow batches with zero-copy), and (4) Scala/JVM UDFs only as a last resort.
+
+### TP-SPK-04: How do you diagnose and eliminate severe Shuffle Spill (Memory -> Disk)?
+**Talking Point**: Shuffle spill occurs when a task's sort/hash aggregation buffer exceeds its share of Execution Memory (e.g., huge skewed keys, wide rows with large JSON strings, or too few shuffle partitions). Fix it by: (1) projecting only needed columns and filtering *before* joins/aggregations, (2) fixing key skew (AQE skew join, filtering `NULL` join keys, or salting composite keys), (3) right-sizing `spark.sql.shuffle.partitions` so each partition is ~128–256 MB, and (4) avoiding `groupByKey` / wide `collect_list` on unbounded keys.
+
+### TP-SPK-05: When does a Broadcast Hash Join (BHJ) backfire and crash the Driver or Executors?
+**Talking Point**: In a BHJ, the Driver collects the entire small table into memory (`collect()`), serializes it, and broadcasts it to every executor. If `broadcast()` is forced on a table whose actual in-memory deserialized size is gigabytes (even if compressed Parquet is < 100 MB), it causes **Driver OOM**, broadcast timeout (`spark.sql.broadcastTimeout`), or Executor heap pressure. Always check uncompressed deserialized size and prefer letting AQE auto-broadcast safely.
+
+### TP-SPK-06: How do Structured Streaming watermarks and RocksDB state stores prevent unbounded state OOM?
+**Talking Point**: Stateful streaming operators (`dropDuplicates`, stream-stream joins, windowed aggregations) retain keys in memory indefinitely unless bounded by an **event-time watermark** (`withWatermark("event_ts", "10 minutes")`), which tells Spark when old state can be safely evicted. For large state (> a few GB per executor), switch from the default JVM heap state store to **RocksDB State Store** so state lives in off-heap native memory + local NVMe with incremental checkpointing and zero GC pauses.
+
+### TP-SPK-07: How do you optimize a slow Delta `MERGE INTO` over a multi-terabyte table?
+**Talking Point**: Make the `MERGE` condition **partition/cluster-prunable** by adding an explicit range predicate on the target clustering/partition column (e.g., `target.event_date >= current_date() - 3`), enable **Deletion Vectors** (Merge-on-Read) and **Low Shuffle Merge** (enabled by default in modern DBR), deduplicate the source DataFrame before merging, and broadcast the source if it's small enough.
+
+### TP-SPK-08: How do you solve the "Small Files Problem" without causing write amplification?
+**Talking Point**: Prevent small files at write time using **Optimized Writes** (`delta.autoOptimize.optimizeWrite = true`) or `repartition()`/`coalesce()` aligned to target file sizes (128 MB–512 MB), and compact historical partitions asynchronously via `OPTIMIZE` / **Liquid Clustering** / **Auto Compaction** rather than running `coalesce(1)` (which collapses parallelism to a single executor task and OOMs).
+
+### TP-SPK-09: How does Catalyst's Logical -> Physical planning pipeline work, and what do you look for in `df.explain("formatted")`?
+**Talking Point**: Catalyst runs **Unresolved Logical Plan -> Analyzed Logical Plan (Catalog) -> Optimized Logical Plan (Predicate Pushdown, Column Pruning, Constant Folding) -> Physical Plans (Cost-Based Optimizer) -> Whole-Stage Codegen (Tungsten)**. In `explain("formatted")`, immediately check for: (1) `PushedFilters` (are filters reaching Parquet/Delta?), (2) `Exchange` nodes (unexpected shuffles), (3) `BroadcastNestedLoopJoin` / `CartesianProduct` (accidental cross-join!), and (4) `BatchEvalPython` (unintended Python UDF).
+
+### TP-SPK-10: What architectural shift does Spark Connect (Spark 3.5+ / 4.0) introduce for enterprise data platforms?
+**Talking Point**: **Spark Connect** decouples the client from the Spark Driver JVM using a thin gRPC/Protocol Buffers client transmitting unresolved logical plans. Engineers can run PySpark from lightweight IDEs, microservices, or containerized Airflow workers without shipping heavy JVMs or matching exact cluster Python/Scala dependencies—dramatically improving stability, multi-tenant isolation, and remote debugging.

@@ -1274,3 +1274,32 @@ CDC connectors can fail catastrophically when transaction logs are purged unexpe
 **Certification Alignment:** `Confluent Certified Developer for Apache Kafka / Apache Flink Specialist`
 
 ---
+
+
+---
+
+## Interview & Architecture Talking Points (Streaming, Kafka, Flink & CDC — Q55–Q62)
+
+### TP-STR-01: How does Kafka KRaft mode eliminate ZooKeeper, and how do you size topic partitions correctly?
+**Talking Point**: **KRaft** embeds a Raft consensus metadata quorum directly inside Kafka controllers, removing ZooKeeper operational overhead, cutting controller failover from minutes to milliseconds, and scaling cluster partition limits into the millions. Size partitions using `max(target_throughput / producer_per_partition, target_throughput / consumer_per_partition)`—avoiding over-partitioning (which inflates open file handles, replication latency, and end-to-end rebalance times).
+
+### TP-STR-02: What is required for true End-to-End Exactly-Once Semantics (EOS) across Kafka -> Flink/Spark -> Sink?
+**Talking Point**: Exactly-once in a single component is not end-to-end EOS! You need all three links: (1) **Replayable source** (Kafka offsets committed inside Flink checkpoints), (2) **Deterministic stateful processing** (Flink Chandy-Lamport barriers + `read_committed` isolation), and (3) **Idempotent or Two-Phase Commit (2PC) sink** (e.g., Kafka transactional producer, Delta Lake/Iceberg atomic table commit keyed by checkpoint epoch, or idempotent `UPSERT` by unique event ID).
+
+### TP-STR-03: How do Flink Checkpoints differ from Savepoints, and how do you prevent checkpoint timeouts under backpressure?
+**Talking Point**: **Checkpoints** are automatic, lightweight, incremental (RocksDB) state snapshots managed by Flink for crash recovery. **Savepoints** are manual, canonical, portable snapshots used for planned code upgrades, rescaling, or cluster migrations. Under heavy backpressure, aligned checkpoint barriers stall waiting for slow buffers—enable **Unaligned Checkpoints** (or buffer debloating) and tune RocksDB write buffers + async incremental checkpoints to keep recovery fast.
+
+### TP-STR-04: How do Event-Time Watermarks handle out-of-order and late-arriving streaming data?
+**Talking Point**: Never rely on processing time for business windows—network retries and mobile offline clients cause out-of-order arrival. Emit bounded-out-of-orderness **watermarks** (`max_event_time - allowed_lateness`) based on observed p99 arrival lag. Configure **allowed lateness** to emit window retractions/updates for moderately late events, and route ultra-late events past the watermark to a **Side Output / Late-Data DLQ** for asynchronous backfill reconciliation.
+
+### TP-STR-05: Why is log-based CDC (Debezium) superior to query-based polling—and what is its biggest production failure mode?
+**Talking Point**: Log-based CDC tails the database WAL/binlog with minimal source CPU impact, captures **hard deletes** and intermediate state transitions, and preserves exact commit ordering. Its biggest failure mode is **WAL / replication slot bloat**: if the Debezium connector stalls or disconnects, Postgres retains unconsumed WAL segments until the primary disk fills up and crashes the OLTP database! Always monitor replication-slot lag, set `max_slot_wal_keep_size`, and alert aggressively.
+
+### TP-STR-06: Which Schema Registry compatibility mode should you enforce in production (`BACKWARD`, `FORWARD`, or `FULL`)?
+**Talking Point**: Default to **`BACKWARD_TRANSITIVE`** (new consumers can read all historical messages: allows adding optional fields with defaults and deleting fields) so you can upgrade consumers first and replay historical topics safely. Use **`FULL_TRANSITIVE`** (allows *only* adding/removing optional fields with defaults) on high-fanout enterprise event buses where producers and consumers upgrade independently without coordination.
+
+### TP-STR-07: How do you diagnose and resolve growing Kafka consumer lag without dropping events?
+**Talking Point**: Check whether lag is **global** (all partitions lagging -> slow downstream sink/DB, insufficient consumer instances, or GC pauses) or **skewed** (1–2 partitions lagging -> hot partition key like a giant merchant ID or `null` key). Fix hot keys via composite salting, decouple slow external API calls with async I/O / batching, increase consumer instances up to partition count, and check `max.poll.interval.ms` to stop rebalance storms.
+
+### TP-STR-08: How do you design Dead-Letter Queues (DLQ) and poison-pill replay without halting real-time SLAs?
+**Talking Point**: Never let a single malformed JSON/Avro record crash-loop a streaming consumer forever. Catch deserialization and schema-validation errors, emit the raw payload + exception stack trace + original topic/partition/offset/timestamp to a **DLQ topic**, alert on DLQ rate thresholds, fix the upstream producer or parser, and run a controlled **DLQ replay utility** once validated.

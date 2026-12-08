@@ -1054,3 +1054,38 @@ class ResilientLeaseManager:
 **Certification Alignment:** `Enterprise Distinguished Architect Fellow / Cloud Chief Architect`
 
 ---
+
+
+---
+
+## Interview & Architecture Talking Points (Data System Design & Lakehouse Architecture — Q45–Q54)
+
+### TP-DSD-01: How do you decide between Kimball Dimensional Modeling, Data Vault 2.0, and Medallion (Bronze/Silver/Gold)?
+**Talking Point**: **Medallion** is a *physical data-quality progression pattern* (Raw -> Conformed -> Curated), not a data modeling methodology—you combine it with Kimball or Data Vault! Use **Kimball Star Schema** in Gold for fast BI/OLAP usability and intuitive conformed dimensions. Use **Data Vault 2.0** (Hubs, Links, Satellites) in Silver when integrating 20+ volatile enterprise source systems with strict regulatory auditability and parallel loading requirements, then project Kimball marts in Gold.
+
+### TP-DSD-02: How do you compare Delta Lake, Apache Iceberg, and Apache Hudi in an open-table-format architecture review?
+**Talking Point**: All three bring ACID transactions, time travel, and schema evolution to object storage. **Delta Lake** shines in Spark/Databricks ecosystems with Liquid Clustering, Deletion Vectors, Photon, and UniForm (Iceberg read parity). **Apache Iceberg** leads multi-engine vendor neutrality (Snowflake, Trino, Flink, BigQuery, Athena, Spark) with hidden partitioning and partition evolution without rewriting data. **Apache Hudi** excels at high-frequency record-level upserts/CDC via record-level indexing and Merge-on-Read compaction.
+
+### TP-DSD-03: Why has Kappa Architecture largely replaced Lambda Architecture—and when is Lambda still justified?
+**Talking Point**: **Lambda** maintains two separate codebases (batch + speed layer), causing chronic logic drift and double maintenance. **Kappa** processes both real-time events and historical replays through a single streaming/unified engine (Flink or Spark Structured Streaming + Delta/Iceberg). Lambda remains justified only when historical batch ML/regulatory reconciliations require multi-year full-graph joins that exceed streaming state-store economics.
+
+### TP-DSD-04: How do you implement Write-Audit-Publish (WAP) and Quarantine patterns to guarantee zero bad data reaches Gold?
+**Talking Point**: Write incoming batches to an isolated **staging table or Iceberg/Nessie branch** (`Write`), execute automated data quality assertions—row-count anomaly, schema contract, null/uniqueness, referential integrity, reconciliation sums (`Audit`)—route bad records to a **Quarantine table** with failure reason + batch ID, and atomically swap/fast-forward to production (`Publish`) only when critical gates pass.
+
+### TP-DSD-05: How do you design petabyte-scale backfills to be idempotent, resumable, and non-disruptive to live SLAs?
+**Talking Point**: Never overwrite live tables in-place or run a single monolithic multi-year job. Parameterize pipelines by explicit **logical date partitions (`ds`)**, run backfills in bounded chunked waves (e.g., 1 month/wave) on **isolated compute pools** so daily SLA clusters aren't starved, use atomic partition overwrite / idempotent `MERGE`, and verify row counts & checksums against a golden reconciliation table before swapping.
+
+### TP-DSD-06: When does Data Mesh succeed vs. turn into a "Data Swamp of Silos"?
+**Talking Point**: Data Mesh succeeds when **domain ownership** is paired with **federated computational governance** and a **self-serve data platform** (standardized CI/CD templates, Unity Catalog/Purview discovery, enforced data contracts, and SLO monitoring). It fails into silos when organizations decentralize ownership *without* shared metadata catalogs, interoperability standards, or automated quality/security guardrails.
+
+### TP-DSD-07: How do you handle breaking schema evolution across 100+ downstream consumers?
+**Talking Point**: Classify changes into **non-breaking** (adding nullable columns, widening types) vs. **breaking** (renaming/dropping columns, changing semantics). Enforce automated schema-contract checks in CI (Schema Registry compatibility / dbt contracts). For breaking changes, publish a **versioned dataset (`v2`)** alongside `v1` (or a compatibility view), announce a 60–90 day deprecation window tracked via lineage/query logs, and retire `v1` only after zero active queries remain.
+
+### TP-DSD-08: How do you architect multi-tenant lakehouse isolation and FinOps chargeback?
+**Talking Point**: Choose isolation tier by compliance need: **Pool model** (shared tables with `tenant_id` + Unity Catalog Row-Level Security for SaaS scale), **Bridge model** (shared compute, separate schemas/catalogs per tenant), or **Silo model** (dedicated storage accounts + CMK encryption keys + workspaces for heavily regulated tenants). Enforce mandatory `tenant_id` / `cost_center` cluster & query tags to attribute compute and storage costs accurately.
+
+### TP-DSD-09: How do you prevent Reverse ETL from overloading operational OLTP systems or SaaS APIs?
+**Talking Point**: Compute **diff/changed-only deltas** in the warehouse (using row hashes or CDF) instead of full-table syncs, enforce **rate limiting & exponential backoff** against target API quotas, use **idempotency keys** so retries never duplicate CRM/ERP records, and isolate Reverse ETL writes onto dedicated read/write budgets with circuit breakers on error spikes.
+
+### TP-DSD-10: How do you design an immutable lakehouse to satisfy GDPR Right-to-be-Forgotten and regulatory audit retention simultaneously?
+**Talking Point**: Separate **PII Vault tables** (keyed by surrogate `customer_token` and encrypted with per-subject or rotatable CMK keys) from **immutable analytical fact tables** (which store only tokenized IDs). On a GDPR erasure request, deleting the subject's PII mapping/key renders historical snapshots anonymized immediately while preserving financial/regulatory aggregate auditability without rewriting petabytes of Parquet.

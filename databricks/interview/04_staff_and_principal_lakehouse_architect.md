@@ -1009,3 +1009,38 @@ lm.create_monitor(
 - Directly supports inference logs from Mosaic AI Model Serving endpoints.
 
 **Certification Alignment:** `Databricks Certified Generative AI Engineer / Lakehouse Architect`
+
+
+---
+
+## Interview & Architecture Talking Points (Databricks & Lakehouse — Q1–Q10)
+
+### TP-DBX-01: When should you choose Liquid Clustering over Hive Partitioning + Z-ORDER?
+**Talking Point**: Use **Liquid Clustering** (`CLUSTER BY`) as the default for all new Delta 3.2+ tables—especially high-cardinality or evolving query filter columns. Unlike Hive partitioning (which creates small-file explosion and forces full table rewrites to change keys), Liquid Clustering is incremental, skew-resistant, supports up to 4 clustering keys changeable via `ALTER TABLE`, and pairs automatically with Predictive Optimization. Reserve Hive partitioning strictly for multi-TB regulatory retention drops where physical partition pruning is mandated.
+
+### TP-DBX-02: How do Deletion Vectors (DVs) change `MERGE`, `UPDATE`, and `DELETE` performance—and what is the hidden operational trade-off?
+**Talking Point**: Deletion Vectors switch Delta from Copy-on-Write (rewriting entire Parquet files for a single updated row) to Merge-on-Read by recording soft-deleted row positions in lightweight Roaring Bitmap sidecar files. This speeds up `MERGE`/`DELETE` by 5–10x, but uncompacted DVs add read-time filtering overhead and accumulate metadata—so you must run `OPTIMIZE` (or Predictive Optimization) to materialize clean Parquet files and `VACUUM` after the retention window.
+
+### TP-DBX-03: How do you design multi-workspace Unity Catalog governance with strict `DEV` / `UAT` / `PROD` isolation?
+**Talking Point**: Use a single regional **Unity Catalog Metastore** per cloud region, isolate environments via **Catalog-level workspace bindings** (`dev_catalog`, `uat_catalog`, `prod_catalog`), bind each catalog to a dedicated External Location + Storage Credential (Entra Managed Identity / IAM Role), and grant access exclusively to Entra/IdP groups (never individual users). Enforce Row-Level Security (`ROW FILTER`) and Dynamic Column Masking (`MASK`) natively in UC so BI, SQL, and Python workloads inherit identical governance.
+
+### TP-DBX-04: How do you decide between Lakeflow Declarative Pipelines (DLT) and Databricks Jobs + PySpark?
+**Talking Point**: Choose **Lakeflow Declarative Pipelines (SDP/DLT)** for standard Bronze-Silver-Gold ingestion, Auto Loader streaming, `APPLY CHANGES` SCD1/SCD2 CDC, declarative Data Quality Expectations (`WARN`/`DROP`/`FAIL`), and Enzyme incremental Materialized Views. Choose **Databricks Jobs + PySpark/Asset Bundles** when you need complex custom control flow, multi-sink side effects, non-Delta external API orchestration, or fine-grained Spark tuning outside declarative constraints.
+
+### TP-DBX-05: How does Delta UniForm enable zero-copy interoperability with Apache Iceberg engines?
+**Talking Point**: **Delta UniForm** writes a single set of Parquet data files and asynchronously generates Iceberg metadata manifests alongside the Delta `_delta_log`, exposed via Unity Catalog's Iceberg REST Catalog endpoint. External engines (Snowflake, Trino, BigQuery, DuckDB) read the exact same storage without duplicating terabytes of data—requiring only that Liquid Clustering/Deletion Vectors compatibility constraints are observed for the target Iceberg spec version.
+
+### TP-DBX-06: How do you prevent runaway Databricks DBU spend across Serverless SQL, Jobs, and All-Purpose Compute?
+**Talking Point**: Enforce four guardrails: (1) Mandatory **Cluster Policies** disabling unrestricted All-Purpose clusters and setting aggressive auto-termination (`15–30 min`), (2) Move scheduled workloads strictly to **Job Compute / Serverless Jobs** (up to 60% cheaper per DBU than All-Purpose), (3) Enable **Photon** selectively on scan/join/aggregation-heavy SQL & ETL (benchmarking cost-per-run, not just runtime), and (4) Query `system.billing.usage` + `system.compute.clusters` with mandatory `cost_center` tags for weekly FinOps chargeback alerts.
+
+### TP-DBX-07: How do you structure Databricks Asset Bundles (DABs) for regulated `DEV → UAT → PROD` promotion?
+**Talking Point**: Keep `databricks.yml` as the single source of truth defining jobs, Lakeflow pipelines, and schemas per target (`dev`, `uat`, `prod`). Authenticate CI/CD via keyless **OIDC / Entra Workload Identity Federation** mapped to environment-specific Service Principals (`run_as`), run `databricks bundle validate` on PRs, and promote immutable wheel/notebook artifacts on tagged releases—never allowing engineers to edit `PROD` jobs in the UI.
+
+### TP-DBX-08: How do you handle `VACUUM` retention, Time Travel, and GDPR Right-to-be-Forgotten simultaneously?
+**Talking Point**: Keep `delta.deletedFileRetentionDuration` at the 7-day default for operational rollback, and never run `VACUUM RETAIN 0 HOURS` while concurrent readers are active (risk of `FileNotFoundException`). For GDPR erasure, either (1) **crypto-shred** PII using per-subject encryption keys in Key Vault/KMS so historical snapshots become mathematically unreadable immediately, or (2) execute `DELETE` + `OPTIMIZE` + scheduled `VACUUM` within the 30-day statutory window.
+
+### TP-DBX-09: When should you use Change Data Feed (CDF) vs. Structured Streaming on a Delta table?
+**Talking Point**: Standard Delta streaming works great for **append-only** Bronze tables. Once a Silver table undergoes `MERGE`, `UPDATE`, or `DELETE`, standard streaming fails unless `ignoreChanges` is set (which re-emits entire files). Enable **Change Data Feed (`delta.enableChangeDataFeed = true`)** on Silver tables so downstream Gold pipelines consume exact row-level `_change_type` (`insert`, `update_preimage`, `update_postimage`, `delete`) increments cleanly.
+
+### TP-DBX-10: How do you architect cross-region Disaster Recovery (DR) for a mission-critical Databricks Lakehouse?
+**Talking Point**: Separate **Control Plane metadata** (backed up via Git/DABs + Unity Catalog object export) from **Data Plane storage** (ADLS Gen2 GRS/RA-GRS or S3 Cross-Region Replication with Delta Deep Clone for critical Gold tables). Define explicit RPO/RTO tiers: **Active-Passive Warm Standby** (RTO < 1 hour, DABs pre-deployed to secondary region workspace) vs. **Active-Active** (dual ingestion to both regions, only justified for Tier-0 sub-5-minute RTO workloads due to 2x compute/storage cost).

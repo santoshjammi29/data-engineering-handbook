@@ -2014,3 +2014,32 @@ Enterprise Cloud Data Warehouse Scale
 -
 
 ---
+
+
+---
+
+## Interview & Architecture Talking Points (SQL, RDBMS Internals & Analytical Engines — Q29–Q36)
+
+### TP-SQL-01: Why do non-sargable predicates destroy index performance, and how do you rewrite them?
+**Talking Point**: Wrapping an indexed column in a function (`WHERE YEAR(order_date) = 2026` or `WHERE LOWER(email) = 'a@b.com'`) prevents the optimizer from using a B-Tree index seek and forces a full index/table scan. Rewrite range predicates as half-open intervals (`WHERE order_date >= '2026-01-01' AND order_date < '2027-01-01'`), or create a **functional / expression index** (e.g., `CREATE INDEX ON users (LOWER(email))`) when case-insensitive lookups are required.
+
+### TP-SQL-02: When should you choose B-Tree vs. GIN vs. BRIN vs. Columnstore indexes?
+**Talking Point**: **B-Tree** is the default for high-selectivity point lookups, equality, and range scans (`=`, `<`, `BETWEEN`). **GIN** excels at multi-valued/containment queries (`JSONB`, arrays, full-text search) at the cost of slower writes. **BRIN** (Block Range Index) is tiny and ideal for huge append-only time-series tables physically correlated with `created_at`. **Columnstore** (SQL Server / ClickHouse / Parquet) dominates wide OLAP scan/aggregation queries via columnar compression and batch/vectorized execution.
+
+### TP-SQL-03: How do you read `EXPLAIN (ANALYZE, BUFFERS)` to find the true bottleneck in a slow SQL query?
+**Talking Point**: Look at three signals first: (1) **Estimated vs. Actual rows** (a 100x+ mismatch indicates stale `ANALYZE` statistics or correlated columns causing bad join choices like Nested Loop over 1M rows), (2) **Shared Buffers Hit vs. Read** (high disk reads or `temp read/written` = sort/hash spill to disk -> tune `work_mem` or add a covering index), and (3) **Join order & Filter removal** (`Rows Removed by Filter` in millions means a missing composite index).
+
+### TP-SQL-04: How do MVCC, VACUUM, and Isolation Levels (`Read Committed` vs. `Repeatable Read` vs. `Serializable`) affect data pipelines?
+**Talking Point**: Under PostgreSQL MVCC, `UPDATE`/`DELETE` create dead tuples rather than overwriting in place—so high-churn ETL staging tables require aggressive `autovacuum` tuning to prevent table bloat and transaction-ID wraparound. For analytical extracts, use `REPEATABLE READ` (snapshot isolation) so multi-table reads see a consistent point-in-time snapshot without blocking OLTP writers; watch for write skew anomalies if concurrent jobs update overlapping business invariants.
+
+### TP-SQL-05: Why is PgBouncer (Transaction Pooling) essential for high-concurrency OLTP/analytics workloads, and what breaks under it?
+**Talking Point**: Every direct Postgres connection forks an OS backend process (~5–10 MB RAM + context-switching overhead), so 2,000 microservice/Airflow connections cripple the DB. **PgBouncer in `transaction` pooling mode** multiplexes thousands of client connections onto dozens of server connections. The gotcha: session-scoped features (`SET` variables, `TEMP` tables, advisory locks, and legacy unnamed prepared statements) break across transactions unless carefully managed or routed to a session-pooled endpoint.
+
+### TP-SQL-06: How do you implement zero-downtime schema migrations (`Expand-and-Contract`) on a 100M-row production table?
+**Talking Point**: Never run a blocking `ALTER TABLE ... ALTER COLUMN TYPE` or `DROP COLUMN` directly in one release—it acquires an `ACCESS EXCLUSIVE` / `Sch-M` lock and breaks running apps/BI. Instead: (1) **Expand**: add the new nullable column (`ADD COLUMN` is metadata-only in modern Postgres/SQL Server) and dual-write via app/trigger, (2) **Backfill**: update historical rows in small throttled batches (e.g., 10k rows/tx) + add index `CONCURRENTLY` / `ONLINE`, (3) **Switch** readers to the new column, and (4) **Contract**: drop the old column in a later release after verifying zero references.
+
+### TP-SQL-07: How do you decide between DuckDB, ClickHouse, PostgreSQL, and a Cloud Lakehouse (Databricks/Snowflake)?
+**Talking Point**: **PostgreSQL** owns OLTP, transactional integrity, and small-to-medium operational analytics (< a few TB). **DuckDB** is an in-process embedded OLAP engine ideal for single-node local/CI transformations, fast Parquet/Arrow analysis, and sub-second edge analytics up to hundreds of GBs. **ClickHouse** excels at sub-second real-time OLAP dashboards and high-ingest observability/event tables. **Databricks/Snowflake** own petabyte-scale multi-team lakehouse compute, governance, and ML.
+
+### TP-SQL-08: What is the classic pitfall with SQL Window Function frames (`ROWS` vs. `RANGE` vs. `GROUPS`)?
+**Talking Point**: By default, `ORDER BY` inside a window function applies `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`—meaning **peer rows with tied sort keys are aggregated together**, which silently produces wrong running totals on duplicate timestamps! Always specify `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` for deterministic row-by-row running totals, or `RANGE BETWEEN INTERVAL '7 days' PRECEDING AND CURRENT ROW` when you intentionally want calendar-time sliding windows.

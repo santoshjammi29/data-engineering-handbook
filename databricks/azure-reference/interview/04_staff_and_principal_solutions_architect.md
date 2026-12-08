@@ -993,3 +993,32 @@ In high-throughput enterprise pipelines, several critical failure states must be
 - **Egress Billing Shock from Global Replication**: Replicating high-throughput write workloads across 5 regions multiplies RU consumption and egress bandwidth costs by 5x. *Remediation*: Replicate globally only for global read populations; localize write-heavy services to regional clusters.
 
 ---
+
+
+---
+
+## Interview & Architecture Talking Points (Azure Data & Cloud Reference — Q11–Q18)
+
+### TP-AZ-01: How do you design Zero-Trust networking for ADLS Gen2, Azure SQL, and Key Vault without breaking PaaS connectivity?
+**Talking Point**: Disable public network access (`public_network_access_enabled = false`) on every data service, deploy **Azure Private Endpoints** into a dedicated private-endpoint subnet, and bind **Private DNS Zones** (`privatelink.dfs.core.windows.net`, `privatelink.database.windows.net`, `privatelink.vaultcore.azure.net`) to the Hub VNet so all PaaS traffic resolves to RFC 1918 IPs over the Azure backbone. Use **Azure Firewall / NVA** for centralized egress inspection and allow only trusted managed-VNet services where required.
+
+### TP-AZ-02: When do you choose ADF Managed Virtual Network IR vs. Self-Hosted Integration Runtime (SHIR)?
+**Talking Point**: Use **Managed VNet IR** with Managed Private Endpoints whenever both source and sink are Azure PaaS services (ADLS, Azure SQL, Synapse, Cosmos DB)—zero VM patching and elastic scaling. Use **SHIR** (deployed as a minimum 2-node HA cluster hardened via Ansible/Packer) strictly when bridging **on-premises databases/file shares** or private-IP third-party systems behind ExpressRoute/VPN.
+
+### TP-AZ-03: How does Microsoft Fabric Direct Lake mode differ from Import and DirectQuery in Power BI?
+**Talking Point**: **Import** duplicates data into VertiPaq memory (fast, but stale until scheduled refresh). **DirectQuery** pushes live SQL to the warehouse (fresh, but slow under concurrency). **Direct Lake** loads Delta Parquet columns directly from **OneLake** into VertiPaq memory on demand—delivering near-Import query speed with near-real-time freshness and zero scheduled data duplication—with automatic fallback to DirectQuery if guardrails (row/memory limits) are exceeded.
+
+### TP-AZ-04: When do you use Azure Event Hubs vs. Azure Service Bus vs. Event Grid in a data platform?
+**Talking Point**: **Event Hubs** is a high-throughput distributed append log (Kafka-compatible) for telemetry, clickstreams, and CDC ingestion (millions of events/sec, partition replay). **Service Bus** is an enterprise message broker for transactional workflows requiring FIFO sessions, dead-letter queues, and per-message peek-lock semantics. **Event Grid** is a lightweight pub-sub router for reactive control-plane triggers (e.g., BlobCreated -> Auto Loader/ADF event trigger).
+
+### TP-AZ-05: Why should every Azure data pipeline migrate from Service Principal Client Secrets to Entra Workload Identity Federation (WIF) & Managed Identities?
+**Talking Point**: Static client secrets expire (causing surprise PROD outages), leak into logs/Git, and require complex rotation automation. **User-Assigned Managed Identities (UAMI)** for Azure-hosted workloads and **OIDC Workload Identity Federation** for CI/CD (Azure DevOps / GitHub Actions) exchange short-lived signed JWTs directly with Entra ID—eliminating stored credentials completely and providing per-environment RBAC isolation.
+
+### TP-AZ-06: How do you govern multi-subscription Azure Data Landing Zones using Azure Policy?
+**Talking Point**: Organize subscriptions under **Management Groups** (`Platform` vs. `Landing Zones` -> `Prod` / `NonProd`) and enforce **Azure Policy** with `Deny` and `DeployIfNotExists` effects: deny public Blob/ADLS access, require TLS 1.2+, enforce Customer-Managed Keys (CMK) on storage/SQL, mandate `cost_center`/`owner`/`env` tags, and auto-wire diagnostic logs to a central Log Analytics Workspace.
+
+### TP-AZ-07: How do you optimize ADLS Gen2 Hierarchical Namespace (HNS) layout and lifecycle costs at petabyte scale?
+**Talking Point**: Enable **Hierarchical Namespace (HNS)** for atomic directory renames (critical for Spark/Delta commit performance) and POSIX ACLs. Partition containers by zone (`raw`, `bronze`, `silver`, `gold`), target 128 MB–1 GB Parquet files to minimize storage transactions, and attach **Lifecycle Management Policies** to tier cold raw/archive blobs from `Hot` -> `Cool` (30 days) -> `Cold`/`Archive` (90–180 days), cutting storage bills by 60–80%.
+
+### TP-AZ-08: How do you validate Azure Business Continuity & Disaster Recovery (BCDR) beyond paper architecture?
+**Talking Point**: Run quarterly **GameDay failover drills** in `UAT`/`DR`: test Azure SQL Failover Group cutover, verify ADLS RA-GRS read-only secondary accessibility, confirm Private DNS resolution in the secondary region, validate Key Vault soft-delete/purge-protection + replicated CMK keys, and measure actual RTO/RPO against SLA targets rather than assuming cloud replication equals recoverability.

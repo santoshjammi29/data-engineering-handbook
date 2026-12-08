@@ -107,5 +107,6 @@ Run individual track test suites:
 | [santoshjammi29/data-engineering-handbook](https://github.com/santoshjammi29/data-engineering-handbook) | This unified learning & practice monorepo |
 | [santoshjammi29/SantoshJammiProfile](https://github.com/santoshjammi29/SantoshJammiProfile) | Personal portfolio & technical profile |
 
+* **Master Interview Bank:** [`INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) (80 Staff/Principal questions indexed across all 9 tracks)
 * **CI Pipeline:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) · **Secret Scanning:** [`.github/workflows/security.yml`](.github/workflows/security.yml)
 * **Governance:** [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`LICENSE`](LICENSE)

@@ -1029,3 +1029,32 @@ When deploying dbt code linting with sqlfluff to production, consider the follow
 **Certification Alignment:** `dbt Certified Developer / Analytics Engineering Specialist`
 
 ---
+
+
+---
+
+## Interview & Architecture Talking Points (dbt & Analytics Engineering — Q37–Q44)
+
+### TP-DBT-01: How do you choose between `merge`, `delete+insert`, `insert_overwrite`, and `microbatch` incremental strategies?
+**Talking Point**: Use **`merge`** when you have a reliable `unique_key` and need row-level upserts on Delta/Snowflake/BigQuery (always pair with `incremental_predicates` to prune target partitions!). Use **`delete+insert`** or **`insert_overwrite`** when reprocessing whole date partitions idempotently (faster and avoids expensive hash-merge on wide partitions). Use **`microbatch`** (dbt 1.9+) for large event-time tables so dbt automatically chunks backfills into isolated time batches with independent retryability.
+
+### TP-DBT-02: How does dbt Slim CI (`state:modified+ --defer`) cut PR build times and warehouse spend by 80%+?
+**Talking Point**: Instead of rebuilding the entire 500-model DAG on every PR, Slim CI downloads the production `manifest.json` artifact from the latest `main` run and executes `dbt build --select state:modified+ --defer --state ./prod-manifest`. dbt builds *only* the modified models and their downstream dependents in an ephemeral PR schema while resolving unmodified upstream `ref()`s directly against production tables.
+
+### TP-DBT-03: How do Model Contracts, `groups`, and `access` modifiers enforce Data Mesh boundaries in dbt?
+**Talking Point**: Set `access: private` on internal staging/intermediate models inside a domain `group` so other teams cannot couple to your internal tables. Expose curated Gold marts as `access: public` with `contract: { enforced: true }` and explicit **Model Versions** (`v1`, `v2` with deprecation dates). If a PR accidentally removes a column or changes a data type on a contracted model, dbt fails the build at compile/DDL time before downstream consumers break.
+
+### TP-DBT-04: How do you handle late-arriving data in incremental models without running expensive full refreshes every night?
+**Talking Point**: Add a **lookback window** inside `{% if is_incremental() %}` (e.g., `WHERE event_ts >= (SELECT MAX(event_ts) - INTERVAL 3 DAY FROM {{ this }})`), combine it with an idempotent `unique_key` (`merge` or `insert_overwrite` on partition date), and monitor late-arrival lag percentiles so the lookback window covers 99.9% of delayed events while reserving full refreshes strictly for breaking logic changes.
+
+### TP-DBT-05: How do you structure a production dbt testing pyramid (Unit Tests vs. Data Tests vs. Source Freshness)?
+**Talking Point**: (1) **Source Freshness** (`dbt source freshness`) catches upstream ingestion outages before models run; (2) **dbt Unit Tests** (mocked static inputs/outputs, fast & zero-data-cost) verify complex SQL edge cases (SCD logic, nulls, division by zero, timezone math) on every PR; (3) **Generic & Singular Data Tests** (`unique`, `not_null`, `relationships`, `dbt_expectations` reconciliation checks) validate live warehouse data in `store_failures` / `warn` vs. `error` severity tiers.
+
+### TP-DBT-06: Why should business KPIs live in a Semantic Layer (MetricFlow / Databricks Metric Views) rather than BI-tool DAX/LookML silos?
+**Talking Point**: When Finance, Marketing, and Product each define "Net Revenue" or "Active Customer" inside separate Power BI/Tableau workbooks, metric drift is guaranteed. Centralizing canonical metric definitions, join paths, and time grains in a version-controlled **Semantic Layer** (dbt MetricFlow or Unity Catalog Metric Views) guarantees a single governed SQL calculation across BI dashboards, notebooks, and AI/Genie assistants.
+
+### TP-DBT-07: How do you optimize dbt warehouse costs across materialization tiers?
+**Talking Point**: Materialize lightweight staging/renaming layers as **`view`** (zero storage cost, pushed down into downstream queries), intermediate reusable logic as **`ephemeral`** or **`table`** (only when referenced by 3+ downstream models to avoid recomputing heavy joins), large fact tables as **`incremental`** (clustered/partitioned), and BI-facing marts as **`table` / `materialized_view`** so dashboard queries never re-execute multi-hop CTE chains.
+
+### TP-DBT-08: How do you implement dbt Snapshots safely for SCD Type 2 without corrupting history?
+**Talking Point**: Prefer the **`timestamp`** strategy over `check` whenever the source maintains a reliable `updated_at` column (avoids hashing wide columns), enable `invalidate_hard_deletes: true` if source rows can be physically deleted, always snapshot **raw/Bronze sources** (never downstream transformed models whose column logic might change), and run snapshots on a deterministic cadence before downstream Silver/Gold models.
