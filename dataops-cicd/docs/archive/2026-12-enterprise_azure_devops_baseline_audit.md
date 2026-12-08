@@ -39,7 +39,7 @@ dataops-cicd-handbook/
 ├── docs/
 │   ├── ROADMAP.md              # 21-drill checkbox tracker (L2 & L4 only)
 │   ├── TAXONOMY.md             # 14-pillar ecosystem taxonomy (Pillar 09 = Airflow)
-│   ├── archive/                # 2026-11 hub remediation plan (unrelated charming-fermi archive)
+│   ├── archive/                # 2026-11 hub remediation plan (unrelated moderndataengineer archive)
 │   ├── audits/                 # Empty directory
 │   └── whiteboard_diagrams/    # Master 52-whiteboard index + Mermaid blueprint file
 ├── interview/                  # 5 files (01-04 tiered Q&As + 05_flashcards_deck_50.md)
@@ -70,7 +70,7 @@ dataops-cicd-handbook/
 | **AUD-09** | `MEDIUM` | Shallow Roadmap | `docs/ROADMAP.md` | Tracks only 21 drills (`L2` and `L4` only; zero `L1` or `L3`) with no weekly plan, labs, deliverables, or Azure certification alignment. | Rebuild `docs/ROADMAP.md` as a structured 6–12 month (36-week / 4-phase) engineer-to-lead progression with weekly objectives, difficulty levels (`L1`–`L4`), prerequisites, hands-on labs, deliverables, interview prep, and certification alignment. | `P1` |
 | **AUD-10** | `MEDIUM` | Missing Practical Labs & Visual Diagrams | `exercises/` (missing), `assets/azure-devops-diagrams/` (missing) | Zero dedicated hands-on lab directories; visual whiteboards (`assets/whiteboards/`) cover Spark/Airflow/Lakehouse/Fabric well (52 files) but lack Azure DevOps YAML, DACPAC/SqlPackage, Logic Apps, and Azure Terraform/WIF visuals. | Create practical labs (`exercises/`) and generate new `.webp` whiteboard diagrams in `assets/azure-devops-diagrams/` while strictly keeping `assets/whiteboards/` at exactly 52 canonical files. | `P1` |
 | **AUD-11** | `MEDIUM` | Broken Link & Limited Validation | `.agents/skills/ecosystem-ci-cd-quality-gate/SKILL.md`, `tests/test_runbooks_and_architectures.py`, `scripts/interactive_shell.py` | Link audit found 1 broken relative link in `.agents/skills/.../SKILL.md` (`docs/README.md`). `tests/test_runbooks_and_architectures.py` hardcodes `len(arch_files) == 4`, `len(runbook_files) == 6`, `len(subdirs) == 10` and does not validate YAML syntax, Python syntax, Markdown relative links, Mermaid diagrams, or secret hygiene. | Extend `scripts/interactive_shell.py` for the new curriculum/flagship/exercises/roadmap, and expand `tests/` + validation scripts to verify YAML syntax, Python AST, Markdown links, Mermaid rules, Terraform formatting/structure, and the 52-whiteboard invariant. | `P1` |
-| **AUD-12** | `LOW` | Archived Hub Document Noise | `docs/archive/2026-11-industry_grade_audit_and_remediation_plan.md` | Contains an archived audit of `charming-fermi` (`moderndataengineer.uk`) rather than `dataops-cicd-handbook`. | Keep intact as historical ecosystem archive (clearly labeled) without deleting existing repo history. | `P3` |
+| **AUD-12** | `LOW` | Archived Hub Document Noise | `docs/archive/2026-11-industry_grade_audit_and_remediation_plan.md` | Contains an archived audit of `moderndataengineer` (`moderndataengineer.uk`) rather than `dataops-cicd-handbook`. | Keep intact as historical ecosystem archive (clearly labeled) without deleting existing repo history. | `P3` |
 
 ---
 

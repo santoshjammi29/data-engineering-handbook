@@ -1,5 +1,5 @@
 > [!NOTE]
-> **Historical Ecosystem Archive (`moderndataengineer.uk`)**: This document is an archived audit remediation plan from the central `moderndataengineer.uk` (`charming-fermi` / `lakehouse-architect`) hub repository, retained only for cross-ecosystem historical context. For `dataops-cicd-handbook` audits, see [`../DEVSECOPS_AND_PRODUCTION_OPERATIONS_GAP_ANALYSIS.md`](../DEVSECOPS_AND_PRODUCTION_OPERATIONS_GAP_ANALYSIS.md).
+> **Historical Ecosystem Archive (`moderndataengineer.uk`)**: This document is an archived audit remediation plan from the central `moderndataengineer.uk` (`moderndataengineer` / `lakehouse-architect`) hub repository, retained only for cross-ecosystem historical context. For `dataops-cicd-handbook` audits, see [`../DEVSECOPS_AND_PRODUCTION_OPERATIONS_GAP_ANALYSIS.md`](../DEVSECOPS_AND_PRODUCTION_OPERATIONS_GAP_ANALYSIS.md).
 
 # 🏛️ Enterprise Repository Audit & Structural Remediation Plan
 **Target System**: `lakehouse-architect` (`moderndataengineer.uk`)  
