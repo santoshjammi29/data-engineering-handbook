@@ -70,7 +70,7 @@ sequenceDiagram
 
     Note over Spark: Trigger Batch 2
     Source->>Spark: Event with timestamp 12:01 (Late by 11 mins)
-    Note over Spark: Timestamp 12:01 &lt; Watermark (12:02) -> DROPPED AS TOO LATE!
+    Note over Spark: Timestamp 12:01 is less than Watermark (12:02) -> DROPPED AS TOO LATE!
     Source->>Spark: Events with timestamps: 12:25, 12:28
     Note over Spark: max(event_time) = 12:28. New Watermark = 12:28 - 10m = 12:18
     Spark->>State: Window [12:00 - 12:10] is older than 12:18 -> EVICTED FROM STATE!

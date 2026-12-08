@@ -6,30 +6,6 @@
 
 ---
 
-## Repository Structure
-
-```text
-data-engineering-handbook/
-├── databricks/                      # Databricks Lakehouse, Delta 3.x, Unity Catalog, DABs, Lakeflow
-│   ├── azure-reference/             # Azure & Microsoft Fabric OneLake reference, Bicep IaC, cheat sheets
-│   └── projects/
-│       ├── blueprints/              # 3 end-to-end Azure Databricks production reference architectures
-│       └── banking-risk/            # DNB/ECB/BCBS 239, IFRS 9 ECL & IRRBB ALM lakehouse simulations
-├── pyspark/                         # 105 PySpark use cases, Catalyst, AQE, Arrow UDFs, Spark 4.0
-│   └── experiments/                 # Data skew, salting, query plans, caching, partitioning & bucketing labs
-├── sql/                             # 105 ANSI SQL exercises, execution plans, MVCC, DuckDB/PostgreSQL
-│   └── dbt/                         # dbt Mesh, incremental/microbatch patterns, contracts & tests
-├── data-system-design/              # Open table formats (Delta/Iceberg/Hudi), lakehouse internals
-│   ├── streaming/                   # Kafka 3.9 KRaft, Apache Flink stateful streaming, Debezium CDC
-│   └── interview-preparation/       # 20 system-design pillars, 10 playbooks & 595+ interview questions
-├── dataops-cicd/                    # GitOps, Terraform/Bicep IaC, Write-Audit-Publish, Slim CI
-│   └── security/                    # Zero Trust cloud perimeter, DevSecOps, UC masking/RLS, cryptography
-├── assets/whiteboards/              # 55 deduplicated canonical WebP architecture whiteboards
-└── .github/                         # Unified Monorepo CI, monthly Gitleaks security scan & validator
-```
-
----
-
 ## Core Tracks & Sub-Tracks
 
 | Track / Sub-Track | Entry Point | Focus & Deliverables |
@@ -57,17 +33,41 @@ data-engineering-handbook/
 3. **Distributed Systems & Real-Time:** [`data-system-design/`](data-system-design/README.md) → [`data-system-design/streaming/`](data-system-design/streaming/README.md)
 4. **Enterprise Delivery, Security & Interviews:** [`dataops-cicd/`](dataops-cicd/README.md) → [`dataops-cicd/security/`](dataops-cicd/security/README.md) → [`databricks/projects/blueprints/`](databricks/projects/blueprints/README.md) → [`data-system-design/interview-preparation/`](data-system-design/interview-preparation/README.md)
 
----
-
 ## Visual Architecture Whiteboards
 
 All 55 deduplicated high-resolution `.webp` diagrams live in [`assets/whiteboards/`](assets/whiteboards) and are referenced via relative paths from each track's whiteboard catalog (for example [`databricks/docs/whiteboards/index.md`](databricks/docs/whiteboards/index.md) and [`dataops-cicd/docs/whiteboard_diagrams/README.md`](dataops-cicd/docs/whiteboard_diagrams/README.md)).
 
 ---
 
-## Local Validation & Testing
+<details>
+<summary><strong>Repository Structure (Full Directory Tree)</strong></summary>
 
-Every track includes automated integrity, syntax, link, or unit tests. Run static linting from the repository root:
+```text
+data-engineering-handbook/
+├── databricks/                      # Databricks Lakehouse, Delta 3.x, Unity Catalog, DABs, Lakeflow
+│   ├── azure-reference/             # Azure & Microsoft Fabric OneLake reference, Bicep IaC, cheat sheets
+│   └── projects/
+│       ├── blueprints/              # 3 end-to-end Azure Databricks production reference architectures
+│       └── banking-risk/            # DNB/ECB/BCBS 239, IFRS 9 ECL & IRRBB ALM lakehouse simulations
+├── pyspark/                         # 105 PySpark use cases, Catalyst, AQE, Arrow UDFs, Spark 4.0
+│   └── experiments/                 # Data skew, salting, query plans, caching, partitioning & bucketing labs
+├── sql/                             # 105 ANSI SQL exercises, execution plans, MVCC, DuckDB/PostgreSQL
+│   └── dbt/                         # dbt Mesh, incremental/microbatch patterns, contracts & tests
+├── data-system-design/              # Open table formats (Delta/Iceberg/Hudi), lakehouse internals
+│   ├── streaming/                   # Kafka 3.9 KRaft, Apache Flink stateful streaming, Debezium CDC
+│   └── interview-preparation/       # 20 system-design pillars, 10 playbooks & 595+ interview questions
+├── dataops-cicd/                    # GitOps, Terraform/Bicep IaC, Write-Audit-Publish, Slim CI
+│   └── security/                    # Zero Trust cloud perimeter, DevSecOps, UC masking/RLS, cryptography
+├── assets/whiteboards/              # 55 deduplicated canonical WebP architecture whiteboards
+└── .github/                         # Unified Monorepo CI, monthly Gitleaks security scan & validator
+```
+
+</details>
+
+<details>
+<summary><strong>Quickstart — Local Validation & Testing</strong></summary>
+
+Run static linting from the repository root:
 
 ```bash
 ruff check --select E,F,W,B,UP --ignore E501 .
@@ -94,6 +94,8 @@ Run individual track test suites:
 (cd databricks/projects/banking-risk && python3 scripts/run_tests.py)
 (cd pyspark/experiments && python3 scripts/run_tests.py)
 ```
+
+</details>
 
 ---
 
