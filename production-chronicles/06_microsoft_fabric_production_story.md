@@ -199,35 +199,69 @@ FinScale treats Fabric workspaces like software build targets—no notebook, War
 2. **Fabric Warehouse T-SQL Validation (`SqlPackage` + `pyodbc`):**  
    Warehouse SQL scripts compile in CI using `SqlPackage /Action:Build` (catching broken 3-part references, missing columns, or syntax errors before merge). On `UAT` deployment, `pytest` connects to the `UAT` Warehouse TDS endpoint (`*.datawarehouse.fabric.microsoft.com`) via `pyodbc` + Entra ID OIDC token (`SQL_COPT_SS_ACCESS_TOKEN`) to assert ledger double-entry balances (`SUM(debit) - SUM(credit) == 0`).
 3. **Automated Direct Lake Guardrail Verification (`Delta Log` + `Parquet Footer` Gate):**  
-   Before promoting any Gold table or semantic model to `PROD`, a Python validation script inspects the OneLake/ADLS Delta `_delta_log`, counts active Parquet files and row groups, and verifies `FinScale_Treasury_Risk` does not exceed `F64` Direct Lake SKU limits (**`1,000` Parquet files**, **`1,000` row groups per table**, **`<= 40M` rows per uncompressed column threshold**, and **zero SQL views** in the model's `EntityPartition` bindings):
+   Before promoting any Gold table or semantic model to `PROD`, a Python validation script replays `_delta_log/*.json` `add`/`remove` actions to isolate active Parquet files, inspects their Parquet footers, and verifies `FinScale_Treasury_Risk` stays safely within **`F64` Direct Lake SKU limits** (**`5,000` Parquet files**, **`5,000` row groups per table**, **`1,500M` (`1.5B`) rows per table**, **`25 GB` max model memory**, and **zero SQL views** in `EntityPartition` bindings)—while optionally checking the tighter **`UAT` `F16` safety budget (`1,000` files / `1,000` row groups)** during pre-prod parity:
 
 ```python
 # tests/test_direct_lake_guardrails.py — CI/UAT gate preventing silent DirectQuery fallback
-from pathlib import Path
 import json
+from pathlib import Path
 import pyarrow.parquet as pq
-import pytest
 
-F64_MAX_PARQUET_FILES = 1000
-F64_MAX_ROW_GROUPS = 1000
-MIN_AVG_ROWS_PER_GROUP = 500_000  # Optimal V-Order / VertiPaq sweet spot is 1M+; warn below 500k
+F64_MAX_PARQUET_FILES = 5_000
+F64_MAX_ROW_GROUPS = 5_000
+F64_MAX_ROWS_PER_TABLE = 1_500_000_000  # 1.5B rows per table on F64-F256
+UAT_F16_PARITY_MAX_FILES = 1_000        # Stricter F2-F32 ceiling enforced as UAT safety budget
+MIN_AVG_ROWS_PER_GROUP = 500_000        # Optimal V-Order / VertiPaq sweet spot is 1M+; fail below 500k
+
 
 def inspect_delta_table_health(delta_table_dir: Path) -> dict[str, int | float]:
-    """Read active Parquet files from local/staged Delta snapshot and inspect Parquet footers."""
-    parquet_files = sorted(p for p in delta_table_dir.glob("*.parquet") if p.is_file())
+    """Replay _delta_log JSON commits to identify active Parquet files and inspect footers."""
+    log_dir = delta_table_dir / "_delta_log"
+    active_files: set[str] = set()
+
+    for commit_file in sorted(log_dir.glob("*.json")):
+        for line in commit_file.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            action = json.loads(line)
+            if "add" in action:
+                active_files.add(action["add"]["path"])
+            elif "remove" in action:
+                active_files.discard(action["remove"]["path"])
+
     total_row_groups = 0
     total_rows = 0
-    for pf in parquet_files:
-        meta = pq.read_metadata(pf)
+    for rel_path in sorted(active_files):
+        meta = pq.read_metadata(delta_table_dir / rel_path)
         total_row_groups += meta.num_row_groups
         total_rows += meta.num_rows
+
     avg_rows = total_rows / total_row_groups if total_row_groups else 0.0
     return {
-        "file_count": len(parquet_files),
+        "file_count": len(active_files),
         "row_group_count": total_row_groups,
         "total_rows": total_rows,
         "avg_rows_per_group": avg_rows,
     }
+
+
+def test_delta_table_direct_lake_guardrails(delta_table_dir: Path, enforce_uat_f16: bool = True) -> None:
+    """Fail if active Delta Parquet files or row groups breach Direct Lake SKU ceilings."""
+    health = inspect_delta_table_health(delta_table_dir)
+    max_files = UAT_F16_PARITY_MAX_FILES if enforce_uat_f16 else F64_MAX_PARQUET_FILES
+    assert health["file_count"] <= max_files, (
+        f"Active Parquet files ({health['file_count']}) exceed Direct Lake ceiling ({max_files}). Run OPTIMIZE VORDER."
+    )
+    assert health["row_group_count"] <= F64_MAX_ROW_GROUPS, (
+        f"Row groups ({health['row_group_count']}) exceed F64 limit ({F64_MAX_ROW_GROUPS})."
+    )
+    assert health["total_rows"] <= F64_MAX_ROWS_PER_TABLE, (
+        f"Row count ({health['total_rows']}) exceeds F64 limit ({F64_MAX_ROWS_PER_TABLE})."
+    )
+    assert health["avg_rows_per_group"] >= MIN_AVG_ROWS_PER_GROUP, (
+        f"Avg rows/row-group ({health['avg_rows_per_group']:.0f}) below {MIN_AVG_ROWS_PER_GROUP}; compact small files."
+    )
+
 
 def test_tmdl_direct_lake_no_sql_views_and_strict_mode(repo_root: Path) -> None:
     """Fail PR if Direct Lake tables bind to SQL Views or allow silent DirectQuery fallback."""
@@ -394,7 +428,7 @@ Understanding how security layers interact—and where they conflict with **Dire
 Unlike **Import** (scheduled full/partition copy into VertiPaq RAM) or **DirectQuery** (translating every visual into SQL), **Direct Lake** reads `V-Order` Delta/Parquet columns straight from OneLake into VertiPaq memory structures **on demand ("column paging")**:
 
 * **Framing (`Reframe`):** When Databricks commits a new Delta transaction log (`_delta_log/00042.json`), calling `Reframe` on `FinScale_Treasury_Risk` updates the semantic model's metadata pointers in **2–4 seconds** without reloading untouched historical Parquet files. Unused columns stay evicted on OneLake until queried; frequently queried columns remain resident in `F64` RAM under LRU eviction.
-* **`F64` Direct Lake SKU Guardrails (Hard Ceilings):** If a table exceeds **`1,000` Parquet files**, **`1,000` row groups**, or **`24M–40M` rows per uncompressed column threshold** (varies by SKU; `F64` supports `25 GB` max model memory and `1,000` files/row groups before fallback), Direct Lake **silently falls back to DirectQuery** over the SQL Analytics Endpoint unless `DirectLakeBehavior = DirectLakeOnly` is set!
+* **`F64` Direct Lake SKU Guardrails (Hard Ceilings):** On `F64`–`F256` capacities, Direct Lake supports up to **`5,000` Parquet files per table**, **`5,000` row groups per table**, **`1,500M` (`1.5B`) rows per table**, and **`25 GB` max model memory** (whereas smaller `F2`–`F32` SKUs such as our `UAT` `F16` capacity drop to **`1,000` files / `1,000` row groups**). Exceeding any SKU guardrail **silently falls back to DirectQuery** over the SQL Analytics Endpoint unless `DirectLakeBehavior = DirectLakeOnly` is set!
 
 ### Capacity Unit (CU) Smoothing, Bursting & Throttling Mechanics
 
@@ -402,14 +436,15 @@ Fabric capacities (`F64` = `64 CUs`, i.e., `64 CU-seconds` available per wall-cl
 
 1. **Interactive Operations (`5-minute` smoothing window):** Power BI DAX queries, Direct Lake column loads, and interactive SQL Endpoint queries spread their CU consumption evenly over a short **`~5-minute` window** (`300 seconds`).
 2. **Background Operations (`24-hour` smoothing window):** Spark notebooks, Dataflow Gen2 refreshes, Semantic Model reframes/refreshes, and Warehouse `COPY INTO` spread their CU consumption over **`24 hours` (`86,400 seconds`)**—allowing massive burst jobs (e.g., `4x` capacity bursting) without immediate failure, provided you pay back the **CU Carryforward Debt** within 24 hours.
-3. **Throttling State Machine (When Cumulative Utilization Exceeds `100%`):**
+3. **Throttling State Machine (Accumulated Carryforward Debt in Minutes of Future Capacity):**  
+   Crucially, Microsoft Fabric throttling thresholds (`10 minutes`, `60 minutes`, `24 hours`) measure **accumulated carryforward debt in units of future SKU capacity**, *not* wall-clock minutes spent above `100%`. For example, a **`320%` CU burst** (`220%` excess above baseline) accumulates `10 minutes` of future SKU capacity debt in only **`~4.5` wall-clock minutes** (`10 / 2.20`), and reaches `60 minutes` of debt in **`~27.3` wall-clock minutes** (`60 / 2.20`).
 
-| Cumulative CU Overload Threshold | Fabric Throttling State | Production User & Pipeline Impact |
+| Accumulated Carryforward Debt Threshold | Fabric Throttling State | Production User & Pipeline Impact |
 | :--- | :--- | :--- |
-| **`0% – 100%` (`Normal` + `Bursting`)** | Healthy / Smoothing Active | Zero throttling; bursts borrow against future idle capacity buckets |
-| **`> 100%` for `10 minutes` (`Interactive Delay`)** | **Stage 1: Delay** | Every interactive Power BI visual / DAX query receives an artificial **`20-second` delay** before execution |
-| **`> 100%` for `60 minutes` (`Interactive Rejection`)** | **Stage 2: Interactive Rejection** | New interactive Power BI visuals **fail immediately** with `Capacity exceeded` until carryforward debt burns below `100%` |
-| **`> 100%` over `24-hour` window (`Background Rejection`)** | **Stage 3: Background Rejection** | Scheduled Spark notebooks, Dataflows, and Semantic Model refreshes are **rejected at submission** until debt clears |
+| **`0% – 100%` (`Normal` + `Bursting`, `0` net debt)** | Healthy / Smoothing Active | Zero throttling; short bursts borrow against upcoming idle capacity buckets |
+| **`10 minutes` of future SKU capacity debt (`Interactive Delay`)** | **Stage 1: Delay** | Every interactive Power BI visual / DAX query receives an artificial **`20-second` delay** before execution |
+| **`60 minutes` of future SKU capacity debt (`Interactive Rejection`)** | **Stage 2: Interactive Rejection** | New interactive Power BI visuals **fail immediately** with `Capacity exceeded` until carryforward debt burns below threshold |
+| **`24 hours` of future SKU capacity debt (`Background Rejection`)** | **Stage 3: Background Rejection** | Scheduled Spark notebooks, Dataflows, and Semantic Model refreshes are **rejected at submission** until debt clears |
 
 ### FinOps Chargeback & Surge Protection
 
@@ -430,18 +465,18 @@ At **`09:10 UTC`** during peak Treasury liquidity reporting, FinScale's observab
 ### Step-by-Step Triage & Diagnostic Evidence
 
 1. **Microsoft Fabric Capacity Metrics App (`Compute` -> `Timepoint Detail`):**  
-   Drilling into the `09:10 UTC` 30-second timepoint exposed **Background CU utilization at `320%`**—with **cumulative Carryforward Debt** stuck above `100%` for over `60 minutes`, pushing `cap-finscale-bi-prod` straight through **Interactive Delay (`20 s`)** into **Interactive Rejection (`HTTP 429` / `Capacity exceeded`)**.  
-   *Culprit item:* An ad-hoc Fabric Spark Notebook (`nb_backfill_merchant_recompute`) executed inside `finscale-fabric-prod` (mistakenly attached to `F64`!) running an unbounded `OPTIMIZE` + full-history repartition.
+   Drilling into the `09:10 UTC` 30-second timepoint exposed **Background CU utilization at `320%`** (`220%` excess burn rate)—which had already crossed **`10 minutes` of future SKU capacity debt** (triggering **Interactive Delay (`20 s`)** in `~4.5` wall-clock minutes) and by `09:28 UTC` exceeded **`60 minutes` of future SKU capacity debt**, pushing `cap-finscale-bi-prod` straight into **Interactive Rejection (`HTTP 429` / `Capacity exceeded`)**.  
+   *Culprit item:* An ad-hoc Fabric Spark Notebook (`nb_backfill_merchant_recompute`) executed inside `finscale-fabric-prod` (mistakenly attached to `F64`!) running an unbounded `OPTIMIZE` + full-history repartition since `~09:00 UTC`.
 2. **DAX Studio (`Server Timings` + `SQL` Trace) & XMLA DMV Check:**  
    Even *before* the throttling kicked in, `DAX Studio` captured a **`DirectQuery` SQL statement** (`SELECT SUM(...) FROM dbo.vw_merchant_settlement_enriched`) instead of VertiPaq Storage Engine (`SE`) scans—confirming **Direct Lake had silently fallen back to DirectQuery**!
 3. **OneLake Delta Log & SQL Endpoint Audit:**  
    Inspecting `FinScale_Treasury_Risk`'s `FactMerchantSettlement` partition revealed two defects:
    * A developer had switched the table binding to a **SQL Analytics Endpoint T-SQL view** (`dbo.vw_merchant_settlement_enriched`) to append a quick `FX_Region` lookup.
-   * Upstream micro-batches had accumulated **`12,000` tiny Parquet files** (`~2 MB` each, `~22,000` rows/row-group) on the underlying Delta table—12x over `F64`'s `1,000`-file Direct Lake ceiling!
+   * Upstream micro-batches had accumulated **`12,000` tiny Parquet files** (`~2 MB` each, `~22,000` rows/row-group) on the underlying Delta table—**`2.4x` over `F64`'s `5,000`-file Direct Lake ceiling** (and `12x` over `UAT` `F16`'s `1,000`-file limit)!
 
 ### Root Causes (2 Compounding Defects)
 
-1. **Unisolated Background Spark Run (`320%` CU Debt):** Running an unbounded Spark `OPTIMIZE`/recompute notebook directly on the `PROD` BI `F64` capacity accumulated `24-hour` smoothing debt above `100%` for `60+` minutes, triggering **Interactive Rejection** across all executive Power BI dashboards.
+1. **Unisolated Background Spark Run (`320%` CU Debt):** Running an unbounded Spark `OPTIMIZE`/recompute notebook directly on the `PROD` BI `F64` capacity accumulated **`> 60 minutes` of future SKU capacity carryforward debt** in under half an hour, triggering **Interactive Rejection** across all executive Power BI dashboards.
 2. **Silent Direct Lake -> DirectQuery Fallback (`10x` Latency):** Binding `FactMerchantSettlement` to a SQL view (`vw_merchant_settlement_enriched`) over **`12,000` uncompacted Parquet files** broke Direct Lake framing, routing every slicer click from 5,000 users as expensive **DirectQuery T-SQL queries** through the SQL Analytics Endpoint—further saturating `F64` interactive CUs.
 
 ### Immediate Fix, Recovery Metrics & Permanent Guardrails
@@ -465,7 +500,7 @@ model Model
   * P95 dashboard latency fell from **`14.5 s` (DirectQuery fallback)** back to **`1.3 s` (pure Direct Lake)**.
 * **Permanent Architectural Guardrails:**
   1. **Strict Capacity Boundary:** Blocked notebook creation/execution inside `finscale-fabric-prod` (`BI/Serving` workspace) and moved all Spark maintenance onto `cap-finscale-spark-prod` / Databricks Job Clusters.
-  2. **Automated CI/UAT Gates:** Added `test_direct_lake_guardrails.py` (`DirectLakeOnly` assertion, zero `vw_` bindings, `<= 1,000` Parquet files) plus an automated post-compaction check in Databricks DABs.
+  2. **Automated CI/UAT Gates:** Added `test_direct_lake_guardrails.py` (`DirectLakeOnly` assertion, zero `vw_` bindings, `<= 5,000` Parquet files for `F64` `PROD` and `<= 1,000` files for `UAT` `F16` parity) plus an automated post-compaction check in Databricks DABs.
 
 ---
 
@@ -477,7 +512,7 @@ model Model
 | :--- | :--- | :--- |
 | **Capacity & FinOps** | Isolate `PROD` BI/Direct Lake (`F64`) from Spark/Dev (`F8`/`F16`/`F32` or Databricks); configure `75%`/`85%` CU alerts | Azure Monitor + Capacity Metrics App |
 | **OneLake & Shortcuts** | Zero-copy `abfss://` Shortcuts via Trusted Workspace Access (`Workspace Identity`); zero Dataflow Gen2 full-table copies | Bicep + OneLake Shortcut audit |
-| **Direct Lake Health** | Physical Delta tables only (zero T-SQL views); `OPTIMIZE VORDER` (`1M+` rows/row group, `<= 1,000` files); `DirectLakeOnly` set | `test_direct_lake_guardrails.py` + `VPAX` |
+| **Direct Lake Health** | Physical Delta tables only (zero T-SQL views); `OPTIMIZE VORDER` (`1M+` rows/row group, `<= 5,000` files on `F64` / `<= 1,000` `UAT` `F16` budget); `DirectLakeOnly` set | `test_direct_lake_guardrails.py` + `VPAX` |
 | **CI/CD & Sync** | Git-integrated workspaces + `fabric-cicd` (`parameter.yml` + OIDC `AzureCliCredential`); call `refreshMetadata` API post-deploy | Azure DevOps YAML + `deploy_fabric.py` |
 | **Security & RLS** | `PROD` consumers strictly `Viewer`/App (never `Contributor`+); Fixed Identity + Semantic Model RLS/OLS for Direct Lake | Entra ID RBAC + TMDL review |
 
@@ -490,10 +525,10 @@ model Model
    *Answer:* An ADLS Gen2 **OneLake Shortcut** stores only a lightweight virtual pointer (`abfss://container@account.dfs.core.windows.net/path`) inside OneLake; Delta Parquet files remain physically in the Databricks-managed ADLS Gen2 account, giving zero storage duplication. When ADLS Gen2 disables public network access, Fabric authenticates using **Trusted Workspace Access (`Workspace Identity`)**: the Fabric workspace's Entra ID Managed Identity is registered in ADLS Gen2's `resourceAccessRules` and assigned `Storage Blob Data Reader` RBAC, traversing the Azure backbone securely without SAS tokens or storage keys.
 
 3. **What silently triggers Direct Lake fallback to DirectQuery, and how does `DirectLakeBehavior = DirectLakeOnly` protect `PROD`?**  
-   *Answer:* Direct Lake silently falls back to **DirectQuery** (routing every visual query as T-SQL through the SQL Analytics Endpoint) whenever: (a) a table binds to a **T-SQL view** instead of a physical Delta table, (b) **OneLake Data Access Roles** or **SQL Endpoint RLS/CLS** are evaluated under **Entra ID SSO**, or (c) the Delta table exceeds your SKU's Direct Lake guardrails (e.g., on `F64`, `> 1,000` Parquet files, `> 1,000` row groups, or exceeding max resident model RAM). Setting **`directLakeBehavior: directLakeOnly`** in `model.tmdl` disables silent fallback—causing unsupported queries to throw an explicit error in `UAT` testing rather than quietly burning `10x` latency and CUs in `PROD`.
+   *Answer:* Direct Lake silently falls back to **DirectQuery** (routing every visual query as T-SQL through the SQL Analytics Endpoint) whenever: (a) a table binds to a **T-SQL view** instead of a physical Delta table, (b) **OneLake Data Access Roles** or **SQL Endpoint RLS/CLS** are evaluated under **Entra ID SSO**, or (c) the Delta table exceeds your SKU's Direct Lake guardrails (on **`F64`–`F256`**, `> 5,000` Parquet files, `> 5,000` row groups, `> 1.5B` rows per table, or `> 25 GB` max resident model memory; on **`F2`–`F32`** like `UAT` `F16`, `> 1,000` files/row groups). Setting **`directLakeBehavior: directLakeOnly`** in `model.tmdl` disables silent fallback—causing unsupported queries to throw an explicit error in `UAT` testing rather than quietly burning `10x` latency and CUs in `PROD`.
 
 4. **Explain Microsoft Fabric Capacity Unit (CU) Smoothing, Bursting, and the three stages of Throttling — why can a Spark job kill Power BI hours later?**  
-   *Answer:* Every Fabric SKU provisions `N` CU-seconds per wall-clock second (`F64` = `64 CU-s/s`). **Interactive** operations (Power BI DAX, Direct Lake page-ins) smooth over a short **`~5-minute` window**, whereas **Background** operations (Spark notebooks, Dataflows, refreshes) smooth over **`24 hours`** (`86,400 s`). **Bursting** lets a job borrow more than `100%` capacity temporarily, accumulating **carryforward CU debt**. If cumulative utilization exceeds `100%` for **`10 minutes`**, Fabric triggers **Interactive Delay (`20 s` visual throttling)**; at **`60 minutes`** overload, **Interactive Rejection** (`Capacity exceeded` errors); and if `24-hr` debt stays over `100%`, **Background Rejection**. Because both workloads draw from the same capacity pool, an unthrottled morning Spark job creates `24-hour` debt that pushes Power BI into Interactive Rejection hours later unless Spark and BI capacities are isolated.
+   *Answer:* Every Fabric SKU provisions `N` CU-seconds per wall-clock second (`F64` = `64 CU-s/s`). **Interactive** operations (Power BI DAX, Direct Lake page-ins) smooth over a short **`~5-minute` window**, whereas **Background** operations (Spark notebooks, Dataflows, refreshes) smooth over **`24 hours`** (`86,400 s`). **Bursting** lets a job borrow more than `100%` capacity temporarily, accumulating **carryforward CU debt measured in minutes/hours of future SKU capacity** (not wall-clock duration above `100%`—for example, a `320%` burst accumulates **`10 minutes` of future capacity debt** in only **`~4.5` wall-clock minutes**). When accumulated debt hits **`10 minutes`** of future capacity, Fabric triggers **Interactive Delay (`20 s` visual throttling)**; at **`60 minutes`** of future capacity debt, **Interactive Rejection** (`Capacity exceeded` errors); and at **`24 hours`** of future capacity debt, **Background Rejection**. Because both workloads draw from the same capacity pool, an unthrottled morning Spark job creates `24-hour` carryforward debt that pushes Power BI into Interactive Rejection hours later unless Spark and BI capacities are isolated.
 
 5. **Is Fabric `V-Order` a replacement for Delta `Z-Order` or `Liquid Clustering`?**  
    *Answer:* No—they operate at **different granularities** and are **complementary**. **Liquid Clustering** (and legacy `Z-Order`) organizes *which Parquet files* contain which key values (e.g., `settlement_date`, `merchant_id`) so Spark, SQL, and DirectQuery can skip entire files via min/max Delta stats. **`V-Order`** operates *inside each Parquet file* during write (`OPTIMIZE ... VORDER`), sorting row-group columns and optimizing dictionary/RLE encoding so **VertiPaq / Direct Lake** loads pages directly into RAM with minimal CPU transcoding and `10%–50%` better compression. FinScale uses Liquid Clustering for file pruning *plus* `V-Order` for VertiPaq framing.
