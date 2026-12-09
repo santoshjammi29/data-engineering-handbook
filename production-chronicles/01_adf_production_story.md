@@ -428,7 +428,7 @@ GO
               "dependsOn": [{ "activity": "act_get_dbx_run_status", "dependencyConditions": ["Succeeded"] }],
               "typeProperties": {
                 "variableName": "dbx_result_state",
-                "value": { "value": "@coalesce(activity('act_get_dbx_run_status').output.state.result_state, 'PENDING')", "type": "Expression" }
+                "value": { "value": "@coalesce(activity('act_get_dbx_run_status').output.state?.result_state, 'PENDING')", "type": "Expression" }
               }
             }
           ]
@@ -454,7 +454,7 @@ GO
                   "source_schema": { "value": "@pipeline().parameters.source_schema", "type": "String" },
                   "source_table": { "value": "@pipeline().parameters.source_table", "type": "String" },
                   "new_ct_version": { "value": "@activity('lk_upper_bound').output.firstRow.upper_ct_version", "type": "Int64" },
-                  "new_committed_at_utc": { "value": "@variables('pinned_window_end_utc')", "type": "String" },
+                  "new_committed_at_utc": { "value": "@formatDateTime(variables('pinned_window_end_utc'), 'yyyy-MM-ddTHH:mm:ss.fff')", "type": "String" },
                   "adf_pipeline_run_id": { "value": "@pipeline().RunId", "type": "String" }
                 }
               },
