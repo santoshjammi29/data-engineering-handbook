@@ -78,7 +78,7 @@ def example_pci_dss_pan_scope_validator() -> dict[str, Any]:
     """Scan non-CDE application log lines to ensure no raw 16-digit PAN leaks out of scope."""
     pan_regex = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
     logs = [
-        "INFO payment_settled tx_id=TX-1001 token=tok_9f8e7d6c",
+        "INFO payment_settled tx_id=TX-1001 card_token=SYNTH-CARD-TOKEN-000001",
         "WARN card_retry pan=4000-0000-0000-1234",  # synthetic violation
     ]
     violations = [idx + 1 for idx, line in enumerate(logs) if pan_regex.search(line)]

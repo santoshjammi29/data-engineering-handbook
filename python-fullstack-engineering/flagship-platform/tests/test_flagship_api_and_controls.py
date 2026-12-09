@@ -65,7 +65,9 @@ def _auth_header(
 
 
 @pytest.mark.integration
-def test_all_20_module_endpoints_smoke(platform_client: tuple[TestClient, PlatformSettings]) -> None:
+def test_all_20_module_endpoints_smoke(
+    platform_client: tuple[TestClient, PlatformSettings],
+) -> None:
     client, settings = platform_client
     admin_hdr = _auth_header(settings, actor_id="admin@example.com", role=Role.ADMIN)
     checker_hdr = _auth_header(settings, actor_id="checker@example.com", role=Role.APPROVER)
@@ -156,7 +158,10 @@ def test_all_20_module_endpoints_smoke(platform_client: tuple[TestClient, Platfo
     r07 = client.post(
         "/api/v1/sql/query",
         headers=admin_hdr,
-        json={"sql": "SELECT currency, COUNT(*) AS cnt FROM transactions GROUP BY currency", "max_rows": 10},
+        json={
+            "sql": "SELECT currency, COUNT(*) AS cnt FROM transactions GROUP BY currency",
+            "max_rows": 10,
+        },
     )
     assert r07.status_code == 200
     assert r07.json()["row_count"] >= 1

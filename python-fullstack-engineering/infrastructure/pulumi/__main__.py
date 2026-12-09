@@ -49,7 +49,7 @@ def build_resource_plan(cfg: LandingZoneConfig) -> dict[str, object]:
     }
 
 
-def deploy() -> None:
+def deploy() -> tuple[object, object]:
     """Apply the Pulumi stack when invoked via `pulumi up`."""
     import pulumi  # type: ignore[import-not-found]
     import pulumi_azure_native as azure_native  # type: ignore[import-not-found]
@@ -59,7 +59,8 @@ def deploy() -> None:
     plan = build_resource_plan(cfg)
 
     rg_spec = plan["resource_group"]
-    assert isinstance(rg_spec, dict)
+    if not isinstance(rg_spec, dict):
+        raise TypeError("Expected resource_group spec to be a dictionary")
     rg = azure_native.resources.ResourceGroup(
         "platform-rg",
         resource_group_name=str(rg_spec["name"]),
@@ -68,7 +69,8 @@ def deploy() -> None:
     )
 
     st_spec = plan["storage_account"]
-    assert isinstance(st_spec, dict)
+    if not isinstance(st_spec, dict):
+        raise TypeError("Expected storage_account spec to be a dictionary")
     storage = azure_native.storage.StorageAccount(
         "adls-gen2",
         account_name=str(st_spec["name"]),
@@ -85,6 +87,7 @@ def deploy() -> None:
 
     pulumi.export("resource_group_name", rg.name)
     pulumi.export("storage_account_name", storage.name)
+    return rg, storage
 
 
 if __name__ == "__main__":

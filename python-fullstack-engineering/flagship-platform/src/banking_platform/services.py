@@ -835,14 +835,10 @@ class BankingPlatformService:
             for table_name in ("customers", "accounts", "transactions", "account_balances"):
                 csv_path = datasets_dir / f"{table_name}.csv"
                 if csv_path.exists():
-                    escaped = str(csv_path).replace("'", "''")
-                    con.execute(
-                        f"CREATE VIEW {table_name} AS SELECT * FROM read_csv_auto('{escaped}', header=true)"
-                    )
-            wrapped_sql = f"SELECT * FROM ({safe_sql}) AS _q LIMIT {row_limit + 1}"
-            cursor = con.execute(wrapped_sql)
-            columns = [str(desc[0]) for desc in (cursor.description or [])]
-            fetched = cursor.fetchall()
+                    con.register(table_name, con.read_csv(str(csv_path), header=True))
+            rel = con.sql(safe_sql).limit(row_limit + 1)
+            columns = [str(col) for col in rel.columns]
+            fetched = rel.fetchall()
         finally:
             con.close()
 

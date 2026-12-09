@@ -42,3 +42,5 @@ benchmark:
 security:
 	$(UV) run pytest -q -m security
 	$(UV) run python scripts/validate_track.py --security-only
+	$(UV) run bandit -r flagship-platform/src flagship-platform/apps projects infrastructure/pulumi governance/control-matrix scripts -q
+	$(UV) run pip-audit --skip-editable

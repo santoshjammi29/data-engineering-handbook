@@ -1,7 +1,7 @@
-# Visual Architecture Whiteboards Gallery (58 Canonical Diagrams)
+# Visual Architecture Whiteboards Gallery (62 Listed / 67 Canonical Diagrams)
 
 > **Back to Hub:** [`../../README.md`](../../README.md) · **Master Interview Bank:** [`../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)  
-> All **58** deduplicated high-resolution `1376×768` (16:9) `.webp` engineering whiteboards live in this single root directory and are linked via relative paths across all 5 tracks.
+> All deduplicated high-resolution `1376×768` (16:9) `.webp` engineering whiteboards live in this single root directory and are linked via relative paths across all 6 tracks.
 
 ---
 
@@ -102,3 +102,14 @@
 | **Enterprise Edge Architecture** | [`enterprise_edge_architecture.webp`](enterprise_edge_architecture.webp) | [System Design](../../data-system-design/README.md) |
 | **Governed Agentic RAG Pipeline** | [`governed_agentic_rag_pipeline_architecture.webp`](governed_agentic_rag_pipeline_architecture.webp) | [Databricks](../../databricks/README.md) |
 | **RAG & Vector Search Data Pipeline** | [`rag_vector_search_data_pipeline.webp`](rag_vector_search_data_pipeline.webp) | [Databricks](../../databricks/README.md) |
+
+---
+
+## 7. Python Full-Stack Data Engineering & Banking Platform (4)
+
+| Diagram | File | Related Track |
+| :--- | :--- | :--- |
+| **Banking Data Engineering & Intelligence Platform** | [`python_fullstack_flagship_architecture.webp`](python_fullstack_flagship_architecture.webp) | [Python Full-Stack](../../python-fullstack-engineering/flagship-platform/README.md) |
+| **FastAPI Idempotent API & Double-Entry Decimal Ledger** | [`fastapi_idempotent_double_entry_ledger.webp`](fastapi_idempotent_double_entry_ledger.webp) | [Python Full-Stack](../../python-fullstack-engineering/curriculum/05_backend_engineering/README.md) |
+| **Python Concurrency: GIL, AsyncIO & Native Engines** | [`python_concurrency_gil_asyncio_execution.webp`](python_concurrency_gil_asyncio_execution.webp) | [Python Full-Stack](../../python-fullstack-engineering/curriculum/03_advanced_python/README.md) |
+| **Governed Banking AI Assistant & Human-in-the-Loop** | [`governed_banking_ai_hitl_architecture.webp`](governed_banking_ai_hitl_architecture.webp) | [Python Full-Stack](../../python-fullstack-engineering/governance/README.md) |

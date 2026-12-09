@@ -20,6 +20,10 @@ Per [`../../AGENTS.md`](../../AGENTS.md), **zero `.webp` files are duplicated in
 
 | Blueprint | Canonical Asset |
 | :--- | :--- |
+| **Banking Data Engineering & Intelligence Platform** | [`python_fullstack_flagship_architecture.webp`](../../../assets/whiteboards/python_fullstack_flagship_architecture.webp) |
+| **FastAPI Idempotent API & Double-Entry Decimal Ledger** | [`fastapi_idempotent_double_entry_ledger.webp`](../../../assets/whiteboards/fastapi_idempotent_double_entry_ledger.webp) |
+| **Python Concurrency: GIL, AsyncIO & Native Engines** | [`python_concurrency_gil_asyncio_execution.webp`](../../../assets/whiteboards/python_concurrency_gil_asyncio_execution.webp) |
+| **Governed Banking AI Assistant & Human-in-the-Loop** | [`governed_banking_ai_hitl_architecture.webp`](../../../assets/whiteboards/governed_banking_ai_hitl_architecture.webp) |
 | **Modern Python Data Architecture: Apache Arrow, Polars & Zero-Copy IPC** | [`python_arrow_polars_architecture.webp`](../../../assets/whiteboards/python_arrow_polars_architecture.webp) |
 | **CDC Debezium to Lakehouse Pipeline** | [`cdc_debezium_lakehouse_pipeline.webp`](../../../assets/whiteboards/cdc_debezium_lakehouse_pipeline.webp) |
 | **SCD Types & Bitemporal Lakehouse Modeling** | [`scd_types_lakehouse.webp`](../../../assets/whiteboards/scd_types_lakehouse.webp) |
