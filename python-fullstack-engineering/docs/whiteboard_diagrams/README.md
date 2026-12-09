@@ -16,4 +16,16 @@ Per [`../../AGENTS.md`](../../AGENTS.md), **zero `.webp` files are duplicated in
 | **DIA-19 – DIA-24** | Cloud, Databricks, Orchestration & DevSecOps | Azure Landing Zone & Private Link, Databricks Unity Catalog & DABs, Airflow/Dagster Backfill DAG, Kubernetes Deployment & HPA, DevSecOps CI/CD & SBOM Gate, Secret Scanning Defense-in-Depth |
 | **DIA-25 – DIA-32** | Banking Controls, Security, SRE, DR & Governed AI | Zero-Trust Auth & OIDC Federation, Maker-Checker State Machine, RBAC & Column Masking, OpenTelemetry Observability Pipeline, Multi-Region BCDR Failover, FinOps Cost Attribution, Governed AI HITL RAG Pipeline, Mainframe Strangler Fig Migration |
 
+## Curated Canonical Visual Whiteboards
+
+| Blueprint | Canonical Asset |
+| :--- | :--- |
+| **Modern Python Data Architecture: Apache Arrow, Polars & Zero-Copy IPC** | [`python_arrow_polars_architecture.webp`](../../../assets/whiteboards/python_arrow_polars_architecture.webp) |
+| **CDC Debezium to Lakehouse Pipeline** | [`cdc_debezium_lakehouse_pipeline.webp`](../../../assets/whiteboards/cdc_debezium_lakehouse_pipeline.webp) |
+| **SCD Types & Bitemporal Lakehouse Modeling** | [`scd_types_lakehouse.webp`](../../../assets/whiteboards/scd_types_lakehouse.webp) |
+| **Orchestration & Backfill Lifecycle Architecture** | [`orchestration_backfill_lifecycle_architecture.webp`](../../../assets/whiteboards/orchestration_backfill_lifecycle_architecture.webp) |
+| **Enterprise DevSecOps Quality Gates Pipeline** | [`enterprise_devsecops_scanner_pipeline.webp`](../../../assets/whiteboards/enterprise_devsecops_scanner_pipeline.webp) |
+| **4-Layer Secret Scanning & Incident Lifecycle** | [`secret_scanning_defense_in_depth.webp`](../../../assets/whiteboards/secret_scanning_defense_in_depth.webp) |
+| **Zero-Trust Cloud Lakehouse Security & Perimeter** | [`zero_trust_lakehouse_security_architecture.webp`](../../../assets/whiteboards/zero_trust_lakehouse_security_architecture.webp) |
+
 **Open Full Catalog:** [`diagrams_catalog.md`](diagrams_catalog.md) · **Canonical Visual Gallery:** [`../../../assets/whiteboards/README.md`](../../../assets/whiteboards/README.md)
