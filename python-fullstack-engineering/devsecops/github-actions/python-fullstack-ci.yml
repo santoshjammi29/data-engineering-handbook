@@ -1,0 +1,49 @@
+name: Python Full-Stack CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "python-fullstack-engineering/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "python-fullstack-engineering/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-security:
+    name: Lint, Matrix Check, Benchmarks & Tests
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: python-fullstack-engineering
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d2506d67a0d059c6c61316f1727b999935720092 # v5.2.0
+        with:
+          enable-cache: true
+
+      - name: Setup Python 3.11
+        run: uv python install 3.11
+
+      - name: Sync frozen dependencies
+        run: uv sync --frozen --extra dev
+
+      - name: Ruff lint gate
+        run: uv run ruff check --select E,F,W,B,UP --ignore E501 scripts experiments governance infrastructure/pulumi tests
+
+      - name: Verify matrix generator determinism
+        run: uv run python scripts/generate_matrices.py
+
+      - name: Run pytest suite
+        run: uv run pytest -q tests/test_governance_and_benchmarks.py
