@@ -48,7 +48,7 @@ class AccountORM(Base):
     customer_id: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
     branch_id: Mapped[str] = mapped_column(String(32), nullable=False)
     account_type: Mapped[str] = mapped_column(String(32), nullable=False)
-    currency: Mapped[str] = mapped_column(String(8), nullable=False)
+    currency: Mapped[str] = mapped_column(String(16), nullable=False)
     status: Mapped[str] = mapped_column(String(32), nullable=False)
     opened_date: Mapped[date] = mapped_column(Date, nullable=False)
 
@@ -64,7 +64,7 @@ class TransactionORM(Base):
     merchant_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
     tx_type: Mapped[str] = mapped_column(String(16), nullable=False)
     amount: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
-    currency: Mapped[str] = mapped_column(String(8), nullable=False)
+    currency: Mapped[str] = mapped_column(String(16), nullable=False)
     business_date: Mapped[date] = mapped_column(Date, index=True, nullable=False)
     event_timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     processed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

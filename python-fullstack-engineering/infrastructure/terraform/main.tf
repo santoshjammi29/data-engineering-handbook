@@ -65,7 +65,7 @@ resource "azurerm_key_vault" "platform" {
   location                      = azurerm_resource_group.platform.location
   resource_group_name           = azurerm_resource_group.platform.name
   tenant_id                     = data.azurerm_client_config.current.tenant_id
-  sku_name                      = "standard"
+  sku_name                      = "premium"
   enable_rbac_authorization     = true
   soft_delete_retention_days    = 90
   purge_protection_enabled      = true
@@ -87,7 +87,7 @@ resource "azurerm_role_assignment" "adls_kv_crypto" {
 resource "azurerm_key_vault_key" "adls_cmk" {
   name            = "cmk-adls-${var.project_name}-${var.environment}"
   key_vault_id    = azurerm_key_vault.platform.id
-  key_type        = "RSA"
+  key_type        = "RSA-HSM"
   key_size        = 2048
   expiration_date = "2028-12-31T23:59:59Z"
   key_opts        = ["decrypt", "encrypt", "sign", "unwrapKey", "verify", "wrapKey"]
@@ -99,7 +99,7 @@ resource "azurerm_storage_account" "adls" {
   resource_group_name             = azurerm_resource_group.platform.name
   location                        = azurerm_resource_group.platform.location
   account_tier                    = "Standard"
-  account_replication_type        = var.environment == "prod" ? "GZRS" : "ZRS"
+  account_replication_type        = "GZRS"
   account_kind                    = "StorageV2"
   is_hns_enabled                  = true
   min_tls_version                 = "TLS1_2"
