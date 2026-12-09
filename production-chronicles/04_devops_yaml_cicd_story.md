@@ -236,6 +236,7 @@ stages:
           - script: |
               set -euo pipefail
               # 1. Bicep IaC compilation
+              mkdir -p "$(Build.ArtifactStagingDirectory)/bicep"
               az bicep build --file infra/bicep/main.bicep --outfile "$(Build.ArtifactStagingDirectory)/bicep/main.json"
 
               # 2. ADF ARM export (@microsoft/azure-data-factory-utilities)
@@ -256,13 +257,14 @@ stages:
               uv run pytest -q tests/
               uv build --wheel --out-dir "$(Build.ArtifactStagingDirectory)/wheel"
               WHEEL_FILE=$(ls "$(Build.ArtifactStagingDirectory)"/wheel/*.whl | head -n 1)
+              mkdir -p "$(Build.ArtifactStagingDirectory)/dabs"
               cp databricks.yml "$(Build.ArtifactStagingDirectory)/dabs/"
-              cp -r resources/ "$(Build.ArtifactStagingDirectory)/dabs/resources/"
+              cp -r resources "$(Build.ArtifactStagingDirectory)/dabs/resources"
               (cd "$(Build.ArtifactStagingDirectory)/dabs" && databricks bundle validate -t prod --var="wheel_path=${WHEEL_FILE}")
 
               # 5. Package Power BI (.pbip/TMDL) + Fabric (fabric-cicd) assets cleanly
-              cp -r pbi/ "$(Build.ArtifactStagingDirectory)/pbi/"
-              cp -r fabric/ "$(Build.ArtifactStagingDirectory)/fabric/"
+              cp -r pbi "$(Build.ArtifactStagingDirectory)/pbi"
+              cp -r fabric "$(Build.ArtifactStagingDirectory)/fabric"
             displayName: 'Compile & Validate All 6 Data Stack Artifacts'
 
           - publish: '$(Build.ArtifactStagingDirectory)'
@@ -452,15 +454,24 @@ stages:
                       WHEEL_FILE=$(ls "${BUNDLE}"/wheel/*.whl | head -n 1)
                       (cd "${BUNDLE}/dabs" && databricks bundle deploy -t "${ENV}" --var="wheel_path=${WHEEL_FILE}")
 
-                      # D. Microsoft Fabric & Power BI (.pbip/TMDL) Deploy via OIDC Token
-                      export FABRIC_TOKEN=$(az account get-access-token \
-                        --resource https://api.fabric.microsoft.com --query accessToken -o tsv)
-                      python3 -m fabric_cicd.deploy \
-                        --workspace-dir "${BUNDLE}/fabric" \
-                        --environment "${ENV}"
+                      # D. Microsoft Fabric & Power BI (.pbip/TMDL) Deploy via OIDC AzureCliCredential + fabric-cicd SDK
+                      export BUNDLE ENV
+                      FABRIC_WORKSPACE_ID="$(FABRIC_WORKSPACE_ID)" python3 - <<'PY'
+                      import os
+                      from azure.identity import AzureCliCredential
+                      from fabric_cicd import FabricWorkspace, publish_all_items
+
+                      workspace = FabricWorkspace(
+                          workspace_id=os.environ["FABRIC_WORKSPACE_ID"],
+                          repository_directory=f"{os.environ['BUNDLE']}/fabric",
+                          environment=os.environ["ENV"].upper(),
+                          token_credential=AzureCliCredential(),
+                      )
+                      publish_all_items(workspace)
+                      PY
 
                 - task: AzurePowerShell@5
-                  displayName: '2. ADF ARM Pre/Post Trigger Lifecycle & Rollout'
+                  displayName: '2. Pre-Deploy: Stop Active ADF Triggers'
                   inputs:
                     azureSubscription: ${{ parameters.serviceConnection }}
                     ScriptType: 'FilePath'
@@ -484,8 +495,22 @@ stages:
                     csmFile: '$(Pipeline.Workspace)/finscale-release-bundle/adf-arm/ARMTemplateForFactory.json'
                     csmParametersFile: '$(Pipeline.Workspace)/finscale-release-bundle/adf-arm/ARMTemplateParametersForFactory.json'
 
+                - task: AzurePowerShell@5
+                  displayName: '4. Post-Deploy: Purge Orphaned ADF Resources & Restart Triggers'
+                  inputs:
+                    azureSubscription: ${{ parameters.serviceConnection }}
+                    ScriptType: 'FilePath'
+                    ScriptPath: '$(Pipeline.Workspace)/finscale-release-bundle/adf-arm/PrePostDeploymentScript.ps1'
+                    ScriptArguments: >
+                      -armTemplate "$(Pipeline.Workspace)/finscale-release-bundle/adf-arm/ARMTemplateForFactory.json"
+                      -ResourceGroupName "rg-finscale-pay-${{ parameters.envName }}-uks"
+                      -DataFactoryName "adf-finscale-pay-${{ parameters.envName }}-uks"
+                      -predeployment $false
+                      -deleteDeployment $true
+                    azurePowerShellVersion: 'LatestVersion'
+
                 - task: AzureCLI@2
-                  displayName: '4. Post-Deploy Canary & Smoke Verification'
+                  displayName: '5. Post-Deploy Canary & Smoke Verification'
                   inputs:
                     azureSubscription: ${{ parameters.serviceConnection }}
                     scriptType: 'bash'
@@ -493,11 +518,15 @@ stages:
                     inlineScript: |
                       set -euo pipefail
                       ENV="${{ parameters.envName }}"
-                      # Verify ADF triggers active, SQL responsive, and Databricks bundle job healthy
-                      az datafactory trigger list \
+                      # Fail release gate if any ADF trigger remained Stopped after post-deploy restart
+                      STOPPED=$(az datafactory trigger list \
                         --resource-group "rg-finscale-pay-${ENV}-uks" \
                         --factory-name "adf-finscale-pay-${ENV}-uks" \
-                        --query "[?properties.runtimeState!='Started'].name" -o tsv
+                        --query "[?properties.runtimeState!='Started'].name" -o tsv)
+                      if [[ -n "$STOPPED" ]]; then
+                        echo "ERROR: Stopped ADF triggers detected after rollout: ${STOPPED}" >&2
+                        exit 1
+                      fi
 ```
 
 ### Deterministic Rollback Matrix (Stateless vs. Stateful)
