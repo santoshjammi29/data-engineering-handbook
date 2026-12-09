@@ -16,7 +16,7 @@
 
 1. **Engine & Diagnostic Baseline:** Every OLTP/ODS database runs with **Query Store** in `READ_WRITE` mode (`QUERY_CAPTURE_MODE = AUTO`, `WAIT_STATS_CAPTURE_MODE = ON`), `MAXDOP = 8`, `cost threshold for parallelism = 50`, multi-file `tempdb` (on IaaS/on-prem nodes) sized equally to eliminate allocation-page contention, and lightweight Extended Events tracking deadlocks and `> 5 s` queries. Engineers debug plans in SSMS 20+ using `Actual Execution Plan` (`Ctrl+M`), `Live Query Statistics`, and `SET STATISTICS IO, TIME ON`.
 2. **Set-Based Engineering & ADF Seam Contract:** We enforce strict set-based T-SQL: SARGable `DATETIME2(3)` UTC predicates, `#temp` tables instead of `@table` variables for sets over `100` rows, `XACT_ABORT ON` inside `TRY...CATCH`, deterministic `UPDATE` + `INSERT` (or `MERGE ... WITH (HOLDLOCK)`) to prevent concurrency race conditions, and `CROSS APPLY` top-N patterns. On the seam into [`01_adf_production_story.md`](01_adf_production_story.md), `mi-finscale-adf-prod` reads incremental changes via `CHANGETABLE(CHANGES ...)` under `RCSI` (zero shared read locks) and commits high-water marks atomically via `dbo.usp_commit_etl_watermark` only after Databricks confirms Silver commit.
-3. **Testing, CI/CD & Zero-Downtime Rollouts:** All DDL lives in Git (`Microsoft.Build.Sql` `.sqlproj`) and compiles once into an immutable `.dacpac`. `tSQLt` unit tests (`FakeTable`, `AssertEqualsTable`), `ostress` concurrency tests, and `SqlPackage /Action:Script` drift checks run pre-merge. `PROD` deploys via OIDC WIF with `/p:BlockOnPossibleDataLoss=True`, `/p:GenerateSmartDefaults=False`, `/p:DropObjectsNotInSource=False`, and `/p:LockTimeout=10000`. Breaking column changes follow **Expand-and-Contract**—we never roll back a `.dacpac` by redeploying an older `N-1.dacpac` because destructive drops would erase post-release production rows.
+3. **Testing, CI/CD & Zero-Downtime Rollouts:** All DDL lives in Git (`Microsoft.Build.Sql` `.sqlproj`) and compiles once into an immutable `.dacpac`. `tSQLt` unit tests (`FakeTable`, `AssertEqualsTable`), `ostress` concurrency tests, and `SqlPackage /Action:Script` drift checks run pre-merge. `PROD` deploys via OIDC WIF with `/p:BlockOnPossibleDataLoss=True`, `/p:GenerateSmartDefaults=False`, `/p:DropObjectsNotInSource=False`, and `/p:DatabaseLockTimeout=10`. Breaking column changes follow **Expand-and-Contract**—we never roll back a `.dacpac` by redeploying an older `N-1.dacpac` because destructive drops would erase post-release production rows.
 4. **Security, FinOps & `SEV-1` Resilience:** SQL auth is disabled; ADF and engineers authenticate via Entra ID (`Contained Database Users`), `db_owner` is banned in `PROD`, sensitive columns use **Always Encrypted** (Azure Key Vault CMK) + **Dynamic Data Masking** + **Row-Level Security**, and dynamic SQL is restricted to typed `sp_executesql`. Combining `RCSI`, covering/filtered indexes, and Clustered Columnstore Indexes (`CCI`) on archive fact tables cut Azure SQL vCore spend by **~51%** (**\$1,400/mo** down to **\$680/mo**) while surviving Monday-morning settlement spikes.
 
 ### SQL Server & Azure SQL Query Engine & Seam Architecture
@@ -38,7 +38,7 @@ flowchart LR
     subgraph CICD["Immutable Schema Delivery (Azure DevOps OIDC WIF)"]
         PROJ["SDK .sqlproj + tSQLt Unit Tests"]
         DAC["Compiled .dacpac + SqlPackage Script Diff"]
-        ADO["OIDC Deploy (BlockOnPossibleDataLoss=True + LockTimeout)"]
+        ADO["OIDC Deploy (BlockOnPossibleDataLoss=True + DatabaseLockTimeout=10)"]
     end
 
     TXN -->|"Typed sp_executesql + TRY/CATCH"| TBL
@@ -536,7 +536,7 @@ stages:
                         /p:DropObjectsNotInSource=False \
                         /p:GenerateSmartDefaults=False \
                         /p:CommandTimeout=120 \
-                        /p:LockTimeout=10000 \
+                        /p:DatabaseLockTimeout=10 \
                         /p:ExcludeObjectTypes="Users;RoleMembership;Logins"
 ```
 
@@ -545,7 +545,7 @@ stages:
 * **`/p:BlockOnPossibleDataLoss=True`:** Aborts any deployment that would silently drop a column, narrow a `VARCHAR(100)` to `VARCHAR(50)`, or rebuild a table in a way that risks data truncation.
 * **`/p:GenerateSmartDefaults=False`:** Prevents `SqlPackage` from inventing silent `''` or `0` defaults when adding a `NOT NULL` column—forcing engineers to write explicit defaults or follow Expand-and-Contract.
 * **`/p:DropObjectsNotInSource=False`:** Protects environment-specific objects (DBA diagnostic procedures, temporary Query Store helper procs) from accidental deletion during incremental releases.
-* **`/p:LockTimeout=10000` (`10 s`) & `/p:ExcludeObjectTypes="Users;RoleMembership;Logins"`:** Prevents an `ALTER TABLE` schema-modification (`Sch-M`) lock from queuing indefinitely behind an active OLTP transaction and causing a **lock-chain pileup** that exhausts app connection pools; excludes environment-specific Entra ID users (`mi-finscale-adf-dev` vs `mi-finscale-adf-prod`) managed via idempotent `PostDeployment.sql`.
+* **`/p:DatabaseLockTimeout=10` (`10 s`, default `60 s`) & `/p:ExcludeObjectTypes="Users;RoleMembership;Logins"`:** Prevents an `ALTER TABLE` schema-modification (`Sch-M`) lock from queuing behind an active OLTP transaction for the full 60-second default and causing a **lock-chain pileup** that exhausts app connection pools; excludes environment-specific Entra ID users (`mi-finscale-adf-dev` vs `mi-finscale-adf-prod`) managed via idempotent `PostDeployment.sql`.
 
 ### Expand-and-Contract Zero-Downtime Migration & Rollback Rule
 
@@ -698,6 +698,31 @@ GO
 | **Historical Analytics** | `1.8 TB` rowstore archive with `PAGE` compression | **Clustered Columnstore Index (`CCI`)** (`~1M` rows/rowgroup) | `9.2x` compression (`1.8 TB` → `195 GB`), segment elimination, batch-mode scans |
 | **Azure SQL Compute SKU** | `16 vCore` Business Critical provisioned for lock/scan peaks | Right-sized **`8 vCore` General Purpose + `1-yr` RI** post-index tuning | Cut monthly Azure SQL spend from **\$1,400/mo** to **\$680/mo** (**-51%**) |
 
+#### Parameter Sniffing Mitigation: `OPTION (RECOMPILE)` vs. `OPTIMIZE FOR UNKNOWN`
+
+When Query Store surfaces parameter-sniffing plan instability, FinScale chooses between three targeted fixes based on call frequency and data skew:
+
+* **`OPTION (RECOMPILE)` (Skewed Batch / Reporting Queries):** Forces SQL Server to compile a fresh plan on every execution using the exact runtime parameter values (and enables parameter embedding / constant folding). Ideal for low-frequency, high-skew reconciliation batches (`12` rows vs `4.8M` rows) where a `3 ms` compile cost avoids a `68 s` bad plan; **avoid** on `1,000+ QPS` OLTP endpoints where CPU compile overhead spikes `SOS_SCHEDULER_YIELD`.
+* **`OPTION (OPTIMIZE FOR UNKNOWN)` (Uniform / Low-Skew Distributions):** Instructs the optimizer to ignore the sniffed runtime literal and compile using the column's **average density vector** (`All density * total_rows`). Useful when keys are relatively uniform and you want one stable cached plan across callers—but **dangerous for extreme bimodal skew** (`12` rows vs `4.8M` rows), because an "average" estimate (e.g., `~250K` rows) can select a plan that is suboptimal for *both* small point lookups and massive enterprise scans.
+* **Branch-Splitting + Query Store Pinning (High-QPS Skewed OLTP):** Route `'MICRO'` vs `'ENTERPRISE'` tiers into separate child procedures so each caches its own optimal plan with zero per-call compile tax.
+
+```sql
+-- Skewed batch reconciliation: compile per call for exact cardinality (12 vs 4.8M rows)
+SELECT merchant_id, SUM(net_amount_gbp) AS total_net_gbp
+FROM dbo.payment_ledger
+WHERE merchant_tier = @merchant_tier
+  AND settled_at_utc >= @start_utc
+GROUP BY merchant_id
+OPTION (RECOMPILE);
+
+-- Uniform distribution query: avoid sniffing rare outlier literals via average density vector
+SELECT ledger_id, settled_at_utc, net_amount_gbp
+FROM dbo.payment_ledger
+WHERE currency_code = @currency_code
+  AND settled_at_utc >= @start_utc
+OPTION (OPTIMIZE FOR UNKNOWN);
+```
+
 #### Diagnosing `tempdb` Spills & Wait Stats via Query Store
 
 Instead of guessing why a database feels slow, engineers inspect Query Store's wait-category view and spill metrics directly:
@@ -791,7 +816,7 @@ sequenceDiagram
 
 * [ ] **Engine & Diagnostics:** `READ_COMMITTED_SNAPSHOT ON` + `CHANGE_TRACKING = ON` (`7 DAYS`); Query Store `READ_WRITE` with `WAIT_STATS_CAPTURE_MODE = ON`; `MAXDOP = 8`, `cost threshold = 50`, equal multi-file `tempdb` (IaaS/on-prem); Extended Events replacing Profiler.
 * [ ] **T-SQL Patterns:** Zero `NOLOCK`, zero RBAR cursors on bulk sets, zero non-sargable `WHERE` functions; `#temp` tables for `> 100` rows; `SET XACT_ABORT ON` in `TRY...CATCH`; `ROWS BETWEEN` explicit window frames; `UPDLOCK, HOLDLOCK` `UPDATE`+`INSERT` upserts.
-* [ ] **Testing & CI/CD:** `tSQLt` tests (`FakeTable`, `AssertEqualsTable`) passing in containerized CI; `SqlPackage /Action:Script` drift diff checked; OIDC WIF `.dacpac` publish with `BlockOnPossibleDataLoss=True`, `GenerateSmartDefaults=False`, `DropObjectsNotInSource=False`, `LockTimeout=10000`; Expand-and-Contract for breaking DDL.
+* [ ] **Testing & CI/CD:** `tSQLt` tests (`FakeTable`, `AssertEqualsTable`) passing in containerized CI; `SqlPackage /Action:Script` drift diff checked; OIDC WIF `.dacpac` publish with `BlockOnPossibleDataLoss=True`, `GenerateSmartDefaults=False`, `DropObjectsNotInSource=False`, `DatabaseLockTimeout=10`; Expand-and-Contract for breaking DDL.
 * [ ] **Security & FinOps:** Entra ID auth only (`db_owner` banned in `PROD`); Always Encrypted (AKV CMK) + RLS + DDM; typed `sp_executesql`; covering/filtered indexes + `CCI` on historical archives.
 
 ### Tough Interview Follow-Up Traps
@@ -824,4 +849,4 @@ sequenceDiagram
    * *Trap:* Running `UPDATE STATISTICS` whenever any query slows down, or slapping `OPTION (RECOMPILE)` on every proc.
    * *Answer:* Inspect **Estimated Number of Rows vs. Actual Number of Rows** in the Actual Execution Plan and **Query Store**:
      * **Stale Statistics:** The `Estimated` rows are wildly wrong *for the current parameter value itself* (e.g., stats haven't updated since `100K` new rows arrived today, so SQL estimates `5` rows for a key that actually has `100K` rows). **Fix:** `UPDATE STATISTICS ... WITH FULLSCAN` (or async auto-update stats).
-     * **Parameter Sniffing:** The `Estimated` rows were *accurate for the first caller's parameter* (`12` rows for `'MICRO'`), and the *cached plan* was simply reused for a wildly skewed later parameter (`4.8M` rows for `'ENTERPRISE'`). `UPDATE STATISTICS` only triggers a recompile—if the next caller happens to be `'MICRO'` again, the bad plan comes right back! **Fix:** Covering index eliminating the tipping point, cardinality branch-splitting, Query Store plan forcing (`sp_query_store_force_plan`), or targeted `OPTION (RECOMPILE)` on skewed batch queries.
+     * **Parameter Sniffing:** The `Estimated` rows were *accurate for the first caller's parameter* (`12` rows for `'MICRO'`), and the *cached plan* was simply reused for a wildly skewed later parameter (`4.8M` rows for `'ENTERPRISE'`). `UPDATE STATISTICS` only triggers a recompile—if the next caller happens to be `'MICRO'` again, the bad plan comes right back! **Fix:** Covering index eliminating the tipping point, cardinality branch-splitting, Query Store plan forcing (`sp_query_store_force_plan`), targeted `OPTION (RECOMPILE)` for extreme skew, or `OPTION (OPTIMIZE FOR UNKNOWN)` *only* when key density is uniform enough that an average plan fits all callers.
