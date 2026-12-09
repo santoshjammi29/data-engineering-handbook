@@ -16,3 +16,5 @@ build/
 spark-warehouse/
 metastore_db/
 derby.log
+.worktrees/
+.superpowers/
