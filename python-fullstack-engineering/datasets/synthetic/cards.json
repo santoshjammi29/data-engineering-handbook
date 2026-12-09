@@ -1,0 +1,362 @@
+[
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000001",
+    "masked_pan": "XXXX-XXXX-XXXX-1001",
+    "account_id": "ACC-0000001",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000002",
+    "masked_pan": "XXXX-XXXX-XXXX-1002",
+    "account_id": "ACC-0000002",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000003",
+    "masked_pan": "XXXX-XXXX-XXXX-1003",
+    "account_id": "ACC-0000003",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000004",
+    "masked_pan": "XXXX-XXXX-XXXX-1004",
+    "account_id": "ACC-0000004",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000005",
+    "masked_pan": "XXXX-XXXX-XXXX-1005",
+    "account_id": "ACC-0000005",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000006",
+    "masked_pan": "XXXX-XXXX-XXXX-1006",
+    "account_id": "ACC-0000006",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000007",
+    "masked_pan": "XXXX-XXXX-XXXX-1007",
+    "account_id": "ACC-0000007",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000008",
+    "masked_pan": "XXXX-XXXX-XXXX-1008",
+    "account_id": "ACC-0000008",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000009",
+    "masked_pan": "XXXX-XXXX-XXXX-1009",
+    "account_id": "ACC-0000009",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000010",
+    "masked_pan": "XXXX-XXXX-XXXX-1010",
+    "account_id": "ACC-0000010",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "BLOCKED",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000011",
+    "masked_pan": "XXXX-XXXX-XXXX-1011",
+    "account_id": "ACC-0000011",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000012",
+    "masked_pan": "XXXX-XXXX-XXXX-1012",
+    "account_id": "ACC-0000012",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000013",
+    "masked_pan": "XXXX-XXXX-XXXX-1013",
+    "account_id": "ACC-0000013",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000014",
+    "masked_pan": "XXXX-XXXX-XXXX-1014",
+    "account_id": "ACC-0000014",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000015",
+    "masked_pan": "XXXX-XXXX-XXXX-1015",
+    "account_id": "ACC-0000015",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000016",
+    "masked_pan": "XXXX-XXXX-XXXX-1016",
+    "account_id": "ACC-0000016",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000017",
+    "masked_pan": "XXXX-XXXX-XXXX-1017",
+    "account_id": "ACC-0000017",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000018",
+    "masked_pan": "XXXX-XXXX-XXXX-1018",
+    "account_id": "ACC-0000018",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000019",
+    "masked_pan": "XXXX-XXXX-XXXX-1019",
+    "account_id": "ACC-0000019",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000020",
+    "masked_pan": "XXXX-XXXX-XXXX-1020",
+    "account_id": "ACC-0000020",
+    "card_type": "VIRTUAL",
+    "status": "BLOCKED",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000021",
+    "masked_pan": "XXXX-XXXX-XXXX-1021",
+    "account_id": "ACC-0000021",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000022",
+    "masked_pan": "XXXX-XXXX-XXXX-1022",
+    "account_id": "ACC-0000022",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000023",
+    "masked_pan": "XXXX-XXXX-XXXX-1023",
+    "account_id": "ACC-0000023",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000024",
+    "masked_pan": "XXXX-XXXX-XXXX-1024",
+    "account_id": "ACC-0000024",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000025",
+    "masked_pan": "XXXX-XXXX-XXXX-1025",
+    "account_id": "ACC-0000025",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000026",
+    "masked_pan": "XXXX-XXXX-XXXX-1026",
+    "account_id": "ACC-0000026",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000027",
+    "masked_pan": "XXXX-XXXX-XXXX-1027",
+    "account_id": "ACC-0000027",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000028",
+    "masked_pan": "XXXX-XXXX-XXXX-1028",
+    "account_id": "ACC-0000028",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000029",
+    "masked_pan": "XXXX-XXXX-XXXX-1029",
+    "account_id": "ACC-0000029",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000030",
+    "masked_pan": "XXXX-XXXX-XXXX-1030",
+    "account_id": "ACC-0000030",
+    "card_type": "DEBIT",
+    "status": "BLOCKED",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000031",
+    "masked_pan": "XXXX-XXXX-XXXX-1031",
+    "account_id": "ACC-0000031",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000032",
+    "masked_pan": "XXXX-XXXX-XXXX-1032",
+    "account_id": "ACC-0000032",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000033",
+    "masked_pan": "XXXX-XXXX-XXXX-1033",
+    "account_id": "ACC-0000033",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000034",
+    "masked_pan": "XXXX-XXXX-XXXX-1034",
+    "account_id": "ACC-0000034",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000035",
+    "masked_pan": "XXXX-XXXX-XXXX-1035",
+    "account_id": "ACC-0000035",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000036",
+    "masked_pan": "XXXX-XXXX-XXXX-1036",
+    "account_id": "ACC-0000036",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000037",
+    "masked_pan": "XXXX-XXXX-XXXX-1037",
+    "account_id": "ACC-0000037",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000038",
+    "masked_pan": "XXXX-XXXX-XXXX-1038",
+    "account_id": "ACC-0000038",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000039",
+    "masked_pan": "XXXX-XXXX-XXXX-1039",
+    "account_id": "ACC-0000039",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000040",
+    "masked_pan": "XXXX-XXXX-XXXX-1040",
+    "account_id": "ACC-0000040",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "BLOCKED",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000041",
+    "masked_pan": "XXXX-XXXX-XXXX-1041",
+    "account_id": "ACC-0000041",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000042",
+    "masked_pan": "XXXX-XXXX-XXXX-1042",
+    "account_id": "ACC-0000042",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000043",
+    "masked_pan": "XXXX-XXXX-XXXX-1043",
+    "account_id": "ACC-0000043",
+    "card_type": "COMMERCIAL_DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000044",
+    "masked_pan": "XXXX-XXXX-XXXX-1044",
+    "account_id": "ACC-0000044",
+    "card_type": "VIRTUAL",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "card_token": "SYNTH-CARD-TOKEN-000045",
+    "masked_pan": "XXXX-XXXX-XXXX-1045",
+    "account_id": "ACC-0000045",
+    "card_type": "DEBIT",
+    "status": "ACTIVE",
+    "effective_date": "2026-01-15"
+  }
+]

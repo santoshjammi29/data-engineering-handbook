@@ -1,0 +1,322 @@
+[
+  {
+    "repayment_id": "REP-0000001",
+    "loan_id": "LOAN-000001",
+    "scheduled_amount": "2815.58",
+    "paid_amount": "3477.79",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T09:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000002",
+    "loan_id": "LOAN-000002",
+    "scheduled_amount": "2389.70",
+    "paid_amount": "1716.64",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T10:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000003",
+    "loan_id": "LOAN-000003",
+    "scheduled_amount": "421.52",
+    "paid_amount": "2192.64",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T11:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000004",
+    "loan_id": "LOAN-000004",
+    "scheduled_amount": "1389.11",
+    "paid_amount": "2574.60",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T12:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000005",
+    "loan_id": "LOAN-000005",
+    "scheduled_amount": "2581.48",
+    "paid_amount": "1487.91",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T13:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000006",
+    "loan_id": "LOAN-000006",
+    "scheduled_amount": "2151.51",
+    "paid_amount": "770.90",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T14:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000007",
+    "loan_id": "LOAN-000007",
+    "scheduled_amount": "2175.89",
+    "paid_amount": "3104.56",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T15:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000008",
+    "loan_id": "LOAN-000008",
+    "scheduled_amount": "2130.48",
+    "paid_amount": "567.45",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T16:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000009",
+    "loan_id": "LOAN-000009",
+    "scheduled_amount": "2337.39",
+    "paid_amount": "1696.41",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T17:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000010",
+    "loan_id": "LOAN-000010",
+    "scheduled_amount": "1245.14",
+    "paid_amount": "890.46",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T18:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000011",
+    "loan_id": "LOAN-000011",
+    "scheduled_amount": "2634.02",
+    "paid_amount": "730.63",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T19:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000012",
+    "loan_id": "LOAN-000012",
+    "scheduled_amount": "1362.04",
+    "paid_amount": "3380.76",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T20:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000013",
+    "loan_id": "LOAN-000013",
+    "scheduled_amount": "361.97",
+    "paid_amount": "515.17",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T21:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000014",
+    "loan_id": "LOAN-000014",
+    "scheduled_amount": "1998.54",
+    "paid_amount": "1527.00",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T22:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000015",
+    "loan_id": "LOAN-000015",
+    "scheduled_amount": "910.20",
+    "paid_amount": "3210.01",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T23:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000016",
+    "loan_id": "LOAN-000016",
+    "scheduled_amount": "1325.86",
+    "paid_amount": "609.71",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-16T00:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000017",
+    "loan_id": "LOAN-000017",
+    "scheduled_amount": "3155.64",
+    "paid_amount": "1336.10",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-16T01:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000018",
+    "loan_id": "LOAN-000018",
+    "scheduled_amount": "3324.33",
+    "paid_amount": "1382.20",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-16T02:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000019",
+    "loan_id": "LOAN-000019",
+    "scheduled_amount": "1471.58",
+    "paid_amount": "1972.59",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-16T03:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000020",
+    "loan_id": "LOAN-000020",
+    "scheduled_amount": "1023.60",
+    "paid_amount": "3374.66",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-16T04:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000021",
+    "loan_id": "LOAN-000001",
+    "scheduled_amount": "264.86",
+    "paid_amount": "1703.71",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-16T05:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000022",
+    "loan_id": "LOAN-000002",
+    "scheduled_amount": "1008.58",
+    "paid_amount": "931.53",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-16T06:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000023",
+    "loan_id": "LOAN-000003",
+    "scheduled_amount": "3082.28",
+    "paid_amount": "1564.14",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-16T07:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000024",
+    "loan_id": "LOAN-000004",
+    "scheduled_amount": "1164.86",
+    "paid_amount": "826.33",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000025",
+    "loan_id": "LOAN-000005",
+    "scheduled_amount": "385.16",
+    "paid_amount": "941.02",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T09:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000026",
+    "loan_id": "LOAN-000006",
+    "scheduled_amount": "327.91",
+    "paid_amount": "2128.22",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T10:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000027",
+    "loan_id": "LOAN-000007",
+    "scheduled_amount": "1497.44",
+    "paid_amount": "3337.28",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T11:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000028",
+    "loan_id": "LOAN-000008",
+    "scheduled_amount": "1947.49",
+    "paid_amount": "332.73",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T12:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000029",
+    "loan_id": "LOAN-000009",
+    "scheduled_amount": "1163.55",
+    "paid_amount": "1641.29",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T13:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000030",
+    "loan_id": "LOAN-000010",
+    "scheduled_amount": "524.72",
+    "paid_amount": "914.57",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T14:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000031",
+    "loan_id": "LOAN-000011",
+    "scheduled_amount": "2457.04",
+    "paid_amount": "3008.20",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T15:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000032",
+    "loan_id": "LOAN-000012",
+    "scheduled_amount": "845.84",
+    "paid_amount": "583.22",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T16:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000033",
+    "loan_id": "LOAN-000013",
+    "scheduled_amount": "2746.90",
+    "paid_amount": "2600.25",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T17:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000034",
+    "loan_id": "LOAN-000014",
+    "scheduled_amount": "2148.12",
+    "paid_amount": "2940.84",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T18:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000035",
+    "loan_id": "LOAN-000015",
+    "scheduled_amount": "3362.51",
+    "paid_amount": "821.75",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T19:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000036",
+    "loan_id": "LOAN-000016",
+    "scheduled_amount": "2619.81",
+    "paid_amount": "2891.56",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T20:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000037",
+    "loan_id": "LOAN-000017",
+    "scheduled_amount": "1411.55",
+    "paid_amount": "3474.93",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T21:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000038",
+    "loan_id": "LOAN-000018",
+    "scheduled_amount": "477.35",
+    "paid_amount": "2983.90",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T22:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000039",
+    "loan_id": "LOAN-000019",
+    "scheduled_amount": "1831.41",
+    "paid_amount": "2651.46",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T23:00:00+00:00"
+  },
+  {
+    "repayment_id": "REP-0000040",
+    "loan_id": "LOAN-000020",
+    "scheduled_amount": "413.31",
+    "paid_amount": "568.90",
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-16T00:00:00+00:00"
+  }
+]

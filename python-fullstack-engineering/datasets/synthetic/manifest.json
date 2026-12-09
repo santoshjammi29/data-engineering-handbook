@@ -1,0 +1,24 @@
+{
+  "generated_by": "datasets/generators/generate_synthetic_banking.py",
+  "entity_count": 17,
+  "total_rows": 914,
+  "entities": {
+    "branches": 8,
+    "merchants": 25,
+    "exchange_rates": 9,
+    "customers": 40,
+    "risk_classifications": 40,
+    "accounts": 60,
+    "account_balances": 60,
+    "transactions": 252,
+    "payments": 80,
+    "cards": 45,
+    "loans": 20,
+    "repayments": 40,
+    "general_ledger_entries": 120,
+    "reconciliation_records": 3,
+    "pipeline_execution_events": 40,
+    "audit_events": 60,
+    "operational_incidents": 12
+  }
+}
