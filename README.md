@@ -2,9 +2,9 @@
 
 > Unified open-source learning, system architecture, hands-on engineering, and technical interview preparation monorepo for Modern Data Engineering & Lakehouse Architecture — backing [moderndataengineer.uk](https://moderndataengineer.uk).
 
-**Quick Jump:** [Start Here](#-start-here--choose-your-goal) · [All 5 Tracks & 8 Sub-Tracks](#-complete-tracks--sub-tracks-directory) · [Tech Interview Prep Hub](#-tech-interview-preparation-hub) · [Visual Diagrams Gallery (58)](#-visual-architecture-diagrams-quick-access) · [Structured Study Plans](#-structured-study--interview-plans) · [Local Verification](#quickstart--local-validation--testing)
+**Quick Jump:** [Start Here](#start-here--choose-your-goal) · [All 6 Tracks & 8 Sub-Tracks](#complete-tracks--sub-tracks-directory) · [Tech Interview Prep Hub](#tech-interview-preparation-hub) · [Visual Diagrams Gallery (58 + 32)](#visual-architecture-diagrams-quick-access) · [Structured Study Plans](#structured-study--interview-plans) · [Local Verification](#quickstart--local-validation--testing)
 
-**Verified Inventory:** `5` core tracks · `8` integrated sub-tracks · `355` Python modules & notebooks · `137` SQL exercises · `10` Spark experiment notebooks · `480+` Markdown guides, architectures & runbooks · `80` cross-track Staff/Principal talking points · `58` canonical `1376×768` architecture whiteboards.
+**Verified Inventory:** `6` core tracks · `8` integrated sub-tracks · `498` Python modules, examples & notebooks (`355` lakehouse/Spark + `143` Python full-stack modules housing `558` runnable examples, `205` exercises & `205` solutions) · `137` SQL exercises · `10` Spark experiment notebooks · `680+` Markdown guides, case studies & runbooks · `90` root cross-track Staff/Principal talking points (`105` additional in Track 6) · `58` canonical `1376×768` architecture whiteboards + `32` Python full-stack architecture diagrams.
 
 ---
 
@@ -12,12 +12,13 @@
 
 | What Are You Doing Today? | Direct Entry Point | What You Get |
 | :--- | :--- | :--- |
-| **Preparing for a Tech Interview** | **[80 Master Talking Points](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)** · **[Interview Prep Hub](data-system-design/interview-preparation/README.md)** | Role-tiered Q&A (`Junior` → `Staff/Principal`), 595+ system design scenarios, 450+ active-recall flashcards |
+| **Preparing for a Tech Interview** | **[90 Master Talking Points](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)** · **[Interview Prep Hub](data-system-design/interview-preparation/README.md)** · **[Python Full-Stack Interviews](python-fullstack-engineering/interview/README.md)** | Role-tiered Q&A (`Junior` → `Distinguished`), 1,000+ Qs & scenarios, 660+ active-recall flashcards |
+| **Building Full-Stack Python & Banking Data Platforms** | **[Python Full-Stack Engineering](python-fullstack-engineering/README.md)** · **[Flagship Platform](python-fullstack-engineering/flagship-platform/README.md)** · **[20 Projects](python-fullstack-engineering/projects/README.md)** | 10-level curriculum (`46` modules, `558` examples), FastAPI + Streamlit + Polars + DuckDB + 32 banking controls |
 | **Reviewing Architecture Diagrams** | **[58 Visual Whiteboards Gallery](assets/whiteboards/README.md)** | Instant access to all 58 high-resolution `1376×768` diagrams organized by domain |
 | **Learning a Core Technology** | **[Databricks](databricks/README.md)** · **[PySpark](pyspark/README.md)** · **[SQL](sql/README.md)** · **[dbt](sql/dbt/README.md)** | 105-recipe curricula, Bad-vs-Good patterns, runnable notebooks & SQL exercises |
 | **Designing Systems & Streaming** | **[System Design](data-system-design/README.md)** · **[Streaming & CDC](data-system-design/streaming/README.md)** | Delta/Iceberg/Hudi internals, Kafka KRaft, Flink RocksDB, Debezium CDC, WAP & backfills |
 | **Mastering DevOps, DevSecOps & Security** | **[DataOps & CI/CD](dataops-cicd/README.md)** · **[Cloud Security](dataops-cicd/security/README.md)** | 15 modules (Azure DevOps, SonarQube, Fortify, Secret Scanners, Ansible, Terraform, WIF, Zero Trust) |
-| **Triaging Production Incidents** | **[DataOps Runbooks](dataops-cicd/runbooks/README.md)** · **[Databricks Runbooks](databricks/runbooks/)** | Emergency decision trees, `SEV-1` recovery playbooks, Spark OOM & DACPAC failure drills |
+| **Triaging Production Incidents** | **[DataOps Runbooks](dataops-cicd/runbooks/README.md)** · **[Databricks Runbooks](databricks/runbooks/)** · **[Python Platform Runbooks (50)](python-fullstack-engineering/runbooks/README.md)** | Emergency decision trees, `SEV-1` recovery playbooks, Spark OOM, API/DB/Kafka & banking reconciliation drills |
 
 ---
 
@@ -40,6 +41,7 @@ Every track below provides direct one-click links to its **Reading Guide**, **In
 | ↳ Interview Preparation | [Guide](data-system-design/interview-preparation/README.md) | [20 Pillars & 595+ Qs](data-system-design/interview-preparation/README.md) | [Whiteboards](data-system-design/interview-preparation/whiteboards/) | End-to-end system design playbooks, rubrics & architecture drills |
 | **5. DataOps, CI/CD & Ansible** | [Guide](dataops-cicd/README.md) | [Staff Q&A](dataops-cicd/interview/04_staff_data_platform_architect.md) · [20 Scenarios](dataops-cicd/interview/05_devsecops_and_production_support_scenarios.md) | [Diagrams](dataops-cicd/docs/whiteboard_diagrams/README.md) | 15 modules: Azure Pipelines, Fortify, SonarQube, Secret Scanners, Ansible, IaC |
 | ↳ Cloud & Lakehouse Security | [Guide](dataops-cicd/security/README.md) | [Principal/CISO Q&A](dataops-cicd/security/interview/04_principal_security_architect_and_ciso_defense.md) · [Flashcards](dataops-cicd/security/interview/05_flashcards_deck_50.md) | [Diagrams](dataops-cicd/security/docs/whiteboard_diagrams/README.md) | Zero Trust perimeter, OIDC/WIF, CMK envelope encryption, Trivy/Cosign/SBOM |
+| **6. Python Full-Stack Data Eng** | [Guide](python-fullstack-engineering/README.md) | [Distinguished Q&A](python-fullstack-engineering/interview/05_distinguished_architect.md) · [Flashcards (210)](python-fullstack-engineering/interview/06_flashcards.md) · [105 Talking Points](python-fullstack-engineering/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) | [32 Diagrams](python-fullstack-engineering/docs/whiteboard_diagrams/README.md) | 10 levels (46 modules), 558 examples, 205 exercises/solutions, 20 projects, 20-module Flagship Banking Platform, 210-tool Tech Matrix, 527-entry Python Matrix, 32 Banking Controls |
 
 ---
 
@@ -47,7 +49,7 @@ Every track below provides direct one-click links to its **Reading Guide**, **In
 
 Use this structured progression to prepare for **Data Engineer**, **Senior/Staff Lakehouse Architect**, **Platform/DataOps Engineer**, or **Streaming Architect** interviews:
 
-1. **Rapid Cross-Track Review (All 9 Domains in One Place):** Start with **[`INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)** — 80 Staff/Principal-level questions (`TP-DBX-01` → `TP-SEC-08`) with concise architecture defense talking points.
+1. **Rapid Cross-Track Review (All 10 Domains in One Place):** Start with **[`INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)** — 90 Staff/Principal-level questions (`TP-DBX-01` → `TP-PY-010`) with concise architecture defense talking points (plus 105 dedicated Python Full-Stack talking points in [`python-fullstack-engineering/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](python-fullstack-engineering/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)).
 2. **Role-Tiered Deep Dives:** Every core track contains a 4-tier interview ladder (`01_junior` → `02_mid` → `03_senior` → `04_staff_principal`) plus a **50-question active-recall Flashcards Deck (`05_flashcards_deck_50.md`)**.
 3. **System Design Whiteboarding:** Work through the 20 pillars and 10 playbooks in [`data-system-design/interview-preparation/README.md`](data-system-design/interview-preparation/README.md) alongside the [58 Visual Whiteboards Gallery](assets/whiteboards/README.md).
 4. **DevSecOps & Production Incident Defense:** Practice the 20 real-world scenarios in [`dataops-cicd/interview/05_devsecops_and_production_support_scenarios.md`](dataops-cicd/interview/05_devsecops_and_production_support_scenarios.md) (Fortify/SonarQube/Secret Scanners, Ansible/Terraform, WIF recovery, SQL DACPAC rollback, `SEV-1` triage).
@@ -67,6 +69,7 @@ All **58 deduplicated `1376×768` `.webp` architecture whiteboards** live in [`a
 | **Streaming, Kafka, Flink & CDC** | 5 | [Flink Stateful Streaming](assets/whiteboards/flink_stateful_streaming_architecture.webp) · [Kafka Pipeline](assets/whiteboards/kafka_event_streaming_pipeline.webp) · [Debezium CDC](assets/whiteboards/cdc_debezium_lakehouse_pipeline.webp) · [DLQ Recovery](assets/whiteboards/streaming_dlq_recovery_flow_architecture.webp) |
 | **DevOps, DevSecOps, Ansible & Security** | 7 | [DevSecOps Scanners](assets/whiteboards/enterprise_devsecops_scanner_pipeline.webp) · [4-Layer Secret Scanning](assets/whiteboards/secret_scanning_defense_in_depth.webp) · [Ansible & Terraform](assets/whiteboards/ansible_data_platform_automation_architecture.webp) · [Zero-Trust Security](assets/whiteboards/zero_trust_lakehouse_security_architecture.webp) · [Access & Masking](assets/whiteboards/lakehouse_access_masking_lifecycle_architecture.webp) |
 | **Azure, Fabric, BI & GenAI/RAG** | 6 | [Fabric OneLake](assets/whiteboards/fabric_onelake_architecture.webp) · [Direct Lake VertiPaq](assets/whiteboards/powerbi_direct_lake_vertipaq.webp) · [ADF Hybrid](assets/whiteboards/adf_hybrid_architecture.webp) · [Agentic RAG](assets/whiteboards/governed_agentic_rag_pipeline_architecture.webp) · [BCDR Failover](assets/whiteboards/lakehouse_bcdr_failover_architecture.webp) |
+| **Python Full-Stack & Banking Platform** | 32 | [32 Mermaid Architecture Diagrams](python-fullstack-engineering/docs/whiteboard_diagrams/diagrams_catalog.md) (Python Runtime, AsyncIO, FastAPI, SQLAlchemy, Outbox/Saga, Reconciliation, Zero Trust Banking, Governed AI, Flagship Platform) |
 
 ---
 
@@ -82,10 +85,10 @@ All **58 deduplicated `1376×768` `.webp` architecture whiteboards** live in [`a
 - **Day 7 (Mock Whiteboarding & Flashcards):** Run 2 timed system design mocks from [`data-system-design/interview-preparation/`](data-system-design/interview-preparation/README.md) + rapid-fire flashcards from your target tracks.
 
 ### Path B — Full Curriculum Mastery Order
-1. **Core Engineering Foundations:** [`sql/`](sql/README.md) → [`pyspark/`](pyspark/README.md) → [`pyspark/experiments/`](pyspark/experiments/README.md)
-2. **Production Lakehouse & Cloud:** [`databricks/`](databricks/README.md) → [`databricks/azure-reference/`](databricks/azure-reference/README.md) → [`sql/dbt/`](sql/dbt/README.md)
+1. **Python & Core Engineering Foundations:** [`python-fullstack-engineering/`](python-fullstack-engineering/README.md) (Levels 00–05) → [`sql/`](sql/README.md) → [`pyspark/`](pyspark/README.md) → [`pyspark/experiments/`](pyspark/experiments/README.md)
+2. **Production Lakehouse & Cloud:** [`databricks/`](databricks/README.md) → [`databricks/azure-reference/`](databricks/azure-reference/README.md) → [`sql/dbt/`](sql/dbt/README.md) → [`python-fullstack-engineering/curriculum/06_data_engineering/`](python-fullstack-engineering/curriculum/06_data_engineering/README.md)
 3. **Distributed Systems & Real-Time:** [`data-system-design/`](data-system-design/README.md) → [`data-system-design/streaming/`](data-system-design/streaming/README.md)
-4. **Enterprise Delivery, Security & Interviews:** [`dataops-cicd/`](dataops-cicd/README.md) → [`dataops-cicd/security/`](dataops-cicd/security/README.md) → [`databricks/projects/blueprints/`](databricks/projects/blueprints/README.md) → [`data-system-design/interview-preparation/`](data-system-design/interview-preparation/README.md)
+4. **Enterprise Delivery, Banking Controls & Interviews:** [`dataops-cicd/`](dataops-cicd/README.md) → [`dataops-cicd/security/`](dataops-cicd/security/README.md) → [`python-fullstack-engineering/flagship-platform/`](python-fullstack-engineering/flagship-platform/README.md) → [`databricks/projects/blueprints/`](databricks/projects/blueprints/README.md) → [`data-system-design/interview-preparation/`](data-system-design/interview-preparation/README.md)
 
 ---
 
@@ -111,7 +114,8 @@ data-engineering-handbook/
 │   └── interview-preparation/                    # 20 system-design pillars, 10 playbooks & 595+ interview questions
 ├── dataops-cicd/                                 # 15 modules: GitOps, DevSecOps (Fortify/SonarQube/Secrets), Ansible, IaC
 │   └── security/                                 # Zero Trust cloud perimeter, OIDC/WIF, UC masking/RLS, cryptography
-└── .github/                                      # Unified Monorepo CI, monthly Gitleaks security scan & validator
+├── python-fullstack-engineering/                 # Track 6: 10 levels, 558 examples, 205 exercises/solutions, 20 projects, Flagship Platform
+└── .github/                                      # Unified Monorepo CI, Python Full-Stack CI, monthly Gitleaks scan & validator
 ```
 
 </details>
@@ -146,6 +150,10 @@ Run individual track test suites:
 (cd databricks/projects/blueprints && python3 scripts/run_tests.py)
 (cd databricks/projects/banking-risk && python3 scripts/run_tests.py)
 (cd pyspark/experiments && python3 scripts/run_tests.py)
+(cd python-fullstack-engineering && python3 scripts/run_tests.py)
+
+# Python Full-Stack Engineering full suite (uv + ruff + mypy --strict + pytest)
+(cd python-fullstack-engineering && uv sync --extra dev && make lint && make typecheck && make test && make validate)
 ```
 
 </details>

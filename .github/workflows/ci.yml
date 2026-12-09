@@ -51,3 +51,4 @@ jobs:
           (cd databricks/projects/blueprints && python3 scripts/run_tests.py)
           (cd databricks/projects/banking-risk && python3 scripts/run_tests.py)
           (cd pyspark/experiments && python3 scripts/run_tests.py)
+          (cd python-fullstack-engineering && python3 scripts/run_tests.py)

@@ -4,7 +4,7 @@ Thank you for helping keep this learning and practice monorepo accurate, tested,
 
 ## Repository Layout
 
-* **5 Core Tracks:** `databricks/`, `pyspark/`, `sql/`, `data-system-design/`, `dataops-cicd/`
+* **6 Core Tracks:** `databricks/`, `pyspark/`, `sql/`, `data-system-design/`, `dataops-cicd/`, `python-fullstack-engineering/`
 * **Shared Visual Assets:** `assets/whiteboards/` (single canonical folder—do not duplicate `assets/whiteboards/` inside tracks or sub-tracks)
 * **CI & Guardrails:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`.github/workflows/security.yml`](.github/workflows/security.yml), and [`.github/actions/validate-handbook/validate.py`](.github/actions/validate-handbook/validate.py)
 
