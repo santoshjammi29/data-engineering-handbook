@@ -10,7 +10,7 @@
 
 ### 60-Second Executive Pitch
 
-> "At FinScale, I architected our Azure Data Factory ingestion layer (`adf-finscale-pay-prod-uks`) as a **single metadata-driven orchestration framework** rather than a sprawl of per-table Copy pipelines. Using a two-node High-Availability Self-Hosted Integration Runtime (`SHIR`) over ExpressRoute for on-prem SQL Server and a Managed Virtual Network IR with Private Endpoints for cloud storage, Key Vault, and Databricks, ADF reads a `dbo.etl_watermark` control table, extracts incremental slices via SQL Change Tracking and keyset pagination into ADLS Gen2 Parquet (`bronze/`), and triggers Azure Databricks (`Jobs Runs Submit` 2.1 API) with an `idempotency_token` (`@pipeline().RunId`). We eliminated Mapping Data Flows to avoid Spark spin-up costs, deployed deterministically via `@microsoft/azure-data-factory-utilities` npm builds with `PrePostDeploymentScript.ps1` and OIDC Workload Identity Federation, and hardened SHIR concurrency after resolving a month-end `SEV-1` OOM and 5,000-row `Lookup` ceiling incident."
+> "At FinScale, I architected our Azure Data Factory ingestion layer (`adf-finscale-pay-prod-uks`) as a **single metadata-driven orchestration framework** rather than a sprawl of per-table Copy pipelines. Using a two-node High-Availability Self-Hosted Integration Runtime (`SHIR`) over ExpressRoute for on-prem SQL Server and a Managed Virtual Network IR with Private Endpoints for cloud storage, Key Vault, and Databricks, ADF reads a `dbo.etl_watermark` control table, extracts incremental slices via SQL Change Tracking and keyset pagination into ADLS Gen2 Parquet (`bronze/`), and triggers Azure Databricks (`Jobs Run Now` 2.1 API) with an `idempotency_token` (`@pipeline().RunId`) followed by an `Until` status poll before committing the watermark. We eliminated Mapping Data Flows to avoid Spark spin-up costs, deployed deterministically via `@microsoft/azure-data-factory-utilities` npm builds with `PrePostDeploymentScript.ps1` and OIDC Workload Identity Federation, and hardened SHIR concurrency after resolving a month-end `SEV-1` OOM and 5,000-row `Lookup` ceiling incident."
 
 ### 3-Minute Principal Architecture Walkthrough
 
@@ -49,7 +49,7 @@ flowchart LR
     KVPE --> KV
     PL -->|"Staged/Direct Parquet Copy"| ADLSPE
     ADLSPE --> BRZ
-    PL -->|"POST /api/2.1/jobs/runs/submit (idempotency_token)"| DBXPE
+    PL -->|"POST /api/2.1/jobs/run-now (idempotency_token) + runs/get poll"| DBXPE
     DBXPE --> DBX
     BRZ --> DBX
 ```
@@ -257,9 +257,10 @@ GO
   3. Inside `pl_ingest_table_generic`:
      * `Lookup` (`lk_upper_bound`) reads `CHANGE_TRACKING_CURRENT_VERSION()` and `SYSUTCDATETIME()`.
      * `If Condition` skips downstream compute if `@greater(activity('lk_upper_bound').output.firstRow.upper_ct_version, pipeline().parameters.last_ct_version)` is `false` (zero wasted Databricks launches on quiet intervals).
-     * `Copy` extracts keyset/CT rows into ADLS Gen2 `bronze/@{source_system}/@{source_table}/ingest_date=@{utcNow}/run_id=@{pipeline().RunId}/part-*.parquet` using Snappy compression.
-     * `Web` activity (`act_trigger_databricks_job`) calls Databricks `Jobs Runs Submit` (`POST /api/2.1/jobs/runs/submit`) authenticated by Managed Identity (`mi-finscale-adf-prod`, resource `2ff814a6-3304-4ab8-85cb-cd0e6f879c1d`), passing `idempotency_token: "@{pipeline().RunId}"` so ADF retries never double-merge Silver tables.
-     * `SqlServerStoredProcedure` (`usp_commit_etl_watermark`) advances the watermark **only after** Databricks returns `TERMINATED / SUCCESS`.
+     * `Copy` extracts keyset/CT rows into ADLS Gen2 `bronze/@{source_system}/@{source_table}/ingest_date=@{window_end_date}/run_id=@{pipeline().RunId}/part-*.parquet` using Snappy compression, where `ingest_date` is pinned once from `lk_upper_bound.window_end_utc` (or explicit slice `window_end_utc`) before `Copy` so `Copy` and Databricks never split across a UTC midnight boundary.
+     * `Web` activity (`act_trigger_databricks_job`) calls Databricks `Jobs Run Now` (`POST /api/2.1/jobs/run-now`) authenticated by Managed Identity (`mi-finscale-adf-prod`, resource `2ff814a6-3304-4ab8-85cb-cd0e6f879c1d`), passing `job_id`, `idempotency_token: "@{pipeline().RunId}"`, and `notebook_params` so ADF retries never double-merge Silver tables.
+     * `Until` polling loop (`act_wait_dbx_terminal`) polls `GET /api/2.1/jobs/runs/get?run_id=...` every `15 s` until `life_cycle_state` reaches `TERMINATED`, `SKIPPED`, or `INTERNAL_ERROR`.
+     * `If Condition` (`act_check_dbx_success`) executes `SqlServerStoredProcedure` (`usp_commit_etl_watermark`) **only** when `life_cycle_state == 'TERMINATED'` and `result_state == 'SUCCESS'` (otherwise raising `Fail` so a failed or in-flight Silver `MERGE` never advances the watermark).
 
 ### Parameterized Child Pipeline JSON & Dynamic Expressions
 
@@ -273,13 +274,61 @@ GO
       "source_table": { "type": "String" },
       "last_ct_version": { "type": "Int" },
       "databricks_job_id": { "type": "Int" },
-      "databricks_host": { "type": "String" }
+      "databricks_host": { "type": "String" },
+      "window_start_utc": { "type": "String", "defaultValue": "" },
+      "window_end_utc": { "type": "String", "defaultValue": "" }
+    },
+    "variables": {
+      "pinned_window_start_utc": { "type": "String" },
+      "pinned_window_end_utc": { "type": "String" },
+      "pinned_ingest_date": { "type": "String" },
+      "dbx_life_cycle_state": { "type": "String", "defaultValue": "PENDING" },
+      "dbx_result_state": { "type": "String", "defaultValue": "PENDING" }
     },
     "activities": [
       {
+        "name": "act_pin_window_start",
+        "type": "SetVariable",
+        "dependsOn": [{ "activity": "lk_upper_bound", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "variableName": "pinned_window_start_utc",
+          "value": {
+            "value": "@if(empty(pipeline().parameters.window_start_utc), string(activity('lk_upper_bound').output.firstRow.window_start_utc), pipeline().parameters.window_start_utc)",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "act_pin_window_end",
+        "type": "SetVariable",
+        "dependsOn": [{ "activity": "lk_upper_bound", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "variableName": "pinned_window_end_utc",
+          "value": {
+            "value": "@if(empty(pipeline().parameters.window_end_utc), string(activity('lk_upper_bound').output.firstRow.window_end_utc), pipeline().parameters.window_end_utc)",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "act_pin_ingest_date",
+        "type": "SetVariable",
+        "dependsOn": [{ "activity": "act_pin_window_end", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "variableName": "pinned_ingest_date",
+          "value": {
+            "value": "@formatDateTime(variables('pinned_window_end_utc'), 'yyyy-MM-dd')",
+            "type": "Expression"
+          }
+        }
+      },
+      {
         "name": "act_copy_sql_ct_to_bronze",
         "type": "Copy",
-        "dependsOn": [{ "activity": "lk_upper_bound", "dependencyConditions": ["Succeeded"] }],
+        "dependsOn": [
+          { "activity": "act_pin_window_start", "dependencyConditions": ["Succeeded"] },
+          { "activity": "act_pin_ingest_date", "dependencyConditions": ["Succeeded"] }
+        ],
         "policy": { "timeout": "0.00:25:00", "retry": 2, "retryIntervalInSeconds": 30 },
         "typeProperties": {
           "source": {
@@ -304,7 +353,7 @@ GO
             "parameters": {
               "container": "bronze",
               "folderPath": {
-                "value": "@concat(pipeline().parameters.source_system, '/', pipeline().parameters.source_table, '/ingest_date=', formatDateTime(utcNow(), 'yyyy-MM-dd'), '/run_id=', pipeline().RunId)",
+                "value": "@concat(pipeline().parameters.source_system, '/', pipeline().parameters.source_table, '/ingest_date=', variables('pinned_ingest_date'), '/run_id=', pipeline().RunId)",
                 "type": "Expression"
               }
             }
@@ -315,9 +364,10 @@ GO
         "name": "act_trigger_databricks_job",
         "type": "WebActivity",
         "dependsOn": [{ "activity": "act_copy_sql_ct_to_bronze", "dependencyConditions": ["Succeeded"] }],
+        "policy": { "timeout": "0.00:05:00", "retry": 2, "retryIntervalInSeconds": 15 },
         "typeProperties": {
           "url": {
-            "value": "@concat('https://', pipeline().parameters.databricks_host, '/api/2.1/jobs/runs/submit')",
+            "value": "@concat('https://', pipeline().parameters.databricks_host, '/api/2.1/jobs/run-now')",
             "type": "Expression"
           },
           "method": "POST",
@@ -326,9 +376,104 @@ GO
             "resource": "2ff814a6-3304-4ab8-85cb-cd0e6f879c1d"
           },
           "body": {
-            "value": "@json(concat('{\"run_name\":\"adf_', pipeline().parameters.source_table, '_', pipeline().RunId, '\",\"idempotency_token\":\"', pipeline().RunId, '\",\"existing_cluster_id\":\"\",\"tasks\":[{\"task_key\":\"bronze_to_silver\",\"run_job_task\":{\"job_id\":', string(pipeline().parameters.databricks_job_id), ',\"notebook_params\":{\"batch_id\":\"', pipeline().RunId, '\",\"source_system\":\"', pipeline().parameters.source_system, '\",\"source_table\":\"', pipeline().parameters.source_table, '\",\"landing_uri\":\"abfss://bronze@stfinscalepayprod01.dfs.core.windows.net/', pipeline().parameters.source_system, '/', pipeline().parameters.source_table, '/ingest_date=', formatDateTime(utcNow(), 'yyyy-MM-dd'), '/run_id=', pipeline().RunId, '\",\"window_start_utc\":\"', string(activity('lk_upper_bound').output.firstRow.window_start_utc), '\",\"window_end_utc\":\"', string(activity('lk_upper_bound').output.firstRow.window_end_utc), '\"}}}]}'))",
+            "value": "@json(concat('{\"job_id\":', string(pipeline().parameters.databricks_job_id), ',\"idempotency_token\":\"', pipeline().RunId, '\",\"notebook_params\":{\"batch_id\":\"', pipeline().RunId, '\",\"source_system\":\"', pipeline().parameters.source_system, '\",\"source_table\":\"', pipeline().parameters.source_table, '\",\"landing_uri\":\"abfss://bronze@stfinscalepayprod01.dfs.core.windows.net/', pipeline().parameters.source_system, '/', pipeline().parameters.source_table, '/ingest_date=', variables('pinned_ingest_date'), '/run_id=', pipeline().RunId, '\",\"window_start_utc\":\"', variables('pinned_window_start_utc'), '\",\"window_end_utc\":\"', variables('pinned_window_end_utc'), '\"}}'))",
             "type": "Expression"
           }
+        }
+      },
+      {
+        "name": "act_wait_dbx_terminal",
+        "type": "Until",
+        "dependsOn": [{ "activity": "act_trigger_databricks_job", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "expression": {
+            "value": "@or(equals(variables('dbx_life_cycle_state'), 'TERMINATED'), or(equals(variables('dbx_life_cycle_state'), 'SKIPPED'), equals(variables('dbx_life_cycle_state'), 'INTERNAL_ERROR')))",
+            "type": "Expression"
+          },
+          "timeout": "0.01:00:00",
+          "activities": [
+            {
+              "name": "act_wait_15s",
+              "type": "Wait",
+              "typeProperties": { "waitTimeInSeconds": 15 }
+            },
+            {
+              "name": "act_get_dbx_run_status",
+              "type": "WebActivity",
+              "dependsOn": [{ "activity": "act_wait_15s", "dependencyConditions": ["Succeeded"] }],
+              "typeProperties": {
+                "url": {
+                  "value": "@concat('https://', pipeline().parameters.databricks_host, '/api/2.1/jobs/runs/get?run_id=', string(activity('act_trigger_databricks_job').output.run_id))",
+                  "type": "Expression"
+                },
+                "method": "GET",
+                "authentication": {
+                  "type": "MSI",
+                  "resource": "2ff814a6-3304-4ab8-85cb-cd0e6f879c1d"
+                }
+              }
+            },
+            {
+              "name": "act_set_dbx_lifecycle",
+              "type": "SetVariable",
+              "dependsOn": [{ "activity": "act_get_dbx_run_status", "dependencyConditions": ["Succeeded"] }],
+              "typeProperties": {
+                "variableName": "dbx_life_cycle_state",
+                "value": { "value": "@activity('act_get_dbx_run_status').output.state.life_cycle_state", "type": "Expression" }
+              }
+            },
+            {
+              "name": "act_set_dbx_result",
+              "type": "SetVariable",
+              "dependsOn": [{ "activity": "act_get_dbx_run_status", "dependencyConditions": ["Succeeded"] }],
+              "typeProperties": {
+                "variableName": "dbx_result_state",
+                "value": { "value": "@coalesce(activity('act_get_dbx_run_status').output.state.result_state, 'PENDING')", "type": "Expression" }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "act_check_dbx_success",
+        "type": "IfCondition",
+        "dependsOn": [{ "activity": "act_wait_dbx_terminal", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "expression": {
+            "value": "@and(equals(variables('dbx_life_cycle_state'), 'TERMINATED'), equals(variables('dbx_result_state'), 'SUCCESS'))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "act_commit_watermark",
+              "type": "SqlServerStoredProcedure",
+              "typeProperties": {
+                "storedProcedureName": "dbo.usp_commit_etl_watermark",
+                "storedProcedureParameters": {
+                  "source_system": { "value": "@pipeline().parameters.source_system", "type": "String" },
+                  "source_schema": { "value": "@pipeline().parameters.source_schema", "type": "String" },
+                  "source_table": { "value": "@pipeline().parameters.source_table", "type": "String" },
+                  "new_ct_version": { "value": "@activity('lk_upper_bound').output.firstRow.upper_ct_version", "type": "Int64" },
+                  "new_committed_at_utc": { "value": "@variables('pinned_window_end_utc')", "type": "String" },
+                  "adf_pipeline_run_id": { "value": "@pipeline().RunId", "type": "String" }
+                }
+              },
+              "linkedServiceName": { "referenceName": "ls_sql_onprem_meta", "type": "LinkedServiceReference" }
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "name": "act_fail_dbx_run",
+              "type": "Fail",
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Databricks run failed or timed out: life_cycle=', variables('dbx_life_cycle_state'), ', result=', variables('dbx_result_state'))",
+                  "type": "Expression"
+                },
+                "errorCode": "DBX_MERGE_FAILED"
+              }
+            }
+          ]
         }
       }
     ]
@@ -336,7 +481,7 @@ GO
 }
 ```
 
-> **Cross-Tool Seam Invariant:** Passing `idempotency_token` (`@pipeline().RunId`) to `POST /api/2.1/jobs/runs/submit` guarantees that if ADF experiences a transient HTTP 502/timeout and retries `act_trigger_databricks_job`, Databricks returns the **existing** `run_id` rather than launching a duplicate Silver `MERGE`.
+> **Cross-Tool Seam Invariant:** Passing `idempotency_token` (`@pipeline().RunId`) to `POST /api/2.1/jobs/run-now` guarantees that if ADF experiences a transient HTTP 502/timeout and retries `act_trigger_databricks_job`, Databricks returns the **existing** `run_id` rather than launching a duplicate Silver `MERGE`. Polling `GET /api/2.1/jobs/runs/get` inside `Until` (`act_wait_dbx_terminal`) guarantees `dbo.usp_commit_etl_watermark` executes **only** after terminal `TERMINATED / SUCCESS`.
 
 ---
 
@@ -367,42 +512,98 @@ set -euo pipefail
 RG="rg-finscale-pay-dev-uks"
 ADF="adf-finscale-pay-dev-uks"
 PIPELINE="pl_ingest_table_generic"
+SQL_SERVER="sql-finscale-meta-dev-uks.database.windows.net"
+SQL_DB="finscale_meta_dev"
+DBX_HOST="adb-finscale-pay-dev-uks.azuredatabricks.net"
+DBX_WH_ID="d4e5f6a7b8c90123"
+WINDOW_START="2026-12-01T00:00:00.000Z"
+WINDOW_END="2026-12-01T00:15:00.000Z"
 
-# 1. Trigger synthetic DEV slice with explicit deterministic window parameters
-RUN_ID=$(az datafactory pipeline create-run \
-  --resource-group "$RG" \
-  --factory-name "$ADF" \
-  --name "$PIPELINE" \
-  --parameters '{
-    "source_system": "core_payments",
-    "source_schema": "dbo",
-    "source_table": "payment_ledger_synth",
-    "last_ct_version": 100,
-    "databricks_job_id": 4012,
-    "databricks_host": "adb-finscale-pay-dev-uks.azuredatabricks.net"
-  }' --query "runId" -o tsv)
+poll_adf_run() {
+  local run_id="$1"
+  while true; do
+    local status
+    status=$(az datafactory pipeline-run show \
+      --resource-group "$RG" --factory-name "$ADF" --run-id "$run_id" \
+      --query "status" -o tsv)
+    echo "Run $run_id status: $status"
+    [[ "$status" == "Succeeded" ]] && return 0
+    [[ "$status" == "Failed" || "$status" == "Cancelled" ]] && return 1
+    sleep 10
+  done
+}
 
-# 2. Poll until terminal state (Succeeded / Failed / Cancelled)
-while true; do
-  STATUS=$(az datafactory pipeline-run show \
-    --resource-group "$RG" --factory-name "$ADF" --run-id "$RUN_ID" \
-    --query "status" -o tsv)
-  echo "Run $RUN_ID status: $STATUS"
-  [[ "$STATUS" == "Succeeded" ]] && break
-  [[ "$STATUS" == "Failed" || "$STATUS" == "Cancelled" ]] && exit 1
-  sleep 10
-done
+query_silver_slice_count() {
+  local token
+  token=$(az account get-access-token --resource "2ff814a6-3304-4ab8-85cb-cd0e6f879c1d" --query "accessToken" -o tsv)
+  curl -sfS -X POST "https://${DBX_HOST}/api/2.0/sql/statements" \
+    -H "Authorization: Bearer ${token}" \
+    -H "Content-Type: application/json" \
+    -d "{\"warehouse_id\":\"${DBX_WH_ID}\",\"wait_timeout\":\"30s\",\"statement\":\"SELECT COUNT(*) FROM finscale_dev.silver.payment_ledger_synth WHERE window_end_utc = TIMESTAMP '${WINDOW_END}'\"}" \
+    | python3 -c "import json,sys; print(json.load(sys.stdin)['result']['data_array'][0][0])"
+}
 
-# 3. Verify Parquet output landed under the exact run_id partition in ADLS Gen2 DEV
+# 1. Seed/reset synthetic DEV watermark row (Entra ID auth, zero passwords)
+sqlcmd -S "$SQL_SERVER" -d "$SQL_DB" --authentication-method=ActiveDirectoryDefault -b -Q "
+MERGE dbo.etl_watermark AS tgt
+USING (SELECT 'core_payments' AS source_system, 'dbo' AS source_schema, 'payment_ledger_synth' AS source_table) AS src
+  ON tgt.source_system = src.source_system AND tgt.source_schema = src.source_schema AND tgt.source_table = src.source_table
+WHEN MATCHED THEN UPDATE SET last_ct_version = 100, last_committed_at_utc = '2026-12-01T00:00:00.000', is_active = 1
+WHEN NOT MATCHED THEN INSERT (source_system, source_schema, source_table, watermark_type, watermark_column, last_ct_version, last_committed_at_utc, databricks_job_id, is_active)
+VALUES ('core_payments', 'dbo', 'payment_ledger_synth', 'CT_VERSION', 'SYS_CHANGE_VERSION', 100, '2026-12-01T00:00:00.000', 4012, 1);
+"
+
+SLICE_PARAMS=$(cat <<JSON
+{
+  "source_system": "core_payments",
+  "source_schema": "dbo",
+  "source_table": "payment_ledger_synth",
+  "last_ct_version": 100,
+  "databricks_job_id": 4012,
+  "databricks_host": "${DBX_HOST}",
+  "window_start_utc": "${WINDOW_START}",
+  "window_end_utc": "${WINDOW_END}"
+}
+JSON
+)
+
+# 2. Run 1: Trigger synthetic DEV slice & poll to terminal Succeeded
+RUN_1=$(az datafactory pipeline create-run \
+  --resource-group "$RG" --factory-name "$ADF" --name "$PIPELINE" \
+  --parameters "$SLICE_PARAMS" --query "runId" -o tsv)
+poll_adf_run "$RUN_1"
+
+# 3. Verify Parquet output landed under pinned ingest_date and run_id in ADLS Gen2 DEV
 FILE_COUNT=$(az storage fs file list \
-  --account-name stfinscalepaydev01 \
-  --file-system bronze \
-  --path "core_payments/payment_ledger_synth" \
+  --account-name stfinscalepaydev01 --file-system bronze \
+  --path "core_payments/payment_ledger_synth/ingest_date=2026-12-01" \
   --auth-mode login \
-  --query "[?contains(name, 'run_id=$RUN_ID') && ends_with(name, '.parquet')] | length(@)" -o tsv)
+  --query "[?contains(name, 'run_id=$RUN_1') && ends_with(name, '.parquet')] | length(@)" -o tsv)
+test "$FILE_COUNT" -ge 1 || { echo "Missing Parquet output for $RUN_1"; exit 1; }
 
-test "$FILE_COUNT" -ge 1 || { echo "Missing Parquet output for $RUN_ID"; exit 1; }
-echo "Integration & landing contract verified ($FILE_COUNT Parquet files)."
+# 4. Verify watermark advancement & baseline Silver row count
+WM_AFTER_1=$(sqlcmd -S "$SQL_SERVER" -d "$SQL_DB" --authentication-method=ActiveDirectoryDefault -h -1 -W -Q \
+  "SET NOCOUNT ON; SELECT CONCAT(last_ct_version, '|', CONVERT(VARCHAR(23), last_committed_at_utc, 126)) FROM dbo.etl_watermark WHERE source_system='core_payments' AND source_table='payment_ledger_synth';")
+WM_CT_1="${WM_AFTER_1%%|*}"
+WM_TS_1="${WM_AFTER_1##*|}"
+test "$WM_CT_1" -gt 100 || { echo "Watermark CT did not advance: $WM_AFTER_1"; exit 1; }
+test "$WM_TS_1" = "2026-12-01T00:15:00.000" || { echo "Unexpected committed slice timestamp: $WM_TS_1"; exit 1; }
+SILVER_COUNT_1=$(query_silver_slice_count)
+test "$SILVER_COUNT_1" -ge 1 || { echo "Expected Silver rows >= 1 after Run 1"; exit 1; }
+
+# 5. Run 2 (Idempotent Replay): Re-run exact same slice & assert non-regressing watermark + zero duplicate Silver rows
+RUN_2=$(az datafactory pipeline create-run \
+  --resource-group "$RG" --factory-name "$ADF" --name "$PIPELINE" \
+  --parameters "$SLICE_PARAMS" --query "runId" -o tsv)
+poll_adf_run "$RUN_2"
+
+WM_AFTER_2=$(sqlcmd -S "$SQL_SERVER" -d "$SQL_DB" --authentication-method=ActiveDirectoryDefault -h -1 -W -Q \
+  "SET NOCOUNT ON; SELECT CONCAT(last_ct_version, '|', CONVERT(VARCHAR(23), last_committed_at_utc, 126)) FROM dbo.etl_watermark WHERE source_system='core_payments' AND source_table='payment_ledger_synth';")
+test "$WM_AFTER_2" = "$WM_AFTER_1" || { echo "Watermark regressed/drifted on replay: $WM_AFTER_1 -> $WM_AFTER_2"; exit 1; }
+SILVER_COUNT_2=$(query_silver_slice_count)
+test "$SILVER_COUNT_2" -eq "$SILVER_COUNT_1" || { echo "Duplicate Silver rows on replay: $SILVER_COUNT_1 -> $SILVER_COUNT_2"; exit 1; }
+
+echo "Integration, watermark contract & idempotent replay verified ($FILE_COUNT Parquet files, Silver rows=$SILVER_COUNT_2, WM=$WM_AFTER_2)."
 ```
 
 ---
@@ -540,7 +741,7 @@ ADFActivityRun
 | Tuning Lever | Default / Naive Setting | FinScale Production Setting | Measured Cost & Latency Impact |
 | :--- | :--- | :--- | :--- |
 | **Transformation Engine** | ADF Mapping Data Flows (`TTL: 10 min`, 8+8 vCores) | ADF `Copy` to Parquet + Databricks Job Cluster (`Photon`) | Cut monthly ADF bill from **~\$2,900/mo** to **~\$420/mo** (`-85%`); eliminated 5-min Data Flow spin-up tax |
-| **DIU (`AzureIR` Copy)** | `Auto` (unpredictable `4`–`32` DIUs billed at `\$0.25/DIU-hr`) | Explicit `DIU: 4` for `< 500 MB` API/ref tables; `DIU: 16`–`32` for `50 GB+` bulk backfills | Prevented `32`-DIU over-billing on small metadata/API slices while hitting `1.4 GB/s` on historical loads |
+| **DIU (`AzureIR` Copy)** | `Auto` (unpredictable `4`–`32` DIUs billed at `$0.25/DIU-hr`) | Explicit `DIU: 4` for `< 500 MB` API/ref tables; `DIU: 16`–`32` for `50 GB+` bulk backfills | Prevented `32`-DIU over-billing on small metadata/API slices while hitting `1.4 GB/s` on historical loads |
 | **`parallelCopies` & Partitioning** | `parallelCopies: Auto` + `partitionOption: None` (single-threaded read) | `parallelCopies: 8` + `DynamicRange` on `ledger_id` / `posted_date` | Reduced `25M`-row ledger extract from **47 min** to **6.5 min** without saturating SQL OLTP workers |
 | **Staged Copy (`enableStaging`)** | Enabled unnecessarily on ADLS Gen2 direct loads | **Disabled** for SQL → ADLS Gen2 Parquet; **Enabled** only for compressed cross-region / Synapse PolyBase paths | Eliminated double-write ADLS transaction fees and halved copy duration |
 | **Wire Format & Compression** | Uncompressed CSV / JSON landing | Direct Snappy **Parquet** (SQL) + `.json.gz` (API payloads) | `~5x` wire reduction over ExpressRoute (`140 GB/day` raw -> `~28 GB/day` transferred) |
@@ -548,7 +749,7 @@ ADFActivityRun
 
 ### Key FinOps Rule: Never Pay the Mapping Data Flow Tax Twice
 
-FinScale already pays for **Azure Databricks** (`03_databricks_spark_python_story.md`) with Photon and Unity Catalog governance. Running Spark inside ADF Mapping Data Flows duplicates Spark cluster management, adds a proprietary expression DSL that cannot be unit-tested with `pytest`, and charges minimum 8-vCore Spark warm-up/TTL overhead (`~\$2.19/hr` minimum per flow). ADF stays strictly an **orchestrator and zero-transform mover**, landing immutable Snappy Parquet in ADLS Gen2 `bronze/` at pennies per gigabyte.
+FinScale already pays for **Azure Databricks** (`03_databricks_spark_python_story.md`) with Photon and Unity Catalog governance. Running Spark inside ADF Mapping Data Flows duplicates Spark cluster management, adds a proprietary expression DSL that cannot be unit-tested with `pytest`, and charges minimum 8-vCore Spark warm-up/TTL overhead (`~$2.19/hr` minimum per flow). ADF stays strictly an **orchestrator and zero-transform mover**, landing immutable Snappy Parquet in ADLS Gen2 `bronze/` at pennies per gigabyte.
 
 ---
 
@@ -604,7 +805,7 @@ sequenceDiagram
 ### Production Readiness Checklist
 
 * [ ] **Network & Identity:** `publicNetworkAccess: Disabled` in `UAT`/`PROD`; Managed VNet IR with Data Exfiltration Protection + Private Endpoints; system-assigned MI (`mi-finscale-adf-{env}`) scoped to `landing`/`bronze` containers only; zero SAS tokens or connection strings.
-* [ ] **Orchestration:** Single metadata-driven pipeline (`dbo.etl_watermark`) instead of per-table clones; explicit `ForEach` `batchCount` (`<= 10` for SHIR); `idempotency_token` passed to Databricks `Jobs Runs Submit` (`2.1`).
+* [ ] **Orchestration:** Single metadata-driven pipeline (`dbo.etl_watermark`) instead of per-table clones; explicit `ForEach` `batchCount` (`<= 10` for SHIR); `idempotency_token` passed to Databricks `Jobs Run Now` (`2.1`) with `Until` polling before watermark commit.
 * [ ] **CI/CD:** Only `DEV` connects to Git (`disablePublish: true`); CI builds immutable ARM templates via `@microsoft/azure-data-factory-utilities`; `PrePostDeploymentScript.ps1` stops triggers pre-deploy and deletes orphaned resources post-deploy.
 * [ ] **FinOps & Resilience:** Zero Mapping Data Flows for trivial ETL; explicit `DIU` sizing; `2+` HA SHIR nodes with `MaxConcurrentJobs` bound to physical RAM; Diagnostic Logs exported to Log Analytics.
 
