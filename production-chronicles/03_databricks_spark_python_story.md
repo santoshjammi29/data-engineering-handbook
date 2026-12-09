@@ -632,7 +632,9 @@ Every Pull Request executes fast static checks before spinning up any cloud comp
 ruff check src/ tests/
 mypy --strict src/
 pytest -q tests/
-databricks bundle validate -t prod
+uv build --wheel
+WHEEL_FILE=$(ls dist/*.whl | head -n 1)
+databricks bundle validate -t prod --var="wheel_path=${WHEEL_FILE}"
 ```
 
 ### 3. Data Quality Expectations & Write-Audit-Publish (WAP) Quarantine
@@ -688,14 +690,7 @@ variables:
   catalog_name:
     description: "Target Unity Catalog name (finscale_dev | finscale_uat | finscale_prod)"
   wheel_path:
-    description: "Immutable CI-built wheel artifact path"
-    default: "./dist/*.whl"
-
-artifacts:
-  finscale_wheel:
-    type: whl
-    build: uv build --wheel
-    path: .
+    description: "Immutable CI-built wheel artifact path passed via --var during validate/deploy"
 
 include:
   - resources/*.yml
@@ -786,7 +781,7 @@ resources:
 
 ### Azure DevOps YAML Pipeline (OIDC WIF & Build-Once Promotion)
 
-Azure DevOps builds the `.whl` **once** during the CI stage, publishes it as a Pipeline Artifact, validates the DABs bundle, and authenticates to `UAT` and `PROD` workspaces exclusively via **OIDC Workload Identity Federation** (exchanging a short-lived Azure DevOps JWT for an Entra ID Databricks resource token `2ff814a6-3304-4ab8-85cb-cd0e6f879c1d`—zero PAT tokens or client secrets):
+Azure DevOps builds the `.whl` **once** during the CI stage, publishes it as a Pipeline Artifact, validates the DABs bundle against that exact wheel path, and authenticates to `UAT` and `PROD` workspaces exclusively via **OIDC Workload Identity Federation** (exchanging a short-lived Azure DevOps JWT for an Entra ID Databricks resource token `2ff814a6-3304-4ab8-85cb-cd0e6f879c1d`—zero PAT tokens or client secrets). Because `databricks.yml` omits any `artifacts:` build hook, `Deploy_PROD` only installs the Databricks CLI and promotes the immutable `.whl` downloaded from CI—zero wheel rebuilds occur in CD:
 
 ```yaml
 # .azuredevops/pipelines/databricks-dabs-cd.yml
@@ -804,13 +799,16 @@ stages:
           vmImage: ubuntu-latest
         steps:
           - script: |
-              pip install uv databricks-cli
+              set -euo pipefail
+              pip install uv
+              curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
               uv sync --extra dev
               uv run ruff check src/ tests/
               uv run mypy --strict src/
               uv run pytest -q tests/
               uv build --wheel
-              databricks bundle validate -t prod
+              WHEEL_FILE=$(ls dist/*.whl | head -n 1)
+              databricks bundle validate -t prod --var="wheel_path=${WHEEL_FILE}"
             displayName: "Lint, Typecheck, Pytest, Build Wheel & Validate DABs"
           - publish: dist
             artifact: finscale-wheel-dist
@@ -829,6 +827,10 @@ stages:
               steps:
                 - download: current
                   artifact: finscale-wheel-dist
+                - script: |
+                    set -euo pipefail
+                    curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+                  displayName: "Install Databricks CLI (v0.200+ Bundle Support)"
                 - task: AzureCLI@2
                   displayName: "Deploy DABs to PROD via OIDC WIF"
                   inputs:
