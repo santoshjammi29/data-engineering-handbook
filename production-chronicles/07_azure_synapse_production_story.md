@@ -315,7 +315,9 @@ WITH dist_stats AS (
     INNER JOIN sys.pdw_table_mappings AS tm ON t.object_id = tm.object_id
     INNER JOIN sys.pdw_nodes_tables AS nt ON tm.physical_name = nt.name
     INNER JOIN sys.pdw_nodes_partitions AS nps
-        ON nt.object_id = nps.object_id AND nt.pdw_node_id = nps.pdw_node_id
+        ON nt.object_id = nps.object_id
+       AND nt.pdw_node_id = nps.pdw_node_id
+       AND nt.distribution_id = nps.distribution_id
     INNER JOIN sys.pdw_table_distribution_properties AS dp ON t.object_id = dp.object_id
     WHERE dp.distribution_policy_desc = 'HASH'
     GROUP BY t.name, nps.distribution_id
@@ -429,7 +431,16 @@ WITH syn_digest AS (
         CHECKSUM_AGG(BINARY_CHECKSUM(
             HASHBYTES('SHA2_256', CONCAT_WS('|', payment_id, account_id, batch_status, CAST(amount_gbp AS VARCHAR(32))))
         )) AS sha256_bucket_digest
-    FROM sqldw_finscale_prod.dwh.FactPayments
+    FROM OPENROWSET(
+        BULK 'https://stfinscalepayprod01.dfs.core.windows.net/migration_stage/fact_payments/**',
+        FORMAT = 'PARQUET'
+    ) WITH (
+        payment_id      VARCHAR(64),
+        account_id      VARCHAR(36),
+        settlement_date DATE,
+        batch_status    VARCHAR(16),
+        amount_gbp      DECIMAL(18, 4)
+    ) AS s
     WHERE settlement_date >= DATEADD(DAY, -14, CAST(SYSUTCDATETIME() AS DATE))
     GROUP BY settlement_date
 ),
