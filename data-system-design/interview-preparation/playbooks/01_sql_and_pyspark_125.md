@@ -150,6 +150,7 @@ Both assign ranks based on an ordering within a partition, but they handle ties 
 - **`ROW_NUMBER()`:** Strictly sequential without ties (Sequence: 1, 2, 3, 4), breaking ties arbitrarily unless secondary sort keys are specified.
 
 **Comparison Table:**
+
 | Salary | `ROW_NUMBER()` | `RANK()` | `DENSE_RANK()` |
 | :--- | :--- | :--- | :--- |
 | $150,000 | 1 | 1 | 1 |
@@ -537,6 +538,7 @@ Spark achieves fault tolerance through **RDD Lineage Graphs (Lazy Evaluation)** 
 ### Q25: What is difference between Broadcast Join vs Sort Merge Join?
 
 **Comparison Architecture:**
+
 | Attribute | Broadcast Join (`BroadcastHashJoin`) | Sort-Merge Join (`SortMergeJoin`) |
 | :--- | :--- | :--- |
 | **Data Size** | Small table ($\le 10\text{MB}$ default, tuneable to a few GBs) | Any size (Petabyte-scale) |
@@ -814,6 +816,7 @@ WHERE ts_2_txns_ago IS NOT NULL
 ### Q39: Difference between Repartition vs Coalesce.
 
 **Comparison Architecture:**
+
 | Dimension | `repartition(N)` | `coalesce(N)` |
 | :--- | :--- | :--- |
 | **Shuffle Phase** | **Full Shuffle Exchange**. Shuffles 100% of data across the network. | **No Shuffle**. Merges adjacent local partitions on the same worker node. |

@@ -13,11 +13,11 @@ Run Gitleaks locally and in CI across diffs and full Git history using `.gitleak
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     Local["Developer Commit<br/>(.pre-commit-config.yaml)"] --> PR["PR Diff Scan<br/>(step-gitleaks-scan.yml)"]
     PR -->|"Zero Leaks"| Main["Merge to main"]
-    Main --> Sched["Weekly Full-History Scan<br/>(security.yml fetch-depth: 0)"]
-    PR -.->|"Leak Detected!"| Resp["1. Revoke & Rotate at Provider<br/>2. Purge History (git filter-repo)<br/>3. Audit Access Logs"]
+    Main --> Sched["Weekly Full-History Scan<br/>(security.yml<br/>fetch-depth: 0)"]
+    PR -.->|"Leak Detected!"| Resp["1. Revoke & Rotate at<br/>Provider<br/>2. Purge History (git<br/>filter-repo)<br/>3. Audit Access Logs"]
 ```
 
 ## 4. Repository Files Used

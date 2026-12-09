@@ -89,21 +89,21 @@ assert pipeline_config["checkpoint_interval_seconds"] > 0
 The dbt Semantic Layer (powered by MetricFlow) provides a declarative semantic contract that feeds directly into conversational AI engines (Databricks AI/BI Genie, Microsoft Copilot) to eliminate metric hallucinations.
 
 ```mermaid
-flowchart LR
-    subgraph ConversationalClient["Business User Conversational Interface"]
-        User["'What was our customer acquisition<br/>cost in EMEA last quarter?'"]
-        Genie["AI/BI Genie / Copilot LLM Agent"]
+flowchart TB
+    subgraph ConversationalClient["Business User Conversational<br/>Interface"]
+        User["'What was our customer<br/>acquisition<br/>cost in EMEA last<br/>quarter?'"]
+        Genie["AI/BI Genie / Copilot<br/>LLM Agent"]
     end
 
-    subgraph SemanticContract["dbt MetricFlow Semantic Manifest"]
-        Entity["Entities (customer_id, region_id)"]
-        Measure["Measures (total_marketing_spend,<br/>new_customers)"]
-        Metric["Derived Metrics: CAC =<br/>marketing_spend / new_customers"]
+    subgraph SemanticContract["dbt MetricFlow Semantic<br/>Manifest"]
+        Entity["Entities (customer_id,<br/>region_id)"]
+        Measure["Measures<br/>(total_marketing_spend,<br/>new_customers)"]
+        Metric["Derived Metrics: CAC =<br/>marketing_spend /<br/>new_customers"]
     end
 
-    subgraph DeterministicExecution["Data Warehouse Physical Execution"]
-        SQLGen["MetricFlow Generates Exact,<br/>Deterministic SQL"]
-        Warehouse["Warehouse Returns Mathematically<br/>Certified Answer"]
+    subgraph DeterministicExecution["Data Warehouse Physical<br/>Execution"]
+        SQLGen["MetricFlow Generates<br/>Exact,<br/>Deterministic SQL"]
+        Warehouse["Warehouse Returns<br/>Mathematically<br/>Certified Answer"]
     end
 
     User --> Genie --> SemanticContract --> SQLGen --> Warehouse

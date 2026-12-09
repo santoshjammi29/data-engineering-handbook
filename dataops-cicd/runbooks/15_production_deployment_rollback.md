@@ -11,20 +11,20 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: Production Release Caused<br/>Outage or Failed Post-Deploy Smoke Tests"] --> Freeze["Step 1: Freeze All Pending Pipelines and<br/>Acquire Incident Commander Lead"]
+    Alert["SEV-1 Alert:<br/>Production Release<br/>Caused Outage or<br/>Failed Post-Deploy<br/>Smoke Tests"] --> Freeze["Step 1: Freeze All<br/>Pending Pipelines and<br/>Acquire Incident<br/>Commander Lead"]
     Freeze --> AssessScope{"Which Layers Were<br/>Mutated?"}
 
-    AssessScope -->|"Compute / Logic Apps / DABs / ADF"| AppRollback["Re-Deploy Last Known Good Git Tag /<br/>Artifact or Swap Deployment Slot"]
-    AssessScope -->|"Azure SQL DACPAC (Schema Mutated)"| SchemaCheck{"Was Data Dropped or<br/>Breaking DDL Applied?"}
-    AssessScope -->|"Terraform IaC (Infra Mutated)"| InfraCheck{"Were Stateful Resources<br/>Destroyed or Config Changed?"}
+    AssessScope -->|"Compute / Logic<br/>Apps / DABs / ADF"| AppRollback["Re-Deploy Last Known<br/>Good Git Tag /<br/>Artifact or Swap<br/>Deployment Slot"]
+    AssessScope -->|"Azure SQL DACPAC<br/>(Schema Mutated)"| SchemaCheck{"Was Data Dropped or<br/>Breaking DDL Applied?"}
+    AssessScope -->|"Terraform IaC<br/>(Infra Mutated)"| InfraCheck{"Were Stateful<br/>Resources Destroyed or<br/>Config Changed?"}
 
-    SchemaCheck -->|"No Data Loss: Additive / Proc Bug"| ForwardSQL["Execute Forward-Only Fix Commit<br/>(Never Blindly Re-Deploy Old DACPAC)"]
-    SchemaCheck -->|"Data Loss / Corrupt Table"| PITR["Execute Azure SQL PITR Side-by-Side<br/>Restore and Swap"]
+    SchemaCheck -->|"No Data Loss: Additive /<br/>Proc Bug"| ForwardSQL["Execute Forward-Only<br/>Fix Commit (Never<br/>Blindly Re-Deploy Old<br/>DACPAC)"]
+    SchemaCheck -->|"Data Loss /<br/>Corrupt Table"| PITR["Execute Azure SQL PITR<br/>Side-by-Side Restore<br/>and Swap"]
 
-    InfraCheck -->|"Config / RBAC / Firewall Change"| RevertTF["Git Revert HCL Commit and Run<br/>Reviewed Terraform Plan + Apply"]
-    InfraCheck -->|"Stateful Resource Deleted"| RestoreBackup["Recover Soft-Deleted KV / Storage Blob /<br/>PITR SQL Before Terraform Import"]
+    InfraCheck -->|"Config / RBAC /<br/>Firewall Change"| RevertTF["Git Revert HCL Commit<br/>and Run Reviewed<br/>Terraform Plan + Apply"]
+    InfraCheck -->|"Stateful Resource<br/>Deleted"| RestoreBackup["Recover Soft-Deleted<br/>KV / Storage Blob /<br/>PITR SQL Before<br/>Terraform Import"]
 
-    AppRollback --> VerifyEndToEnd["Run Smoke Tests and Re-Enable Triggers"]
+    AppRollback --> VerifyEndToEnd["Run Smoke Tests and<br/>Re-Enable Triggers"]
     ForwardSQL --> VerifyEndToEnd
     PITR --> VerifyEndToEnd
     RevertTF --> VerifyEndToEnd

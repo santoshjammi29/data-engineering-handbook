@@ -6,8 +6,8 @@ Detect account velocity spikes over sliding time windows and flag high-value tra
 ## Architecture
 
 ```mermaid
-flowchart LR
-    STR["Transaction Event Stream"] --> WIN["Sliding Time Window (60s)"] --> RULES["Velocity + High-Value Rules"] --> ALERTS["Fraud / Ops Alerts"]
+flowchart TB
+    STR["Transaction Event Stream"] --> WIN["Sliding Time Window<br/>(60s)"] --> RULES["Velocity + High-Value<br/>Rules"] --> ALERTS["Fraud / Ops Alerts"]
 ```
 
 ## Prerequisites

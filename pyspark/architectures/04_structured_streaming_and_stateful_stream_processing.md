@@ -23,7 +23,7 @@ flowchart TD
         Kafka["Apache Kafka / Kinesis / Auto<br/>Loader<br/>(Partitioned, Offset-Addressable,<br/>Replayable)"]
     end
 
-    subgraph Engine["2. Incremental Catalyst Stream Execution<br/>Engine"]
+    subgraph Engine["2. Incremental Catalyst<br/>Stream Execution Engine"]
         WAL["Write-Ahead Log (WAL)<br/>(Driver Records Offsets to<br/>Checkpoint Storage)"]
 
         subgraph MicroBatch["Micro-Batch Execution (Trigger: 500ms - 10s)"]
@@ -57,24 +57,25 @@ To prevent intermediate state memory from growing infinitely in stateful aggrega
 $$\text{Watermark} = \max(\text{Event Time seen so far}) - \text{Delay Threshold}$$
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
-    participant Source as Stream Source (Kafka)
+    participant Source as Stream Source<br/>(Kafka)
     participant Spark as Spark Engine
-    participant State as RocksDB State Store
-    participant Sink as Delta Lake Sink
+    participant State as RocksDB State<br/>Store
+    participant Sink as Delta Lake<br/>Sink
 
-    Note over Spark: Trigger Batch 1 (Delay Threshold: 10 mins)
-    Source->>Spark: Events with timestamps: 12:00, 12:05, 12:12
-    Note over Spark: max(event_time) = 12:12. Watermark = 12:12 - 10m = 12:02
-    Spark->>State: Store aggregates for window [12:00 - 12:10] and [12:10 - 12:20]
+    Note over Spark: Trigger Batch 1 (Delay<br/>Threshold:<br/>10 mins)
+    Source->>Spark: Events with timestamps:<br/>12:00,<br/>12:05, 12:12
+    Note over Spark: max(event_time) = 12:12.<br/>Watermark<br/>= 12:12 - 10m = 12:02
+    Spark->>State: Store aggregates for window<br/>[12:00<br/>- 12:10] and [12:10 - 12:20]
 
     Note over Spark: Trigger Batch 2
-    Source->>Spark: Event with timestamp 12:01 (Late by 11 mins)
-    Note over Spark: Timestamp 12:01 is less than Watermark (12:02) -> DROPPED AS TOO LATE!
-    Source->>Spark: Events with timestamps: 12:25, 12:28
-    Note over Spark: max(event_time) = 12:28. New Watermark = 12:28 - 10m = 12:18
-    Spark->>State: Window [12:00 - 12:10] is older than 12:18 -> EVICTED FROM STATE!
-    Spark->>Sink: Emit finalized window [12:00 - 12:10] in Append Mode
+    Source->>Spark: Event with timestamp 12:01<br/>(Late<br/>by 11 mins)
+    Note over Spark: Timestamp 12:01 is less than<br/>Watermark (12:02) → DROPPED<br/>AS TOO<br/>LATE!
+    Source->>Spark: Events with timestamps:<br/>12:25,<br/>12:28
+    Note over Spark: max(event_time) = 12:28. New<br/>Watermark = 12:28 - 10m =<br/>12:18
+    Spark->>State: Window [12:00 - 12:10] is<br/>older<br/>than 12:18 → EVICTED FROM<br/>STATE!
+    Spark->>Sink: Emit finalized window [12:00<br/>-<br/>12:10] in Append Mode
 ```
 
 ---
@@ -127,7 +128,7 @@ True Exactly-Once semantics require coordination across the entire streaming pip
 Joining two live streams (e.g., matching ad impressions with ad clicks) requires buffering unmatched events on both sides:
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph StreamA["Stream A (Impressions)"]
         IA["Event: Impression<br/>Ad ID: 101<br/>Time: 14:00"]
     end
@@ -136,18 +137,18 @@ flowchart LR
         CB["Event: Click<br/>Ad ID: 101<br/>Time: 14:15"]
     end
 
-    subgraph Buffer["State Store Join Buffer (RocksDB)"]
-        BufA["Unmatched Impressions Buffer<br/>Retention: Watermark A + Interval"]
-        BufB["Unmatched Clicks Buffer<br/>Retention: Watermark B + Interval"]
+    subgraph Buffer["State Store Join Buffer<br/>(RocksDB)"]
+        BufA["Unmatched Impressions<br/>Buffer<br/>Retention: Watermark A +<br/>Interval"]
+        BufB["Unmatched Clicks Buffer<br/>Retention: Watermark B +<br/>Interval"]
     end
 
     subgraph Matched["Output Matched Stream"]
-        Out["Joined Tuple: [Ad 101, Imp: 14:00,<br/>Click: 14:15]"]
+        Out["Joined Tuple: [Ad 101,<br/>Imp: 14:00,<br/>Click: 14:15]"]
     end
 
     IA --> BufA
     CB --> BufB
-    BufA <-->|"Evaluates Join Condition &<br/>Time Constraints"| BufB
+    BufA <-->|"Evaluates Join<br/>Condition &<br/>Time Constraints"| BufB
     BufA --> Out
     BufB --> Out
 ```
@@ -180,20 +181,20 @@ flowchart LR
 For high-state streaming queries ($> 100	ext{ GB}$ of window state), modern Structured Streaming employs the **RocksDB state store provider with changelog checkpointing** and real-time vector embedding generation.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph StreamIn["Real-Time Streaming Stream"]
         Kafka["Apache Kafka Event Topic"]
     end
 
-    subgraph StatefulWorker["Spark Stateful Streaming Executor"]
-        Watermark["10-Minute Allowed Watermark Delay"]
-        StateStore["RocksDB State Store (Out-of-Heap<br/>SSD)"]
-        Changelog["Continuous Changelog Checkpointing<br/>(Zero Stop-the-World)"]
+    subgraph StatefulWorker["Spark Stateful Streaming<br/>Executor"]
+        Watermark["10-Minute Allowed<br/>Watermark Delay"]
+        StateStore["RocksDB State Store<br/>(Out-of-Heap SSD)"]
+        Changelog["Continuous Changelog<br/>Checkpointing<br/>(Zero Stop-the-World)"]
     end
 
     subgraph LakehouseSync["Lakehouse Vector Ingestion"]
-        DeltaSink["Delta Lake 3.x Streaming Table<br/>(Append Mode)"]
-        VectorIdx["Mosaic AI Vector Search (Delta<br/>Sync Index)"]
+        DeltaSink["Delta Lake 3.x Streaming<br/>Table<br/>(Append Mode)"]
+        VectorIdx["Mosaic AI Vector Search<br/>(Delta<br/>Sync Index)"]
     end
 
     Kafka --> Watermark --> StateStore --> Changelog

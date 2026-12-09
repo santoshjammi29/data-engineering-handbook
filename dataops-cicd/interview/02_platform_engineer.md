@@ -370,16 +370,16 @@ Security audits your Azure DevOps project and asks you to prove how `sc-data-pro
 **Model Answer:**
 ```mermaid
 sequenceDiagram
-    participant ADO as "Azure DevOps Pipeline"
+    participant ADO as "Azure DevOps<br/>Pipeline"
     participant Entra as "Microsoft Entra ID"
-    participant ARM as "Azure Resource Manager"
+    participant ARM as "Azure<br/>Resource<br/>Manager"
 
-    ADO->>ADO: Generate signed OIDC JWT (iss, sub, aud)
-    ADO->>Entra: POST /oauth2/v2.0/token (client_assertion = OIDC JWT)
-    Note over Entra: Validate JWT signature via ADO JWKS and match Federated Identity Credential
-    Entra-->>ADO: Return short-lived Entra Access Token (exp ~1 hour)
-    ADO->>ARM: Call Azure API with Bearer Token
-    ARM-->>ADO: Enforce RBAC (Contributor / Storage Blob Data)
+    ADO->>ADO: Generate signed OIDC JWT<br/>(iss,<br/>sub, aud)
+    ADO->>Entra: POST /oauth2/v2.0/token<br/>(client_assertion = OIDC<br/>JWT)
+    Note over Entra: Validate JWT signature via<br/>ADO<br/>JWKS and match Federated<br/>Identity<br/>Credential
+    Entra-->>ADO: Return short-lived Entra<br/>Access<br/>Token (exp ~1 hour)
+    ADO->>ARM: Call Azure API with Bearer<br/>Token
+    ARM-->>ADO: Enforce RBAC (Contributor /<br/>Storage Blob Data)
 ```
 
 **Key Fields on the Entra Federated Identity Credential:**
@@ -442,11 +442,11 @@ Two distinct `SqlPackage` traps occurred simultaneously:
 
 **Model Answer:**
 ```mermaid
-flowchart LR
-    T["Stage 1: Terraform Plan & Apply (Infra + Identities)"] -->|"Outputs: SQL FQDN, KV URI, UAMI"| S["Stage 2: SQL DACPAC Publish + MI DB Roles"]
-    T -->|"App Settings + KV Refs"| L["Stage 3B: Logic Apps Standard Zip Deploy"]
-    S -->|"Tables & Procs Ready"| A["Stage 3A: ADF ARM Deploy (Stop -> Deploy -> Start Triggers)"]
-    A --> V["Stage 4: Post-Deploy Smoke Tests & Telemetry"]
+flowchart TB
+    T["Stage 1: Terraform Plan<br/>& Apply (Infra +<br/>Identities)"] -->|"Outputs: SQL FQDN,<br/>KV URI, UAMI"| S["Stage 2: SQL DACPAC<br/>Publish + MI DB Roles"]
+    T -->|"App Settings + KV Refs"| L["Stage 3B: Logic Apps<br/>Standard Zip Deploy"]
+    S -->|"Tables & Procs Ready"| A["Stage 3A: ADF ARM Deploy<br/>(Stop → Deploy → Start<br/>Triggers)"]
+    A --> V["Stage 4: Post-Deploy<br/>Smoke Tests & Telemetry"]
     L --> V
 ```
 

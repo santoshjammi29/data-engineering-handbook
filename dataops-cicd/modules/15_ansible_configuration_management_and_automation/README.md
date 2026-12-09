@@ -12,14 +12,14 @@
 In mature enterprise data platforms, **Terraform, Packer, and Ansible are complementary—not competitors**:
 
 ```mermaid
-flowchart LR
-    Git["GitOps Repo<br/>(Terraform + Packer + Ansible Roles)"] --> TF["Terraform / OpenTofu<br/>(Provision VNet, Subnets, VMs, Key Vault, AKS)"]
-    Git --> Packer["Packer + Ansible Provisioner<br/>(Bake Immutable Golden VM Image)"]
+flowchart TB
+    Git["GitOps Repo<br/>(Terraform + Packer +<br/>Ansible Roles)"] --> TF["Terraform / OpenTofu<br/>(Provision VNet,<br/>Subnets, VMs, Key Vault,<br/>AKS)"]
+    Git --> Packer["Packer + Ansible<br/>Provisioner<br/>(Bake Immutable Golden<br/>VM Image)"]
     Packer --> Gallery["Azure Compute Gallery<br/>(Versioned Signed Image)"]
     Gallery --> TF
     TF --> DynInv["Azure Dynamic Inventory<br/>(azure.azcollection.azure_rm)"]
-    DynInv --> Ansible["Ansible / AAP (AWX)<br/>(Idempotent Hardening, Patching & Day-2 Ops)"]
-    Vault["Azure Key Vault / HashiCorp Vault<br/>(Dynamic Runtime Secrets)"] -.->|"OIDC / MSI Lookup"| Ansible
+    DynInv --> Ansible["Ansible / AAP (AWX)<br/>(Idempotent Hardening,<br/>Patching & Day-2 Ops)"]
+    Vault["Azure Key Vault /<br/>HashiCorp Vault<br/>(Dynamic Runtime<br/>Secrets)"] -.->|"OIDC / MSI Lookup"| Ansible
     Ansible --> Agents["Private CI/CD Runners<br/>(ADO / GitLab / GitHub)"]
     Ansible --> SHIR["ADF SHIR & Power BI<br/>Gateway Nodes"]
     Ansible --> DataNodes["Hardened Linux / SQL<br/>Utility & Jumpbox Nodes"]
@@ -49,6 +49,7 @@ flowchart LR
 Never hardcode static IP addresses for cloud VMs. Use the Azure Resource Manager dynamic inventory plugin ([`inventory/prod_azure_rm.yml`](./inventory/prod_azure_rm.yml)) to discover hosts dynamically by **Azure Tags** (`role: data_agent`, `environment: prod`), grouping them automatically (`tag_role_data_agent`) and connecting over private IPs inside the VNet.
 
 ### 3.3 Secrets Management (Zero Plaintext in Git)
+
 | Pattern | How It Works | When to Use |
 |---|---|---|
 | **Azure Key Vault Lookup (`azure.azcollection.azure_rm_keyvaultsecret_info`)** | Control node authenticates via Entra Managed Identity / WIF and fetches secrets at runtime with `no_log: true` | **Preferred for Azure Data Platforms** — zero encrypted secret files in Git, automatic Key Vault rotation |

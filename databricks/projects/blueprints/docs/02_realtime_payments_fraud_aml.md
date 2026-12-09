@@ -11,27 +11,27 @@
 
 ```mermaid
 flowchart TD
-    subgraph STREAM_INGEST["1. High-Throughput Streaming Ingestion"]
-        PAY["Payment Authorization Gateways"] -->|"JSON / Avro over TLS 1.3"| EH["Azure Event Hubs (Dedicated Cluster)
+    subgraph STREAM_INGEST["1. High-Throughput Streaming<br/>Ingestion"]
+        PAY["Payment Authorization<br/>Gateways"] -->|"JSON / Avro over TLS<br/>1.3"| EH["Azure Event Hubs (Dedicated Cluster)
 Partition Key: hashed_account_id"]
         EH -->|Spark Structured Streaming
 maxEventsPerTrigger: 50000| BRZ_PAY["bronze.payment_events_stream
 (Append-Only Delta)"]
     end
 
-    subgraph FRAUD_ENGINE["2. Real-Time Stateful Stream Engine"]
+    subgraph FRAUD_ENGINE["2. Real-Time Stateful Stream<br/>Engine"]
         BRZ_PAY -->|Watermark: 10 mins
 RocksDB State Store Provider| SLV_VELOCITY["silver.account_sliding_velocity
 (15-min & 1-hour Sliding Windows)"]
-        REF["ADF: Core Banking Watchlists"] -->|Lakehouse Federation| EXT["silver.sanction_watchlists"]
-        SLV_VELOCITY & EXT -->|"Stream-Static Non-Blocking<br/>Join"| GLD_ALERTS["gold.fraud_detection_alerts
+        REF["ADF: Core Banking<br/>Watchlists"] -->|Lakehouse Federation| EXT["silver.sanction_watchlists"]
+        SLV_VELOCITY & EXT -->|"Stream-Static<br/>Non-Blocking Join"| GLD_ALERTS["gold.fraud_detection_alerts
 (Real-Time Risk Scoring)"]
     end
 
-    subgraph ACTION_DISPOSITION["3. Operational Serving & Audit"]
-        GLD_ALERTS -->|"Operational Sink via Event<br/>Hubs"| OPS["Operational Fraud Queue / Case<br/>Mgmt"]
-        GLD_ALERTS -->|Unity Catalog Governed Mart| AUDIT["AML Regulatory Reporting (DNB /<br/>ECB / FinCEN)"]
-        AUDIT -.->|Automated Lineage Graph| UC_TRACE["system.access.table_lineage"]
+    subgraph ACTION_DISPOSITION["3. Operational Serving &<br/>Audit"]
+        GLD_ALERTS -->|"Operational Sink via<br/>Event Hubs"| OPS["Operational Fraud Queue<br/>/ Case Mgmt"]
+        GLD_ALERTS -->|"Unity Catalog<br/>Governed Mart"| AUDIT["AML Regulatory Reporting<br/>(DNB /<br/>ECB / FinCEN)"]
+        AUDIT -.->|"Automated Lineage<br/>Graph"| UC_TRACE["system.access.table_lineage"]
     end
 ```
 

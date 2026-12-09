@@ -9,7 +9,7 @@ Process account-to-account transfers enforcing double-entry conservation of mone
 flowchart LR
     CMD["Transfer Request"] --> IDEM{"Idempotency Key Seen?"}
     IDEM -->|"Yes"| REPLAY["Return Original Transfer"]
-    IDEM -->|"No"| LEDGER["Double-Entry Debit + Credit"]
+    IDEM -->|"No"| LEDGER["Double-Entry Debit +<br/>Credit"]
 ```
 
 ## Prerequisites

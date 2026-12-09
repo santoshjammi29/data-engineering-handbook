@@ -21,7 +21,7 @@ flowchart TD
         S2["Contract & Metadata Registry"]
     end
 
-    subgraph Engine["2. Core Execution Engine (Data Systems Design<br/>& Enterprise Architecture)"]
+    subgraph Engine["2. Core Execution Engine<br/>(Data Systems Design &<br/>Enterprise Architecture)"]
         P1["Parser & Semantic Analyzer"]
         DAG["Topological DAG Scheduler"]
         Exec["Physical Execution & State Backend"]
@@ -89,18 +89,18 @@ assert pipeline_config["checkpoint_interval_seconds"] > 0
 Modern enterprise lakehouses implement **Attribute-Based Access Control (ABAC)** and **Clean Rooms** to protect shared datasets while continuously tracking data drift with **Lakehouse Monitoring**.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph TagAssignment["Governance Tagging Layer"]
         Tags["Columns tagged: 'pii' =<br/>'high_risk'"]
     end
 
-    subgraph PolicyEngine["Centralized Policy Enforcement Engine"]
-        ABAC["Tag Policy: Redact if not in<br/>'data_stewards'"]
-        CleanRoom["Clean Room: Enforce k-anonymity<br/>aggregation (k &gt;= 50)"]
+    subgraph PolicyEngine["Centralized Policy<br/>Enforcement Engine"]
+        ABAC["Tag Policy: Redact if<br/>not in<br/>'data_stewards'"]
+        CleanRoom["Clean Room: Enforce<br/>k-anonymity<br/>aggregation (k &gt;= 50)"]
     end
 
     subgraph Profiling["Continuous Observability"]
-        DriftMonitor["Lakehouse Monitor: Data & Concept<br/>Drift Profiler"]
+        DriftMonitor["Lakehouse Monitor: Data<br/>& Concept<br/>Drift Profiler"]
         SystemTable["System Tables:<br/>system.lakehouse_monitoring"]
     end
 

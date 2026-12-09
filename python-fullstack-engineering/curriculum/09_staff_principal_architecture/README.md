@@ -7,10 +7,10 @@
 Level 09 addresses Staff, Principal, and Distinguished Architect decision-making: **distributed systems & DDD**, **multi-region / multi-tenancy / Data Mesh**, **enterprise governance, legacy modernization & ADRs**, and **governed AI, RAG, bounded agentic systems & Model Risk Management (MRM)**.
 
 ```mermaid
-flowchart LR
-    A["01 Distributed Architecture\nDDD / CAP / Outbox / Saga / CQRS"] --> B["02 Scale & Topology\nMulti-Region / Multi-Tenant / Mesh"]
-    B --> C["03 Governance & Modernization\nBuild vs Buy / Strangler Fig / ADRs / ORR"]
-    C --> D["04 Governed AI & MRM\nRBAC RAG / Bounded Agents / HITL"]
+flowchart TB
+    A["01 Distributed<br/>Architecture<br/>DDD / CAP / Outbox /<br/>Saga / CQRS"] --> B["02 Scale & Topology<br/>Multi-Region /<br/>Multi-Tenant / Mesh"]
+    B --> C["03 Governance &<br/>Modernization<br/>Build vs Buy / Strangler<br/>Fig / ADRs / ORR"]
+    C --> D["04 Governed AI & MRM<br/>RBAC RAG / Bounded<br/>Agents / HITL"]
 ```
 
 ## Modules

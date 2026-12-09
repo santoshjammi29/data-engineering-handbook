@@ -22,23 +22,23 @@ Encrypting large multi-terabyte lakehouse files directly with asymmetric KMS key
 
 ```mermaid
 flowchart TD
-    subgraph LocalCompute["Client / Lakehouse Compute Node"]
-        Plaintext["Plaintext Data (Delta Parquet /<br/>CSV)"]
+    subgraph LocalCompute["Client / Lakehouse<br/>Compute Node"]
+        Plaintext["Plaintext Data (Delta<br/>Parquet / CSV)"]
         GenDEK["1. Request DEK from KMS"]
-        AES["3. Fast Local AES-256-GCM<br/>Encryption"]
-        Ciphertext["Encrypted Ciphertext Data"]
-        EncDEK["Encrypted DEK (Stored alongside<br/>data)"]
+        AES["3. Fast Local<br/>AES-256-GCM<br/>Encryption"]
+        Ciphertext["Encrypted Ciphertext<br/>Data"]
+        EncDEK["Encrypted DEK (Stored<br/>alongside<br/>data)"]
     end
 
-    subgraph CloudKMS["Cloud Hardware Security Module (HSM / KMS)"]
-        KEK["Key Encryption Key (KEK / Root<br/>Key)<br/>Never leaves the HSM boundary"]
+    subgraph CloudKMS["Cloud Hardware Security<br/>Module (HSM / KMS)"]
+        KEK["Key Encryption Key (KEK<br/>/ Root Key) Never leaves<br/>the HSM boundary"]
     end
 
     GenDEK -->|GenerateDataKey Call| KEK
     KEK -->|"Return Plaintext DEK +<br/>Encrypted DEK"| LocalCompute
     Plaintext --> AES
     AES --> Ciphertext
-    EncDEK -.->|Appended to Parquet Header| Ciphertext
+    EncDEK -.->|"Appended to Parquet<br/>Header"| Ciphertext
 ```
 
 ### Encryption Key Classification:
@@ -52,20 +52,21 @@ flowchart TD
 Rotating database credentials or API secrets without downtime requires supporting two valid secrets concurrently during the rollover window:
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
-    participant App as App / ETL Pipeline
+    participant App as App / ETL<br/>Pipeline
     participant Vault as Secret Vault
-    participant DB as Target Database / API
-    participant Rotator as Automated Rotation Worker
+    participant DB as Target<br/>Database<br/>/ API
+    participant Rotator as Automated<br/>Rotation<br/>Worker
 
-    Note over Vault,DB: Normal State: Secret-v1 is active in App and DB
-    Rotator->>DB: 1. Generate & Add Secret-v2 as valid credential in DB
-    Rotator->>Vault: 2. Store Secret-v2 as pending/secondary version
-    Rotator->>Vault: 3. Promote Secret-v2 to active, mark Secret-v1 deprecated
-    App->>Vault: 4. Periodic secret refresh fetches Secret-v2
-    App->>DB: 5. App connects successfully using Secret-v2
-    Rotator->>DB: 6. After 24-hour verification window, purge Secret-v1 from DB
+    Note over Vault,DB: Normal State: Secret-v1 is<br/>active<br/>in App and DB
+    Rotator->>DB: 1. Generate & Add Secret-v2<br/>as<br/>valid credential in DB
+    Rotator->>Vault: 2. Store Secret-v2 as<br/>pending/secondary version
+    Rotator->>Vault: 3. Promote Secret-v2 to<br/>active,<br/>mark Secret-v1 deprecated
+    App->>Vault: 4. Periodic secret refresh<br/>fetches<br/>Secret-v2
+    App->>DB: 5. App connects successfully<br/>using<br/>Secret-v2
+    Rotator->>DB: 6. After 24-hour<br/>verification<br/>window, purge Secret-v1 from<br/>DB
 ```
 
 ---

@@ -7,10 +7,10 @@
 Modern data and banking platforms require operational portals, reconciliation dashboards, governance consoles, and self-service analytics apps. Level 04 teaches Python engineers how to build maintainable, accessible, and secure web interfaces — from server-rendered Jinja2 + HTMX partials to interactive Streamlit/Dash analytical apps, reactive Python UI frameworks (Reflex, NiceGUI, Panel), and enterprise controls (RBAC, WCAG 2.2 AA accessibility, and audit trails).
 
 ```mermaid
-flowchart LR
-    A["01 Web Fundamentals\nJinja2 + HTMX + Pyodide"] --> B["02 Streamlit & Dash\nPlotly + AG Grid"]
-    B --> C["03 Reflex, NiceGUI & Panel\nReactive State & Trade-offs"]
-    C --> D["04 Enterprise UI\nRBAC + WCAG 2.2 AA + Audit"]
+flowchart TB
+    A["01 Web Fundamentals<br/>Jinja2 + HTMX + Pyodide"] --> B["02 Streamlit & Dash<br/>Plotly + AG Grid"]
+    B --> C["03 Reflex, NiceGUI &<br/>Panel<br/>Reactive State &<br/>Trade-offs"]
+    C --> D["04 Enterprise UI<br/>RBAC + WCAG 2.2 AA +<br/>Audit"]
 ```
 
 ## Modules

@@ -7,14 +7,14 @@
 ## 1. End-to-End Platform Dependency Chain
 
 ```mermaid
-flowchart LR
-    ADO["1. Azure DevOps Release<br/>(WIF + Templates + Approvals)"] --> SQL1["2. SQL Database Deployment<br/>(DACPAC + SqlPackage)"]
-    SQL1 --> ADF["3. ADF Ingestion Pipeline<br/>(Triggers + Linked Services + IR)"]
-    ADF --> Lake["4. ADLS / Databricks / Fabric<br/>(Medallion Delta + OneLake)"]
+flowchart TB
+    ADO["1. Azure DevOps Release<br/>(WIF + Templates +<br/>Approvals)"] --> SQL1["2. SQL Database<br/>Deployment<br/>(DACPAC + SqlPackage)"]
+    SQL1 --> ADF["3. ADF Ingestion<br/>Pipeline<br/>(Triggers + Linked<br/>Services + IR)"]
+    ADF --> Lake["4. ADLS / Databricks /<br/>Fabric<br/>(Medallion Delta +<br/>OneLake)"]
     Lake --> DWH["5. SQL Data Warehouse<br/>(Gold Serving Layer)"]
-    DWH --> PBIModel["6. Power BI Semantic Model<br/>(Refresh + Gateway + RLS)"]
-    PBIModel --> PBIReport["7. Power BI Reports<br/>(Executive & Risk Dashboards)"]
-    LA["Logic Apps Event & Alert Layer<br/>(Teams / PagerDuty / ServiceNow)"] -.->|"Monitors & Orchestrates"| ADO
+    DWH --> PBIModel["6. Power BI Semantic<br/>Model (Refresh + Gateway<br/>+ RLS)"]
+    PBIModel --> PBIReport["7. Power BI Reports<br/>(Executive & Risk<br/>Dashboards)"]
+    LA["Logic Apps Event & Alert<br/>Layer<br/>(Teams / PagerDuty /<br/>ServiceNow)"] -.->|"Monitors &<br/>Orchestrates"| ADO
     LA -.-> ADF
     LA -.-> PBIModel
 ```

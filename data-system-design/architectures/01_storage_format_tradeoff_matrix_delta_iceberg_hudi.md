@@ -27,7 +27,7 @@ flowchart TD
         S2["Contract & Metadata Registry"]
     end
 
-    subgraph Engine["2. Core Execution Engine (Data Systems Design<br/>& Enterprise Architecture)"]
+    subgraph Engine["2. Core Execution Engine<br/>(Data Systems Design &<br/>Enterprise Architecture)"]
         P1["Parser & Semantic Analyzer"]
         DAG["Topological DAG Scheduler"]
         Exec["Physical Execution & State Backend"]
@@ -97,8 +97,8 @@ The open table format landscape is unifying around **Delta UniForm (Universal Fo
 ```mermaid
 flowchart TD
     subgraph DataWrite["Unified Lakehouse Ingestion"]
-        Engine["Databricks / Spark 3.5+ Writer"]
-        DeltaLog["Delta Transaction Commit Log"]
+        Engine["Databricks / Spark 3.5+<br/>Writer"]
+        DeltaLog["Delta Transaction Commit<br/>Log"]
     end
 
     subgraph UniFormAsync["UniForm Metadata Synthesis"]
@@ -106,11 +106,11 @@ flowchart TD
         HudiSync["Hudi Timeline (.hoodie)"]
     end
 
-    subgraph OpenCatalog["Open Source Unity Catalog (UC-OSS REST API)"]
+    subgraph OpenCatalog["Open Source Unity Catalog<br/>(UC-OSS REST API)"]
         SparkEng["Apache Spark Engine"]
-        TrinoEng["Trino / Presto Distributed SQL"]
-        DuckDBEng["DuckDB Serverless Analytics"]
-        BigQueryEng["Google BigQuery BigLake Engine"]
+        TrinoEng["Trino / Presto<br/>Distributed SQL"]
+        DuckDBEng["DuckDB Serverless<br/>Analytics"]
+        BigQueryEng["Google BigQuery BigLake<br/>Engine"]
     end
 
     Engine --> DeltaLog --> UniFormAsync

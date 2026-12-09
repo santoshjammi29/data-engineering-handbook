@@ -16,18 +16,18 @@ Currently, every team shares two bloated subscriptions (`NonProd` and `Prod`), c
 **Model Answer:**
 ```mermaid
 flowchart TB
-    Root["Tenant Root Management Group"] --> Platform["Platform MG"]
+    Root["Tenant Root Management<br/>Group"] --> Platform["Platform MG"]
     Root --> LandingZones["Landing Zones MG"]
-    Root --> Sandbox["Sandbox MG (Isolated, No Corp Connectivity)"]
+    Root --> Sandbox["Sandbox MG<br/>(Isolated, No<br/>Corp Connectivity)"]
 
-    Platform --> Mgmt["sub-platform-mgmt (Log Analytics, Sentinel, Automation)"]
-    Platform --> Conn["sub-platform-conn (Hub VNet, AzFirewall, ExpressRoute, Private DNS)"]
-    Platform --> DevOps["sub-platform-devops (Shared ADO Agent Pools, Central ACR, Packer Images)"]
+    Platform --> Mgmt["sub-platform-mgmt (Log<br/>Analytics, Sentinel,<br/>Automation)"]
+    Platform --> Conn["sub-platform-conn (Hub<br/>VNet, AzFirewall,<br/>ExpressRoute, Private<br/>DNS)"]
+    Platform --> DevOps["sub-platform-devops<br/>(Shared ADO Agent<br/>Pools, Central ACR,<br/>Packer Images)"]
 
-    LandingZones --> CorpData["Corp Data MG (Azure Policy: Deny Public IP, Require PE)"]
-    CorpData --> CoreData["sub-data-core-prod (Shared Catalog, Unity/Purview, Golden Lakehouse)"]
-    CorpData --> SquadA["sub-data-payments-prod (Spoke VNet, SQL, ADF, Logic Apps)"]
-    CorpData --> SquadB["sub-data-risk-prod (Spoke VNet, AKS, Databricks)"]
+    LandingZones --> CorpData["Corp Data MG (Azure<br/>Policy: Deny Public<br/>IP, Require PE)"]
+    CorpData --> CoreData["sub-data-core-prod<br/>(Shared Catalog,<br/>Unity/Purview, Golden<br/>Lakehouse)"]
+    CorpData --> SquadA["sub-data-payments-prod<br/>(Spoke VNet, SQL, ADF,<br/>Logic Apps)"]
+    CorpData --> SquadB["sub-data-risk-prod<br/>(Spoke VNet, AKS,<br/>Databricks)"]
 ```
 
 **Key Architectural Decisions:**
@@ -254,10 +254,10 @@ Replace **both** unsafe extremes with an **Automated Risk-Tiered Change Model**:
 
 **Model Answer:**
 ```mermaid
-flowchart LR
-    Q1["Q1: Foundation & Identity (WIF, Trunk-Based Git, .sqlproj CI, ADF Git Mode)"] --> Q2["Q2: Standardized Pipelines (extends Templates, Blob Remote State, Logic Apps Std, Private Agents)"]
-    Q2 --> Q3["Q3: Security & Observability (Private Endpoints, Checkov/Trivy, Azure Monitor KQL, DABs/Fabric)"]
-    Q3 --> Q4["Q4: Scale, IDP & SRE (Landing Zones, Self-Service Golden Paths, Error Budgets, FinOps)"]
+flowchart TB
+    Q1["Q1: Foundation &<br/>Identity (WIF,<br/>Trunk-Based Git,<br/>.sqlproj CI, ADF Git<br/>Mode)"] --> Q2["Q2: Standardized<br/>Pipelines (extends<br/>Templates, Blob Remote<br/>State, Logic Apps Std,<br/>Private Agents)"]
+    Q2 --> Q3["Q3: Security &<br/>Observability (Private<br/>Endpoints,<br/>Checkov/Trivy, Azure<br/>Monitor KQL,<br/>DABs/Fabric)"]
+    Q3 --> Q4["Q4: Scale, IDP & SRE<br/>(Landing Zones,<br/>Self-Service Golden<br/>Paths, Error Budgets,<br/>FinOps)"]
 ```
 
 **Quarterly Executive Milestones & Measurable KPIs:**

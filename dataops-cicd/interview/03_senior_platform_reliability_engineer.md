@@ -47,12 +47,12 @@ InfoSec disables `public_network_access_enabled = false` across all `TEST`/`UAT`
 
 **Model Answer:**
 ```mermaid
-flowchart LR
-    ADO["Azure DevOps Cloud Control Plane"] -->|"Outbound HTTPS 443 Poll"| Agents["Self-Hosted Ephemeral Agents (VNet Subnet snet-azdo-agents)"]
-    Agents -->|"Private DNS: privatelink.database.windows.net"| PESQL["Private Endpoint: Azure SQL"]
-    Agents -->|"Private DNS: privatelink.vaultcore.azure.net"| PEKV["Private Endpoint: Key Vault"]
-    Agents -->|"Private DNS: privatelink.dfs.core.windows.net"| PEADLS["Private Endpoint: ADLS Gen2"]
-    Agents -->|"Private DNS: privatelink.azurecr.io"| PEACR["Private Endpoint: ACR"]
+flowchart TB
+    ADO["Azure DevOps Cloud<br/>Control Plane"] -->|"Outbound HTTPS 443 Poll"| Agents["Self-Hosted Ephemeral<br/>Agents (VNet Subnet<br/>snet-azdo-agents)"]
+    Agents -->|"Private DNS:<br/>privatelink.database.windows.net"| PESQL["Private Endpoint: Azure<br/>SQL"]
+    Agents -->|"Private DNS:<br/>privatelink.vaultcore.azure.net"| PEKV["Private Endpoint: Key<br/>Vault"]
+    Agents -->|"Private DNS:<br/>privatelink.dfs.core.windows.net"| PEADLS["Private Endpoint: ADLS<br/>Gen2"]
+    Agents -->|"Private DNS:<br/>privatelink.azurecr.io"| PEACR["Private Endpoint: ACR"]
 ```
 
 **Design Invariants:**
@@ -326,24 +326,27 @@ At 02:15 UTC, PagerDuty triggers a SEV-1: 42 production ADF pipelines fail with 
 **Model Answer:**
 ```mermaid
 flowchart TB
-    subgraph Hub["Hub VNet (Connectivity & DevOps)"]
-        FW["Azure Firewall / DNS Resolver"]
-        Agents["Ephemeral Private ADO Agents"]
-        DNS["Private DNS Zones (privatelink.*)"]
+    subgraph Hub["Hub VNet (Connectivity &<br/>DevOps)"]
+        direction TB
+        FW["Azure Firewall / DNS<br/>Resolver"]
+        Agents["Ephemeral Private ADO<br/>Agents"]
+        DNS["Private DNS Zones<br/>(privatelink.*)"]
     end
 
-    subgraph Spoke["Data Landing Zone Spoke VNet"]
-        PESubnet["snet-private-endpoints: SQL, KV, ADLS, ACR"]
-        AKSSubnet["snet-aks: Flux GitOps + Workload Identity"]
-        LASubnet["snet-logicapps-std: VNet Integrated"]
-        ADBSubnet["snet-databricks: VNet Injection"]
+    subgraph Spoke["Data Landing Zone Spoke<br/>VNet"]
+        direction TB
+        PESubnet["snet-private-endpoints:<br/>SQL, KV, ADLS, ACR"]
+        AKSSubnet["snet-aks: Flux GitOps<br/>+ Workload Identity"]
+        LASubnet["snet-logicapps-std:<br/>VNet Integrated"]
+        ADBSubnet["snet-databricks: VNet<br/>Injection"]
     end
 
-    ADO["Azure DevOps Cloud + Entra WIF"] -->|"OIDC + Outbound Poll"| Agents
-    Agents -->|"VNet Peering + Private DNS"| PESubnet
+    ADO["Azure DevOps Cloud +<br/>Entra WIF"] -->|"OIDC + Outbound Poll"| Agents
+    Agents -->|"VNet Peering +<br/>Private DNS"| PESubnet
     Agents -->|"Private Deploy"| AKSSubnet
     LASubnet -->|"Managed Identity + PE"| PESubnet
     ADBSubnet -->|"DABs + PE"| PESubnet
+    Hub ~~~ Spoke
 ```
 
 **Defense Talking Points:**

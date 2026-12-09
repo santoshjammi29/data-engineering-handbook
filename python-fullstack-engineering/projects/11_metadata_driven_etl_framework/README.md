@@ -6,8 +6,8 @@ Execute declarative Bronze -> Silver -> Gold pipeline stages while rejecting inv
 ## Architecture
 
 ```mermaid
-flowchart LR
-    META["Stage Metadata List"] --> VAL["Layer Order Validator"] --> EXEC["Deterministic Stage Runner"] --> LOG["Execution Summary"]
+flowchart TB
+    META["Stage Metadata List"] --> VAL["Layer Order Validator"] --> EXEC["Deterministic Stage<br/>Runner"] --> LOG["Execution Summary"]
 ```
 
 ## Prerequisites

@@ -16,11 +16,11 @@ Scaling DevOps from one data team to 25+ domain squads requires shifting from *h
 
 ```mermaid
 flowchart TB
-    Platform["Platform Engineering Team\n(Golden YAML Templates, Landing Zones, IDP)"] -->|"Self-Service Templates + Guardrails"| StreamA["Retail Data Squad\n(Stream-Aligned)"]
-    Platform -->|"Self-Service Templates + Guardrails"| StreamB["Payments Risk Squad\n(Stream-Aligned)"]
-    Platform -->|"Central Azure Policy + WIF + Private DNS"| Hub["Hub Subscription\n(Connectivity, Identity, Management)"]
-    Hub -->|"VNet Peering + Private Link"| SpokeA["Data Landing Zone A\n(DEV / UAT / PROD)"]
-    Hub -->|"VNet Peering + Private Link"| SpokeB["Data Landing Zone B\n(DEV / UAT / PROD)"]
+    Platform["Platform Engineering<br/>Team (Golden YAML<br/>Templates, Landing<br/>Zones, IDP)"] -->|"Self-Service<br/>Templates +<br/>Guardrails"| StreamA["Retail Data Squad<br/>(Stream-Aligned)"]
+    Platform -->|"Self-Service<br/>Templates +<br/>Guardrails"| StreamB["Payments Risk Squad<br/>(Stream-Aligned)"]
+    Platform -->|"Central Azure Policy<br/>+ WIF + Private DNS"| Hub["Hub Subscription<br/>(Connectivity, Identity,<br/>Management)"]
+    Hub -->|"VNet Peering +<br/>Private Link"| SpokeA["Data Landing Zone A<br/>(DEV / UAT / PROD)"]
+    Hub -->|"VNet Peering +<br/>Private Link"| SpokeB["Data Landing Zone B<br/>(DEV / UAT / PROD)"]
 ```
 
 ### Operating Model Boundaries

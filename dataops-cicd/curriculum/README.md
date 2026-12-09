@@ -9,6 +9,7 @@
 ## Mastery Levels Overview
 
 <!-- BEGIN GENERATED_INDEX -->
+
 *Manifest count: **4** progression levels.*
 
 | Level | Title | File |
@@ -17,6 +18,7 @@
 | `L2` | Level 2: Practitioner — Azure Pipelines, DACPAC, ADF, Logic Apps & Terraform | [`level_2_practitioner.md`](level_2_practitioner.md) |
 | `L3` | Level 3: Senior Engineer — Enterprise CI/CD, WIF, Networking, AKS & SRE | [`level_3_senior_engineer.md`](level_3_senior_engineer.md) |
 | `L4` | Level 4: Architect & Lead — Operating Models, Landing Zones, IDPs, FinOps & Strategy | [`level_4_architect_lead.md`](level_4_architect_lead.md) |
+
 <!-- END GENERATED_INDEX -->
 
 ---

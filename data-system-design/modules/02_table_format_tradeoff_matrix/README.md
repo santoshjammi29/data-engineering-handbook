@@ -20,39 +20,39 @@
 Open Table Formats provide ACID transactions, time travel, schema evolution, and row-level mutations on top of cloud object storage (ADLS Gen2, AWS S3, Google Cloud Storage). Choosing between **Delta Lake 3.3**, **Apache Iceberg (v2/v3)**, and **Apache Hudi** requires evaluating engine neutrality, metadata scalability, write concurrency primitives, and compaction overhead.
 
 ```mermaid
-flowchart TD
-    subgraph StorageLayer["Cloud Object Storage (Parquet Data Files)"]
+flowchart LR
+    subgraph DeltaArch["Delta Lake 3.3 (Forward Log)"]
+        direction TB
+        DL_JSON["_delta_log/00000.json<br/>(ACID Transactions)"]
+        DL_CP["00010.checkpoint.parquet<br/>(Compacted Metadata)"]
+        DL_DV["Deletion Vectors (.bin)<br/>(Row-Level Bitmaps)"]
+        DL_UNIFORM["Delta UniForm<br/>(Iceberg Metadata)"]
+    end
+
+    subgraph IcebergArch["Apache Iceberg v2/v3 (Tree)"]
+        direction TB
+        IC_CAT["Catalog (REST / Polaris)"]
+        IC_SNAP["version-hint.text →<br/>vN.metadata.json"]
+        IC_ML["Manifest List (Avro)"]
+        IC_M["Manifest Files<br/>(Min/Max Bounds)"]
+        IC_DEL["Position & Equality<br/>Delete Files"]
+        IC_CAT --> IC_SNAP --> IC_ML --> IC_M
+        IC_DEL --> IC_M
+    end
+
+    subgraph StorageLayer["Cloud Object Storage"]
+        direction TB
         D1["part-00000.parquet"]
         D2["part-00001.parquet"]
         D3["part-00002.parquet"]
-    end
-
-    subgraph DeltaArch["Delta Lake 3.3 (Forward Commit Log)"]
-        DL_JSON["_delta_log/00000.json<br/>(Forward ACID Transactions)"]
-        DL_CP["_delta_log/00010.checkpoint.parquet<br/>(Compacted Metadata)"]
-        DL_DV["Deletion Vectors (.bin)<br/>(Row-Level Bitmaps)"]
-        DL_UNIFORM["Universal Format (UniForm)<br/>(Translates to Iceberg metadata)"]
-    end
-
-    subgraph IcebergArch["Apache Iceberg v2/v3 (Hierarchical Tree)"]
-        IC_CAT["Catalog (REST / Polaris / Nessie)"]
-        IC_SNAP["version-hint.text -><br/>vN.metadata.json<br/>(Snapshots Array)"]
-        IC_ML["Manifest List (Avros)"]
-        IC_M["Manifest Files (Data Files +<br/>Min/Max Bounds)"]
-        IC_DEL["Positional & Equality Delete Files"]
     end
 
     DL_JSON --> D1
     DL_CP --> D2
     DL_DV --> D1
     DL_UNIFORM --> IC_SNAP
-
-    IC_CAT --> IC_SNAP
-    IC_SNAP --> IC_ML
-    IC_ML --> IC_M
     IC_M --> D2
     IC_M --> D3
-    IC_DEL --> D2
 ```
 
 ---
@@ -62,7 +62,7 @@ flowchart TD
 | Architectural Dimension | Delta Lake 3.3 (Databricks / OSS) | Apache Iceberg (v2/v3 REST Spec) | Apache Hudi (0.15+ / 1.0) |
 | :--- | :--- | :--- | :--- |
 | **Primary Maintainer / Ecosystem** | Databricks, Linux Foundation | Apache Software Foundation, Apple, Netflix, Snowflake, Tabular | Apache Software Foundation, Uber, Onehouse |
-| **Metadata Architecture** | Forward JSON commit log (`_delta_log/00000N.json`) with checkpointing every 10 commits into Parquet | Hierarchical snapshot tree: Catalog $\to$ Metadata JSON $\to$ Manifest List $\to$ Manifests (Avro) | Timeline-based timeline log (`.hoodie/`) with file slicing and indexing |
+| **Metadata Architecture** | Forward JSON commit log (`_delta_log/00000N.json`) with checkpointing every 10 commits into Parquet | Hierarchical snapshot tree: Catalog → Metadata JSON → Manifest List → Manifests (Avro) | Timeline-based timeline log (`.hoodie/`) with file slicing and indexing |
 | **Catalog Independence** | Historically path-based; standardized via Unity Catalog and Delta Sharing. | **Completely catalog-driven**. Decoupled from filesystem paths via REST Catalog, Polaris, Nessie, Glue. | File-path or Hive Metastore / AWS Glue |
 | **UniForm Cross-Reading (2025/2026)** | **Native UniForm**: Delta writes simultaneously generate Iceberg and Hudi metadata with zero data duplication. | Read-only target for UniForm; reads Iceberg native manifests. | Read-only target for UniForm; supports Hudi metadata translation. |
 | **Row-Level Mutation Strategy** | **Deletion Vectors (DVs)**: RoW (Read-on-Write) Roaring Bitmaps stored as `.bin` sidecars; avoids rewriting entire 128MB Parquet files. | **Position Deletes & Equality Deletes**: Separate Avro/Parquet delete files merged at read time; compacted during maintenance. | **Merge-on-Read (MoR)** with Avro log delta files, or **Copy-on-Write (CoW)** rewriting entire files. |
@@ -102,13 +102,13 @@ TBLPROPERTIES (
 
 ```mermaid
 flowchart TD
-    Q1{"Is your primary compute engine<br/>Databricks / Spark?"}
-    Q1 -- Yes --> Q2{"Do non-Spark engines (Snowflake,<br/>BigQuery, Athena) query this table<br/>directly?"}
-    Q1 -- No --> Q3{"Is multi-engine write concurrency<br/>(e.g. Flink streaming + Trino<br/>batch) required?"}
+    Q1{"Is your primary compute<br/>engine<br/>Databricks / Spark?"}
+    Q1 -- Yes --> Q2{"Do non-Spark engines<br/>(Snowflake,<br/>BigQuery, Athena) query<br/>this table<br/>directly?"}
+    Q1 -- No --> Q3{"Is multi-engine write<br/>concurrency<br/>(e.g. Flink streaming +<br/>Trino<br/>batch) required?"}
 
-    Q2 -- Yes --> A1["Use Delta Lake 3.3 with UniForm<br/>enabled<br/>(Fast Databricks writes +<br/>zero-copy Iceberg reads)"]
-    Q2 -- No --> A2["Use Native Delta Lake with Liquid<br/>Clustering & Deletion Vectors"]
+    Q2 -- Yes --> A1["Use Delta Lake 3.3 with<br/>UniForm enabled (Fast<br/>Databricks writes +<br/>zero-copy Iceberg reads)"]
+    Q2 -- No --> A2["Use Native Delta Lake<br/>with Liquid<br/>Clustering & Deletion<br/>Vectors"]
 
-    Q3 -- Yes --> A3["Use Apache Iceberg with REST<br/>Catalog / Polaris<br/>(Universal multi-engine ACID<br/>writes)"]
-    Q3 -- No --> A4["Use Apache Iceberg or Delta Lake<br/>based on catalog alignment"]
+    Q3 -- Yes --> A3["Use Apache Iceberg with<br/>REST Catalog / Polaris<br/>(Universal multi-engine<br/>ACID writes)"]
+    Q3 -- No --> A4["Use Apache Iceberg or<br/>Delta Lake<br/>based on catalog<br/>alignment"]
 ```

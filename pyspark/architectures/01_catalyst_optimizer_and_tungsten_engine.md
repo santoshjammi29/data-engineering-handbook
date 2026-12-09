@@ -33,7 +33,7 @@ flowchart TD
         SelectedPP["Selected Physical Plan"]
     end
 
-    subgraph Tungsten["3. Project Tungsten Code Generation &<br/>Execution"]
+    subgraph Tungsten["3. Project Tungsten Code<br/>Generation & Execution"]
         WSCG["Whole-Stage Code Generation<br/>(Janino Bytecode Compiler)"]
         UnsafeRow["Tungsten UnsafeRow<br/>(Off-Heap / On-Heap Binary Format)"]
         RDD["Native Java Bytecode & RDD DAG<br/>Execution"]
@@ -186,21 +186,21 @@ df.explain(mode="formatted")
 Apache Spark 4.0 and Databricks Runtime 15.4+ introduce **Spark Connect**, decoupling client-side DataFrame API execution from the distributed Spark Driver and cluster JVM via an open gRPC protocol.
 
 ```mermaid
-flowchart LR
-    subgraph ClientLayer["Lightweight Client Plane (Zero Local Spark<br/>JVM)"]
-        IDE["VS Code / PyCharm (pyspark-client<br/>1.5MB)"]
-        Microservice["FastAPI / Streamlit Application"]
+flowchart TB
+    subgraph ClientLayer["Lightweight Client Plane<br/>(Zero Local Spark JVM)"]
+        IDE["VS Code / PyCharm<br/>(pyspark-client<br/>1.5MB)"]
+        Microservice["FastAPI / Streamlit<br/>Application"]
         CLI["Interactive CLI Explorer"]
     end
 
     subgraph Proto["Open gRPC Transport Protocol"]
-        AST["Unresolved Logical Plan (Protobuf)"]
+        AST["Unresolved Logical Plan<br/>(Protobuf)"]
     end
 
-    subgraph RemoteCluster["Distributed Spark & Photon Engine"]
-        Server["Spark Connect Server Daemon<br/>(Driver)"]
-        Catalyst["Catalyst Optimizer & AQE Planner"]
-        Photon["Photon Native C++ Engine (SIMD<br/>Vectorization)"]
+    subgraph RemoteCluster["Distributed Spark & Photon<br/>Engine"]
+        Server["Spark Connect Server<br/>Daemon<br/>(Driver)"]
+        Catalyst["Catalyst Optimizer & AQE<br/>Planner"]
+        Photon["Photon Native C++ Engine<br/>(SIMD<br/>Vectorization)"]
     end
 
     ClientLayer --> AST --> Server --> Catalyst --> Photon

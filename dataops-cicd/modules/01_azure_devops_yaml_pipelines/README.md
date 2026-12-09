@@ -33,13 +33,13 @@ Long-lived feature branches (`dev`, `release/*`, `hotfix/*` diverging for weeks)
 Enterprise pipelines split **Continuous Integration (CI)** from **Continuous Delivery (CD)** within a single version-controlled `azure-pipelines.yml` file:
 
 ```mermaid
-flowchart LR
-    PR["Pull Request to main"] -->|"PR Validation Trigger"| CIVal["Stage: Validate_And_Build<br/>Lint, Test, Build Artifact"]
+flowchart TB
+    PR["Pull Request to main"] -->|"PR Validation<br/>Trigger"| CIVal["Stage:<br/>Validate_And_Build<br/>Lint, Test, Build<br/>Artifact"]
     Main["Push to main"] -->|"CI Trigger"| CIVal
-    CIVal -->|"PublishPipelineArtifact@1: Immutable Output"| Art[("Pipeline Artifact<br/>drop-vBuildId")]
+    CIVal -->|"PublishPipelineArtifact@1:<br/>Immutable Output"| Art[("Pipeline Artifact<br/>drop-vBuildId")]
     Art -->|"Auto-Deploy"| Dev["Stage: Deploy_DEV<br/>Environment: env-dev"]
-    Dev -->|"Approval + Business Hours Check"| UAT["Stage: Deploy_UAT<br/>Environment: env-uat"]
-    UAT -->|"2 Approvers + Change Ticket Check"| Prod["Stage: Deploy_PROD<br/>Environment: env-prod"]
+    Dev -->|"Approval + Business<br/>Hours Check"| UAT["Stage: Deploy_UAT<br/>Environment: env-uat"]
+    UAT -->|"2 Approvers + Change<br/>Ticket Check"| Prod["Stage: Deploy_PROD<br/>Environment: env-prod"]
 ```
 
 ### Key Architectural Principles

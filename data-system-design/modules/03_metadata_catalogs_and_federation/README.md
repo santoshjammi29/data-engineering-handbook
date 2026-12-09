@@ -20,30 +20,33 @@
 Enterprise lakehouses must federate access across hybrid and multi-cloud environments. Without catalog federation, organizations duplicate petabytes of data across Snowflake, Databricks, BigQuery, and Microsoft Fabric.
 
 ```mermaid
-flowchart TD
-    subgraph CentralCatalog["Central Governed Catalog (Unity Catalog /<br/>Apache Polaris)"]
-        UC["Unity Catalog / Polaris REST<br/>Catalog<br/>(Unified 3-Tier Namespace:<br/>catalog.schema.table)"]
-        ACLS["Fine-Grained Column Masking & Row<br/>Filters"]
-        LINEAGE["Automated Lineage & Audit<br/>Telemetry"]
+flowchart LR
+    subgraph CentralCatalog["Central Governed Catalog"]
+        direction TB
+        UC["Unity Catalog / Polaris<br/>(3-Tier Namespace)"]
+        ACLS["Column Masking<br/>& Row Filters"]
+        LINEAGE["Lineage & Audit<br/>Telemetry"]
+        UC --> ACLS
+        UC --> LINEAGE
     end
 
-    subgraph ComputeEngines["Multi-Engine Query Federation (Zero-Copy)"]
-        DBX["Databricks (Photon Engine)"]
-        SNOW["Snowflake (Iceberg External<br/>Volume)"]
-        BQ["Google BigQuery (BigLake Iceberg<br/>Table)"]
-        FABRIC["Microsoft Fabric (OneLake<br/>Shortcut)"]
+    subgraph ComputeEngines["Multi-Engine Federation (Zero-Copy)"]
+        direction TB
+        DBX["Databricks (Photon)"]
+        SNOW["Snowflake (Iceberg<br/>External Volume)"]
+        BQ["Google BigQuery<br/>(BigLake Iceberg)"]
+        FABRIC["Microsoft Fabric<br/>(OneLake Shortcut)"]
     end
 
-    subgraph PhysicalStorage["Single Source of Truth (Cloud Storage)"]
-        STORAGE["ADLS Gen2 / AWS S3 / GCS<br/>(Parquet Data + UniForm Metadata)"]
+    subgraph PhysicalStorage["Single Source of Truth"]
+        direction TB
+        STORAGE["ADLS Gen2 / S3 / GCS<br/>(Parquet + UniForm)"]
     end
 
-    UC --> ACLS
-    UC --> LINEAGE
-    UC <-->|"Delta Sharing / REST Spec"| DBX
-    UC <-->|"Iceberg REST Catalog"| SNOW
-    UC <-->|"BigLake Connector"| BQ
-    UC <-->|"Delta OneLake Shortcut"| FABRIC
+    UC <-->|"Delta Sharing / REST"| DBX
+    UC <-->|"Iceberg REST"| SNOW
+    UC <-->|"BigLake"| BQ
+    UC <-->|"OneLake Shortcut"| FABRIC
 
     DBX --> STORAGE
     SNOW --> STORAGE

@@ -195,15 +195,15 @@ Modern enterprise data architectures bridge the gap between strongly consistent 
 
 ```mermaid
 flowchart TD
-    subgraph PACELC["The PACELC Distributed Consensus Taxonomy"]
+    subgraph PACELC["The PACELC Distributed<br/>Consensus Taxonomy"]
         P{"Network Partition (P)?"}
-        P -->|Yes| P_Trade["Trade-Off: Availability (A) vs<br/>Consistency (C)"]
-        P_Trade --> PA["AP: Cassandra, DynamoDB, Couchbase"]
-        P_Trade --> PC["CP: MongoDB, HBase, Bigtable,<br/>Spanner"]
+        P -->|Yes| P_Trade["Trade-Off: Availability<br/>(A) vs<br/>Consistency (C)"]
+        P_Trade --> PA["AP: Cassandra, DynamoDB,<br/>Couchbase"]
+        P_Trade --> PC["CP: MongoDB, HBase,<br/>Bigtable,<br/>Spanner"]
 
-        P -->|No| E_Trade["Normal Operation (Else - E):<br/>Latency (L) vs Consistency (C)"]
-        E_Trade --> EL["PA/EL: DynamoDB, Cassandra<br/>(Default: Sub-10ms Reads)"]
-        E_Trade --> EC["PC/EC: Spanner, CockroachDB,<br/>Bigtable (Strong Consistency)"]
+        P -->|No| E_Trade["Normal Operation (Else -<br/>E): Latency (L) vs<br/>Consistency (C)"]
+        E_Trade --> EL["PA/EL: DynamoDB,<br/>Cassandra<br/>(Default: Sub-10ms<br/>Reads)"]
+        E_Trade --> EC["PC/EC: Spanner,<br/>CockroachDB,<br/>Bigtable (Strong<br/>Consistency)"]
     end
 ```
 
@@ -230,7 +230,7 @@ The foundational trade-off in database storage engines is **In-Place Updates (Ra
 
 ```mermaid
 flowchart LR
-    subgraph BTree["B+Tree Storage Engine (Postgres, InnoDB,<br/>WiredTiger)"]
+    subgraph BTree["B+Tree Storage Engine<br/>(Postgres, InnoDB,<br/>WiredTiger)"]
         direction TB
         Root["Root Node (Page 0)"] --> Internal["Internal Routing Pages"]
         Internal --> Leaf1["Leaf Page A (8KB/16KB)"]
@@ -238,13 +238,13 @@ flowchart LR
         Leaf1 <-->|Doubly Linked List| Leaf2
     end
 
-    subgraph LSM["LSM-Tree Storage Engine (RocksDB, Cassandra,<br/>Bigtable)"]
+    subgraph LSM["LSM-Tree Storage Engine<br/>(RocksDB, Cassandra,<br/>Bigtable)"]
         direction TB
         Write["Incoming Writes"] --> WAL["Write-Ahead Log (Disk)"]
-        Write --> MemTable["MemTable (In-Memory SkipList)"]
-        MemTable -->|Flush when full| L0["Level 0 SSTables (Disk, Unsorted)"]
-        L0 -->|Compaction| L1["Level 1 SSTables (Key-Partitioned)"]
-        L1 -->|Compaction| L2["Level 2 SSTables (10x Size)"]
+        Write --> MemTable["MemTable (In-Memory<br/>SkipList)"]
+        MemTable -->|Flush when full| L0["Level 0 SSTables (Disk,<br/>Unsorted)"]
+        L0 -->|Compaction| L1["Level 1 SSTables<br/>(Key-Partitioned)"]
+        L1 -->|Compaction| L2["Level 2 SSTables (10x<br/>Size)"]
     end
 ```
 
@@ -330,19 +330,19 @@ Production database reliability requires a specialized tooling ecosystem spannin
 
 ```mermaid
 flowchart TD
-    subgraph ToolingSuite["The Production Database Tooling Ecosystem"]
+    subgraph ToolingSuite["The Production Database<br/>Tooling Ecosystem"]
         direction TB
-        M["1. Schema Migration Engines"] --> M1["Flyway & Liquibase (Versioned<br/>GitOps)"]
-        M --> M2["pgroll & gh-ost (Zero-Downtime<br/>Expand/Contract)"]
+        M["1. Schema Migration<br/>Engines"] --> M1["Flyway & Liquibase<br/>(Versioned<br/>GitOps)"]
+        M --> M2["pgroll & gh-ost<br/>(Zero-Downtime<br/>Expand/Contract)"]
 
-        P["2. Observability & Profiling"] --> P1["pg_stat_statements & EXPLAIN<br/>ANALYZE BUFFERS"]
-        P --> P2["SQL Server Query Store & MySQL<br/>Performance Schema"]
+        P["2. Observability &<br/>Profiling"] --> P1["pg_stat_statements &<br/>EXPLAIN<br/>ANALYZE BUFFERS"]
+        P --> P2["SQL Server Query<br/>Store &<br/>MySQL<br/>Performance Schema"]
 
-        C["3. Connection Pooling & Traffic"] --> C1["PgBouncer (Transaction<br/>Multiplexing)"]
-        C --> C2["HikariCP (Low-Latency Application<br/>Pool)"]
+        C["3. Connection<br/>Pooling &<br/>Traffic"] --> C1["PgBouncer<br/>(Transaction<br/>Multiplexing)"]
+        C --> C2["HikariCP<br/>(Low-Latency<br/>Application<br/>Pool)"]
 
-        H["4. High Availability & Sharding"] --> H1["Patroni (etcd DCS Postgres<br/>Failover)"]
-        H --> H2["Vitess & Citus (Distributed SQL<br/>Sharding)"]
+        H["4. High Availability &<br/>Sharding"] --> H1["Patroni (etcd DCS<br/>Postgres<br/>Failover)"]
+        H --> H2["Vitess & Citus<br/>(Distributed SQL<br/>Sharding)"]
 
         M ~~~ P
         C ~~~ H

@@ -7,8 +7,8 @@
 When you run `python python_runtime_and_repl.py`, CPython reads your `.py` source file, compiles it to bytecode (`.pyc`), and executes that bytecode inside the Python Virtual Machine (PVM). Understanding the distinction between an **interactive REPL**, a **standalone script** (`__name__ == "__main__"`), an **importable module**, and a **package** (`__init__.py` or namespace package) is essential before building multi-file banking pipelines.
 
 ```mermaid
-flowchart LR
-    A["Source File (python_runtime_and_repl.py)"] -->|"Compile"| B["Bytecode (Code Object)"]
+flowchart TB
+    A["Source File<br/>(python_runtime_and_repl.py)"] -->|"Compile"| B["Bytecode (Code Object)"]
     B -->|"Execute"| C["CPython VM"]
     C -->|"__name__ == __main__"| D["Script Entrypoint"]
     C -->|"import module"| E["Reusable Module"]

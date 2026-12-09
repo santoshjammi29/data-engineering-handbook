@@ -28,9 +28,9 @@ When `enable_private_endpoints = true` (`uat` and `prod`), Microsoft-hosted runn
 
 Document the required Private DNS Zones and VNet integration:
 ```mermaid
-flowchart LR
-    Agent["Self-Hosted Agent VMSS<br/>snet-devops-agents"] -->|"Private DNS Resolution"| DNS["Private DNS Zones<br/>privatelink.database.windows.net<br/>privatelink.vaultcore.azure.net"]
-    Agent -->|"Private Link 443 / 1433"| PE["Private Endpoints<br/>snet-private-endpoints"]
+flowchart TB
+    Agent["Self-Hosted Agent VMSS<br/>snet-devops-agents"] -->|"Private DNS<br/>Resolution"| DNS["Private DNS Zones<br/>privatelink.database.windows.net<br/>privatelink.vaultcore.azure.net"]
+    Agent -->|"Private Link 443 /<br/>1433"| PE["Private Endpoints<br/>snet-private-endpoints"]
     PE --> SQL["Azure SQL DWH<br/>Public Access Disabled"]
     PE --> KV["Key Vault<br/>Public Access Disabled"]
 ```

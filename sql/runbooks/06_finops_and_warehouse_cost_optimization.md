@@ -9,17 +9,17 @@
 
 ```mermaid
 flowchart TD
-    CostAlert["🚨 Cloud Warehouse Billing Anomaly<br/>Alert: Budget Threshold Exceeded"] --> CheckPlatform{"Identify Cloud Platform"}
+    CostAlert["🚨 Cloud Warehouse<br/>Billing Anomaly Alert:<br/>Budget Threshold<br/>Exceeded"] --> CheckPlatform{"Identify Cloud<br/>Platform"}
 
-    CheckPlatform -->|"Snowflake"| SnowflakeTriage["Check Active Warehouses<br/>Inspect WAREHOUSE_METERING_HISTORY<br/>for idle running clusters"]
-    CheckPlatform -->|"BigQuery"| BigQueryTriage["Check<br/>INFORMATION_SCHEMA.JOBS_BY_PROJECT<br/>Find queries scanning &gt;1TB with<br/>SELECT *"]
-    CheckPlatform -->|"Databricks SQL"| DatabricksTriage["Inspect system.billing.usage<br/>Check for non-serverless SQL<br/>warehouses without auto-stop"]
-    CheckPlatform -->|"Azure Synapse"| SynapseTriage["Check Dedicated SQL Pool DWU<br/>status<br/>Identify un-paused weekend compute"]
+    CheckPlatform -->|"Snowflake"| SnowflakeTriage["Check Active<br/>Warehouses<br/>Inspect<br/>WAREHOUSE_METERING_HISTORY<br/>for idle running<br/>clusters"]
+    CheckPlatform -->|"BigQuery"| BigQueryTriage["Check<br/>INFORMATION_SCHEMA.JOBS_BY_PROJECT<br/>Find queries<br/>scanning<br/>&gt;1TB with<br/>SELECT *"]
+    CheckPlatform -->|"Databricks SQL"| DatabricksTriage["Inspect<br/>system.billing.usage<br/>Check for<br/>non-serverless SQL<br/>warehouses without<br/>auto-stop"]
+    CheckPlatform -->|"Azure Synapse"| SynapseTriage["Check Dedicated SQL<br/>Pool DWU status<br/>Identify un-paused<br/>weekend compute"]
 
-    SnowflakeTriage --> FixSnowflake["Remediation: Set AUTO_SUSPEND =<br/>60, statement_timeout_in_seconds"]
-    BigQueryTriage --> FixBigQuery["Remediation: Enforce Partition<br/>Filters & maximum_bytes_billed"]
-    DatabricksTriage --> FixDatabricks["Remediation: Switch to Serverless<br/>SQL with 5min Auto-Stop"]
-    SynapseTriage --> FixSynapse["Remediation: Automate Pause/Resume<br/>via Azure Automation"]
+    SnowflakeTriage --> FixSnowflake["Remediation: Set<br/>AUTO_SUSPEND =<br/>60,<br/>statement_timeout_in_seconds"]
+    BigQueryTriage --> FixBigQuery["Remediation: Enforce<br/>Partition Filters &<br/>maximum_bytes_billed"]
+    DatabricksTriage --> FixDatabricks["Remediation: Switch to<br/>Serverless SQL with<br/>5min Auto-Stop"]
+    SynapseTriage --> FixSynapse["Remediation: Automate<br/>Pause/Resume via Azure<br/>Automation"]
 ```
 
 ---

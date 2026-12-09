@@ -19,16 +19,18 @@ All metrics, incidents, and operational baselines in these chapters are framed a
 ## End-to-End FinScale Flow
 
 ```mermaid
-flowchart LR
-    SQL["On-Prem / IaaS SQL Server (SSMS & T-SQL)"] -->|"SHIR + Watermark (Delta)"| ADF["Azure Data Factory (Managed VNet IR)"]
-    ADF -->|"Jobs API + Parameters"| DBX["Azure Databricks (Spark / PySpark / Unity Catalog)"]
-    SYN["Azure Synapse Analytics (Legacy Dedicated & Serverless)"] -.->|"Coexistence & Cutover"| DBX
-    DBX -->|"Delta + V-Order Tables"| FAB["Microsoft Fabric (OneLake Shortcuts)"]
-    FAB -->|"Direct Lake Framing"| PBI["Power BI (TMDL / DAX / .pbip)"]
-    ADO["Azure DevOps YAML (OIDC WIF & DevSecOps)"] -->|"Deploys Bicep, DacPac, DABs, .pbip, fabric-cicd"| DBX
-    ADO -->|"ARM / JSON Deploy"| ADF
-    ADO -->|"XMLA / PBIP Deploy"| PBI
-    ADO -->|"fabric-cicd Deploy"| FAB
+flowchart TB
+    ADO["Azure DevOps YAML<br/>(OIDC WIF & DevSecOps)"]
+    SQL["On-Prem / IaaS SQL Server<br/>(SSMS & T-SQL)"] -->|"SHIR + Watermark<br/>(Delta)"| ADF["Azure Data Factory<br/>(Managed VNet IR)"]
+    SYN["Azure Synapse Analytics<br/>(Dedicated & Serverless)"] -.->|"Coexistence &<br/>Cutover"| DBX["Azure Databricks<br/>(Spark, PySpark,<br/>Unity Catalog)"]
+    ADF -->|"Jobs API +<br/>Parameters"| DBX
+    DBX -->|"Delta + V-Order<br/>Tables"| FAB["Microsoft Fabric<br/>(OneLake Shortcuts)"]
+    FAB -->|"Direct Lake<br/>Framing"| PBI["Power BI<br/>(TMDL / DAX / .pbip)"]
+
+    ADO -.->|"ARM / JSON"| ADF
+    ADO -.->|"Bicep / DacPac / DABs"| DBX
+    ADO -.->|"fabric-cicd"| FAB
+    ADO -.->|"XMLA / PBIP"| PBI
 ```
 
 ---

@@ -11,18 +11,18 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-2 Alert: Azure Pipeline Failed<br/>at Queue, Parse, or Stage Execution"] --> Phase{"Failure Phase?"}
+    Alert["SEV-2 Alert: Azure<br/>Pipeline Failed<br/>at Queue, Parse, or<br/>Stage Execution"] --> Phase{"Failure Phase?"}
 
-    Phase -->|"Before Any Job Starts (YAML Parse)"| CheckTemplate["Step 1: Inspect YAML Syntax, Template Refs,<br/>and Parameters"]
-    Phase -->|"Waiting on Environment / Approval"| CheckGate["Step 1: Inspect Environment Approvals,<br/>Exclusive Locks, and Checks"]
-    Phase -->|"Task Execution Failure Mid-Job"| CheckVars["Step 1: Inspect Variable Expansion,<br/>Artifact Paths, and Exit Codes"]
+    Phase -->|"Before Any Job<br/>Starts (YAML Parse)"| CheckTemplate["Step 1: Inspect YAML<br/>Syntax, Template Refs,<br/>and Parameters"]
+    Phase -->|"Waiting on<br/>Environment /<br/>Approval"| CheckGate["Step 1: Inspect<br/>Environment Approvals,<br/>Exclusive Locks, and<br/>Checks"]
+    Phase -->|"Task Execution<br/>Failure Mid-Job"| CheckVars["Step 1: Inspect Variable<br/>Expansion,<br/>Artifact Paths, and Exit<br/>Codes"]
 
     CheckTemplate --> CompileErr{"Compile-Time ${{ }} vs<br/>Runtime $( ) Mismatch?"}
-    CompileErr -->|"Yes"| FixExpr["Move Dynamic Vars to Runtime $( ) or<br/>Pass Explicit Stage Outputs"]
-    CompileErr -->|"No: Missing File / Bad Ref"| FixRef["Verify Repository Resource Alias and Branch Ref"]
+    CompileErr -->|"Yes"| FixExpr["Move Dynamic Vars to<br/>Runtime $( ) or<br/>Pass Explicit Stage<br/>Outputs"]
+    CompileErr -->|"No: Missing File /<br/>Bad Ref"| FixRef["Verify Repository<br/>Resource Alias and<br/>Branch Ref"]
 
-    CheckGate --> ResolveGate["Clear Stalled Lock or Notify Designated Approver Group"]
-    CheckVars --> ReRunDebug["Re-Run Failed Jobs with System.Debug=true<br/>(Safe Masked Vars Only)"]
+    CheckGate --> ResolveGate["Clear Stalled Lock or<br/>Notify Designated<br/>Approver Group"]
+    CheckVars --> ReRunDebug["Re-Run Failed Jobs with<br/>System.Debug=true<br/>(Safe Masked Vars Only)"]
 ```
 
 ---

@@ -19,7 +19,7 @@
       </a>
       <br><strong><a href="#kimball-dimensional-star-schema">Kimball Dimensional Modeling & Enterprise Star Schema</a></strong><br>
       <em>Bus Matrix, Conformed Dimensions, Fact Grain Definition, and Columnar Lakehouse Optimization</em><br>
-      <small>`Kimball` · `Dimensional Modeling` · `Star Schema` · `Fact Tables`</small><br>
+      <small><code>Kimball</code> · <code>Dimensional Modeling</code> · <code>Star Schema</code> · <code>Fact Tables</code></small><br>
       <a href="#kimball-dimensional-star-schema">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -28,7 +28,7 @@
       </a>
       <br><strong><a href="#data-vault-enterprise-architecture">Data Vault 2.0 Architecture & Lakehouse Modeling</a></strong><br>
       <em>Hubs, Links, Satellites: Scalable Raw Vault, Business Vault, and Information Marts</em><br>
-      <small>`Data Vault 2.0` · `Hubs` · `Links` · `Satellites`</small><br>
+      <small><code>Data Vault 2.0</code> · <code>Hubs</code> · <code>Links</code> · <code>Satellites</code></small><br>
       <a href="#data-vault-enterprise-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -39,7 +39,7 @@
       </a>
       <br><strong><a href="#data-mesh-enterprise-architecture">Enterprise Data Mesh: Decentralized Domains & Data Products</a></strong><br>
       <em>The 4 Core Principles: Domain Ownership, Data as a Product, Self-Serve Platform, and Federated Governance</em><br>
-      <small>`Data Mesh` · `Data Products` · `Domain-Driven Design` · `Self-Serve Platform`</small><br>
+      <small><code>Data Mesh</code> · <code>Data Products</code> · <code>Domain-Driven Design</code> · <code>Self-Serve Platform</code></small><br>
       <a href="#data-mesh-enterprise-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -48,7 +48,7 @@
       </a>
       <br><strong><a href="#scd-types-lakehouse">Slowly Changing Dimensions (SCD Types 1, 2, 3, 4, 6) in Modern Lakehouses</a></strong><br>
       <em>Complete SCD Taxonomy, HashDiff Change Detection, Non-Overlapping Intervals, and DLT apply_changes</em><br>
-      <small>`Slowly Changing Dimensions` · `SCD` · `SCD Type 2` · `Delta Lake`</small><br>
+      <small><code>Slowly Changing Dimensions</code> · <code>SCD</code> · <code>SCD Type 2</code> · <code>Delta Lake</code></small><br>
       <a href="#scd-types-lakehouse">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>

@@ -9,12 +9,12 @@
 
 ```mermaid
 flowchart TD
-    MigrationAlert["🚨 Query Fails on Target Warehouse<br/>after Cross-Engine Migration"] --> IdentifyError{"Identify Dialect Syntax Error"}
+    MigrationAlert["🚨 Query Fails on Target<br/>Warehouse<br/>after Cross-Engine<br/>Migration"] --> IdentifyError{"Identify Dialect Syntax<br/>Error"}
 
-    IdentifyError -->|"Data Type Casting Failure /<br/>Overflow"| CastTriage["Type Casting Dialect Mismatch<br/>Remediation: Use SAFE_CAST (BQ) or<br/>TRY_CAST (Snowflake/DuckDB/T-SQL)"]
-    IdentifyError -->|"Date Arithmetic / Timestamp<br/>Function Syntax"| DateTriage["Date Interval Dialect<br/>Incompatibility<br/>Remediation: Convert to DATEADD /<br/>DATE_DIFF / DATE_TRUNC standards"]
-    IdentifyError -->|"JSON Parsing / Nested<br/>Extraction Error"| JsonTriage["JSON Path Syntax Discrepancy<br/>Remediation: Use data:key<br/>(Databricks/Snowflake) vs<br/>JSON_VALUE (BQ/T-SQL)"]
-    IdentifyError -->|"Regex Function Not Found"| RegexTriage["Regular Expression Dialect Gap<br/>Remediation: Map to RLIKE,<br/>REGEXP_LIKE, or REGEXP_CONTAINS"]
+    IdentifyError -->|"Data Type Casting<br/>Failure /<br/>Overflow"| CastTriage["Type Casting Dialect<br/>Mismatch<br/>Remediation: Use<br/>SAFE_CAST (BQ) or<br/>TRY_CAST<br/>(Snowflake/DuckDB/T-SQL)"]
+    IdentifyError -->|"Date Arithmetic /<br/>Timestamp<br/>Function Syntax"| DateTriage["Date Interval Dialect<br/>Incompatibility<br/>Remediation: Convert to<br/>DATEADD /<br/>DATE_DIFF / DATE_TRUNC<br/>standards"]
+    IdentifyError -->|"JSON Parsing /<br/>Nested<br/>Extraction Error"| JsonTriage["JSON Path Syntax<br/>Discrepancy Remediation:<br/>Use data:key<br/>(Databricks/Snowflake)<br/>vs JSON_VALUE (BQ/T-SQL)"]
+    IdentifyError -->|"Regex Function Not<br/>Found"| RegexTriage["Regular Expression<br/>Dialect Gap<br/>Remediation: Map to<br/>RLIKE,<br/>REGEXP_LIKE, or<br/>REGEXP_CONTAINS"]
 ```
 
 ---

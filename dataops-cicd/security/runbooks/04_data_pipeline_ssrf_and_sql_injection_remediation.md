@@ -12,7 +12,7 @@
 flowchart TD
     Alert["SEV-2 Alert: SQL Injection or SSRF<br/>Attempt Detected in Data Pipeline"] --> Classify{"Vulnerability Type?"}
 
-    Classify -->|"Server-Side Request Forgery<br/>SSRF"| CheckDest{"Destination IP / URL?"}
+    Classify -->|"Server-Side Request<br/>Forgery SSRF"| CheckDest{"Destination IP / URL?"}
     CheckDest -->|"Instance Metadata<br/>169.254.169.254"| BlockIMDS["Phase 1: Block IMDS Metadata IP on<br/>Host Firewall / iptables"]
     CheckDest -->|Internal Private Subnet Scan| BlockInternal["Phase 1: Enforce Strict Egress<br/>Allowlist on Webhook Activity"]
 

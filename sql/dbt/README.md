@@ -93,11 +93,11 @@ python scripts/run_tests.py
 ## 🏛️ Platform Architecture
 
 ```mermaid
-flowchart LR
-    A["Raw Ingestion & Contracts"] --> B["Processing & State Machine"]
-    B --> C["Validation & Quality Gates"]
-    C --> D["Storage & Lakehouse ACID Sinks"]
-    D --> E["Lineage, Governance & Telemetry"]
+flowchart TB
+    A["Raw Ingestion &<br/>Contracts"] --> B["Processing & State<br/>Machine"]
+    B --> C["Validation & Quality<br/>Gates"]
+    C --> D["Storage & Lakehouse ACID<br/>Sinks"]
+    D --> E["Lineage, Governance &<br/>Telemetry"]
 ```
 
 ---
@@ -182,7 +182,7 @@ The repository includes **10 publication-grade architectural whiteboard blueprin
         <img src="../../assets/whiteboards/lakehouse_cicd_promotion_lifecycle_architecture.webp" alt="Enterprise Lakehouse CI/CD Multi-Environment Promotion Flow" width="100%" />
       </a>
       <br><strong>Enterprise Lakehouse CI/CD Multi-Environment Promotion Flow</strong><br>
-      <em>Slim CI (`state:modified+`), automated testing, and blue-green schema deployment.</em>
+      <em>Slim CI (<code>state:modified+</code>), automated testing, and blue-green schema deployment.</em>
     </td>
     <td width="50%" valign="top">
       <a href="docs/whiteboard_diagrams/README.md#table-maintenance-compaction-vacuum">

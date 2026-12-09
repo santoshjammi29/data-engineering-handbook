@@ -5,10 +5,10 @@ This directory contains **20 progressively architected, self-contained Python ap
 ## Learning Progression
 
 ```mermaid
-flowchart LR
-    F1["01-05 Foundations (Decimal, Files, API, CLI, Profiling)"] --> F2["06-10 Full-Stack Services (Dashboard, REST API, Ledger, RBAC, Recon)"]
-    F2 --> F3["11-15 Lakehouse & Streaming (ETL, DQ, Lakehouse, Real-Time, Databricks)"]
-    F3 --> F4["16-20 Governance & AI (Lineage, DataOps, Observability, Governed AI, Unified Platform)"]
+flowchart TB
+    F1["01-05 Foundations<br/>(Decimal, Files, API,<br/>CLI, Profiling)"] --> F2["06-10 Full-Stack<br/>Services (Dashboard,<br/>REST API, Ledger, RBAC,<br/>Recon)"]
+    F2 --> F3["11-15 Lakehouse &<br/>Streaming (ETL, DQ,<br/>Lakehouse, Real-Time,<br/>Databricks)"]
+    F3 --> F4["16-20 Governance & AI<br/>(Lineage, DataOps,<br/>Observability, Governed<br/>AI, Unified Platform)"]
 ```
 
 ## Project Catalog

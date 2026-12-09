@@ -15,7 +15,7 @@ flowchart TD
     ParseCycle --> AnalyzeModels{"Where is the Cycle?"}
 
     AnalyzeModels -->|"Two Marts referencing each<br/>other"| CrossRef["Direct Cross-Reference between<br/>Marts"]
-    AnalyzeModels -->|"Staging referencing Mart via<br/>View"| LayerViolation["Layer Boundary Violation (Staging<br/>-> Mart)"]
+    AnalyzeModels -->|"Staging referencing Mart<br/>via View"| LayerViolation["Layer Boundary Violation (Staging<br/>-> Mart)"]
 
     CrossRef --> ExtractIntermediate["Create Common Intermediate Model<br/>(int_)"]
     LayerViolation --> EnforceStagingRule["Refactor Staging to depend<br/>strictly on source()"]

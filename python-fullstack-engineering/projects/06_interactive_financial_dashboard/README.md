@@ -7,7 +7,7 @@ Aggregate multi-currency gross credits, debits, and net cash flows with exact De
 
 ```mermaid
 flowchart LR
-    TX["Transactions CSV"] -->|"Filter Valid ISO"| AGG["Multi-Currency Decimal Aggregator"] --> KPI["Executive KPI Payload"]
+    TX["Transactions CSV"] -->|"Filter Valid ISO"| AGG["Multi-Currency Decimal<br/>Aggregator"] --> KPI["Executive KPI Payload"]
 ```
 
 ## Prerequisites

@@ -97,6 +97,7 @@ uv run handbook export-ipynb
 Explore the complete curriculum breakdown in the [**Full Curriculum Catalog**](docs/curriculum/index.md), per-notebook verification tiers in the [**Verification Matrix**](docs/verification.md), and concept definitions in the [**132 Topics Directory**](docs/curriculum/topics.md).
 
 <!-- BEGIN GENERATED:modules -->
+
 | Track | Module Name | Range | Level | Domain Focus & Core Capabilities | Directory |
 |:---:|:---|:---:|:---:|:---|:---:|
 | **01** | [`01. Platform Architecture, Workspaces & Control Plane`](docs/curriculum/index.md#module-01-platform-architecture-and-security) | `001-010` | 🟢 Foundational | Split-plane security, VNet injection, cluster types & policies, CLI v0.200+, REST API 2.1, secrets | [`10 Recipes`](notebooks/01_platform_architecture_and_security/) |
@@ -109,6 +110,7 @@ Explore the complete curriculum breakdown in the [**Full Curriculum Catalog**](d
 | **08** | [`08. Databricks Apps & Mosaic AI (GenAI, Vector Search, RAG)`](docs/curriculum/index.md#module-08-databricks-apps-and-mosaic-ai) | `077-087` | 🟣 Expert | Databricks Apps (Streamlit/FastAPI), Vector Search Delta Sync, Foundation Model APIs, RAG | [`11 Recipes`](notebooks/08_databricks_apps_and_mosaic_ai/) |
 | **09** | [`09. FinOps, Observability & System Tables Masterclass`](docs/curriculum/index.md#module-09-finops-and-system-tables) | `088-098` | 🟡 Intermediate | system.billing.usage, cluster tagging attribution, audit forensics, zombie detection, anomalies | [`11 Recipes`](notebooks/09_finops_and_system_tables/) |
 | **10** | [`10. Production Incidents, Triage & Architecture Blueprints`](docs/curriculum/index.md#module-10-production-incidents-and-blueprints) | `099-105` | 🟣 Principal | Driver/Executor OOM triage, OCC conflict resolution, 99% straggler salting, RocksDB state leaks | [`7 Recipes`](notebooks/10_production_incidents_and_blueprints/) |
+
 <!-- END GENERATED:modules -->
 
 ---

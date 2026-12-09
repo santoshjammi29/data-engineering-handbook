@@ -11,13 +11,13 @@
 
 ```mermaid
 flowchart TD
-    Dev["Developer Commit<br/>(Pre-commit: Gitleaks + detect-secrets + Ruff + SQLFluff)"] --> Push["Push Protection & Branch Policy<br/>(GHAS / AzDO Pre-Receive + Squash Merge)"]
-    Push --> Secrets["Secret Scanning<br/>(Gitleaks Diff + TruffleHog Verified + Full History)"]
-    Secrets --> Quality["Code Quality & Fast SAST<br/>(SonarQube Quality Gate + Semgrep PR Rules)"]
-    Quality --> SAST["Deep Enterprise SAST<br/>(OpenText Fortify SCA/FoD or Checkmarx One)"]
-    SAST --> Deps["SCA, IaC, Container & Policy<br/>(Snyk + Trivy + Checkov + OPA/Conftest)"]
+    Dev["Developer Commit<br/>(Pre-commit: Gitleaks +<br/>detect-secrets + Ruff +<br/>SQLFluff)"] --> Push["Push Protection & Branch<br/>Policy (GHAS / AzDO<br/>Pre-Receive + Squash<br/>Merge)"]
+    Push --> Secrets["Secret Scanning<br/>(Gitleaks Diff +<br/>TruffleHog Verified +<br/>Full History)"]
+    Secrets --> Quality["Code Quality & Fast SAST<br/>(SonarQube Quality Gate<br/>+ Semgrep PR Rules)"]
+    Quality --> SAST["Deep Enterprise SAST<br/>(OpenText Fortify<br/>SCA/FoD or Checkmarx<br/>One)"]
+    SAST --> Deps["SCA, IaC, Container &<br/>Policy (Snyk + Trivy +<br/>Checkov + OPA/Conftest)"]
     Deps --> Build["Build & Unit Tests<br/>(.sqlproj to .dacpac + pytest)"]
-    Build --> Registry["Artifact Registry & Attestation<br/>(JFrog Artifactory/Xray + CycloneDX SBOM + Cosign)"]
+    Build --> Registry["Artifact Registry &<br/>Attestation (JFrog<br/>Artifactory/Xray +<br/>CycloneDX SBOM + Cosign)"]
     Registry --> Verify["Artifact Integrity Validation<br/>(sha256sum -c Before Deploy)"]
     Verify --> Promote["DEV to TEST to SIT to UAT to PROD"]
 ```

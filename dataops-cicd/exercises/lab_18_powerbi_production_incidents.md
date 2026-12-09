@@ -13,11 +13,11 @@ Systematically diagnose Power BI production failures—separating UI/visual slow
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     Symptom["Broken Executive Report"] --> Access["1. Access & RLS Check"]
-    Access --> Refresh["2. Refresh History & Params"]
-    Refresh --> Source["3. SQL / Gateway Reachability"]
-    Source --> Cap["4. Capacity Metrics & DAX Studio"]
+    Access --> Refresh["2. Refresh History &<br/>Params"]
+    Refresh --> Source["3. SQL / Gateway<br/>Reachability"]
+    Source --> Cap["4. Capacity Metrics &<br/>DAX Studio"]
 ```
 
 ## 4. Repository Files Used

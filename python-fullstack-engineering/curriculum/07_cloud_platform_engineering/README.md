@@ -7,10 +7,10 @@
 Level 07 equips Python engineers to operate enterprise cloud data platforms end-to-end: **Azure SDKs & Managed Identity**, **Databricks SDK / DABs / Unity Catalog / Lakeflow**, **Kafka / Debezium / Airflow / Dagster / dlt**, and **Containers / Kubernetes / Terraform / Pulumi / FinOps**. Every module provides deterministic local dry-run simulations alongside explicit cloud prerequisites, RBAC roles, cost estimates, and teardown guidance.
 
 ```mermaid
-flowchart LR
-    A["01 Azure Platform\nIdentity / KV / ADLS / SQL / EH"] --> B["02 Databricks Platform\nSDK / DABs / UC / Lakeflow"]
-    B --> C["03 Streaming & Orchestration\nKafka / Debezium / Airflow / Dagster / dlt"]
-    C --> D["04 Cloud Native & IaC\nDocker / K8s / Terraform / Pulumi / FinOps"]
+flowchart TB
+    A["01 Azure Platform<br/>Identity / KV / ADLS /<br/>SQL / EH"] --> B["02 Databricks Platform<br/>SDK / DABs / UC /<br/>Lakeflow"]
+    B --> C["03 Streaming &<br/>Orchestration<br/>Kafka / Debezium /<br/>Airflow / Dagster / dlt"]
+    C --> D["04 Cloud Native & IaC<br/>Docker / K8s / Terraform<br/>/ Pulumi / FinOps"]
 ```
 
 ## Modules

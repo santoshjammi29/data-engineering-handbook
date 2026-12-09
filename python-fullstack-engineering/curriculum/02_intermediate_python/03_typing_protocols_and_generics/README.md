@@ -9,8 +9,8 @@ Static type annotations turn whole classes of runtime bugs (`NoneType` attribute
 ```mermaid
 flowchart LR
     A["Domain Service"] -->|"Depends on"| B["LedgerStore Protocol"]
-    C["InMemoryLedgerStore"] -.->|"Structurally satisfies"| B
-    D["SQLiteLedgerStore"] -.->|"Structurally satisfies"| B
+    C["InMemoryLedgerStore"] -.->|"Structurally<br/>satisfies"| B
+    D["SQLiteLedgerStore"] -.->|"Structurally<br/>satisfies"| B
 ```
 
 ## Progressive Concepts

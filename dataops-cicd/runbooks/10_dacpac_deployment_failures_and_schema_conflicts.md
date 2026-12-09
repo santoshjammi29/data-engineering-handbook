@@ -11,17 +11,17 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-2 Alert: SqlPackage / DACPAC Publish<br/>Failed on Target Database"] --> ErrorClass{"SqlPackage Error<br/>Category?"}
+    Alert["SEV-2 Alert:<br/>SqlPackage<br/>/ DACPAC Publish<br/>Failed on Target<br/>Database"] --> ErrorClass{"SqlPackage Error<br/>Category?"}
 
-    ErrorClass -->|"Data Loss / Table Rebuild Blocked"| CheckDiff["Step 1: Run SqlPackage /Action:Script and<br/>/Action:DeployReport"]
-    ErrorClass -->|"Drift Detected / Extra Target Objects"| DriftAudit["Step 1: Run SqlPackage /Action:DriftReport<br/>or Compare Schema"]
-    ErrorClass -->|"SQL71501 Unresolved Reference"| FixSqlProj["Step 1: Check Database References<br/>master.dacpac / Cross-DB Variables"]
-    ErrorClass -->|"Pre / Post-Deployment Script Failure"| CheckIdempotency["Step 1: Inspect PostDeployment SQL<br/>Idempotency and XACT_ABORT"]
+    ErrorClass -->|"Data Loss / Table<br/>Rebuild Blocked"| CheckDiff["Step 1: Run<br/>SqlPackage<br/>/Action:Script and<br/>/Action:DeployReport"]
+    ErrorClass -->|"Drift Detected /<br/>Extra Target<br/>Objects"| DriftAudit["Step 1: Run<br/>SqlPackage<br/>/Action:DriftReport<br/>or Compare Schema"]
+    ErrorClass -->|"SQL71501<br/>Unresolved<br/>Reference"| FixSqlProj["Step 1: Check<br/>Database<br/>References<br/>master.dacpac /<br/>Cross-DB<br/>Variables"]
+    ErrorClass -->|"Pre /<br/>Post-Deployment<br/>Script Failure"| CheckIdempotency["Step 1: Inspect<br/>PostDeployment SQL<br/>Idempotency and<br/>XACT_ABORT"]
 
-    CheckDiff --> RefactorEC["Refactor Breaking DDL into<br/>Expand-and-Contract Pattern"]
-    DriftAudit --> BackportGit["Backport Approved Prod Objects into<br/>Git .sqlproj (Do Not Auto-Drop)"]
-    FixSqlProj --> RebuildDacpac["Add Missing DacpacPackageRef and Rebuild"]
-    CheckIdempotency --> FixMerge["Wrap Script in Idempotent Guard / MERGE"]
+    CheckDiff --> RefactorEC["Refactor Breaking DDL<br/>into Expand-and-Contract<br/>Pattern"]
+    DriftAudit --> BackportGit["Backport Approved Prod<br/>Objects into Git<br/>.sqlproj (Do Not<br/>Auto-Drop)"]
+    FixSqlProj --> RebuildDacpac["Add Missing<br/>DacpacPackageRef and<br/>Rebuild"]
+    CheckIdempotency --> FixMerge["Wrap Script in<br/>Idempotent Guard /<br/>MERGE"]
 ```
 
 ---

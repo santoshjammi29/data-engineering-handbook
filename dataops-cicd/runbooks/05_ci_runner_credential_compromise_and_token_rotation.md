@@ -11,17 +11,17 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: Secret, PAT, or SP Client Secret<br/>Exposed in Logs, Repo, or Compromised Agent"] --> TypeCheck{"Compromised Credential<br/>Type?"}
+    Alert["SEV-1 Alert: Secret,<br/>PAT, or SP Client Secret<br/>Exposed in Logs, Repo,<br/>or Compromised Agent"] --> TypeCheck{"Compromised Credential<br/>Type?"}
 
-    TypeCheck -->|"Azure DevOps PAT"| RevokePAT["Step 1: Revoke PAT via Entra / AzDO Admin<br/>or REST API"]
-    TypeCheck -->|"Entra ID Client Secret / Cert"| RevokeSP["Step 1: Delete App Credential and Disable<br/>Service Principal if Compromised"]
-    TypeCheck -->|"Self-Hosted Runner Host"| IsolateAgent["Step 1: Drain and Delete Compromised Agent<br/>Rotate All Local Cached Tokens"]
+    TypeCheck -->|"Azure DevOps PAT"| RevokePAT["Step 1: Revoke PAT via<br/>Entra / AzDO Admin or<br/>REST API"]
+    TypeCheck -->|"Entra ID Client Secret / Cert"| RevokeSP["Step 1: Delete App<br/>Credential and Disable<br/>Service Principal if<br/>Compromised"]
+    TypeCheck -->|"Self-Hosted Runner Host"| IsolateAgent["Step 1: Drain and Delete<br/>Compromised Agent Rotate<br/>All Local Cached Tokens"]
 
-    RevokePAT --> AuditLogs["Step 2: Query Entra SignInLogs, AzureActivity,<br/>and AzDO Audit Logs"]
+    RevokePAT --> AuditLogs["Step 2: Query Entra<br/>SignInLogs,<br/>AzureActivity, and AzDO<br/>Audit Logs"]
     RevokeSP --> AuditLogs
     IsolateAgent --> AuditLogs
 
-    AuditLogs --> ScrubArtifacts["Step 3: Purge Exposed Build Logs / Git Commits<br/>and Migrate to Keyless WIF OIDC"]
+    AuditLogs --> ScrubArtifacts["Step 3: Purge Exposed<br/>Build Logs / Git Commits<br/>and Migrate to Keyless<br/>WIF OIDC"]
 ```
 
 ---

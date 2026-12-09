@@ -22,40 +22,40 @@
 ### End-to-End FinScale Microsoft Fabric Topology
 
 ```mermaid
-flowchart LR
-    subgraph ADLS["Azure Databricks & ADLS Gen2 (Private Link)"]
-        GLD["Databricks Gold Delta (stfinscalepayprod01 + V-Order)"]
-        UC["Unity Catalog (finscale_prod.gold)"]
+flowchart TB
+    subgraph ADLS["Databricks & ADLS Gen2"]
+        UC["Unity Catalog<br/>(finscale_prod.gold)"]
+        GLD["Databricks Gold Delta<br/>(stfinscalepayprod01 + V-Order)"]
     end
 
-    subgraph FAB_GOV["Fabric Tenant, Domains & Capacity Isolation"]
-        DOM["Domains: Finance & Risk"]
-        CAP_SPK["Spark / Dev Capacities (F8 DEV / F16 UAT / Isolated ETL)"]
-        CAP_BI["PROD BI Capacity (F64 Reserved - Direct Lake Only)"]
+    subgraph FAB_GOV["Fabric Tenant & Capacity Isolation"]
+        DOM["Domains:<br/>Finance & Risk"]
+        CAP_SPK["Spark / Dev Capacities<br/>(F8 DEV / F16 UAT)"]
+        CAP_BI["PROD BI Capacity<br/>(F64 Direct Lake Only)"]
     end
 
     subgraph FAB_WS["finscale-fabric-prod Workspace"]
-        LH["Fabric Lakehouse (OneLake Shortcuts abfss)"]
-        WH["Fabric Warehouse (Multi-Table ACID T-SQL)"]
-        SQLEP["SQL Analytics Endpoint (Read-Only T-SQL)"]
-        SM["Direct Lake Model (FinScale_Treasury_Risk)"]
+        LH["Fabric Lakehouse<br/>(OneLake Shortcuts)"]
+        SQLEP["SQL Analytics Endpoint<br/>(Read-Only T-SQL)"]
+        WH["Fabric Warehouse<br/>(ACID T-SQL)"]
+        SM["Direct Lake Model<br/>(FinScale_Treasury_Risk)"]
     end
 
     subgraph CD["Azure DevOps CI/CD (OIDC)"]
-        GIT["Azure Repos Git (.tmdl / .py / .sql / parameter.yml)"]
-        FCICD["fabric-cicd SDK (AzureCliCredential + refreshMetadata)"]
+        GIT["Azure Repos Git<br/>(.tmdl, .py, .sql, param.yml)"]
+        FCICD["fabric-cicd SDK<br/>(refreshMetadata)"]
     end
 
-    UC -.->|"Governs Schema & Lineage"| GLD
-    GLD -->|"Zero-Copy Shortcut (Trusted Workspace Access)"| LH
-    LH -->|"Metadata Auto-Sync"| SQLEP
-    WH -->|"Cross-DB T-SQL Views & Adjustments"| SM
-    LH -->|"Direct Lake Column Framing (V-Order)"| SM
-    CAP_SPK -.->|"Runs Dev & Heavy Spark"| LH
-    CAP_BI -.->|"Dedicated CU Pool (No Spark Contention)"| SM
-    DOM -.->|"Sensitivity Labels & Policies"| FAB_WS
-    GIT -->|"PR Tests + Build-Once Artifact"| FCICD
-    FCICD -->|"Parametrized Deploy DEV to UAT to PROD"| FAB_WS
+    UC -.->|"Governs Schema<br/>& Lineage"| GLD
+    GLD -->|"Zero-Copy Shortcut<br/>(Trusted Access)"| LH
+    LH -->|"Metadata Sync"| SQLEP
+    WH -->|"Cross-DB Views"| SM
+    LH -->|"Direct Lake Framing<br/>(V-Order)"| SM
+    CAP_SPK -.->|"Dev & Spark"| LH
+    CAP_BI -.->|"Dedicated CU Pool"| SM
+    DOM -.->|"Sensitivity Labels"| FAB_WS
+    GIT -->|"PR Tests +<br/>Build Artifact"| FCICD
+    FCICD -->|"Parametrized Deploy<br/>DEV to UAT to PROD"| FAB_WS
 ```
 
 ---

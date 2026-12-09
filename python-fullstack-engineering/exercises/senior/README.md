@@ -22,7 +22,7 @@ Stub module: [`exercises_senior.py`](exercises_senior.py) · Solution module: [`
 | 14 | `ex_sen_014` | Compute Delta-style table statistics (row count, min/max pk, null counts per column). | [`solutions_senior.py`](../../solutions/senior/solutions_senior.py) |
 | 15 | `ex_sen_015` | Plan Delta Lake OPTIMIZE compaction bins to eliminate small-file proliferation. | [`solutions_senior.py`](../../solutions/senior/solutions_senior.py) |
 | 16 | `ex_sen_016` | Detect hot-key skew in a partition distribution (max_count / avg_count > 3.0). | [`solutions_senior.py`](../../solutions/senior/solutions_senior.py) |
-| 17 | `ex_sen_017` | Apply deterministic salting ('<key>#<bucket>') to mitigate join skew. | [`solutions_senior.py`](../../solutions/senior/solutions_senior.py) |
+| 17 | `ex_sen_017` | Apply deterministic salting (`<key>#<bucket>`) to mitigate join skew. | [`solutions_senior.py`](../../solutions/senior/solutions_senior.py) |
 | 18 | `ex_sen_018` | Deduplicate operational alerts by fingerprint keeping earliest first_seen and total count. | [`solutions_senior.py`](../../solutions/senior/solutions_senior.py) |
 | 19 | `ex_sen_019` | Evaluate multi-stage canary rollout deciding PROMOTE or ROLLBACK. | [`solutions_senior.py`](../../solutions/senior/solutions_senior.py) |
 | 20 | `ex_sen_020` | Score RAG chunks by keyword overlap and return top 3 chunk IDs. | [`solutions_senior.py`](../../solutions/senior/solutions_senior.py) |

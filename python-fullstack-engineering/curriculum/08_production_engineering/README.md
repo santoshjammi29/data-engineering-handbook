@@ -7,10 +7,10 @@
 Level 08 hardens Python platforms for regulated banking production: **Zero Trust / OWASP / STRIDE / Encryption**, **DevSecOps & Software Supply Chain (SBOM, Cosign, Maker-Checker)**, **Banking Regulations & Control Frameworks (BCBS 239, DORA, GDPR, PCI DSS, RBI, ISO, NIST)**, and **Observability / SRE / BC-DR / FinOps**.
 
 ```mermaid
-flowchart LR
-    A["01 AppSec & Zero Trust\nEntra / ABAC / OWASP / STRIDE"] --> B["02 DevSecOps & Supply Chain\nSAST / SBOM / Cosign / 4-Eyes"]
-    B --> C["03 Banking Controls\nBCBS 239 / DORA / GDPR / PCI"]
-    C --> D["04 Observability & SRE\nOTel / SLO / DR / Chaos / FinOps"]
+flowchart TB
+    A["01 AppSec & Zero Trust<br/>Entra / ABAC / OWASP /<br/>STRIDE"] --> B["02 DevSecOps & Supply<br/>Chain<br/>SAST / SBOM / Cosign /<br/>4-Eyes"]
+    B --> C["03 Banking Controls BCBS<br/>239 / DORA / GDPR / PCI"]
+    C --> D["04 Observability & SRE<br/>OTel / SLO / DR / Chaos<br/>/ FinOps"]
 ```
 
 ## Modules

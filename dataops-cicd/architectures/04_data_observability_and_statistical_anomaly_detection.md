@@ -18,27 +18,31 @@ Static threshold alerts (`row_count < 100000`) generate massive weekend false-po
 
 ```mermaid
 flowchart TD
-    subgraph Sources["1. Data & Platform Telemetry Producers"]
-        ADF["Azure Data Factory & Logic Apps<br/>(Diagnostic Settings)"]
-        DBX["Azure Databricks / Spark<br/>(OpenLineage + System Tables)"]
-        SQL["Azure SQL Database<br/>(Query Store + Audit Events)"]
-        AKS["AKS / Self-Hosted Agents<br/>(Container Insights + Prometheus)"]
+    subgraph Sources["1. Data & Platform<br/>Telemetry<br/>Producers"]
+        direction TB
+        ADF["Azure Data Factory &<br/>Logic Apps (Diagnostic<br/>Settings)"]
+        DBX["Azure Databricks /<br/>Spark (OpenLineage +<br/>System Tables)"]
+        SQL["Azure SQL Database<br/>(Query Store + Audit<br/>Events)"]
+        AKS["AKS / Self-Hosted<br/>Agents (Container<br/>Insights + Prometheus)"]
     end
 
-    subgraph Collection["2. Unified Observability Plane"]
-        LAW["Azure Log Analytics Workspace<br/>(Central KQL Store + 90d Retention)"]
-        Purview["Microsoft Purview / OpenLineage<br/>(Column-Level Impact Graph)"]
+    subgraph Collection["2. Unified Observability<br/>Plane"]
+        direction TB
+        LAW["Azure Log Analytics<br/>Workspace (Central KQL<br/>Store + 90d Retention)"]
+        Purview["Microsoft Purview /<br/>OpenLineage<br/>(Column-Level Impact<br/>Graph)"]
     end
 
-    subgraph AnomalyEngine["3. Statistical Detection & Correlation"]
-        Seasonal["Same-Weekday Baseline Window<br/>(14-Day Rolling IQR and 3-Sigma)"]
-        Freshness["Schedule-Aware SLA Evaluator<br/>(Batch Completion Windows)"]
-        RootCause["Topology Correlator<br/>(Suppress Child Cascade Noise)"]
+    subgraph AnomalyEngine["3. Statistical Detection<br/>& Correlation"]
+        direction TB
+        Seasonal["Same-Weekday Baseline<br/>Window (14-Day Rolling<br/>IQR and 3-Sigma)"]
+        Freshness["Schedule-Aware SLA<br/>Evaluator (Batch<br/>Completion Windows)"]
+        RootCause["Topology Correlator<br/>(Suppress Child<br/>Cascade Noise)"]
     end
 
-    subgraph Action["4. Alert Routing & FinOps Feedback"]
-        AG["Azure Monitor Action Groups<br/>(PagerDuty SEV-1 / Teams SEV-2)"]
-        Workbook["Azure Monitor Workbooks &<br/>FinOps Cost-Per-Pipeline View"]
+    subgraph Action["4. Alert Routing & FinOps<br/>Feedback"]
+        direction TB
+        AG["Azure Monitor Action<br/>Groups (PagerDuty<br/>SEV-1 / Teams SEV-2)"]
+        Workbook["Azure Monitor<br/>Workbooks & FinOps<br/>Cost-Per-Pipeline View"]
     end
 
     ADF --> LAW
@@ -51,6 +55,7 @@ flowchart TD
     Purview --> RootCause
     RootCause --> AG
     LAW --> Workbook
+    Sources ~~~ Collection ~~~ AnomalyEngine ~~~ Action
 ```
 
 ---

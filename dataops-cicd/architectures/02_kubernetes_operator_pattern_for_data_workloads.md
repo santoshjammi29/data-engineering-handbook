@@ -21,26 +21,26 @@ Unlike static VM clusters, the **Kubernetes Operator Pattern** replaces imperati
 
 ```mermaid
 flowchart TD
-    subgraph GitOps["1. GitOps Desired State (Azure Repos + ACR)"]
-        HelmCharts["Helm Values and Kustomize Overlays<br/>(dev / staging / prod)"]
-        ACR["Azure Container Registry (ACR)<br/>Signed Images via Cosign + Trivy"]
+    subgraph GitOps["1. GitOps Desired State<br/>(Azure Repos + ACR)"]
+        HelmCharts["Helm Values and<br/>Kustomize Overlays<br/>(dev / staging / prod)"]
+        ACR["Azure Container Registry<br/>(ACR)<br/>Signed Images via Cosign<br/>+ Trivy"]
     end
 
-    subgraph AKSControl["2. AKS Control Plane & GitOps Reconciliation"]
-        Flux["Flux v2 / Argo CD Controller<br/>(Pull-Based Sync)"]
+    subgraph AKSControl["2. AKS Control Plane &<br/>GitOps Reconciliation"]
+        Flux["Flux v2 / Argo CD<br/>Controller<br/>(Pull-Based Sync)"]
         SparkOp["Spark-on-K8s Operator<br/>(SparkApplication CRD)"]
-        KEDA["KEDA Autoscaler<br/>(Scales Workers / AzDO Agents)"]
+        KEDA["KEDA Autoscaler<br/>(Scales Workers / AzDO<br/>Agents)"]
     end
 
-    subgraph AKSNodes["3. Isolated AKS User Node Pools"]
-        SysPool["System Pool: CoreDNS, Flux,<br/>Operators, Ingress"]
-        SpotPool["Memory-Optimized Spot / Ephemeral NVMe Pool<br/>(Spark Executors + Ephemeral Workers)"]
-        DriverPool["Guaranteed On-Demand Pool<br/>(Spark Drivers + Airflow Scheduler)"]
+    subgraph AKSNodes["3. Isolated AKS User Node<br/>Pools"]
+        SysPool["System Pool: CoreDNS,<br/>Flux,<br/>Operators, Ingress"]
+        SpotPool["Memory-Optimized Spot /<br/>Ephemeral NVMe Pool<br/>(Spark Executors +<br/>Ephemeral Workers)"]
+        DriverPool["Guaranteed On-Demand<br/>Pool (Spark Drivers +<br/>Airflow Scheduler)"]
     end
 
-    subgraph IdentityData["4. Entra Workload ID & Private Data Plane"]
-        WorkloadID["Entra Federated Pod Identity<br/>(OIDC Token Projection)"]
-        ADLS["ADLS Gen2 + Azure Key Vault CSI<br/>(Private Link Only)"]
+    subgraph IdentityData["4. Entra Workload ID &<br/>Private Data Plane"]
+        WorkloadID["Entra Federated Pod<br/>Identity<br/>(OIDC Token Projection)"]
+        ADLS["ADLS Gen2 + Azure Key<br/>Vault CSI<br/>(Private Link Only)"]
     end
 
     HelmCharts --> Flux

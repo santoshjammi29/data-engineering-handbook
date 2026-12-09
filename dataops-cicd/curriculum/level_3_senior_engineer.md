@@ -31,13 +31,13 @@ At enterprise scale, public Microsoft-hosted agents cannot reach private-endpoin
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Repo["Azure Repos (Protected main)"] -->|"PR / Merge"| AzDO["Azure Pipelines Control Plane"]
+flowchart TB
+    Repo["Azure Repos (Protected<br/>main)"] -->|"PR / Merge"| AzDO["Azure Pipelines Control<br/>Plane"]
     AzDO -->|"Public / Stateless CI"| Hosted["Microsoft-Hosted Agents<br/>Lint, Build, SAST"]
-    AzDO -->|"Private VNet Deployment"| Pool["Managed DevOps Pool / VMSS<br/>Inside Spoke VNet"]
+    AzDO -->|"Private VNet<br/>Deployment"| Pool["Managed DevOps Pool /<br/>VMSS Inside Spoke VNet"]
     Hosted -->|"Push Artifacts"| ACR["ACR / Azure Artifacts<br/>(Private Endpoint)"]
-    Pool -->|"Pull Immutable Artifact"| ACR
-    Pool -->|"WIF OIDC + Private Link"| Prod["Private Azure Data Platform<br/>(SQL, ADF, Key Vault, AKS)"]
+    Pool -->|"Pull Immutable<br/>Artifact"| ACR
+    Pool -->|"WIF OIDC + Private Link"| Prod["Private Azure Data<br/>Platform (SQL, ADF, Key<br/>Vault, AKS)"]
 ```
 
 ### Technical Mechanics
@@ -209,13 +209,13 @@ In regulated industries (banking, healthcare, payments), auditors require crypto
 
 ### Architecture
 ```mermaid
-flowchart LR
-    PR["PR Peer Review (2 Reviewers)"] --> Main["Protected main Branch"]
+flowchart TB
+    PR["PR Peer Review (2<br/>Reviewers)"] --> Main["Protected main Branch"]
     Main --> Gate1["Check 1: Branch Control<br/>refs/heads/main only"]
-    Gate1 --> Gate2["Check 2: Required Template<br/>Security Gate Present"]
+    Gate1 --> Gate2["Check 2: Required<br/>Template<br/>Security Gate Present"]
     Gate2 --> Gate3["Check 3: Exclusive Lock<br/>Single Active PROD Run"]
-    Gate3 --> Gate4["Check 4: Business Hours +<br/>ServiceNow Change API Gate"]
-    Gate4 --> Approver["Check 5: Independent Approver<br/>(Author Excluded)"]
+    Gate3 --> Gate4["Check 4: Business Hours<br/>+ ServiceNow Change API<br/>Gate"]
+    Gate4 --> Approver["Check 5: Independent<br/>Approver<br/>(Author Excluded)"]
     Approver --> Prod["PROD Deployment"]
 ```
 
@@ -289,10 +289,10 @@ State-based DACPAC deployments are **not automatically reversible**. A naive `AL
 
 ### Architecture
 ```mermaid
-flowchart LR
-    P1["Phase 1: Expand<br/>Add Nullable New Column + Dual-Write Trigger/Proc"] --> P2["Phase 2: Backfill<br/>Batched Online Update (No Table Lock)"]
-    P2 --> P3["Phase 3: Switch Readers<br/>Views / Procs Read New Column"]
-    P3 --> P4["Phase 4: Contract (Later Release)<br/>Drop Legacy Column Safely"]
+flowchart TB
+    P1["Phase 1: Expand<br/>Add Nullable New Column<br/>+ Dual-Write<br/>Trigger/Proc"] --> P2["Phase 2: Backfill<br/>Batched Online Update<br/>(No Table Lock)"]
+    P2 --> P3["Phase 3: Switch Readers<br/>Views / Procs Read New<br/>Column"]
+    P3 --> P4["Phase 4: Contract (Later<br/>Release)<br/>Drop Legacy Column<br/>Safely"]
 ```
 
 ### Technical Mechanics
@@ -380,7 +380,7 @@ flowchart TB
     end
     Root -->|"Pinned ?ref=v1.3.0"| ModNet["Module: azure-networking"]
     Root -->|"Pinned ?ref=v2.0.1"| ModData["Module: adls-keyvault-sql"]
-    Root -->|"use_oidc = true"| Blob["Azure Storage Remote Backend<br/>sttfstateprodweu / tfstate/prod.tfstate<br/>(Blob Lease Lock + Versioning)"]
+    Root -->|"use_oidc = true"| Blob["Azure Storage Remote<br/>Backend sttfstateprodweu<br/>/ tfstate/prod.tfstate<br/>(Blob Lease Lock +<br/>Versioning)"]
 ```
 
 ### Technical Mechanics
@@ -453,14 +453,14 @@ Enterprise security policies prohibit exposing Azure SQL Servers, ADLS Gen2, Key
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Hub["Hub VNet<br/>Azure Firewall + Private DNS Resolver"] <-->|"VNet Peering"| Spoke["Spoke Data VNet (10.20.0.0/16)"]
+flowchart TB
+    Hub["Hub VNet<br/>Azure Firewall + Private<br/>DNS Resolver"] <-->|"VNet Peering"| Spoke["Spoke Data VNet<br/>(10.20.0.0/16)"]
     subgraph Spoke
         AgentSubnet["snet-devops-agents<br/>Managed DevOps Pool"]
-        PESubnet["snet-private-endpoints<br/>SQL, ADLS, Key Vault, ACR"]
+        PESubnet["snet-private-endpoints<br/>SQL, ADLS, Key Vault,<br/>ACR"]
         VNetInt["snet-logicapp-integration<br/>Logic Apps Standard"]
     end
-    AgentSubnet -->|"Private IP via Private DNS"| PESubnet
+    AgentSubnet -->|"Private IP via<br/>Private DNS"| PESubnet
     VNetInt -->|"Private IP"| PESubnet
 ```
 
@@ -538,14 +538,14 @@ Rotating expiring Service Principal client secrets across 50 Azure DevOps projec
 ### Architecture
 ```mermaid
 sequenceDiagram
-    participant AzDO as Azure Pipelines Job
-    participant Entra as Microsoft Entra ID
-    participant ARM as Azure ARM / Key Vault / SQL
+    participant AzDO as Azure<br/>Pipelines<br/>Job
+    participant Entra as Microsoft<br/>Entra<br/>ID
+    participant ARM as Azure ARM /<br/>Key<br/>Vault / SQL
 
-    AzDO->>AzDO: Generate short-lived OIDC JWT (sub=sc://org/proj/sc-name)
-    AzDO->>Entra: Exchange OIDC JWT for Entra Access Token
-    Entra-->>AzDO: Verify Federated Identity Credential & issue Bearer Token
-    AzDO->>ARM: Call ARM / SqlPackage / Terraform using short-lived Token
+    AzDO->>AzDO: Generate short-lived OIDC<br/>JWT<br/>(sub=sc://org/proj/sc-name)
+    AzDO->>Entra: Exchange OIDC JWT for Entra<br/>Access<br/>Token
+    Entra-->>AzDO: Verify Federated Identity<br/>Credential & issue Bearer<br/>Token
+    AzDO->>ARM: Call ARM / SqlPackage /<br/>Terraform<br/>using short-lived Token
 ```
 
 ### Technical Mechanics
@@ -631,10 +631,10 @@ Never store SQL passwords, API keys, or webhook tokens in Git, `.tfvars`, `param
 ### Architecture
 ```mermaid
 flowchart LR
-    KV["Azure Key Vault<br/>(RBAC Mode + Purge Protection)"] -->|"Linked Var Group / AzureKeyVault@2"| AzDO["Azure Pipelines Runtime"]
+    KV["Azure Key Vault<br/>(RBAC Mode + Purge<br/>Protection)"] -->|"Linked Var Group /<br/>AzureKeyVault@2"| AzDO["Azure Pipelines Runtime"]
     KV -->|"Managed Identity"| ADF["Azure Data Factory<br/>Key Vault Linked Service"]
     KV -->|"Key Vault Reference"| Logic["Logic Apps Standard<br/>@Microsoft.KeyVault(...)"]
-    KV -->|"CSI Secrets Store Driver"| AKS["AKS Pods"]
+    KV -->|"CSI Secrets Store<br/>Driver"| AKS["AKS Pods"]
 ```
 
 ### Technical Mechanics
@@ -711,11 +711,11 @@ A single leaked secret in Git history or a misconfigured Terraform module (`publ
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Local["Developer Pre-Commit<br/>Gitleaks + TFLint + SQLFluff"] --> PR["PR Gate<br/>SAST + Checkov/Trivy IaC + Dependency Audit"]
-    PR --> Build["Build & Sign<br/>SBOM (Syft) + Cosign Container Signature"]
-    Build --> Policy["Azure Policy Enforcement<br/>Deny Non-Compliant Deployments"]
-    Policy --> Prod["Hardened Production Runtime"]
+flowchart TB
+    Local["Developer Pre-Commit<br/>Gitleaks + TFLint +<br/>SQLFluff"] --> PR["PR Gate<br/>SAST + Checkov/Trivy IaC<br/>+ Dependency Audit"]
+    PR --> Build["Build & Sign<br/>SBOM (Syft) + Cosign<br/>Container Signature"]
+    Build --> Policy["Azure Policy Enforcement<br/>Deny Non-Compliant<br/>Deployments"]
+    Policy --> Prod["Hardened Production<br/>Runtime"]
 ```
 
 ### Technical Mechanics
@@ -784,13 +784,13 @@ Monitoring and observability in Azure DevOps & DataOps combine **Azure Monitor**
 
 ### Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     ADF["Azure Data Factory"] -->|"Diagnostic Logs"| LAW["Log Analytics Workspace"]
-    SQL["Azure SQL Database"] -->|"Query Store + Metrics"| LAW
-    Logic["Logic Apps Standard"] -->|"App Insights Telemetry"| LAW
+    SQL["Azure SQL Database"] -->|"Query Store +<br/>Metrics"| LAW
+    Logic["Logic Apps Standard"] -->|"App Insights<br/>Telemetry"| LAW
     AKS["AKS Container Insights"] -->|"Prometheus / Logs"| LAW
-    LAW -->|"KQL Scheduled Query Rules"| Alert["Azure Monitor Alerts<br/>Action Group → Logic App / PagerDuty"]
-    LAW --> Dash["Azure Workbooks & Grafana"]
+    LAW -->|"KQL Scheduled Query<br/>Rules"| Alert["Azure Monitor Alerts<br/>Action Group → Logic App<br/>/ PagerDuty"]
+    LAW --> Dash["Azure Workbooks &<br/>Grafana"]
 ```
 
 ### Technical Mechanics
@@ -871,12 +871,12 @@ When a PROD DACPAC locks a core ledger table at 02:00 UTC or an ADF trigger stop
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Detect["Alert Fired<br/>Azure Monitor / Logic App"] --> Page["Page On-Call<br/>Severity Classification (SEV-1..3)"]
-    Page --> Triage["Triage via Runbook<br/>Isolate Blast Radius & Recent Deployments"]
-    Triage --> Mitigate["Mitigate First<br/>Forward Fix / Rollback / Failover"]
+flowchart TB
+    Detect["Alert Fired Azure<br/>Monitor / Logic App"] --> Page["Page On-Call<br/>Severity Classification<br/>(SEV-1..3)"]
+    Page --> Triage["Triage via Runbook<br/>Isolate Blast Radius &<br/>Recent Deployments"]
+    Triage --> Mitigate["Mitigate First<br/>Forward Fix / Rollback /<br/>Failover"]
     Mitigate --> Resolve["Verify Data & SLA Parity"]
-    Resolve --> PostMortem["Blameless Post-Mortem<br/>Preventive Action Items in Backlog"]
+    Resolve --> PostMortem["Blameless Post-Mortem<br/>Preventive Action Items<br/>in Backlog"]
 ```
 
 ### Technical Mechanics
@@ -936,11 +936,11 @@ When enterprise data platforms outgrow PaaS limits—needing custom Python/Rust 
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Code["Dockerfile + Helm Chart"] -->|"CI Build + Trivy Scan"| ACR["Azure Container Registry<br/>(Private Endpoint + Digest)"]
-    ACR -->|"GitOps Sync (Argo CD / Flux)"| AKS["Azure Kubernetes Service (AKS)"]
+flowchart TB
+    Code["Dockerfile + Helm Chart"] -->|"CI Build + Trivy Scan"| ACR["Azure Container Registry<br/>(Private Endpoint +<br/>Digest)"]
+    ACR -->|"GitOps Sync (Argo CD<br/>/ Flux)"| AKS["Azure Kubernetes Service<br/>(AKS)"]
     subgraph AKS
-        Pod["Workload Pod<br/>(Non-Root + Resource Limits)"] -->|"Entra Workload Identity"| KV["Key Vault CSI / ADLS Gen2"]
+        Pod["Workload Pod<br/>(Non-Root + Resource<br/>Limits)"] -->|"Entra Workload<br/>Identity"| KV["Key Vault CSI / ADLS<br/>Gen2"]
     end
 ```
 

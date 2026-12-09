@@ -11,17 +11,17 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: Pipeline, ADF, or App Fails<br/>Connecting to Azure SQL Database"] --> ErrCode{"SQL Error Code /<br/>Symptom?"}
+    Alert["SEV-1 Alert: Pipeline,<br/>ADF, or App Fails<br/>Connecting to Azure<br/>SQL Database"] --> ErrCode{"SQL Error Code /<br/>Symptom?"}
 
-    ErrCode -->|"Cannot open server requested by login / Client IP not allowed (40615)"| CheckNetwork["Step 1: Inspect Private Endpoint DNS,<br/>Public Network Access, and Firewall Rules"]
-    ErrCode -->|"Login failed for user token-identified principal (18456)"| CheckEntraUser["Step 1: Verify Entra Admin Set and<br/>CREATE USER FROM EXTERNAL PROVIDER"]
-    ErrCode -->|"The SELECT / EXECUTE permission was denied (229)"| CheckRoles["Step 1: Inspect sys.database_role_members<br/>and Check if DACPAC Dropped Users"]
-    ErrCode -->|"Only Azure AD auth supported (40914 / 18456)"| CheckAuthOnly["Step 1: Confirm SQL Auth Disabled and<br/>Switch Client to Entra Token Auth"]
+    ErrCode -->|"Cannot open server<br/>requested by login<br/>/ Client IP not<br/>allowed (40615)"| CheckNetwork["Step 1: Inspect<br/>Private Endpoint DNS,<br/>Public Network Access,<br/>and Firewall Rules"]
+    ErrCode -->|"Login failed for user<br/>token-identified<br/>principal (18456)"| CheckEntraUser["Step 1: Verify Entra<br/>Admin Set and<br/>CREATE USER FROM<br/>EXTERNAL PROVIDER"]
+    ErrCode -->|"The SELECT /<br/>EXECUTE permission<br/>was denied (229)"| CheckRoles["Step 1: Inspect<br/>sys.database_role_members<br/>and Check if DACPAC<br/>Dropped Users"]
+    ErrCode -->|"Only Azure AD auth<br/>supported (40914 /<br/>18456)"| CheckAuthOnly["Step 1: Confirm SQL<br/>Auth Disabled and<br/>Switch Client to Entra<br/>Token Auth"]
 
-    CheckNetwork --> FixDNS["Verify privatelink.database.windows.net DNS<br/>and Private Endpoint Subnet Route"]
-    CheckEntraUser --> CreateUser["Create Contained Entra User with Correct<br/>Object ID / App Name"]
-    CheckRoles --> GrantRole["Grant Scoped Schema Role and Exclude<br/>Users in publish.xml"]
-    CheckAuthOnly --> UseMSI["Switch Connection String to Active Directory<br/>Managed Identity / Default"]
+    CheckNetwork --> FixDNS["Verify<br/>privatelink.database.windows.net<br/>DNS and Private Endpoint<br/>Subnet Route"]
+    CheckEntraUser --> CreateUser["Create Contained Entra<br/>User with Correct<br/>Object ID / App Name"]
+    CheckRoles --> GrantRole["Grant Scoped Schema<br/>Role and Exclude Users<br/>in publish.xml"]
+    CheckAuthOnly --> UseMSI["Switch Connection<br/>String to Active<br/>Directory Managed<br/>Identity / Default"]
 ```
 
 ---

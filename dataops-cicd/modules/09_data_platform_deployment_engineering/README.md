@@ -20,12 +20,12 @@ Deploying a modern Azure Lakehouse requires coordinating three distinct asset pl
 3. **Analytics & BI Serving Plane (Microsoft Fabric Git + Deployment Pipelines)**: Syncs Lakehouses, Warehouses, Data Pipelines, and Power BI Semantic Models across `DEV → TEST → PROD` workspaces using Fabric Git Integration and Deployment Rules (see [`fabric-deployment-guide.md`](./fabric-deployment-guide.md)).
 
 ```mermaid
-flowchart LR
-    Repo["Azure Repos / GitHub\n(Single Source of Truth)"] -->|"1. PR Validation"| CI["Azure DevOps CI\n(Ruff, Pytest, DABs Validate)"]
-    CI -->|"2. Deploy DABs (WIF OIDC)"| DBX["Azure Databricks\n(Unity Catalog + Lakeflow Jobs)"]
-    Repo -->|"3. Fabric Workspace Git Sync"| FabDev["Fabric DEV Workspace"]
-    FabDev -->|"4. Fabric Deployment Pipeline API"| FabTest["Fabric TEST Workspace\n(Deployment Rules)"]
-    FabTest -->|"5. Approval Gate"| FabProd["Fabric PROD Workspace\n(Direct Lake Semantic Models)"]
+flowchart TB
+    Repo["Azure Repos / GitHub<br/>(Single Source of Truth)"] -->|"1. PR Validation"| CI["Azure DevOps CI<br/>(Ruff, Pytest, DABs<br/>Validate)"]
+    CI -->|"2. Deploy DABs (WIF<br/>OIDC)"| DBX["Azure Databricks<br/>(Unity Catalog +<br/>Lakeflow Jobs)"]
+    Repo -->|"3. Fabric Workspace<br/>Git Sync"| FabDev["Fabric DEV Workspace"]
+    FabDev -->|"4. Fabric Deployment<br/>Pipeline API"| FabTest["Fabric TEST Workspace<br/>(Deployment Rules)"]
+    FabTest -->|"5. Approval Gate"| FabProd["Fabric PROD Workspace<br/>(Direct Lake Semantic<br/>Models)"]
 ```
 
 ---

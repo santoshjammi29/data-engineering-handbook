@@ -38,41 +38,46 @@ This architecture establishes a **single unified Delta Lake storage foundation**
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion_Sources["Enterprise Ingestion Sources"]
-        ERP[SAP / Oracle ERP via CDC]
-        AppDB[Cosmos DB / Azure SQL]
-        Logs[Event Hubs / Kafka Streaming]
+    subgraph Ingestion_Sources["Enterprise Ingestion<br/>Sources"]
+        direction TB
+        ERP["SAP / Oracle ERP via CDC"]
+        AppDB["Cosmos DB / Azure SQL"]
+        Logs["Event Hubs / Kafka<br/>Streaming"]
     end
 
-    subgraph Storage_Fabric["OneLake Universal Storage Layer (Delta<br/>Parquet Native)"]
-        Bronze[("🥉 Bronze: Raw Source Fidelity")]
-        Silver[("🥈 Silver: Cleaned, Conformed,<br/>Deduplicated")]
-        Gold[("🥇 Gold: Star Schemas & Business<br/>Aggregations")]
+    subgraph Storage_Fabric["OneLake Universal Storage<br/>Layer (Delta Parquet<br/>Native)"]
+        direction TB
+        Bronze[("🥉 Bronze: Raw Source<br/>Fidelity")]
+        Silver[("🥈 Silver: Cleaned,<br/>Conformed,<br/>Deduplicated")]
+        Gold[("🥇 Gold: Star Schemas &<br/>Business Aggregations")]
     end
 
-    Ingestion_Sources -->|"Databricks Auto Loader / ADF"| Bronze
-    Bronze -->|"PySpark / Delta Live Tables"| Silver
-    Silver -->|"dbt-core / Spark / Fabric"| Gold
+    Ingestion_Sources -->|"Databricks Auto<br/>Loader / ADF"| Bronze
+    Bronze -->|"PySpark / Delta<br/>Live Tables"| Silver
+    Silver -->|"dbt-core / Spark /<br/>Fabric"| Gold
 
-    subgraph Compute_Engines["Multi-Engine Decoupled Compute"]
-        ADB["Azure Databricks (Photon / Unity<br/>Catalog)"]
-        FabricSpark["Fabric Spark & Data Engineering"]
-        FabricWH["Fabric Data Warehouse (T-SQL<br/>Engine)"]
+    subgraph Compute_Engines["Multi-Engine Decoupled<br/>Compute"]
+        direction TB
+        ADB["Azure Databricks<br/>(Photon / Unity<br/>Catalog)"]
+        FabricSpark["Fabric Spark & Data<br/>Engineering"]
+        FabricWH["Fabric Data Warehouse<br/>(T-SQL Engine)"]
     end
 
     Gold <--> ADB
     Gold <--> FabricSpark
     Gold <--> FabricWH
 
-    subgraph Consumption_Tier["Enterprise Consumption Tier"]
-        DirectLake["Power BI Direct Lake Mode<br/>(Sub-second In-Memory)"]
-        Copilot["Fabric Copilot & Generative AI"]
-        DataSharing["Delta Sharing & B2B Clean Rooms"]
+    subgraph Consumption_Tier["Enterprise Consumption<br/>Tier"]
+        direction TB
+        DirectLake["Power BI Direct Lake<br/>Mode (Sub-second<br/>In-Memory)"]
+        Copilot["Fabric Copilot &<br/>Generative AI"]
+        DataSharing["Delta Sharing & B2B<br/>Clean Rooms"]
     end
 
     Gold --> DirectLake
     Gold --> Copilot
     Gold --> DataSharing
+    Storage_Fabric ~~~ Compute_Engines ~~~ Consumption_Tier
 ```
 
 ---
@@ -115,18 +120,18 @@ Unlike traditional Power BI modes that either import data into proprietary Verti
 ```mermaid
 sequenceDiagram
     autonumber
-    participant User as Business User (Power BI Visual)
-    participant Engine as VertiPaq Analysis Services Engine
-    participant OneLake as OneLake Delta Parquet Files
+    participant User as Business User<br/>(Power BI<br/>Visual)
+    participant Engine as VertiPaq<br/>Analysis<br/>Services<br/>Engine
+    participant OneLake as OneLake Delta<br/>Parquet Files
 
-    User->>Engine: 1. Request visual slice (e.g. Sales by Region)
-    Engine->>Engine: 2. Check in-memory column cache
+    User->>Engine: 1. Request visual slice<br/>(e.g.<br/>Sales by Region)
+    Engine->>Engine: 2. Check in-memory column<br/>cache
     alt Column already resident in memory
-        Engine-->>User: 3a. Return sub-second visual rendering
+        Engine-->>User: 3a. Return sub-second visual<br/>rendering
     else Column not loaded
-        Engine->>OneLake: 3b. Read Delta Parquet column segment directly via V-Order
-        OneLake-->>Engine: 4. Stream column into VertiPaq memory
-        Engine-->>User: 5. Render visual in sub-second response
+        Engine->>OneLake: 3b. Read Delta Parquet<br/>column<br/>segment directly via V-Order
+        OneLake-->>Engine: 4. Stream column into<br/>VertiPaq<br/>memory
+        Engine-->>User: 5. Render visual in<br/>sub-second<br/>response
     end
 ```
 
@@ -164,24 +169,24 @@ sequenceDiagram
 Microsoft Fabric integrates **Real-Time Intelligence (Eventhouse)** with **Direct Lake mode**, enabling sub-second query latency directly over raw streaming Delta Parquet without traditional import refreshes.
 
 ```mermaid
-flowchart LR
-    subgraph IngestPlane["Streaming & Operational Feeds"]
-        IoT["IoT Telemetry / Event Hubs"]
-        CDC["Azure Cosmos DB Change Feed"]
+flowchart TB
+    subgraph IngestPlane["Streaming & Operational<br/>Feeds"]
+        IoT["IoT Telemetry / Event<br/>Hubs"]
+        CDC["Azure Cosmos DB Change<br/>Feed"]
     end
 
-    subgraph EventhouseEngine["Fabric Real-Time Intelligence (KQL<br/>Eventhouse)"]
-        Shards["High-Throughput Ingestion Shards"]
-        DeltaSync["Automatic Background Delta Sync<br/>Daemon"]
+    subgraph EventhouseEngine["Fabric Real-Time<br/>Intelligence (KQL<br/>Eventhouse)"]
+        Shards["High-Throughput<br/>Ingestion Shards"]
+        DeltaSync["Automatic Background<br/>Delta Sync<br/>Daemon"]
     end
 
     subgraph OneLakeStore["OneLake Central Lakehouse"]
-        DeltaParquet["Delta Parquet with V-Order Layout"]
+        DeltaParquet["Delta Parquet with<br/>V-Order Layout"]
     end
 
-    subgraph DirectLakeBI["Power BI Direct Lake Semantic Engine"]
-        VertiPaq["VertiPaq Columnar Memory Paging<br/>(&lt; 200ms DAX)"]
-        Copilot["Fabric Copilot Conversational<br/>Exploration"]
+    subgraph DirectLakeBI["Power BI Direct Lake<br/>Semantic Engine"]
+        VertiPaq["VertiPaq Columnar Memory<br/>Paging<br/>(&lt; 200ms DAX)"]
+        Copilot["Fabric Copilot<br/>Conversational<br/>Exploration"]
     end
 
     IngestPlane --> Shards --> DeltaSync --> DeltaParquet --> VertiPaq --> Copilot

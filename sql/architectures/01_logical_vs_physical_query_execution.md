@@ -45,13 +45,13 @@ flowchart TD
 The SQL text is transformed into machine execution code through five discrete compiler phases:
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["SQL Query Text"] --> B["Parser & Lexer (AST)"]
-    B --> C["Catalog Binder & Analyzer"]
-    C --> D["Logical Plan (Relational Algebra)"]
-    D --> E["Cost-Based Optimizer (CBO)"]
+    B --> C["Catalog Binder &<br/>Analyzer"]
+    C --> D["Logical Plan (Relational<br/>Algebra)"]
+    D --> E["Cost-Based Optimizer<br/>(CBO)"]
     E --> F["Physical Execution Plan"]
-    F --> G["Code Generation & Engine Runtime"]
+    F --> G["Code Generation & Engine<br/>Runtime"]
 ```
 
 ### Phase Details:

@@ -10,17 +10,17 @@
 
 ```mermaid
 flowchart TD
-    IngressAlert["🚨 Application Ingress Returns 502<br/>Bad Gateway or 504 Gateway Timeout"] --> CheckLayer{"Is Failure at Load Balancer or Pod<br/>Level?"}
+    IngressAlert["🚨 Application Ingress<br/>Returns 502<br/>Bad Gateway or 504<br/>Gateway Timeout"] --> CheckLayer{"Is Failure at Load<br/>Balancer or Pod<br/>Level?"}
 
-    CheckLayer -->|"Application Gateway / AGIC"| AGTriage["Check App Gateway Backend Health &<br/>Probe Status"]
-    CheckLayer -->|"Kubernetes Pods"| PodTriage["Check Pod Readiness,<br/>CrashLoopBackOff, and OOMKilled"]
-    CheckLayer -->|"Network Policy / NSG"| NSGTriage["Check NSG Effective Rules & Calico<br/>/ Azure Network Policies"]
+    CheckLayer -->|"Application Gateway<br/>/ AGIC"| AGTriage["Check App Gateway<br/>Backend Health &<br/>Probe Status"]
+    CheckLayer -->|"Kubernetes Pods"| PodTriage["Check Pod Readiness,<br/>CrashLoopBackOff, and<br/>OOMKilled"]
+    CheckLayer -->|"Network Policy / NSG"| NSGTriage["Check NSG Effective<br/>Rules & Calico<br/>/ Azure Network Policies"]
 
-    AGTriage --> BackendUnhealthy{"Are Backend Pods Reported<br/>Unhealthy?"}
-    BackendUnhealthy -->|"Yes, Health Probe Failed"| FixProbe["Probe Path / Port Mismatch<br/>Remediation: Verify /healthz<br/>endpoint and HTTP response codes"]
-    BackendUnhealthy -->|"No, Backends Healthy"| FixGateway["Gateway Sizing Starvation<br/>Remediation: Scale App Gateway<br/>capacity or investigate WAF block"]
+    AGTriage --> BackendUnhealthy{"Are Backend Pods<br/>Reported<br/>Unhealthy?"}
+    BackendUnhealthy -->|"Yes, Health Probe<br/>Failed"| FixProbe["Probe Path / Port<br/>Mismatch<br/>Remediation: Verify<br/>/healthz<br/>endpoint and HTTP<br/>response codes"]
+    BackendUnhealthy -->|"No, Backends Healthy"| FixGateway["Gateway Sizing<br/>Starvation<br/>Remediation: Scale App<br/>Gateway<br/>capacity or investigate<br/>WAF block"]
 
-    NSGTriage --> FixNSG["Remediation: Add NSG rule<br/>permitting Traffic on Ingress Port"]
+    NSGTriage --> FixNSG["Remediation: Add NSG<br/>rule permitting Traffic<br/>on Ingress Port"]
 ```
 
 ---

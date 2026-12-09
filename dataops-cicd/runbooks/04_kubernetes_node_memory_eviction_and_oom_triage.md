@@ -11,18 +11,18 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: AKS Pod Terminated<br/>ExitCode 137 or Status Evicted"] --> DescribePod["Step 1: Run kubectl describe pod"]
-    DescribePod --> ReasonCheck{"Termination or Eviction<br/>Reason?"}
+    Alert["SEV-1 Alert: AKS Pod<br/>Terminated<br/>ExitCode 137 or<br/>Status<br/>Evicted"] --> DescribePod["Step 1: Run kubectl<br/>describe pod"]
+    DescribePod --> ReasonCheck{"Termination or<br/>Eviction<br/>Reason?"}
 
-    ReasonCheck -->|"OOMKilled (Exit Code 137)"| CheckLimit{"Container vs Node<br/>Memory Limit?"}
-    ReasonCheck -->|"Evicted (DiskPressure)"| EphemeralFull["Node Ephemeral OS Disk or<br/>Spark Scratch Full"]
-    ReasonCheck -->|"Evicted (MemoryPressure)"| NodePressure["BestEffort / Burstable Pods<br/>Evicted by Kubelet"]
+    ReasonCheck -->|"OOMKilled (Exit Code<br/>137)"| CheckLimit{"Container vs Node<br/>Memory Limit?"}
+    ReasonCheck -->|"Evicted<br/>(DiskPressure)"| EphemeralFull["Node Ephemeral OS Disk<br/>or Spark Scratch Full"]
+    ReasonCheck -->|"Evicted<br/>(MemoryPressure)"| NodePressure["BestEffort / Burstable<br/>Pods Evicted by Kubelet"]
 
-    CheckLimit -->|"JVM Heap + Off-Heap Exceeded Limit"| TuneJVM["Set -XX:MaxRAMPercentage=75.0<br/>Account for Python/PyArrow Off-Heap"]
-    CheckLimit -->|"Data Skew / Driver Collect"| FixSpark["Eliminate collect() and Enable AQE Skew Join"]
+    CheckLimit -->|"JVM Heap +<br/>Off-Heap<br/>Exceeded Limit"| TuneJVM["Set<br/>-XX:MaxRAMPercentage=75.0<br/>Account for<br/>Python/PyArrow Off-Heap"]
+    CheckLimit -->|"Data Skew / Driver<br/>Collect"| FixSpark["Eliminate collect() and<br/>Enable AQE Skew Join"]
 
-    EphemeralFull --> ExpandDisk["Use NVMe Ephemeral OS Disk / PVC Scratch<br/>and Prune Dead Containers"]
-    NodePressure --> SetQoS["Enforce Guaranteed QoS requests == limits"]
+    EphemeralFull --> ExpandDisk["Use NVMe Ephemeral OS<br/>Disk / PVC Scratch and<br/>Prune Dead Containers"]
+    NodePressure --> SetQoS["Enforce Guaranteed QoS<br/>requests == limits"]
 ```
 
 ---

@@ -11,18 +11,18 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-2 Alert: ADF ARM Template Deployment<br/>Failed in Azure DevOps Release"] --> ErrType{"Failure Mode?"}
+    Alert["SEV-2 Alert: ADF ARM<br/>Template Deployment<br/>Failed in Azure DevOps<br/>Release"] --> ErrType{"Failure Mode?"}
 
-    ErrType -->|"Cannot update active trigger (TriggerActive)"| StopTriggers["Step 1: Inspect Active Triggers and Run<br/>Stop-Start-AdfTriggers Pre-Deploy Script"]
-    ErrType -->|"ARM Template Exceeds 4MB / 800 Resources"| SplitLinked["Step 1: Switch to Linked ARM Templates<br/>(ArmTemplateForFactory + LinkedTemplates)"]
-    ErrType -->|"LinkedService / KeyVault / IR Not Found"| CheckDeps["Step 1: Verify Pre-Existing Key Vault,<br/>SHIR / Managed VNet IR, and Parameter File"]
-    ErrType -->|"Orphaned Deleted Pipelines Still in Prod"| CleanDiff["Step 1: Re-Run ADF Cleanup Script<br/>Before ARM Deployment"]
+    ErrType -->|"Cannot update active<br/>trigger<br/>(TriggerActive)"| StopTriggers["Step 1: Inspect Active<br/>Triggers and Run<br/>Stop-Start-AdfTriggers<br/>Pre-Deploy Script"]
+    ErrType -->|"ARM Template Exceeds<br/>4MB / 800 Resources"| SplitLinked["Step 1: Switch to Linked<br/>ARM Templates<br/>(ArmTemplateForFactory +<br/>LinkedTemplates)"]
+    ErrType -->|"LinkedService /<br/>KeyVault / IR Not<br/>Found"| CheckDeps["Step 1: Verify<br/>Pre-Existing Key Vault,<br/>SHIR / Managed VNet IR,<br/>and Parameter File"]
+    ErrType -->|"Orphaned Deleted<br/>Pipelines Still in Prod"| CleanDiff["Step 1: Re-Run ADF<br/>Cleanup Script<br/>Before ARM Deployment"]
 
-    StopTriggers --> RedeployARM["Re-Deploy ARMTemplateForFactory.json"]
+    StopTriggers --> RedeployARM["Re-Deploy<br/>ARMTemplateForFactory.json"]
     SplitLinked --> RedeployARM
-    CheckDeps --> FixParams["Update Global Parameters and Override<br/>Prod Linked Service Endpoints"]
+    CheckDeps --> FixParams["Update Global Parameters<br/>and Override<br/>Prod Linked Service<br/>Endpoints"]
     CleanDiff --> RedeployARM
-    RedeployARM --> RestartTriggers["Re-Enable Only Intended Prod Triggers"]
+    RedeployARM --> RestartTriggers["Re-Enable Only Intended<br/>Prod Triggers"]
 ```
 
 ---

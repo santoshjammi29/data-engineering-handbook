@@ -21,7 +21,7 @@ flowchart TD
         S2["Contract & Metadata Registry"]
     end
 
-    subgraph Engine["2. Core Execution Engine (Event Streaming &<br/>Real-Time Processing)"]
+    subgraph Engine["2. Core Execution Engine<br/>(Event Streaming &<br/>Real-Time Processing)"]
         P1["Parser & Semantic Analyzer"]
         DAG["Topological DAG Scheduler"]
         Exec["Physical Execution & State Backend"]
@@ -89,23 +89,28 @@ assert pipeline_config["checkpoint_interval_seconds"] > 0
 Modern event streaming architectures run **Apache Kafka KRaft (Kafka Raft)** in production, entirely removing external ZooKeeper dependencies and maintaining metadata within an event-driven internal log.
 
 ```mermaid
-flowchart TD
-    subgraph KRaftQuorum["KRaft Metadata Controller Quorum"]
-        ActiveController["Active Controller Node (Raft<br/>Leader)"]
-        Follower1["Controller Standby 1 (Follower)"]
-        Follower2["Controller Standby 2 (Follower)"]
-        MetaTopic["@metadata Topic (Internal Event<br/>Log)"]
+flowchart LR
+    subgraph KRaftQuorum["KRaft Metadata Quorum"]
+        direction TB
+        ActiveController["Active Controller<br/>(Raft Leader)"]
+        MetaTopic["@metadata Topic<br/>(Internal Log)"]
+        Follower1["Standby 1 (Follower)"]
+        Follower2["Standby 2 (Follower)"]
+        ActiveController --> MetaTopic
+        MetaTopic --> Follower1
+        MetaTopic --> Follower2
     end
 
-    subgraph BrokerFleet["High-Throughput Broker Nodes"]
-        B1["Broker 101 (Partitions 0, 3)"]
-        B2["Broker 102 (Partitions 1, 4)"]
-        B3["Broker 103 (Partitions 2, 5)"]
+    subgraph BrokerFleet["Broker Nodes"]
+        direction TB
+        B1["Broker 101 (Part 0, 3)"]
+        B2["Broker 102 (Part 1, 4)"]
+        B3["Broker 103 (Part 2, 5)"]
     end
 
-    ActiveController --> MetaTopic
-    MetaTopic --> Follower1 & Follower2
-    ActiveController -->|"Replication State & ISR Sync"| B1 & B2 & B3
+    ActiveController -->|"Replication & ISR Sync"| B1
+    ActiveController -->|"Replication & ISR Sync"| B2
+    ActiveController -->|"Replication & ISR Sync"| B3
 ```
 
 ### Production Configuration: KRaft Server Properties (`server.properties`)

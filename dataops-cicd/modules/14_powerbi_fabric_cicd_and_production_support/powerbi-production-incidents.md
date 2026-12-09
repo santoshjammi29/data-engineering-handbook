@@ -12,11 +12,11 @@ flowchart TD
     Q1 -->|"No: 403 / Workspace / Capacity Error"| A1["Check Workspace RBAC, App Audience,<br/>RLS Membership & Capacity State"]
     Q1 -->|"Yes"| Q2{"Is the semantic<br/>model refreshed?"}
     Q2 -->|"No: Refresh Failed / Stale"| Q3{"Is the data source<br/>reachable?"}
-    Q2 -->|"Yes: Data Fresh"| A2["Check Visual Filters, RLS Rules,<br/>DAX Measure Logic & Performance Analyzer"]
+    Q2 -->|"Yes: Data Fresh"| A2["Check Visual Filters,<br/>RLS Rules, DAX Measure<br/>Logic & Performance<br/>Analyzer"]
     Q3 -->|"No: Timeout / Firewall / Gateway"| Q4{"Is the gateway<br/>healthy?"}
-    Q3 -->|"Yes: Auth / Schema Error"| A3["Check Source Credentials, M Parameters,<br/>SQL Schema Drift & Capacity Memory"]
-    Q4 -->|"No"| A4["Inspect On-Prem / VNet Gateway Cluster,<br/>Service Restart & Outbound TCP 443"]
-    Q4 -->|"Yes"| A5["Check Refresh History, Gateway Datasource<br/>Credentials & Capacity Throttling"]
+    Q3 -->|"Yes: Auth / Schema Error"| A3["Check Source<br/>Credentials, M<br/>Parameters, SQL Schema<br/>Drift & Capacity Memory"]
+    Q4 -->|"No"| A4["Inspect On-Prem / VNet<br/>Gateway Cluster, Service<br/>Restart & Outbound TCP<br/>443"]
+    Q4 -->|"Yes"| A5["Check Refresh History,<br/>Gateway Datasource<br/>Credentials & Capacity<br/>Throttling"]
 ```
 
 ---

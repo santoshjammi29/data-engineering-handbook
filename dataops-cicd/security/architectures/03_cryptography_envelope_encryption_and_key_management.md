@@ -37,16 +37,16 @@ Encrypting multi-terabyte datasets directly with centralized Cloud Key Managemen
 ```mermaid
 sequenceDiagram
     autonumber
-    participant App as ETL Engine (Spark / Python Worker)
-    participant KMS as Cloud KMS / HSM (Azure Key Vault / AWS KMS)
-    participant Disk as Persistent Object Storage (Delta Lake Parquet)
+    participant App as ETL Engine<br/>(Spark /<br/>Python<br/>Worker)
+    participant KMS as Cloud KMS /<br/>HSM<br/>(Azure Key<br/>Vault<br/>/ AWS KMS)
+    participant Disk as Persistent<br/>Object Storage<br/>(Delta Lake<br/>Parquet)
 
-    App->>KMS: Request new Data Encryption Key (GenerateDataKey API)
-    Note over KMS: KMS uses Key Encryption Key (KEK / Root Key)<br>inside FIPS 140-2 Level 3 HSM
-    KMS-->>App: Return Plaintext DEK (256-bit) + Encrypted DEK
-    App->>App: Encrypt local Parquet row groups using Plaintext DEK (AES-256-GCM)
-    App->>App: Securely zero-out (scrub) Plaintext DEK from RAM
-    App->>Disk: Write Ciphertext Data + Encrypted DEK header
+    App->>KMS: Request new Data Encryption<br/>Key<br/>(GenerateDataKey API)
+    Note over KMS: KMS uses Key Encryption Key<br/>(KEK /<br/>Root Key)<br/>inside FIPS 140-2 Level 3<br/>HSM
+    KMS-->>App: Return Plaintext DEK<br/>(256-bit) +<br/>Encrypted DEK
+    App->>App: Encrypt local Parquet row<br/>groups<br/>using Plaintext DEK<br/>(AES-256-GCM)
+    App->>App: Securely zero-out (scrub)<br/>Plaintext DEK from RAM
+    App->>Disk: Write Ciphertext Data +<br/>Encrypted<br/>DEK header
 ```
 
 ### Mathematical Formulation of Envelope Encryption:

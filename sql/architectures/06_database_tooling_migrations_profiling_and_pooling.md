@@ -11,11 +11,12 @@ Database schema evolution is one of the highest-risk operational procedures in m
 
 ```mermaid
 flowchart TD
-    subgraph ExpandContract["The Expand and Contract (Parallel Run)<br/>Migration Pattern"]
-        V1["Phase 1: Existing Schema (Column:<br/>old_name)"] --> V2["Phase 2 (Expand): Add new_name<br/>(Nullable), Dual-Write via App or<br/>Views"]
-        V2 --> V3["Phase 3 (Backfill): Background<br/>chunked backfill: old_name -><br/>new_name"]
-        V3 --> V4["Phase 4 (Contract): Switch App<br/>Reads to new_name, Drop<br/>Dual-Writes"]
-        V4 --> V5["Phase 5: Drop old_name Column<br/>asynchronously"]
+    subgraph ExpandContract["The Expand and Contract<br/>(Parallel Run)<br/>Migration Pattern"]
+        direction TB
+        V1["Phase 1: Existing<br/>Schema (Column:<br/>old_name)"] --> V2["Phase 2 (Expand): Add<br/>new_name (Nullable),<br/>Dual-Write via App or<br/>Views"]
+        V2 --> V3["Phase 3 (Backfill):<br/>Background chunked<br/>backfill: old_name →<br/>new_name"]
+        V3 --> V4["Phase 4 (Contract):<br/>Switch App Reads to<br/>new_name, Drop<br/>Dual-Writes"]
+        V4 --> V5["Phase 5: Drop old_name<br/>Column asynchronously"]
     end
 ```
 
@@ -52,11 +53,11 @@ Diagnosing production database degradation requires deep visibility into query p
 
 ```mermaid
 flowchart LR
-    subgraph Observability["Production Database Diagnostics Pipeline"]
-        Engine["Query Execution Engine"] --> Stat["Cumulative Stats<br/>(pg_stat_statements / Query Store)"]
+    subgraph Observability["Production Database<br/>Diagnostics Pipeline"]
+        Engine["Query Execution Engine"] --> Stat["Cumulative Stats<br/>(pg_stat_statements /<br/>Query Store)"]
         Engine --> Trace["Live Session Monitoring<br/>(pg_stat_activity /<br/>sys.dm_exec_requests)"]
-        Engine --> Explain["Detailed Execution Plan (EXPLAIN<br/>ANALYZE BUFFERS / Extended Events)"]
-        Stat --> Alerts["Automated Anomaly Detection & Slow<br/>Query Alerts"]
+        Engine --> Explain["Detailed Execution Plan<br/>(EXPLAIN<br/>ANALYZE BUFFERS /<br/>Extended Events)"]
+        Stat --> Alerts["Automated Anomaly<br/>Detection & Slow<br/>Query Alerts"]
     end
 ```
 
@@ -108,11 +109,11 @@ Exceeding 200–500 direct client connections triggers severe CPU context switch
 
 ```mermaid
 flowchart TD
-    subgraph PoolingArch["Client Connection Multiplexing"]
-        App1["App Thread Pool (1,000 App Nodes)"] --> Pooler["Connection Pooler (PgBouncer /<br/>HikariCP)"]
-        Pooler --> Router["Traffic Router & Read/Write<br/>Splitter (ProxySQL / HAProxy)"]
-        Router --> Primary["Database Primary (Max 100<br/>Dedicated Connections)"]
-        Router --> Replica["Database Read Replica"]
+    subgraph PoolingArch["Client Connection<br/>Multiplexing"]
+        App1["App Thread Pool<br/>(1,000<br/>App Nodes)"] --> Pooler["Connection Pooler<br/>(PgBouncer /<br/>HikariCP)"]
+        Pooler --> Router["Traffic Router &<br/>Read/Write<br/>Splitter (ProxySQL /<br/>HAProxy)"]
+        Router --> Primary["Database Primary (Max<br/>100 Dedicated<br/>Connections)"]
+        Router --> Replica["Database Read<br/>Replica"]
     end
 ```
 
@@ -141,11 +142,11 @@ $$\text{Max DB Connections} \approx (\text{CPU Cores} \times 2) + \text{Effectiv
 
 ```mermaid
 flowchart TD
-    subgraph DistributedSQL["Distributed SQL & Modern Analytical Engines"]
-        Citus["Citus (Postgres Distributed<br/>Extension)"] --> CitusCoord["Coordinator Node"] --> ShardA["Worker Shard A"] & ShardB["Worker Shard B"]
-        Vitess["Vitess (MySQL Horizontal Sharding)"] --> VTGate["VTGate (Stateless SQL Router)"] --> VTTablet["VTTablet + MySQL Pods"]
-        DuckDB["DuckDB (In-Process Columnar OLAP)"] --> VectorEngine["Vectorized Morsel Engine (Parquet<br/>/ Arrow)"]
-        ClickHouse["ClickHouse (Distributed OLAP)"] --> MergeTree["MergeTree Engine (Sparse Index<br/>Marks)"]
+    subgraph DistributedSQL["Distributed SQL & Modern<br/>Analytical Engines"]
+        Citus["Citus (Postgres<br/>Distributed<br/>Extension)"] --> CitusCoord["Coordinator Node"] --> ShardA["Worker Shard A"] & ShardB["Worker Shard B"]
+        Vitess["Vitess (MySQL Horizontal<br/>Sharding)"] --> VTGate["VTGate (Stateless SQL<br/>Router)"] --> VTTablet["VTTablet + MySQL Pods"]
+        DuckDB["DuckDB (In-Process<br/>Columnar OLAP)"] --> VectorEngine["Vectorized Morsel Engine<br/>(Parquet<br/>/ Arrow)"]
+        ClickHouse["ClickHouse (Distributed<br/>OLAP)"] --> MergeTree["MergeTree Engine (Sparse<br/>Index<br/>Marks)"]
     end
 ```
 

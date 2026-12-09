@@ -6,8 +6,8 @@ Model a Databricks job trigger contract with cluster profile selection and exact
 ## Architecture
 
 ```mermaid
-flowchart LR
-    PORTAL["Job Trigger Spec"] --> SIM["Databricks Job Simulator"] --> FINOPS["Decimal DBU Cost Estimator"] --> OUT["Run + Cost Receipt"]
+flowchart TB
+    PORTAL["Job Trigger Spec"] --> SIM["Databricks Job Simulator"] --> FINOPS["Decimal DBU Cost<br/>Estimator"] --> OUT["Run + Cost Receipt"]
 ```
 
 ## Prerequisites

@@ -13,12 +13,13 @@ The **Zero-Trust Architecture (NIST SP 800-207)** enforces three non-negotiable 
 
 ```mermaid
 flowchart TD
-    subgraph ZeroTrustFlow["Zero-Trust Continuous Verification Engine"]
-        User["Client / Service / Pipeline"] --> Context["Context Evaluator (Identity,<br/>Device, Network, Time)"]
-        Context --> PDP["Policy Decision Point (IdP / Entra<br/>ID / Okta / AWS IAM)"]
-        PDP -->|"Validate Claims & MFA"| PEP["Policy Enforcement Point (API<br/>Gateway / Envoy / Lakehouse<br/>Gateway)"]
-        PEP -->|Issue Ephemeral JWT 15 min| Resource["Protected Resource (Databricks,<br/>ADF, SQL, S3/ADLS)"]
-        PEP -.-> Audit["Tamper-Evident Audit Stream<br/>(CloudTrail / Azure Monitor)"]
+    subgraph ZeroTrustFlow["Zero-Trust Continuous<br/>Verification Engine"]
+        direction TB
+        User["Client / Service /<br/>Pipeline"] --> Context["Context Evaluator<br/>(Identity, Device,<br/>Network, Time)"]
+        Context --> PDP["Policy Decision Point<br/>(IdP / Entra ID / Okta<br/>/ AWS IAM)"]
+        PDP -->|"Validate Claims & MFA"| PEP["Policy Enforcement<br/>Point (API Gateway /<br/>Envoy / Lakehouse<br/>Gateway)"]
+        PEP -->|"Issue Ephemeral<br/>JWT 15 min"| Resource["Protected Resource<br/>(Databricks,<br/>ADF, SQL, S3/ADLS)"]
+        PEP -.-> Audit["Tamper-Evident Audit<br/>Stream (CloudTrail /<br/>Azure Monitor)"]
     end
 ```
 
@@ -37,19 +38,20 @@ Long-lived cloud API keys, AWS IAM access keys, and Azure service principal clie
 4. The cloud provider exchanges the token for a short-lived (1-hour) cloud access token.
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
-    participant Runner as GitHub Actions Runner
-    participant OIDC as GitHub OIDC Provider
-    participant Cloud as Cloud STS (Azure Entra / AWS STS)
-    participant Storage as Cloud Data Lake (ADLS Gen2 / S3)
+    participant Runner as GitHub Actions<br/>Runner
+    participant OIDC as GitHub OIDC<br/>Provider
+    participant Cloud as Cloud STS<br/>(Azure<br/>Entra / AWS<br/>STS)
+    participant Storage as Cloud Data<br/>Lake<br/>(ADLS Gen2 /<br/>S3)
 
-    Runner->>OIDC: Request ephemeral ID Token (Audience: api://AzureADTokenExchange)
-    OIDC-->>Runner: Return signed JWT with repo & branch claims
-    Runner->>Cloud: Exchange JWT via AssumeRoleWithWebIdentity / Federated Credential
-    Cloud->>OIDC: Verify token signature against JWKS endpoint
-    Cloud-->>Runner: Issue 1-Hour Ephemeral Access Token
-    Runner->>Storage: Read/Write Delta Lake storage with zero static secrets!
+    Runner->>OIDC: Request ephemeral ID Token<br/>(Audience:<br/>api://AzureADTokenExchange)
+    OIDC-->>Runner: Return signed JWT with repo<br/>&<br/>branch claims
+    Runner->>Cloud: Exchange JWT via<br/>AssumeRoleWithWebIdentity /<br/>Federated Credential
+    Cloud->>OIDC: Verify token signature<br/>against<br/>JWKS endpoint
+    Cloud-->>Runner: Issue 1-Hour Ephemeral<br/>Access<br/>Token
+    Runner->>Storage: Read/Write Delta Lake<br/>storage with<br/>zero static secrets!
 ```
 
 ---

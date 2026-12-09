@@ -5,27 +5,30 @@
 Delta Lake 3.x is an open-source storage framework that brings ACID transactional integrity, scalable metadata handling, and fine-grained mutation mechanics directly to cloud object storage. At the core of every Delta table is the **`_delta_log`** transaction log directory.
 
 ```mermaid
-flowchart TD
+flowchart TB
     subgraph CommitLog["_delta_log Directory Structure"]
-        C0["000000.json (Initial Schema & Add<br/>Actions)"]
-        C1["000001.json (Append Data Files<br/>1..4)"]
-        C2["000002.json (MERGE Update: Remove<br/>File 1, Add File 5)"]
-        CKP["000010.checkpoint.parquet<br/>(Consolidated Snapshot of Commits<br/>0-10)"]
-        C11["000011.json (Append Data File 6)"]
-        CRC["000011.checkpoint.parquet.crc<br/>(Integrity Checksum)"]
+        direction TB
+        C0["000000.json<br/>(Initial Schema & Add)"]
+        C1["000001.json<br/>(Append Files 1..4)"]
+        C2["000002.json<br/>(MERGE: -File 1, +File 5)"]
+        CKP["000010.checkpoint.parquet<br/>(Snapshot Commits 0-10)"]
+        C11["000011.json<br/>(Append File 6)"]
+        CRC["000011.checkpoint.crc<br/>(Integrity Checksum)"]
+        C0 --> C1 --> C2 --> CKP --> C11 --> CRC
     end
 
     subgraph StorageData["Physical Parquet Data Files"]
+        direction TB
         P1["part-00001.parquet [Active]"]
         P2["part-00002.parquet [Active]"]
         P3["part-00005.parquet [Active]"]
-        P_Old["part-00000.parquet [Tombstoned by<br/>Remove Action]"]
+        P_Old["part-00000.parquet<br/>[Tombstoned]"]
     end
 
-    C1 --> P1 & P2
+    C1 --> P1
+    C1 --> P2
     C2 --> P3
     C2 -.->|Tombstone| P_Old
-    CKP --> C11
 ```
 
 ### 📐 Visual Architectural Blueprint: Delta Lake Storage Engine & Log Mechanics
@@ -40,26 +43,29 @@ Traditional cloud lakehouse engines relied strictly on **Copy-on-Write (CoW)**: 
 Delta Lake 3.x introduces **Deletion Vectors (DVs)**, transitioning DML operations to **Merge-on-Read (MoR)**:
 
 ```mermaid
-flowchart LR
-    subgraph Write["1. Fast Write Path (Update / Delete)"]
-        DML["UPDATE / DELETE Statement"]
-        OrigFile["part-0001.parquet (500 MB)<br/>[Untouched]"]
-        DV["Deletion Vector Bitmap (.dv file:<br/>4 KB)"]
-        NewFile["part-0002.parquet (Small file with<br/>updated rows)"]
+flowchart TB
+    subgraph Write["1. Fast Write Path<br/>(Update / Delete)"]
+        direction TB
+        DML["UPDATE / DELETE<br/>Statement"]
+        OrigFile["part-0001.parquet (500<br/>MB) [Untouched]"]
+        DV["Deletion Vector Bitmap<br/>(.dv file: 4 KB)"]
+        NewFile["part-0002.parquet<br/>(Small<br/>file with<br/>updated rows)"]
         DML --> DV
         DML --> NewFile
     end
 
-    subgraph Read["2. Fast Read Path (Scan Execution)"]
-        Scanner["Photon / Spark Parquet Scanner"]
+    subgraph Read["2. Fast Read Path (Scan<br/>Execution)"]
+        direction TB
+        Scanner["Photon / Spark Parquet<br/>Scanner"]
         Scanner -->|Load Bitmask| DV
-        Scanner -->|Skip Invalidated Offsets| OrigFile
+        Scanner -->|"Skip Invalidated<br/>Offsets"| OrigFile
         Scanner -->|Merge Updated Rows| NewFile
     end
 
-    subgraph Purge["3. Compaction Path (Background OPTIMIZE)"]
-        Optimize["OPTIMIZE / REORG TABLE APPLY<br/>(PURGE)"]
-        Optimize -->|"Physically Rewrite Clean<br/>Parquet"| FinalFile["part-0003.parquet (Optimized)"]
+    subgraph Purge["3. Compaction Path<br/>(Background OPTIMIZE)"]
+        direction TB
+        Optimize["OPTIMIZE / REORG TABLE<br/>APPLY (PURGE)"]
+        Optimize -->|"Physically Rewrite<br/>Clean Parquet"| FinalFile["part-0003.parquet<br/>(Optimized)"]
     end
 
     Write ~~~ Read ~~~ Purge

@@ -10,17 +10,17 @@
 
 ```mermaid
 flowchart TD
-    PyAlert["🚨 PySpark Job Fails during Pandas<br/>UDF / PyArrow Execution"] --> CategorizeCrash{"Identify Exact Crash Signature"}
+    PyAlert["🚨 PySpark Job Fails<br/>during Pandas<br/>UDF / PyArrow Execution"] --> CategorizeCrash{"Identify Exact Crash<br/>Signature"}
 
-    CategorizeCrash -->|"Python worker exited<br/>unexpectedly / SIGSEGV"| WorkerCrash["Python Worker Daemon Death"]
-    CategorizeCrash -->|"ArrowInvalid: offset overflow<br/>/ 2GB limit"| ArrowLimit["PyArrow 32-bit Buffer Overflow"]
-    CategorizeCrash -->|"Severe JVM GC Pauses (&gt;30%<br/>of stage time)"| SerializationGC["Serialization Memory Overhead"]
+    CategorizeCrash -->|"Python worker exited<br/>unexpectedly /<br/>SIGSEGV"| WorkerCrash["Python Worker Daemon<br/>Death"]
+    CategorizeCrash -->|"ArrowInvalid: offset<br/>overflow<br/>/ 2GB limit"| ArrowLimit["PyArrow 32-bit Buffer<br/>Overflow"]
+    CategorizeCrash -->|"Severe JVM GC Pauses<br/>(&gt;30%<br/>of stage time)"| SerializationGC["Serialization Memory<br/>Overhead"]
 
-    WorkerCrash --> CheckOverhead{"Is spark.executor.memoryOverhead<br/>Sufficient?"}
+    WorkerCrash --> CheckOverhead{"Is<br/>spark.executor.memoryOverhead<br/>Sufficient?"}
     CheckOverhead -->|"No, Default 10%"| BumpOverhead["Off-Heap Starvation<br/>Remediation: Increase<br/>memoryOverhead to 30%"]
-    CheckOverhead -->|"Yes, but massive record batch"| ReduceBatch["Batch Size Overwhelms Worker<br/>Remediation: Lower<br/>spark.sql.execution.arrow.maxRecordsPerBatch"]
+    CheckOverhead -->|"Yes, but massive<br/>record batch"| ReduceBatch["Batch Size Overwhelms<br/>Worker Remediation:<br/>Lower<br/>spark.sql.execution.arrow.maxRecordsPerBatch"]
 
-    ArrowLimit --> FixArrowString["String/Binary Exceeds 2GB in<br/>Single Batch<br/>Remediation: Switch to LargeString<br/>or reduce batch size"]
+    ArrowLimit --> FixArrowString["String/Binary Exceeds<br/>2GB in<br/>Single Batch<br/>Remediation: Switch to<br/>LargeString<br/>or reduce batch size"]
 ```
 
 ---

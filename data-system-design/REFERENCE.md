@@ -87,11 +87,11 @@ python scripts/run_tests.py
 ## 🏛️ Platform Architecture
 
 ```mermaid
-flowchart LR
-    A["Raw Ingestion & Contracts"] --> B["Processing & State Machine"]
-    B --> C["Validation & Quality Gates"]
-    C --> D["Storage & Lakehouse ACID Sinks"]
-    D --> E["Lineage, Governance & Telemetry"]
+flowchart TB
+    A["Raw Ingestion &<br/>Contracts"] --> B["Processing & State<br/>Machine"]
+    B --> C["Validation & Quality<br/>Gates"]
+    C --> D["Storage & Lakehouse ACID<br/>Sinks"]
+    D --> E["Lineage, Governance &<br/>Telemetry"]
 ```
 
 ---

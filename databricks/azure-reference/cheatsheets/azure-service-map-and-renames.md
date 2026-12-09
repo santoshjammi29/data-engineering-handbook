@@ -104,23 +104,23 @@ While Azure Synapse Analytics remains fully supported, Microsoft's innovation is
 ```mermaid
 flowchart LR
     subgraph Synapse_PaaS["Azure Synapse (PaaS Stack)"]
-        SynADF["Synapse Pipelines (ADF Engine)"]
-        SynSpark["Synapse Spark (Provisioned Pools)"]
-        SynDedicated["Dedicated SQL Pools (MPP 60 Dist)"]
-        SynADLS["ADLS Gen2 Independent Storage"]
+        SynADF["Synapse Pipelines (ADF<br/>Engine)"]
+        SynSpark["Synapse Spark<br/>(Provisioned Pools)"]
+        SynDedicated["Dedicated SQL Pools (MPP<br/>60 Dist)"]
+        SynADLS["ADLS Gen2 Independent<br/>Storage"]
     end
 
-    subgraph Fabric_SaaS["Microsoft Fabric (SaaS Lakehouse)"]
-        FabDF["Fabric Data Factory (Dataflows<br/>Gen2)"]
-        FabSpark["Fabric Spark (Instant Warm Pools)"]
-        FabWH["Fabric Warehouse & Lakehouse"]
-        FabOneLake["OneLake Universal Delta Lake<br/>(Direct Lake)"]
+    subgraph Fabric_SaaS["Microsoft Fabric (SaaS<br/>Lakehouse)"]
+        FabDF["Fabric Data Factory<br/>(Dataflows<br/>Gen2)"]
+        FabSpark["Fabric Spark (Instant<br/>Warm Pools)"]
+        FabWH["Fabric Warehouse &<br/>Lakehouse"]
+        FabOneLake["OneLake Universal Delta<br/>Lake (Direct Lake)"]
     end
 
     SynADF -.->|Evolves To| FabDF
     SynSpark -.->|Evolves To| FabSpark
     SynDedicated -.->|Migrates To| FabWH
-    SynADLS -.->|"OneLake Shortcut / Zero-Copy"| FabOneLake
+    SynADLS -.->|"OneLake Shortcut /<br/>Zero-Copy"| FabOneLake
 ```
 
 ---

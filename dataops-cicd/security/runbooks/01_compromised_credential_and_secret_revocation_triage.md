@@ -12,7 +12,7 @@
 flowchart TD
     Alert["SEV-1 Alert: Leaked Credential<br/>Detected (Gitleaks / CloudWatch /<br/>SecOps)"] --> Isolate{"Credential Type?"}
 
-    Isolate -->|"Cloud Service Principal / IAM<br/>User"| RevokeSP["Phase 1: Invalidate Key / Secret<br/>in Entra ID or AWS IAM"]
+    Isolate -->|"Cloud Service Principal<br/>/ IAM User"| RevokeSP["Phase 1: Invalidate Key / Secret<br/>in Entra ID or AWS IAM"]
     Isolate -->|"Databricks Personal Access<br/>Token PAT"| RevokePAT["Phase 1: Revoke PAT via Databricks<br/>Token API"]
     Isolate -->|Database Connection String| RotateDB["Phase 1: Trigger Dual-Secret<br/>Rollover in Vault & Target DB"]
 

@@ -7,11 +7,11 @@
 Functions are the primary unit of composition and testability in Python. Mastering parameter passing (positional, keyword-only `*`, `*args`, `**kwargs`), avoiding mutable default arguments, understanding **LEGB scope** (Local → Enclosing → Global → Built-in), and applying `map`, `filter`, `zip(..., strict=True)`, `enumerate`, and multi-key `sorted()` lets you write concise, deterministic data transforms.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Name Lookup"] -->|"1st"| B["Local (Inside Function)"]
-    B -->|"2nd"| C["Enclosing (Outer Closure)"]
+    B -->|"2nd"| C["Enclosing (Outer<br/>Closure)"]
     C -->|"3rd"| D["Global (Module Level)"]
-    D -->|"4th"| E["Built-in (len, sum, dict)"]
+    D -->|"4th"| E["Built-in (len, sum,<br/>dict)"]
 ```
 
 ## Progressive Concepts

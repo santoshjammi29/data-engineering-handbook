@@ -7,10 +7,10 @@ Integrate the complete 20-module `banking_platform` service layer (synthetic see
 
 ```mermaid
 flowchart LR
-    P20["Project 20 Runner"] --> SVC["BankingPlatformService (20 Modules)"]
+    P20["Project 20 Runner"] --> SVC["BankingPlatformService<br/>(20 Modules)"]
     SVC --> DB[("SQLite / PostgreSQL")]
-    SVC --> DQ["DQ + Decimal Reconciliation"]
-    SVC --> AI["Governed AI + Audit Chain"]
+    SVC --> DQ["DQ + Decimal<br/>Reconciliation"]
+    SVC --> AI["Governed AI + Audit<br/>Chain"]
 ```
 
 ## Prerequisites

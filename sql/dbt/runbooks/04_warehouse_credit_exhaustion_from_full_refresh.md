@@ -11,7 +11,7 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: Warehouse Spend Spike<br/>/ Accidental --full-refresh in<br/>Prod"] --> KillQuery["Step 1: Immediately Kill Active<br/>Full-Refresh Query"]
+    Alert["SEV-1 Alert: Warehouse<br/>Spend Spike / Accidental<br/>--full-refresh in Prod"] --> KillQuery["Step 1: Immediately Kill Active<br/>Full-Refresh Query"]
     KillQuery --> CheckTableSize["Step 2: Inspect Target Table Size<br/>& Scan Volume"]
 
     CheckTableSize --> TableStatus{"Table Corrupted / Dropped?"}

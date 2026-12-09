@@ -135,10 +135,10 @@ Execute a 4-step Lakehouse compaction and pruning regime:
 
 **Incremental Pipeline Design (Auto Loader + Delta Merge):**
 ```mermaid
-flowchart LR
-    A["Raw S3/ADLS Gen2 Bucket"] -->|"cloudFiles incremental<br/>discovery"| B["Auto Loader (Bronze)"]
-    B -->|readStream Change Data Feed| C["Silver Cleaning & De-duplication"]
-    C -->|MERGE INTO| D["Gold Aggregations (SCD Type 2)"]
+flowchart TB
+    A["Raw S3/ADLS Gen2 Bucket"] -->|"cloudFiles<br/>incremental<br/>discovery"| B["Auto Loader (Bronze)"]
+    B -->|"readStream Change<br/>Data Feed"| C["Silver Cleaning &<br/>De-duplication"]
+    C -->|MERGE INTO| D["Gold Aggregations (SCD<br/>Type 2)"]
 ```
 ```python
 # Production Auto Loader Stream
@@ -287,12 +287,13 @@ Design a Kimball dimensional model (Star Schema) on top of the Lakehouse Gold la
 ### Q79: What is the primary use case difference between ADF vs Databricks?
 
 **Comparison Matrix:**
+
 | Capability | Azure Data Factory (ADF) | Azure Databricks |
 | :--- | :--- | :--- |
 | **Primary Strength** | **Orchestration & Data Movement** (Hybrid connectivity, ELT scheduling, REST calls). | **Complex Heavy Compute & Transformation** (Distributed PySpark, Machine Learning, ACID Delta Lake). |
 | **Code Paradigm** | Low-Code / GUI Drag-and-Drop pipelines. | Code-First (Python, SQL, Scala, R) with full Git version control. |
 | **Streaming** | Limited micro-batch copy activities. | True real-time sub-second streaming with Structured Streaming. |
-| **Best Practice Synergy** | Use ADF as the outer orchestrator and file mover; trigger Databricks Job clusters for all heavy transformations. |
+| **Best Practice Synergy** | Use ADF as the outer orchestrator and file mover. | Trigger Databricks Job clusters for all heavy transformations. |
 
 ---
 
@@ -300,11 +301,11 @@ Design a Kimball dimensional model (Star Schema) on top of the Lakehouse Gold la
 
 **Medallion Architecture Blueprint:**
 ```mermaid
-flowchart LR
+flowchart TB
     A["Raw Sources<br/>(APIs, Kafka, DBs)"] -->|Auto Loader Append| B["Bronze Layer<br/>(Raw Delta Dump)"]
-    B -->|Cleanse, Deduplicate, Validate| C["Silver Layer<br/>(Enriched Enterprise Data)"]
+    B -->|"Cleanse,<br/>Deduplicate,<br/>Validate"| C["Silver Layer<br/>(Enriched Enterprise<br/>Data)"]
     C -->|"Aggregate & Model"| D["Gold Layer<br/>(Star Schema & Features)"]
-    D --> E["Power BI / ML / Analytics"]
+    D --> E["Power BI / ML /<br/>Analytics"]
 ```
 - **Bronze Layer (Raw History):** Ingestion zone. Data is appended in its rawest state with ingestion timestamps and filename metadata. Schema enforcement is minimal to prevent ingestion failure.
 - **Silver Layer (Enterprise Truth):** Cleaning and conformance zone. Data types are validated, strings normalized, nulls sanitized, and duplicates eliminated. Provides an enterprise-wide single source of truth.
@@ -353,6 +354,7 @@ flowchart LR
 ### Q85: Explain Managed vs External tables.
 
 **Comparison:**
+
 | Attribute | Managed Tables | External (Unmanaged) Tables |
 | :--- | :--- | :--- |
 | **Metadata Location** | Unity Catalog metastore. | Unity Catalog metastore. |
@@ -410,6 +412,7 @@ Delta Lake handles concurrent transactions without locking the entire table:
 ### Q90: Compare Parquet vs Avro vs Delta vs Iceberg.
 
 **Enterprise Lakehouse Storage Comparison:**
+
 | Dimension | Parquet | Avro | Delta Lake 3.x | Apache Iceberg |
 | :--- | :--- | :--- | :--- | :--- |
 | **Storage Model** | Columnar file | Row-based file | ACID Layer over Parquet | ACID Layer over Parquet/ORC |

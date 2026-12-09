@@ -22,39 +22,43 @@
 ### FinScale Multi-Stack CI/CD & Zero-Trust Control Plane
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph REPO["Azure Repos & Governance Templates"]
-        PR["Feature Branch Pull Request"]
-        MAIN["Protected main Branch (2 Reviewers + Build Gate)"]
-        TPL["Central Repo finscale-ci-templates (Locked extends Templates)"]
+        direction LR
+        PR["Feature Branch<br/>Pull Request"]
+        MAIN["Protected main Branch<br/>(2 Reviewers + Gate)"]
+        TPL["finscale-ci-templates<br/>(Locked extends)"]
     end
 
     subgraph HOSTED["Microsoft-Hosted Pool (ubuntu-24.04)"]
-        SEC["5-Gate DevSecOps (Gitleaks, SonarQube, Checkov, Trivy, SBOM)"]
-        CI["Build-Once CI (Bicep, ADF ARM, .dacpac, .whl, .pbip, fabric-cicd)"]
-        ART["Immutable Pipeline Artifact (Signed Release Bundle)"]
+        direction LR
+        SEC["5-Gate DevSecOps<br/>(Gitleaks, Sonar, Checkov, Trivy)"]
+        CI["Build-Once CI<br/>(Bicep, ARM, .dacpac, .whl)"]
+        ART["Immutable Artifact<br/>(Signed Release Bundle)"]
     end
 
-    subgraph ENTRA["Entra ID & Azure DevOps Protected Resources"]
-        WIF["OIDC Workload Identity Federation (Zero Client Secrets)"]
-        ENV["Protected Environments (finscale-uat & finscale-prod CAB Gate)"]
+    subgraph ENTRA["Entra ID & Protected Resources"]
+        direction LR
+        ENV["Protected Envs<br/>(UAT & PROD CAB Gate)"]
+        WIF["OIDC WIF<br/>(Zero Client Secrets)"]
     end
 
-    subgraph VMSS["Self-Hosted Private VNet VMSS Pool (Hub VNet)"]
-        CDUAT["Deploy UAT (deployment runOnce + Synthetic Smoke)"]
-        CDPROD["Deploy PROD (Private Link Targets Only)"]
+    subgraph VMSS["Self-Hosted VNet VMSS Pool"]
+        direction LR
+        CDUAT["Deploy UAT<br/>(Smoke Check)"]
+        CDPROD["Deploy PROD<br/>(Private Link Only)"]
     end
 
-    PR -->|"PR Validation Trigger"| SEC
-    SEC -->|"Zero Critical Findings"| CI
-    MAIN -->|"CI Trigger (Pinned extends)"| SEC
-    TPL -.->|"Required Template Check"| ENV
-    CI -->|"PublishPipelineArtifact"| ART
-    ART -->|"Download Artifact (No Checkout)"| CDUAT
-    CDUAT -->|"Smoke Pass + CAB Approval"| ENV
-    ENV -->|"Issue Short-Lived OIDC JWT"| WIF
-    WIF -->|"Scoped Entra Access Token"| CDPROD
-    ART -->|"Exact Same Artifact Hash"| CDPROD
+    PR -->|"PR Trigger"| SEC
+    SEC -->|"Zero Criticals"| CI
+    MAIN -->|"CI Trigger<br/>(Pinned extends)"| SEC
+    TPL -.->|"Template Check"| ENV
+    CI -->|"Publish Artifact"| ART
+    ART -->|"Download Only"| CDUAT
+    CDUAT -->|"Smoke + CAB"| ENV
+    ENV -->|"Issue OIDC JWT"| WIF
+    WIF -->|"Scoped Token"| CDPROD
+    ART -->|"Same Artifact Hash"| CDPROD
 ```
 
 ---
@@ -560,10 +564,10 @@ stages:
 As shown in [Secret Scanning Defense-in-Depth](../assets/whiteboards/secret_scanning_defense_in_depth.webp), secret hygiene operates across four concentric rings:
 
 ```mermaid
-flowchart LR
-    L1["Layer 1: Local Dev pre-commit Gitleaks Hook"] -->|"Blocks Commit Locally"| L2["Layer 2: PR Gitleaks + Azure Repos Push Protection"]
-    L2 -->|"Blocks Merge to main"| L3["Layer 3: Nightly Deep-History & Pipeline Log Scrub"]
-    L3 -->|"Alerts Security Ops"| L4["Layer 4: Under 15-Min Incident Rotation Playbook"]
+flowchart TB
+    L1["Layer 1: Local Dev<br/>pre-commit Gitleaks Hook"] -->|"Blocks Commit<br/>Locally"| L2["Layer 2: PR Gitleaks +<br/>AzDO Push Protection"]
+    L2 -->|"Blocks Merge<br/>to main"| L3["Layer 3: Nightly History &<br/>Pipeline Log Scrub"]
+    L3 -->|"Alerts<br/>Security Ops"| L4["Layer 4: Under 15-Min<br/>Incident Rotation Playbook"]
 ```
 
 * **Layer 1 (Developer Workstation):** Mandatory `.pre-commit-config.yaml` runs `gitleaks protect --staged` before a commit ever leaves the laptop.
@@ -604,26 +608,27 @@ flowchart LR
 * **Alert (`16:43 UTC`):** A Friday afternoon regulatory hotfix (`release-2026.11.14`) partially deployed `finscale-ods.dacpac`, paused ADF triggers via `PrePostDeploymentScript.ps1 -predeployment $true`, and then crashed abruptly on the Databricks DABs step with **`ERROR: AADSTS7000215: Invalid client secret provided`**—leaving `PROD` ADF triggers **stopped** ahead of the `17:00 UTC` intraday settlement batch! Worse, during scramble triage, a well-meaning engineer pushed a `hotfix/emergency-skip-uat` branch editing `azure-pipelines.yml` inline to bypass `UAT` and push directly to `PROD`.
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 18, 'width': 115}}}%%
 sequenceDiagram
     autonumber
-    participant Rel as Friday PROD Release (16:40 UTC)
-    participant ADF as ADF Factory (adf-finscale-pay-prod-uks)
-    participant Entra as Microsoft Entra ID
-    participant Dev as On-Call Engineer (Hotfix Branch)
-    participant ADO as Azure DevOps Protected Checks
-    participant Lead as Staff Platform Engineer
+    participant Rel as Fri PROD<br/>(16:40 UTC)
+    participant ADF as ADF<br/>(prod-uks)
+    participant Entra as Entra ID
+    participant Dev as On-Call<br/>(Hotfix)
+    participant ADO as AzDO<br/>Checks
+    participant Lead as Staff Eng
 
-    Rel->>ADF: Run PrePostDeploymentScript (Pause all PROD triggers)
-    ADF-->Rel: Triggers stopped for ARM deployment
-    Rel->>Entra: Authenticate Databricks step using legacy ARM_PROD_SECRET
-    Entra-->Rel: Reject with AADSTS7000215 (12-month SPN secret expired at 16:00 UTC)
-    Note over Rel,ADF: PROD pipeline aborts mid-release leaving ADF triggers Stopped
-    Dev->>ADO: Push hotfix/emergency-skip-uat branch removing UAT stage
-    ADO->>ADO: Evaluate Branch Control and Required Template on finscale-prod
-    ADO-->Dev: BLOCKED (refs/heads/main and extends template check failed)
-    Lead->>Entra: Inspect Sign-in Logs and Azure DevOps Audit Logs
-    Lead->>ADO: Provision OIDC WIF Service Connection sc-ado-wif-finscale-prod
-    Lead->>ADF: Merge hotfix via main, deploy via WIF, and verify triggers Started
+    Rel->>ADF: Run PrePostDeploymentScript<br/>(Pause all PROD triggers)
+    ADF-->Rel: Triggers stopped for ARM deploy
+    Rel->>Entra: Auth Databricks step with<br/>legacy ARM_PROD_SECRET
+    Entra-->Rel: Reject AADSTS7000215<br/>(12-mo SPN secret expired 16:00)
+    Note over Rel,ADF: PROD pipeline aborts mid-release<br/>leaving ADF triggers Stopped
+    Dev->>ADO: Push hotfix/emergency-skip-uat<br/>removing UAT stage
+    ADO->>ADO: Evaluate Branch Control &<br/>Required Template on finscale-prod
+    ADO-->Dev: BLOCKED (refs/heads/main &<br/>extends template check failed)
+    Lead->>Entra: Inspect Sign-in & ADO Audit Logs
+    Lead->>ADO: Provision OIDC WIF connection<br/>sc-ado-wif-finscale-prod
+    Lead->>ADF: Merge via main, deploy via WIF,<br/>and verify triggers Started
 ```
 
 ### Triage Sequence (Exact Logs & Audit Checks)

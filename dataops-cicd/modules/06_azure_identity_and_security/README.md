@@ -29,18 +29,19 @@ Understanding the exact relationship between **Microsoft Entra ID** objects prev
 ### Azure DevOps OIDC Claim Contract (`iss`, `sub`, `aud`)
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
-    participant ADO as Azure DevOps Pipeline<br/>(Service Connection: sc-ebdp-wif-prod)
-    participant VSTS as Azure DevOps OIDC Issuer
-    participant Entra as Microsoft Entra ID<br/>(UAMI: id-ebdp-ado-prod)
-    participant Target as Azure Resource / Key Vault / SQL
+    participant ADO as Azure DevOps<br/>Pipeline<br/>(Service<br/>Connection:<br/>sc-ebdp-wif-prod)
+    participant VSTS as Azure DevOps<br/>OIDC Issuer
+    participant Entra as Microsoft<br/>Entra<br/>ID<br/>(UAMI:<br/>id-ebdp-ado-prod)
+    participant Target as Azure Resource<br/>/<br/>Key Vault /<br/>SQL
 
     ADO->>VSTS: 1. Request Job OIDC Token
-    VSTS-->>ADO: 2. Signed JWT (iss=https://vstoken.dev.azure.com/<ORG_GUID>,<br/>sub=sc://<ORG>/<PROJECT>/<SC_NAME>, aud=api://AzureADTokenExchange)
-    ADO->>Entra: 3. Exchange JWT at /oauth2/v2.0/token
-    Entra->>Entra: 4. Exact-match iss, sub, aud against Federated Identity Credential
-    Entra-->>ADO: 5. Short-Lived Entra Access Token
-    ADO->>Target: 6. Authorize via Azure RBAC / Key Vault RBAC / SQL Entra Token
+    VSTS-->>ADO: 2. Signed JWT<br/>(iss=https://<br/>vstoken.dev.azure.com/<br/>&lt,ORG_GUID&gt,,<br/>sub=sc://&lt,ORG&gt,/<br/>&lt,PROJECT&gt,/&lt,SC_NAME&gt,,<br/>aud=api://AzureADTokenExchange)
+    ADO->>Entra: 3. Exchange JWT at<br/>/oauth2/v2.0/token
+    Entra->>Entra: 4. Exact-match iss, sub, aud<br/>against Federated Identity<br/>Credential
+    Entra-->>ADO: 5. Short-Lived Entra Access<br/>Token
+    ADO->>Target: 6. Authorize via Azure RBAC<br/>/ Key<br/>Vault RBAC / SQL Entra Token
 ```
 
 > [!WARNING]

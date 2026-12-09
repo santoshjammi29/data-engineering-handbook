@@ -5,6 +5,7 @@
 > **Important Disclaimer**: This handbook demonstrates illustrative engineering controls using synthetic data. It does **not** represent legal advice, regulatory certification, or production approval for any financial institution. Always verify current jurisdictional requirements with Legal, Risk, and Compliance teams.
 
 ## 1. Distinction of Control Sources
+
 | Source Type | Examples | Engineering Implication |
 | :--- | :--- | :--- |
 | **Legal / Statutory Requirements** | GDPR (EU 2016/679), EU DORA (Regulation 2022/2554), RBI Master Directions (IT Governance, Outsourcing, Data Localisation) | Mandatory obligations within applicable jurisdictions; non-compliance carries regulatory sanctions |

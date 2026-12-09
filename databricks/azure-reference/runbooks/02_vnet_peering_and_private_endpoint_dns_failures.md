@@ -14,7 +14,7 @@ flowchart TD
 
     CheckIP -->|"Returns Public IP (e.g.<br/>20.x.x.x or 40.x.x.x)"| DNSMisconfig["Private DNS Zone Resolution<br/>Failure"]
     CheckIP -->|"Returns Private IP (10.x.x.x)<br/>but Connection Times Out"| RoutingMisconfig["VNet Peering, NSG, or Route Table<br/>(UDR) Blockage"]
-    CheckIP -->|"NXDOMAIN / Resolution Timed<br/>Out"| LinkMissing["VNet Link Missing from Private DNS<br/>Zone"]
+    CheckIP -->|"NXDOMAIN / Resolution<br/>Timed Out"| LinkMissing["VNet Link Missing from<br/>Private DNS Zone"]
 
     DNSMisconfig --> CheckZoneLink["Verify Virtual Network Link in<br/>privatelink DNS Zone<br/>Remediation: Link spoke VNet to<br/>central Private DNS Zone"]
     RoutingMisconfig --> CheckNSG["Inspect Effective Security Rules &<br/>UDR Next Hop<br/>Remediation: Add NSG allow rule or<br/>fix 0.0.0.0/0 route via Firewall"]

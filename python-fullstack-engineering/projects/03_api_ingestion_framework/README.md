@@ -6,7 +6,7 @@ Fetch upstream FX rates reliably with bounded retries and strict Pydantic v2 res
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     CALLER["Ingestion Runner"] -->|"Attempt 1..N"| RETRY["Retry Controller"] --> API["Upstream FX API"] --> SCHEMA["Pydantic v2 Contract"]
 ```
 

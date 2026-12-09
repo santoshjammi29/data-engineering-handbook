@@ -11,7 +11,7 @@
 - **Gold (Aggregated & Business Dimensional)**: Star-schema fact and dimension models, curated metrics, and KPI tables optimized for sub-second dashboard performance.
 
 ```mermaid
-graph LR
+graph TB
     subgraph Bronze["Bronze Layer (Raw)"]
         B1["Raw CDC Streams"]
         B2["Batch Parquet Drops"]
@@ -24,6 +24,6 @@ graph LR
         G1["fct_revenue_daily"]
         G2["dim_customer_retention"]
     end
-    Bronze -->|"Schema Validation & Dedup"| Silver
-    Silver -->|"Dimensional Modeling & KPI<br/>Rollups"| Gold
+    Bronze -->|"Schema Validation &<br/>Dedup"| Silver
+    Silver -->|"Dimensional Modeling<br/>& KPI<br/>Rollups"| Gold
 ```

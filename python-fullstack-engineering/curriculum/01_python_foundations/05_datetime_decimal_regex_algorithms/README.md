@@ -11,11 +11,11 @@ Four pillars underpin reliable financial data pipelines:
 4. **Core Algorithms**: `O(N)` duplicate detection via idempotency keys and running-balance statement generation.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Raw Event Stream"] -->|"UTC + business_date"| B["Temporal Normalization"]
     B -->|"Regex + PII Mask"| C["Validated Payload"]
     C -->|"O(N) Idempotency Set"| D["Deduplicated Ledger"]
-    D -->|"Decimal ROUND_HALF_EVEN"| E["Account Statement"]
+    D -->|"Decimal<br/>ROUND_HALF_EVEN"| E["Account Statement"]
 ```
 
 ## Progressive Concepts

@@ -22,42 +22,42 @@
 ### End-to-End FinScale Synapse Coexistence & Cutover Topology
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SRC["Operational & Lakehouse Sources"]
-        ADLS["ADLS Gen2 (stfinscalepayprod01 Delta & Parquet)"]
-        KV["Azure Key Vault (CMK & Secrets)"]
-    end
-
-    subgraph SYNW["synw-finscale-pay-prod-uks (Managed VNet + Exfil Protection)"]
-        DW["Dedicated SQL Pool (sqldw_finscale_prod DW500c - 60 Dist)"]
-        SLS["Serverless SQL Pool (Built-in OPENROWSET DELTA)"]
-        WLM["Workload Groups (wg_etl_batch vs wg_bi_interactive)"]
-    end
-
-    subgraph MIG["14-Day Dual-Run Parity & Cutover Plane"]
-        STG["ADLS migration_stage (CETAS / COPY Parquet)"]
-        PAR["Parity Auditor (COUNT + SUM + HASHBYTES SHA2_256)"]
-        DBX["Azure Databricks & Fabric OneLake (Target Gold)"]
-        PBI["Power BI Semantic Models (Direct Lake Cutover)"]
+        ADLS["ADLS Gen2<br/>(Delta & Parquet)"]
+        KV["Azure Key Vault<br/>(CMK & Secrets)"]
     end
 
     subgraph CD["Azure DevOps YAML (OIDC WIF)"]
-        GIT["Synapse Git (collaboration + workspace_publish)"]
-        DAC["SqlPackage (.dacpac LockTimeout 10s)"]
+        GIT["Synapse Git<br/>(workspace_publish)"]
+        DAC["SqlPackage<br/>(.dacpac LockTimeout 10s)"]
     end
 
-    ADLS -->|"Managed Private Endpoint + COPY INTO"| DW
-    ADLS -->|"Managed Identity + OPENROWSET DELTA"| SLS
-    KV -.->|"TDE CMK + Managed Identity"| SYNW
-    WLM -.->|"Concurrency Slots & Importance"| DW
-    DW -->|"CETAS Dual-Run Export"| STG
-    SLS -->|"Read-Only Lakehouse Views"| PAR
+    subgraph SYNW["synw-finscale-pay-prod-uks"]
+        WLM["Workload Groups<br/>(wg_etl vs wg_bi)"]
+        DW["Dedicated SQL Pool<br/>(DW500c - 60 Dist)"]
+        SLS["Serverless SQL Pool<br/>(OPENROWSET DELTA)"]
+    end
+
+    subgraph MIG["14-Day Dual-Run Parity & Cutover"]
+        STG["ADLS migration_stage<br/>(CETAS / COPY Parquet)"]
+        DBX["Azure Databricks &<br/>Fabric OneLake (Gold)"]
+        PAR["Parity Auditor<br/>(COUNT + SUM + HASHBYTES)"]
+        PBI["Power BI Models<br/>(Direct Lake Cutover)"]
+    end
+
+    ADLS -->|"Private Endpoint<br/>+ COPY INTO"| DW
+    ADLS -->|"Managed Identity<br/>+ OPENROWSET"| SLS
+    KV -.->|"TDE CMK + MI"| SYNW
+    WLM -.->|"Concurrency<br/>& Slots"| DW
+    DW -->|"CETAS Export"| STG
+    SLS -->|"Lakehouse Views"| PAR
     STG --> PAR
-    DBX -->|"Parallel Gold Output"| PAR
-    PAR -->|"14-Day Zero-Drift Gate Passed"| PBI
+    DBX -->|"Parallel Gold"| PAR
+    PAR -->|"14-Day Zero-Drift<br/>Gate Passed"| PBI
     DBX -->|"OneLake Shortcuts"| PBI
-    GIT -->|"Synapse workspace deployment"| SYNW
-    DAC -->|"Schema Deploy + DWU Guard"| DW
+    GIT -->|"Workspace Deploy"| SYNW
+    DAC -->|"Schema + DWU Guard"| DW
 ```
 
 ---

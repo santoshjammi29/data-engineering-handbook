@@ -11,18 +11,18 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: Widespread Pipeline Failures<br/>or Missing Azure Monitor Alerts"] --> ScopeCheck{"Check Azure Service Health<br/>and Resource Health"}
+    Alert["SEV-1 Alert: Widespread<br/>Pipeline Failures<br/>or Missing Azure Monitor<br/>Alerts"] --> ScopeCheck{"Check Azure Service<br/>Health<br/>and Resource Health"}
 
-    ScopeCheck -->|"Active Azure Platform Outage in Region"| PlatformIncident["Step 1: Confirm Impacted Services in<br/>Service Health and Open Sev-A Case"]
-    ScopeCheck -->|"Platform Healthy: Telemetry / Alerting Broken"| AlertPipeline["Step 1: Inspect Log Analytics Ingestion,<br/>Alert Rule Status, and Action Group"]
+    ScopeCheck -->|"Active Azure<br/>Platform Outage in<br/>Region"| PlatformIncident["Step 1: Confirm Impacted<br/>Services in<br/>Service Health and Open<br/>Sev-A Case"]
+    ScopeCheck -->|"Platform Healthy:<br/>Telemetry / Alerting<br/>Broken"| AlertPipeline["Step 1: Inspect Log<br/>Analytics Ingestion,<br/>Alert Rule Status, and<br/>Action Group"]
 
     PlatformIncident --> BlastRadius{"Impact Exceeds RTO /<br/>Region Down?"}
-    BlastRadius -->|"Yes: Regional Data Service Down"| FailoverPlan["Activate BCDR Runbook: SQL Failover Group /<br/>RA-GRS Storage / Secondary Region Pool"]
-    BlastRadius -->|"No: Transient Degradation"| HoldTraffic["Pause Non-Critical Batches and Monitor<br/>Azure Status Updates"]
+    BlastRadius -->|"Yes: Regional Data<br/>Service Down"| FailoverPlan["Activate BCDR Runbook:<br/>SQL Failover Group /<br/>RA-GRS Storage /<br/>Secondary Region Pool"]
+    BlastRadius -->|"No: Transient<br/>Degradation"| HoldTraffic["Pause Non-Critical<br/>Batches and Monitor<br/>Azure Status Updates"]
 
     AlertPipeline --> RuleErr{"Telemetry Gap?"}
-    RuleErr -->|"Alert Rule Disabled / Query Error"| FixRule["Fix KQL Query / Managed Identity Auth<br/>on Scheduled Query Rule"]
-    RuleErr -->|"Action Group Webhook / Teams Failed"| FixActionGroup["Verify Action Group Webhook URL /<br/>TLS / Rate Limits"]
+    RuleErr -->|"Alert Rule Disabled<br/>/ Query Error"| FixRule["Fix KQL Query / Managed<br/>Identity Auth<br/>on Scheduled Query Rule"]
+    RuleErr -->|"Action Group Webhook<br/>/ Teams Failed"| FixActionGroup["Verify Action Group<br/>Webhook URL /<br/>TLS / Rate Limits"]
 ```
 
 ---

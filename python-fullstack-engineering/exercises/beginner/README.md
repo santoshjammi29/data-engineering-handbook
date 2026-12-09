@@ -39,8 +39,8 @@ Stub module: [`exercises_beginner.py`](exercises_beginner.py) · Solution module
 | 31 | `ex_beg_031` | Partition rows into (valid, quarantined) based on currency allowlist. | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |
 | 32 | `ex_beg_032` | Return reconciliation variance (source_sum - target_sum) quantized to 0.01. | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |
 | 33 | `ex_beg_033` | Enforce four-eyes check: maker and checker must be non-empty and distinct. | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |
-| 34 | `ex_beg_034` | Map KYC risk score (0-100) to LOW (<40), MEDIUM (40-74), or HIGH (>=75). | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |
-| 35 | `ex_beg_035` | Build Hive-style partition path '<table>/year=YYYY/month=MM/day=DD'. | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |
+| 34 | `ex_beg_034` | Map KYC risk score (0-100) to LOW (`<40`), MEDIUM (`40-74`), or HIGH (`>=75`). | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |
+| 35 | `ex_beg_035` | Build Hive-style partition path `` `<table>/year=YYYY/month=MM/day=DD` ``. | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |
 | 36 | `ex_beg_036` | Return events strictly newer than the watermark timestamp. | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |
 | 37 | `ex_beg_037` | Sort transactions by Decimal amount descending, then txn_id ascending. | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |
 | 38 | `ex_beg_038` | Parse newline-delimited JSON (NDJSON) skipping blank lines. | [`solutions_beginner.py`](../../solutions/beginner/solutions_beginner.py) |

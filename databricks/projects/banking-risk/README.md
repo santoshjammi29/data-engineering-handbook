@@ -87,10 +87,6 @@ pytest tests/
 
 ---
 
----
-
----
-
 ## 🖼️ Master Whiteboard Architecture Blueprints
 
 The repository incorporates publication-grade architectural whiteboard blueprints mirrored under [`assets/whiteboards/`](../../../assets/whiteboards) and indexed with comprehensive multi-persona breakdowns, failure modes, and engine internals in [`docs/whiteboard_diagrams/README.md`](docs/whiteboard_diagrams/README.md).

@@ -7,10 +7,10 @@
 Data engineering pipelines constantly ingest and emit files: CSV settlement extracts, JSON/NDJSON event streams, and XML ISO 20022 payment messages. Always use `pathlib.Path` for cross-platform paths, explicit `encoding="utf-8"`, `tempfile.TemporaryDirectory` for hermetic tests, and streaming line-by-line iteration so large files never blow up RAM.
 
 ```mermaid
-flowchart LR
-    A["Input Files (CSV / JSON / XML)"] -->|"pathlib + UTF-8"| B["Streaming Parser"]
-    B -->|"Decimal & Schema Check"| C["Normalized Records"]
-    C -->|"Atomic Write (temp + replace)"| D["Output NDJSON Ledger"]
+flowchart TB
+    A["Input Files (CSV / JSON<br/>/ XML)"] -->|"pathlib + UTF-8"| B["Streaming Parser"]
+    B -->|"Decimal & Schema<br/>Check"| C["Normalized Records"]
+    C -->|"Atomic Write (temp +<br/>replace)"| D["Output NDJSON Ledger"]
 ```
 
 ## Progressive Concepts

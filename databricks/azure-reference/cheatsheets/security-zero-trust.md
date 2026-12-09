@@ -122,22 +122,22 @@ az role assignment create \
 Private Endpoints assign a private IP address from your Virtual Network subnet to Azure PaaS services (ADLS Gen2, SQL Database, Cosmos DB, Key Vault, Azure OpenAI), completely disabling public internet exposure.
 
 ```mermaid
-flowchart LR
-    subgraph Corporate_VNet["Spoke Virtual Network (10.1.0.0/16)"]
-        VMApp["Compute: App / Spark Worker<br/>IP: 10.1.2.4"]
+flowchart TB
+    subgraph Corporate_VNet["Spoke Virtual Network<br/>(10.1.0.0/16)"]
+        VMApp["Compute: App / Spark<br/>Worker<br/>IP: 10.1.2.4"]
         PE["Private Endpoint NIC<br/>IP: 10.1.10.15"]
     end
 
     subgraph Private_DNS["Azure Private DNS Zone"]
-        Zone["privatelink.blob.core.windows.net<br/>stlakehouse.privatelink... ➔<br/>10.1.10.15"]
+        Zone["privatelink.blob.core.windows.net<br/>stlakehouse.privatelink...<br/>➔ 10.1.10.15"]
     end
 
     subgraph Azure_PaaS["Azure Storage Backbone"]
         Storage[("ADLS Gen2 Account<br/>Public Access: DISABLED")]
     end
 
-    VMApp -->|Resolves Private IP via DNS| Zone
-    VMApp -->|"Encrypted Private Backbone<br/>Traffic"| PE
+    VMApp -->|"Resolves Private IP<br/>via DNS"| Zone
+    VMApp -->|"Encrypted Private<br/>Backbone<br/>Traffic"| PE
     PE --> Azure_PaaS
 ```
 

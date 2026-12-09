@@ -19,7 +19,7 @@
       </a>
       <br><strong><a href="#unity-catalog-governance">Unity Catalog Unified Governance & 3-Level Namespace</a></strong><br>
       <em>Centralized Metastore, 3-Level Namespace, Dynamic Row/Column Masking, and Delta Sharing</em><br>
-      <small>`Unity Catalog` · `Data Governance` · `3-Level Namespace` · `Row Filters`</small><br>
+      <small><code>Unity Catalog</code> · <code>Data Governance</code> · <code>3-Level Namespace</code> · <code>Row Filters</code></small><br>
       <a href="#unity-catalog-governance">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -28,7 +28,7 @@
       </a>
       <br><strong><a href="#purview-governance-catalog">Microsoft Purview Enterprise Governance Architecture</a></strong><br>
       <em>Unified Multi-Cloud Data Map, Automated Scanning, Business Glossary, and End-to-End Lineage</em><br>
-      <small>`Microsoft Purview` · `Data Governance` · `Data Map` · `Data Lineage`</small><br>
+      <small><code>Microsoft Purview</code> · <code>Data Governance</code> · <code>Data Map</code> · <code>Data Lineage</code></small><br>
       <a href="#purview-governance-catalog">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -39,7 +39,7 @@
       </a>
       <br><strong><a href="#data-quality-wap-quarantine">Data Quality Observability & Write-Audit-Publish (WAP) Circuit Breaker Flow</a></strong><br>
       <em>Data Contracts, Automated Validation Gates, Zero-Downtime Fast-Forwarding & Quarantine</em><br>
-      <small>`Data Quality` · `Write-Audit-Publish` · `WAP Pattern` · `Data Contracts`</small><br>
+      <small><code>Data Quality</code> · <code>Write-Audit-Publish</code> · <code>WAP Pattern</code> · <code>Data Contracts</code></small><br>
       <a href="#data-quality-wap-quarantine">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -48,7 +48,7 @@
       </a>
       <br><strong><a href="#lakehouse-access-masking-lifecycle">Lakehouse Fine-Grained Access Control, Dynamic Masking & Entra/ABAC Enforcement</a></strong><br>
       <em>Role-Based & Attribute-Based Access Control (RBAC/ABAC), Row Filters & Column Masking Rules</em><br>
-      <small>`Access Control` · `Dynamic Masking` · `Row-Level Security` · `RLS`</small><br>
+      <small><code>Access Control</code> · <code>Dynamic Masking</code> · <code>Row-Level Security</code> · <code>RLS</code></small><br>
       <a href="#lakehouse-access-masking-lifecycle">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>

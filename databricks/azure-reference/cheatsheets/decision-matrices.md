@@ -17,19 +17,19 @@ Definitive decision matrices and flowcharts for choosing the optimal Azure servi
 
 ```mermaid
 flowchart TD
-    Start([New Workload Deployment]) --> Q_OS{"Do you need direct OS / kernel<br/>access or custom drivers?"}
-    Q_OS -- Yes --> VM["Azure Virtual Machines / VMSS"]
-    Q_OS -- No --> Q_Container{"Is application packaged in Docker<br/>containers?"}
+    Start([New Workload Deployment]) --> Q_OS{"Do you need direct OS /<br/>kernel access or custom<br/>drivers?"}
+    Q_OS -- Yes --> VM["Azure Virtual Machines /<br/>VMSS"]
+    Q_OS -- No --> Q_Container{"Is application<br/>packaged<br/>in Docker<br/>containers?"}
 
-    Q_Container -- No --> Q_EventDriven{"Is it pure event-driven code<br/>executed on triggers?"}
-    Q_EventDriven -- Yes --> Fn["Azure Functions (Serverless)"]
-    Q_EventDriven -- No --> AppService["Azure App Service (PaaS Web/API)"]
+    Q_Container -- No --> Q_EventDriven{"Is it pure event-driven<br/>code executed on<br/>triggers?"}
+    Q_EventDriven -- Yes --> Fn["Azure Functions<br/>(Serverless)"]
+    Q_EventDriven -- No --> AppService["Azure App Service<br/>(PaaS<br/>Web/API)"]
 
-    Q_Container -- Yes --> Q_K8sOrchestration{"Do you need full Kubernetes API,<br/>custom CRDs, or fine-grained<br/>cluster control?"}
-    Q_K8sOrchestration -- Yes --> AKS["Azure Kubernetes Service (AKS)"]
-    Q_K8sOrchestration -- No --> Q_Microservices{"Microservices with Dapr, KEDA, and<br/>scale-to-zero?"}
-    Q_Microservices -- Yes --> ACA["Azure Container Apps (ACA)"]
-    Q_Microservices -- No --> AppServiceContainer["App Service on Containers / ACI"]
+    Q_Container -- Yes --> Q_K8sOrchestration{"Do you need full<br/>Kubernetes API,<br/>custom CRDs, or<br/>fine-grained<br/>cluster control?"}
+    Q_K8sOrchestration -- Yes --> AKS["Azure Kubernetes<br/>Service<br/>(AKS)"]
+    Q_K8sOrchestration -- No --> Q_Microservices{"Microservices with<br/>Dapr,<br/>KEDA, and<br/>scale-to-zero?"}
+    Q_Microservices -- Yes --> ACA["Azure Container Apps<br/>(ACA)"]
+    Q_Microservices -- No --> AppServiceContainer["App Service on<br/>Containers / ACI"]
 ```
 
 ### Compute Services Comparison
@@ -50,20 +50,20 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    StartData([Storage / Database Selection]) --> Q_Structured{"Structured relational data with<br/>strict SQL ACID?"}
+    StartData([Storage / Database Selection]) --> Q_Structured{"Structured relational<br/>data with strict SQL<br/>ACID?"}
 
-    Q_Structured -- Yes --> Q_Scale{"Single-node RDBMS or globally<br/>distributed multi-region?"}
+    Q_Structured -- Yes --> Q_Scale{"Single-node RDBMS or<br/>globally distributed<br/>multi-region?"}
     Q_Scale -- Multi-Region / NoSQL --> Cosmos["Azure Cosmos DB"]
     Q_Scale -- Single-Node / HA --> Q_Engine{"Preferred SQL Engine?"}
-    Q_Engine -- T-SQL / SQL Server --> AzureSQL["Azure SQL Database / Managed<br/>Instance"]
-    Q_Engine -- PostgreSQL --> PgFlex["Azure Database for PostgreSQL<br/>Flexible"]
-    Q_Engine -- MySQL --> MyFlex["Azure Database for MySQL Flexible"]
+    Q_Engine -- T-SQL / SQL Server --> AzureSQL["Azure SQL Database /<br/>Managed Instance"]
+    Q_Engine -- PostgreSQL --> PgFlex["Azure Database for<br/>PostgreSQL Flexible"]
+    Q_Engine -- MySQL --> MyFlex["Azure Database for<br/>MySQL Flexible"]
 
-    Q_Structured -- No --> Q_DataLake{"Analytical Big Data Lakehouse or<br/>General File/Object?"}
-    Q_DataLake -- Analytical Lakehouse --> ADLS["Azure Data Lake Storage Gen2 (HNS)"]
-    Q_DataLake -- General File/Object --> Q_Protocol{"File Protocol (SMB/NFS) or HTTP<br/>REST?"}
+    Q_Structured -- No --> Q_DataLake{"Analytical Big Data<br/>Lakehouse or<br/>General File/Object?"}
+    Q_DataLake -- Analytical Lakehouse --> ADLS["Azure Data Lake<br/>Storage Gen2 (HNS)"]
+    Q_DataLake -- General File/Object --> Q_Protocol{"File Protocol<br/>(SMB/NFS) or HTTP<br/>REST?"}
     Q_Protocol -- HTTP REST Blob --> Blob["Azure Blob Storage"]
-    Q_Protocol -- SMB / Enterprise NFS --> Q_IOPS{"Ultra-high IOPS / sub-millisecond?"}
+    Q_Protocol -- SMB / Enterprise NFS --> Q_IOPS{"Ultra-high IOPS /<br/>sub-millisecond?"}
     Q_IOPS -- Yes --> ANF["Azure NetApp Files"]
     Q_IOPS -- Standard --> AzureFiles["Azure Files"]
 ```

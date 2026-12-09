@@ -108,7 +108,7 @@ def update_readme_blocks(base_dir: Path | None = None, check: bool = False) -> b
         rf"{re.escape(BEGIN_MODULES_MARKER)}.*?{re.escape(END_MODULES_MARKER)}",
         re.DOTALL,
     )
-    replacement = f"{BEGIN_MODULES_MARKER}\n{table_content}\n{END_MODULES_MARKER}"
+    replacement = f"{BEGIN_MODULES_MARKER}\n\n{table_content}\n\n{END_MODULES_MARKER}"
 
     if not pattern.search(content):
         return False

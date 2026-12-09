@@ -16,6 +16,6 @@ dbt provides five fundamental persistence strategies:
 | Materialization | Write Cost | Read Latency | Storage Overhead | Best Fit |
 | :--- | :--- | :--- | :--- | :--- |
 | `view` | Lowest (Metadata) | High (Full Scan) | None | Staging models, lightweight abstractions |
-| `table` | High (Full Rebuild) | Low (Precomputed) | High | Small-to-medium marts ($< 10\text{M}$ rows) |
+| `table` | High (Full Rebuild) | Low (Precomputed) | High | Small-to-medium marts (&lt; 10M rows) |
 | `incremental` | Low-to-Medium | Low | High | Large transactional fact tables |
 | `materialized_view` | Managed by Engine | Lowest | Managed | Low-latency dashboard feeds |

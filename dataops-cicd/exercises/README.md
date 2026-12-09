@@ -8,6 +8,7 @@
 ## Labs Index
 
 <!-- BEGIN GENERATED_INDEX -->
+
 *Manifest count: **21** labs.*
 
 | Lab | Level | Title | Pillars |
@@ -33,6 +34,7 @@
 | **Lab 19** | `L3` | [Lab 19: ADF, SQL DACPAC & Logic Apps Cross-Service Incident Simulation](lab_19_adf_sql_logicapps_incident_simulation.md) | SRE & Observability, Azure Data Factory & Integration |
 | **Lab 20** | `L4` | [Lab 20: End-to-End Enterprise Deployment and Rollback Drill](lab_20_end_to_end_deploy_and_rollback.md) | DevOps, CI/CD & Orchestration |
 | **Lab 21** | `L4` | [Lab 21: Production Incident Leadership, SEV-1 Command & Blameless RCA](lab_21_production_incident_leadership_rca.md) | Enterprise Platform Engineering & Leadership, SRE & Observability |
+
 <!-- END GENERATED_INDEX -->
 
 ---

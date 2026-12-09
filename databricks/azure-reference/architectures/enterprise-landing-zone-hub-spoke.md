@@ -26,16 +26,16 @@ Enterprise scale demands multi-subscription governance to avoid resource limits 
 
 ```mermaid
 flowchart TD
-    Root["🏢 Tenant Root Management Group"] --> Platform["🛡️ Platform MG"]
+    Root["🏢 Tenant Root<br/>Management Group"] --> Platform["🛡️ Platform MG"]
     Root --> LandingZones["🚀 Landing Zones MG"]
     Root --> Sandbox["🧪 Sandbox MG"]
 
-    Platform --> Identity["Subscription: Identity & Entra ID"]
-    Platform --> Management["Subscription: Ops & Log Analytics"]
-    Platform --> Connectivity["Subscription: Hub Networking &<br/>Firewalls"]
+    Platform --> Identity["Subscription: Identity<br/>& Entra ID"]
+    Platform --> Management["Subscription: Ops &<br/>Log Analytics"]
+    Platform --> Connectivity["Subscription: Hub<br/>Networking & Firewalls"]
 
-    LandingZones --> Corp["Subscription: Corporate Internal<br/>(No Public IP)"]
-    LandingZones --> Online["Subscription: Online Public-Facing<br/>Apps"]
+    LandingZones --> Corp["Subscription:<br/>Corporate Internal (No<br/>Public IP)"]
+    LandingZones --> Online["Subscription: Online<br/>Public-Facing Apps"]
 ```
 
 ---
@@ -45,32 +45,32 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph OnPrem["Enterprise On-Premises"]
-        Datacenter[Corporate Datacenter / Branch Offices]
+        Datacenter["Corporate Datacenter /<br/>Branch Offices"]
     end
 
-    subgraph Hub_VNet["Connectivity Hub VNet (10.0.0.0/16)"]
-        Gateway[ExpressRoute / VPN Gateway]
-        Firewall[Azure Firewall Premium: TLS Inspection & IDPS]
-        Bastion[Azure Bastion: Secure RDP/SSH]
-        DNSResolver[Azure DNS Private Resolver]
+    subgraph Hub_VNet["Connectivity Hub VNet<br/>(10.0.0.0/16)"]
+        Gateway["ExpressRoute / VPN<br/>Gateway"]
+        Firewall["Azure Firewall Premium:<br/>TLS Inspection & IDPS"]
+        Bastion["Azure Bastion: Secure<br/>RDP/SSH"]
+        DNSResolver["Azure DNS Private<br/>Resolver"]
     end
 
-    Datacenter <==>|"ExpressRoute Dedicated Private<br/>Circuit"| Gateway
+    Datacenter <==>|"ExpressRoute<br/>Dedicated Private<br/>Circuit"| Gateway
     Gateway --> Firewall
 
-    subgraph Spoke_Data["Data Platform Spoke VNet (10.1.0.0/16)"]
-        ADLS_PE["Private Endpoint: ADLS Gen2"]
-        Databricks["Azure Databricks Managed VNet"]
-        Synapse["Fabric / Synapse Managed VNet"]
+    subgraph Spoke_Data["Data Platform Spoke VNet<br/>(10.1.0.0/16)"]
+        ADLS_PE["Private Endpoint: ADLS<br/>Gen2"]
+        Databricks["Azure Databricks Managed<br/>VNet"]
+        Synapse["Fabric / Synapse Managed<br/>VNet"]
     end
 
-    subgraph Spoke_Apps["Application Spoke VNet (10.2.0.0/16)"]
-        AKS["Azure Kubernetes Service (Azure<br/>CNI Overlay)"]
-        AppSvc["App Service (Regional VNet<br/>Integration)"]
+    subgraph Spoke_Apps["Application Spoke VNet<br/>(10.2.0.0/16)"]
+        AKS["Azure Kubernetes Service<br/>(Azure<br/>CNI Overlay)"]
+        AppSvc["App Service (Regional<br/>VNet Integration)"]
     end
 
-    Firewall <-->|"VNet Peering + UDR: 0.0.0.0/0"| Spoke_Data
-    Firewall <-->|"VNet Peering + UDR: 0.0.0.0/0"| Spoke_Apps
+    Firewall <-->|"VNet Peering + UDR:<br/>0.0.0.0/0"| Spoke_Data
+    Firewall <-->|"VNet Peering + UDR:<br/>0.0.0.0/0"| Spoke_Apps
 ```
 
 ---
@@ -80,6 +80,7 @@ flowchart TD
 To enforce Zero Trust and prevent data exfiltration, all outbound traffic from spoke subnets is forced through the central Azure Firewall using **User Defined Routes (UDR)**:
 
 ### Route Table Configuration (`rt-spoke-to-firewall`)
+
 | Route Name | Address Prefix | Next Hop Type | Next Hop IP | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | **DefaultOutbound** | `0.0.0.0/0` | Virtual Appliance | `10.0.1.4` (Azure Firewall) | Forces all internet and cross-spoke traffic through Firewall IDPS inspection |

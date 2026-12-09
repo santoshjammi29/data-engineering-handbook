@@ -22,32 +22,32 @@
 ### SQL Server & Azure SQL Query Engine & Seam Architecture
 
 ```mermaid
-flowchart LR
-    subgraph OLTP["Operational Tier (sql-finscale-pay-prod-uks / sqldb-finscale-ods-prod)"]
-        TXN["Payment Auth & Settlement Apps (Entra ID + Always Encrypted CMK)"]
-        TBL["dbo.payment_ledger & dbo.merchant_settlement (RCSI + Change Tracking)"]
-        CCI["dbo.payment_ledger_archive (Clustered Columnstore Index)"]
-        QS["Query Store (Plan Regression Lock) & Extended Events"]
+flowchart TB
+    subgraph OLTP["Operational Tier (sql-finscale-pay-prod-uks)"]
+        TXN["Payment Auth & Settlement<br/>(Entra ID + Always Encrypted)"]
+        TBL["dbo.payment_ledger &<br/>merchant_settlement (RCSI + CT)"]
+        CCI["dbo.payment_ledger_archive<br/>(Clustered Columnstore)"]
+        QS["Query Store (Plan Lock)<br/>& Extended Events"]
     end
 
     subgraph SEAM["ADF Incremental Seam (mi-finscale-adf-prod)"]
-        WM["dbo.etl_watermark & dbo.usp_commit_etl_watermark"]
-        SHIR["ADF SHIR / Managed VNet IR (Zero Shared Read Locks)"]
+        WM["dbo.etl_watermark &<br/>usp_commit_etl_watermark"]
+        SHIR["ADF SHIR / Managed VNet<br/>(Zero Shared Read Locks)"]
     end
 
-    subgraph CICD["Immutable Schema Delivery (Azure DevOps OIDC WIF)"]
-        PROJ["SDK .sqlproj + tSQLt Unit Tests"]
-        DAC["Compiled .dacpac + SqlPackage Script Diff"]
-        ADO["OIDC Deploy (BlockOnPossibleDataLoss=True + DatabaseLockTimeout=10)"]
+    subgraph CICD["Immutable Schema Delivery (OIDC WIF)"]
+        PROJ["SDK .sqlproj +<br/>tSQLt Unit Tests"]
+        DAC["Compiled .dacpac +<br/>SqlPackage Script Diff"]
+        ADO["OIDC Deploy<br/>(BlockOnPossibleDataLoss=True)"]
     end
 
-    TXN -->|"Typed sp_executesql + TRY/CATCH"| TBL
+    TXN -->|"Typed sp_executesql<br/>+ TRY/CATCH"| TBL
     TBL -->|"Nightly Partition Switch"| CCI
-    TBL -->|"Runtime Plans & Wait Stats"| QS
-    TBL -->|"CHANGETABLE Keyset Read (RCSI)"| SHIR
-    WM -->|"Atomic High-Water Mark Commit"| SHIR
+    TBL -->|"Runtime Plans<br/>& Wait Stats"| QS
+    TBL -->|"CHANGETABLE<br/>Keyset Read"| SHIR
+    WM -->|"Atomic High-Water<br/>Mark Commit"| SHIR
     PROJ -->|"Build Once"| DAC
-    DAC -->|"Expand-and-Contract Publish"| TBL
+    DAC -->|"Expand-and-Contract<br/>Publish"| TBL
     ADO --> DAC
 ```
 
@@ -764,23 +764,24 @@ GO
 * **Alert (`06:07 UTC`):** Azure Monitor fired **`SEV-1: sqldb-finscale-ods-prod CPU >= 98% for 5m`** alongside PagerDuty alerts for application connection timeouts (`Execution Timeout Expired`) and ADF `Copy` latency spiking past its `15-minute` SLO.
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
-    participant Sun as Sunday Maintenance Job (Micro Tier)
-    participant SQL as sqldb-finscale-ods-prod Optimizer & Plan Cache
-    participant Mon as Monday 06:00 UTC Batch (Enterprise Tier)
-    participant QS as Query Store (sqldb-finscale-ods-prod)
-    participant OnCall as Staff Data Engineer (SSMS)
+    participant Sun as Sun Maint.<br/>(Micro)
+    participant SQL as SQL Engine<br/>Plan Cache
+    participant Mon as Mon Batch<br/>(Enterprise)
+    participant QS as Query<br/>Store
+    participant OnCall as Staff DE<br/>(SSMS)
 
-    Sun->>SQL: Execute sp_reconcile_daily_settlements (@merchant_tier='MICRO', 12 rows)
-    SQL->>SQL: Compile & cache plan_id 412 (Nested Loops + Key Lookup, 1 MB grant)
-    Mon->>SQL: Execute 48 concurrent calls (@merchant_tier='ENTERPRISE', 4.8M rows)
-    SQL-->Mon: Reuse cached plan_id 412 causing 41.2M logical reads and 890 MB tempdb spill
-    Note over SQL,Mon: CPU saturates at 99 percent and payout workers stall
-    OnCall->>SQL: Query sys.dm_exec_requests & Query Store Top Resource Consumers
-    QS-->OnCall: Reveal plan_id 412 regression vs historical plan_id 389 (Hash Match)
-    OnCall->>QS: Run sp_query_store_force_plan(query_id=1842, plan_id=389)
-    QS-->SQL: Pin Hash Match plan and CPU drops to 18 percent in 45 seconds
+    Sun->>SQL: Exec sp_reconcile_daily_settlements<br/>(@merchant_tier='MICRO', 12 rows)
+    SQL->>SQL: Compile & cache plan_id 412<br/>(Nested Loops + Key Lookup, 1 MB)
+    Mon->>SQL: Run 48 concurrent calls<br/>(@merchant_tier='ENTERPRISE', 4.8M)
+    SQL-->Mon: Reuse plan_id 412 causing 41.2M reads<br/>& 890 MB tempdb spill
+    Note over SQL,Mon: CPU hits 99% and payout<br/>workers stall
+    OnCall->>SQL: Query sys.dm_exec_requests &<br/>Query Store Top Consumers
+    QS-->OnCall: Expose plan_id 412 regression<br/>vs plan_id 389 (Hash Match)
+    OnCall->>QS: Exec sp_query_store_force_plan<br/>(query_id=1842, plan_id=389)
+    QS-->SQL: Pin Hash Match plan, CPU drops<br/>to 18% in 45 seconds
 ```
 
 ### Triage Sequence (Exact Checks Executed in SSMS)

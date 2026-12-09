@@ -33,15 +33,17 @@ Designed for global connected vehicle fleets, e-commerce clickstream analytics, 
 ```mermaid
 flowchart TD
     subgraph Event_Producers["Distributed Event Ingress"]
-        Vehicles[Connected Vehicles / Telemetry]
-        WebEvents[Web & Mobile Clickstreams]
-        POS[Point of Sale Payment Gateways]
+        direction TB
+        Vehicles["Connected Vehicles /<br/>Telemetry"]
+        WebEvents["Web & Mobile<br/>Clickstreams"]
+        POS["Point of Sale Payment<br/>Gateways"]
     end
 
-    subgraph Streaming_Ingestion["High-Throughput Ingestion Tier"]
-        EH["Azure Event Hubs (Dedicated<br/>Cluster / Kafka Protocol)"]
-        SR["Azure Schema Registry (Avro /<br/>Protobuf)"]
-        Capture["Event Hubs Capture (Continuous<br/>Avro Archive)"]
+    subgraph Streaming_Ingestion["High-Throughput<br/>Ingestion Tier"]
+        direction TB
+        EH["Azure Event Hubs<br/>(Dedicated Cluster /<br/>Kafka Protocol)"]
+        SR["Azure Schema Registry<br/>(Avro / Protobuf)"]
+        Capture["Event Hubs Capture<br/>(Continuous<br/>Avro Archive)"]
     end
 
     Vehicles -->|"MQTT / HTTPS"| EH
@@ -50,23 +52,26 @@ flowchart TD
     EH <--> SR
     EH --> Capture
 
-    subgraph Stream_Compute["Stateful Stream Compute Engine"]
-        Flink["Apache Flink on AKS / Databricks<br/>Structured Streaming"]
+    subgraph Stream_Compute["Stateful Stream Compute<br/>Engine"]
+        direction TB
+        Flink["Apache Flink on AKS /<br/>Databricks Structured<br/>Streaming"]
         EH --> Flink
     end
 
-    subgraph Hot_Cold_Serving["Multi-Tier Serving & Storage"]
-        Redis["Azure Cache for Redis: In-Memory<br/>Fast Lookup"]
-        Cosmos["Azure Cosmos DB: Sub-10ms<br/>Operational Store"]
-        KQL["Microsoft Fabric Eventhouse (KQL<br/>Engine)"]
-        OneLake[("OneLake / ADLS Gen2: Delta Parquet")]
+    subgraph Hot_Cold_Serving["Multi-Tier Serving &<br/>Storage"]
+        direction TB
+        Redis["Azure Cache for Redis:<br/>In-Memory Fast Lookup"]
+        Cosmos["Azure Cosmos DB:<br/>Sub-10ms Operational<br/>Store"]
+        KQL["Microsoft Fabric<br/>Eventhouse (KQL<br/>Engine)"]
+        OneLake[("OneLake / ADLS Gen2:<br/>Delta Parquet")]
     end
 
-    Flink -->|Atomic Counter Updates| Redis
-    Flink -->|Write Enriched State| Cosmos
-    EH -->|Direct Native Stream Connector| KQL
+    Flink -->|"Atomic Counter<br/>Updates"| Redis
+    Flink -->|"Write Enriched<br/>State"| Cosmos
+    EH -->|"Direct Native<br/>Stream Connector"| KQL
     Capture --> OneLake
-    Flink -->|Micro-Batch Parquet Sink| OneLake
+    Flink -->|"Micro-Batch<br/>Parquet Sink"| OneLake
+    Event_Producers ~~~ Streaming_Ingestion ~~~ Stream_Compute ~~~ Hot_Cold_Serving
 ```
 
 ---

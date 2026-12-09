@@ -25,12 +25,12 @@ There are two ways to generate ADF ARM templates:
 ## 2. CI/CD Orchestration Architecture
 
 ```mermaid
-flowchart LR
-    Dev["ADF Studio DEV<br/>(Git Connected)"] -->|"PR to main"| CI["Azure Pipelines CI<br/>adf-utilities validate & export"]
-    CI -->|"Immutable Artifact: ARMTemplateForFactory.json"| Stop["Pre-Deploy Script<br/>Stop-Start-AdfTriggers.ps1 -Action Stop"]
-    Stop -->|"Triggers Stopped"| ARM["ARM Template Deployment<br/>Incremental Mode + Env Params"]
-    ARM -->|"Factory Updated"| Cleanup["Delete Orphaned Resources<br/>(Optional Diff Cleanup)"]
-    Cleanup --> Start["Post-Deploy Script<br/>Stop-Start-AdfTriggers.ps1 -Action Start"]
+flowchart TB
+    Dev["ADF Studio DEV<br/>(Git Connected)"] -->|"PR to main"| CI["Azure Pipelines CI<br/>adf-utilities validate &<br/>export"]
+    CI -->|"Immutable Artifact:<br/>ARMTemplateForFactory.json"| Stop["Pre-Deploy Script<br/>Stop-Start-AdfTriggers.ps1<br/>-Action Stop"]
+    Stop -->|"Triggers Stopped"| ARM["ARM Template Deployment<br/>Incremental Mode + Env<br/>Params"]
+    ARM -->|"Factory Updated"| Cleanup["Delete Orphaned<br/>Resources<br/>(Optional Diff Cleanup)"]
+    Cleanup --> Start["Post-Deploy Script<br/>Stop-Start-AdfTriggers.ps1<br/>-Action Start"]
 ```
 
 ### Why Trigger Stop/Start Is Mandatory

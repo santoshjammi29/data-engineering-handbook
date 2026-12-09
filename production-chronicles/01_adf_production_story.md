@@ -22,34 +22,37 @@
 ### Hybrid Ingestion & Control Plane Topology
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph ONPREM["On-Premises / ExpressRoute Zone"]
-        SQL["SQL Server OLTP (40+ Ledger & Settlement Tables)"]
-        WM["Control Table dbo.etl_watermark"]
-        SHIR["2-Node HA SHIR Cluster (Windows VMSS, Outbound 443)"]
+        direction LR
+        SQL["SQL Server OLTP<br/>(40+ Ledger Tables)"]
+        WM["Control Table<br/>dbo.etl_watermark"]
+        SHIR["2-Node HA SHIR Cluster<br/>(VMSS, Outbound 443)"]
     end
 
-    subgraph ADFNET["Azure Data Factory Managed VNet IR (Data Exfiltration Guard)"]
-        PL["pl_master_metadata_ingest to ForEach (batchCount 10)"]
-        KVPE["Managed Private Endpoint (Key Vault kv-finscale-pay-prod-uks)"]
-        ADLSPE["Managed Private Endpoint (ADLS Gen2 stfinscalepayprod01)"]
-        DBXPE["Managed Private Endpoint (Databricks Jobs 2.1 API)"]
+    subgraph ADFNET["ADF Managed VNet IR (Exfil Guard)"]
+        direction LR
+        PL["pl_master_metadata_ingest<br/>ForEach (batchCount 10)"]
+        KVPE["Managed PE<br/>(Key Vault)"]
+        ADLSPE["Managed PE<br/>(ADLS Gen2)"]
+        DBXPE["Managed PE<br/>(Databricks API)"]
     end
 
     subgraph CLOUD["Azure Lakehouse Target (rg-finscale-pay-prod-uks)"]
-        KV["Azure Key Vault (mi-finscale-adf-prod Secrets User)"]
-        BRZ["ADLS Gen2 Bronze (Parquet + Snappy + run_id)"]
-        DBX["Azure Databricks (Bronze to Silver CDC Merge)"]
+        direction LR
+        KV["Azure Key Vault<br/>(mi-finscale-adf-prod)"]
+        BRZ["ADLS Gen2 Bronze<br/>(Parquet + Snappy + run_id)"]
+        DBX["Azure Databricks<br/>(Bronze to Silver CDC)"]
     end
 
-    SQL -->|"Change Tracking & Keyset Read (RCSI)"| SHIR
-    WM -->|"Active Table Metadata (Under 500 Rows)"| SHIR
-    SHIR -->|"TLS 1.3 Outbound Relay (Port 443)"| PL
-    PL -->|"Fetch Legacy SQL Creds via MI"| KVPE
+    SQL -->|"Change Tracking &<br/>Keyset Read (RCSI)"| SHIR
+    WM -->|"Active Table Metadata<br/>(Under 500 Rows)"| SHIR
+    SHIR -->|"TLS 1.3 Relay<br/>(Port 443)"| PL
+    PL -->|"Fetch Creds via MI"| KVPE
     KVPE --> KV
-    PL -->|"Staged/Direct Parquet Copy"| ADLSPE
+    PL -->|"Parquet Copy"| ADLSPE
     ADLSPE --> BRZ
-    PL -->|"POST /api/2.1/jobs/run-now (idempotency_token) + runs/get poll"| DBXPE
+    PL -->|"Jobs 2.1 run-now<br/>+ runs/get poll"| DBXPE
     DBXPE --> DBX
     BRZ --> DBX
 ```
@@ -761,20 +764,21 @@ FinScale already pays for **Azure Databricks** (`03_databricks_spark_python_stor
 * **Alert (`01:37 UTC`):** PagerDuty fired `SEV-1: FinScale_Tier1_PaymentLedger_SLA_At_Risk` (`02:00 UTC` intraday cutoff missed; `05:30 UTC` regulatory close threatened).
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 125}}}%%
 sequenceDiagram
     autonumber
-    participant Sched as ADF Trigger (01:15 UTC Month-End)
-    participant Master as pl_master_metadata_ingest
-    participant SHIR as SHIR Node 1 (16 GB RAM Single Node)
-    participant SQL as SQL Server On-Prem
+    participant Sched as ADF Trigger<br/>(01:15 UTC)
+    participant Master as pl_master_<br/>ingest
+    participant SHIR as SHIR Node 1<br/>(16 GB)
+    participant SQL as SQL Server<br/>On-Prem
 
-    Sched->>Master: Trigger 42-table restatement + intraday batch
-    Master->>SHIR: Fan out ForEach (batchCount 50) + Lookup 18,000 keys
-    SHIR->>SQL: Execute 42 simultaneous Copy queries (16 parallelCopies each)
-    SQL-->SHIR: Stream 42 Parquet row-group buffers into DiaHost memory
-    Note over SHIR: Available RAM drops under 200 MB and DiaHost crashes (OOM)
-    Master->>SHIR: Lookup lk_get_partition_keys hits 5,000-row / 4 MB cap
-    SHIR-->Master: Return ErrorCode UserErrorIntegrationRuntimeMemoryNotEnough
+    Sched->>Master: Trigger 42-table restatement<br/>+ intraday batch
+    Master->>SHIR: Fan out ForEach (batchCount 50)<br/>+ Lookup 18,000 keys
+    SHIR->>SQL: Run 42 parallel Copy queries<br/>(16 parallelCopies each)
+    SQL-->SHIR: Stream 42 Parquet row-group<br/>buffers into DiaHost RAM
+    Note over SHIR: Available RAM drops under 200 MB<br/>and DiaHost crashes (OOM)
+    Master->>SHIR: Lookup lk_get_partition_keys<br/>hits 5,000-row / 4 MB cap
+    SHIR-->Master: Return ErrorCode<br/>IntegrationRuntimeMemoryNotEnough
 ```
 
 ### Triage Sequence (Exact Checks Executed)

@@ -49,7 +49,7 @@
 
 ```mermaid
 flowchart TD
-    subgraph PlanPlane ["Catalyst Optimization Plane (Control &<br/>Compiler Lifecycle)"]
+    subgraph PlanPlane ["Catalyst Optimization<br/>Plane (Control &<br/>Compiler Lifecycle)"]
         SQL["SQL / DataFrame Code<br/>(Unresolved Logical Plan)"] -->|"Catalog Analysis"| Analyzed["Resolved Logical Plan<br/>(Types, Columns Validated)"]
         Analyzed -->|"Rule-Based Optimization<br/>(Pushdown Predicates, Constant<br/>Folding)"| OptLogical["Optimized Logical Plan"]
         OptLogical -->|"Cost-Based Optimizer (CBO)<br/>(Histograms, Cardinality<br/>Stats)"| PhysicalPlans["Physical Candidate Plans"]
@@ -89,41 +89,47 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph ControlPlane ["Databricks Control Plane (Databricks Managed)"]
-        UI["Databricks Web Workspace UI"]
-        JobsScheduler["Lakeflow Jobs Scheduler"]
-        ClusterMgr["Cluster Manager Coordinator"]
-        UCMetastore["Unity Catalog Metastore Service<br/>(Cross-Workspace Regional Anchor)"]
+    subgraph ControlPlane ["Databricks Control Plane<br/>(Databricks Managed)"]
+        direction TB
+        UI["Databricks Web<br/>Workspace UI"]
+        JobsScheduler["Lakeflow Jobs<br/>Scheduler"]
+        ClusterMgr["Cluster Manager<br/>Coordinator"]
+        UCMetastore["Unity Catalog<br/>Metastore Service<br/>(Cross-Workspace<br/>Regional Anchor)"]
     end
 
-    subgraph ComputePlane ["Customer Compute Plane (VNet / Customer Cloud<br/>Account)"]
+    subgraph ComputePlane ["Customer Compute Plane<br/>(VNet / Customer Cloud<br/>Account)"]
+        direction TB
         subgraph ComputeTypes ["Compute Engine Options"]
-            ClassicCluster["Classic Job Clusters<br/>(Customer VNet VM Allocation)"]
-            ServerlessCompute["Serverless Compute Pools<br/>(2-6 Second Ephemeral Container<br/>Spin-Up)"]
-            SQLWarehouse["Serverless SQL Warehouses<br/>(Photon C++ Vectorized Analytics)"]
+            direction TB
+            ClassicCluster["Classic Job Clusters<br/>(Customer VNet VM<br/>Allocation)"]
+            ServerlessCompute["Serverless Compute<br/>Pools (2-6 Second<br/>Ephemeral Container<br/>Spin-Up)"]
+            SQLWarehouse["Serverless SQL<br/>Warehouses<br/>(Photon C++<br/>Vectorized<br/>Analytics)"]
         end
 
-        subgraph UnityCatalogModel ["Unity Catalog 3-Tier Namespace"]
-            Catalog["Catalog: prod_lakehouse"]
+        subgraph UnityCatalogModel ["Unity Catalog 3-Tier<br/>Namespace"]
+            direction TB
+            Catalog["Catalog:<br/>prod_lakehouse"]
             Schema["Schema: silver_finance"]
             Table["Table: general_ledger"]
             Catalog --> Schema --> Table
         end
 
-        subgraph SecurityControls ["Governance & Security Policies"]
-            RLS["Row-Level Security (Row Filters)<br/>IS_ACCOUNT_GROUP_MEMBER()"]
-            Masking["Dynamic Data Masking (Column<br/>Masks)<br/>SHA-256 PII Redaction"]
-            Lineage["Automated Column-Level Lineage"]
+        subgraph SecurityControls ["Governance & Security<br/>Policies"]
+            direction TB
+            RLS["Row-Level Security (Row<br/>Filters)<br/>IS_ACCOUNT_GROUP_MEMBER()"]
+            Masking["Dynamic Data Masking<br/>(Column Masks) SHA-256<br/>PII Redaction"]
+            Lineage["Automated Column-Level<br/>Lineage"]
         end
     end
 
-    subgraph CloudStorage ["Customer Cloud Storage (ADLS Gen2 / S3<br/>Bucket)"]
-        ManagedStorage["Managed Tables (Full Lifecycle<br/>Managed)"]
-        ExternalStorage["External Tables (Custom Cloud URI)"]
+    subgraph CloudStorage ["Customer Cloud Storage<br/>(ADLS Gen2 / S3 Bucket)"]
+        direction TB
+        ManagedStorage["Managed Tables (Full<br/>Lifecycle Managed)"]
+        ExternalStorage["External Tables<br/>(Custom Cloud URI)"]
     end
 
     ControlPlane <-->|"mTLS Private Link"| ComputePlane
-    ComputePlane -->|"Managed Identity / IAM Role"| CloudStorage
+    ComputePlane -->|"Managed Identity /<br/>IAM Role"| CloudStorage
     UnityCatalogModel --> SecurityControls
 ```
 
@@ -141,24 +147,24 @@ flowchart TD
 *Archetype: 3-Panel Under-the-Hood Mechanism*
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Panel1 ["1. Input & ACID Commit Layer"]
-        WriteOp["Write Operation<br/>(INSERT / MERGE / UPDATE)"]
+        WriteOp["Write Operation<br/>(INSERT / MERGE /<br/>UPDATE)"]
         DeltaLog["_delta_log/<br/>000000.json<br/>000001.json<br/>000010.checkpoint.parquet"]
-        OCC["Optimistic Concurrency Control<br/>(Conflict Validation at Commit)"]
+        OCC["Optimistic Concurrency<br/>Control<br/>(Conflict Validation at<br/>Commit)"]
         WriteOp --> OCC --> DeltaLog
     end
 
-    subgraph Panel2 ["2. Storage Optimization Levers"]
-        Liquid["Liquid Clustering (CLUSTER BY)<br/>Hilbert Curve Dynamic Co-Location<br/>No Hive Directory Rigidity"]
-        DV["Deletion Vectors (DVs)<br/>Soft-Delete Roaring Bitmaps<br/>Sub-Second MERGE / DELETE"]
-        UniForm["Delta UniForm (Universal Format)<br/>Generates Iceberg & Hudi Metadata<br/>Read by Snowflake, Trino & Athena"]
+    subgraph Panel2 ["2. Storage Optimization<br/>Levers"]
+        Liquid["Liquid Clustering<br/>(CLUSTER BY)<br/>Hilbert Curve Dynamic<br/>Co-Location<br/>No Hive Directory<br/>Rigidity"]
+        DV["Deletion Vectors (DVs)<br/>Soft-Delete Roaring<br/>Bitmaps<br/>Sub-Second MERGE /<br/>DELETE"]
+        UniForm["Delta UniForm (Universal<br/>Format)<br/>Generates Iceberg & Hudi<br/>Metadata<br/>Read by Snowflake, Trino<br/>& Athena"]
     end
 
     subgraph Panel3 ["3. Physical Storage Layer"]
-        ParquetData["Optimized Parquet Files (~1 GB)<br/>Row Groups with Min/Max Stats"]
+        ParquetData["Optimized Parquet Files<br/>(~1 GB)<br/>Row Groups with Min/Max<br/>Stats"]
         DeletedBitmaps["deletion_vector_*.bin<br/>(Row Position Mask)"]
-        CleanStorage["VACUUM Pruning<br/>(Purges unreferenced tombstones)"]
+        CleanStorage["VACUUM Pruning<br/>(Purges unreferenced<br/>tombstones)"]
         ParquetData --> CleanStorage
         DeletedBitmaps --> CleanStorage
     end
@@ -181,26 +187,29 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph IngestionFlow ["High-Throughput Prefix Partitioning &<br/>Ingestion"]
-        Producers["High-Volume Ingestion Producers<br/>(100,000 Files / Second)"]
+    subgraph IngestionFlow ["High-Throughput Prefix<br/>Partitioning & Ingestion"]
+        direction TB
+        Producers["High-Volume Ingestion<br/>Producers (100,000<br/>Files / Second)"]
 
-        subgraph StoragePrefixes ["S3 / ADLS Hash-Distributed Prefixes"]
-            P1["bucket/data/prefix_a1/... (3,500<br/>PUT/s)"]
-            P2["bucket/data/prefix_b2/... (3,500<br/>PUT/s)"]
-            P3["bucket/data/prefix_c3/... (3,500<br/>PUT/s)"]
+        subgraph StoragePrefixes ["S3 / ADLS Hash-Distributed<br/>Prefixes"]
+            direction TB
+            P1["bucket/data/prefix_a1/...<br/>(3,500<br/>PUT/s)"]
+            P2["bucket/data/prefix_b2/...<br/>(3,500<br/>PUT/s)"]
+            P3["bucket/data/prefix_c3/...<br/>(3,500<br/>PUT/s)"]
         end
 
-        AutoLoader["Databricks Auto Loader<br/>(cloudFiles)<br/>File Notification Mode (AWS SQS /<br/>Azure Event Grid)"]
+        AutoLoader["Databricks Auto Loader<br/>(cloudFiles) File<br/>Notification Mode (AWS<br/>SQS / Azure Event<br/>Grid)"]
         Producers --> StoragePrefixes --> AutoLoader
     end
 
-    subgraph BCDREngine ["Cross-Region BCDR & Failover Architecture"]
-        PrimaryRegion["Primary Region (e.g., East US)<br/>Active Compute & Ingestion"]
-        StorageReplication["Cloud Storage Geo-Replication<br/>(Azure GRS / S3 Cross-Region<br/>Replication)"]
-        SecondaryRegion["Secondary Region (e.g., West US)<br/>Standby Disaster Recovery<br/>Workspace"]
+    subgraph BCDREngine ["Cross-Region BCDR &<br/>Failover Architecture"]
+        direction TB
+        PrimaryRegion["Primary Region (e.g.,<br/>East US) Active<br/>Compute & Ingestion"]
+        StorageReplication["Cloud Storage<br/>Geo-Replication<br/>(Azure GRS / S3<br/>Cross-Region<br/>Replication)"]
+        SecondaryRegion["Secondary Region<br/>(e.g., West US)<br/>Standby Disaster<br/>Recovery Workspace"]
 
         PrimaryRegion --> StorageReplication --> SecondaryRegion
-        FailoverDNS["Global Traffic Manager / Route 53<br/>(Automated DNS Failover on Outage)"]
+        FailoverDNS["Global Traffic Manager<br/>/ Route 53 (Automated<br/>DNS Failover on<br/>Outage)"]
         FailoverDNS -.-> PrimaryRegion
         FailoverDNS -.-> SecondaryRegion
     end
@@ -222,33 +231,33 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph ControlPlane ["Airflow Orchestration Control Plane"]
-        Webserver["Airflow Webserver (UI / RBAC)"]
-        Scheduler["Airflow Scheduler (Heartbeat & DAG<br/>Parsing)"]
-        MetadataDB["Metadata Database (PostgreSQL /<br/>MySQL)<br/>(Job States, Variables,<br/>Connections)"]
-        Triggerer["Airflow Triggerer (AsyncIO Event<br/>Loop)<br/>(Runs 10,000+ Deferrable Sensors<br/>on 1 Thread)"]
+    subgraph ControlPlane ["Airflow Orchestration<br/>Control Plane"]
+        Webserver["Airflow Webserver<br/>(UI /<br/>RBAC)"]
+        Scheduler["Airflow Scheduler<br/>(Heartbeat & DAG<br/>Parsing)"]
+        MetadataDB["Metadata Database<br/>(PostgreSQL /<br/>MySQL)<br/>(Job States,<br/>Variables,<br/>Connections)"]
+        Triggerer["Airflow Triggerer<br/>(AsyncIO Event<br/>Loop)<br/>(Runs 10,000+<br/>Deferrable<br/>Sensors<br/>on 1 Thread)"]
 
         Scheduler <--> MetadataDB
         Webserver <--> MetadataDB
         Scheduler <--> Triggerer
     end
 
-    subgraph QueuePlane ["Distributed Work Queue (Celery / Redis / K8s<br/>API)"]
-        Queue["Redis / RabbitMQ Broker<br/>(Task Execution Queue)"]
-        Scheduler -->|"Pushes Task Instances"| Queue
+    subgraph QueuePlane ["Distributed Work Queue<br/>(Celery / Redis / K8s<br/>API)"]
+        Queue["Redis / RabbitMQ<br/>Broker<br/>(Task Execution<br/>Queue)"]
+        Scheduler -->|"Pushes Task<br/>Instances"| Queue
     end
 
-    subgraph WorkerPlane ["Distributed Execution Workers"]
-        Worker1["Worker 1 (Celery Worker / K8s Pod)"]
-        Worker2["Worker 2 (Celery Worker / K8s Pod)"]
+    subgraph WorkerPlane ["Distributed Execution<br/>Workers"]
+        Worker1["Worker 1 (Celery<br/>Worker<br/>/ K8s Pod)"]
+        Worker2["Worker 2 (Celery<br/>Worker<br/>/ K8s Pod)"]
         Queue --> Worker1
         Queue --> Worker2
 
-        subgraph Tasks ["Dynamic Task Mapping (expand)"]
-            TaskMap["Dynamic Task Mapping<br/>(Spawns N parallel sub-tasks<br/>dynamically)"]
+        subgraph Tasks ["Dynamic Task Mapping<br/>(expand)"]
+            TaskMap["Dynamic Task Mapping<br/>(Spawns N parallel<br/>sub-tasks<br/>dynamically)"]
         end
         Worker1 --> TaskMap
-        Worker2 -->|"Yields to Triggerer<br/>(Deferrable)"| Triggerer
+        Worker2 -->|"Yields to<br/>Triggerer<br/>(Deferrable)"| Triggerer
     end
 ```
 
@@ -266,33 +275,36 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph DecisionMatrix ["1. Distributed Join Strategy Selection"]
+    subgraph DecisionMatrix ["1. Distributed Join<br/>Strategy<br/>Selection"]
+        direction TB
         JoinCondition{"Is it an Equi-Join<br/>(= condition)?"}
 
-        JoinCondition -->|No| BNLJ["Broadcast Nested Loop Join (BNLJ)<br/>(Extreme CPU $O(N \times M)$,<br/>avoid)"]
-        JoinCondition -->|Yes| SizeCheck{"Is Table A or B &lt; 10 MB<br/>(or broadcast hint)?"}
+        JoinCondition -->|No| BNLJ["Broadcast Nested Loop<br/>Join (BNLJ) (Extreme<br/>CPU $O(N \times M)$,<br/>avoid)"]
+        JoinCondition -->|Yes| SizeCheck{"Is Table A or B &lt;<br/>10 MB (or broadcast<br/>hint)?"}
 
-        SizeCheck -->|Yes| BHJ["Broadcast Hash Join (BHJ)<br/>🏆 Zero Network Shuffle on Fact<br/>Table"]
+        SizeCheck -->|Yes| BHJ["Broadcast Hash Join<br/>(BHJ) 🏆 Zero Network<br/>Shuffle on Fact Table"]
         SizeCheck -->|No| SortCheck{"Are keys sortable<br/>and large?"}
 
-        SortCheck -->|Default| SMJ["Sort-Merge Join (SMJ)<br/>🛡️ Scalable, Full Shuffle + Disk<br/>Sort"]
-        SortCheck -->|"Photon / RAM fit"| SHJ["Shuffle Hash Join (SHJ)<br/>⚡ Fast, Shuffles but No Sort"]
+        SortCheck -->|Default| SMJ["Sort-Merge Join (SMJ)<br/>🛡️ Scalable, Full<br/>Shuffle + Disk Sort"]
+        SortCheck -->|"Photon / RAM fit"| SHJ["Shuffle Hash Join<br/>(SHJ) ⚡ Fast, Shuffles<br/>but No Sort"]
     end
 
-    subgraph MemoryTriage ["2. Executor Unified Memory & Spill Mechanics"]
-        TotalMem["Total Container Memory (Allocated<br/>by YARN / K8s)"]
-        Overhead["Memory Overhead (10-30%)<br/>(PySpark daemons, off-heap<br/>buffers)"]
-        Heap["JVM Heap Memory<br/>(Storage 50% vs Execution 50%)"]
+    subgraph MemoryTriage ["2. Executor Unified<br/>Memory &<br/>Spill Mechanics"]
+        direction TB
+        TotalMem["Total Container Memory<br/>(Allocated by YARN /<br/>K8s)"]
+        Overhead["Memory Overhead<br/>(10-30%) (PySpark<br/>daemons, off-heap<br/>buffers)"]
+        Heap["JVM Heap Memory<br/>(Storage 50% vs<br/>Execution 50%)"]
 
-        Heap -->|"Execution Buffer Exceeded"| SpillMemory["Spill (Memory): Deserialized Java<br/>Objects in RAM"]
-        SpillMemory -->|"Flushed to Local Disk"| SpillDisk["Spill (Disk): Compressed Blocks on<br/>SSD"]
-        TotalMem -->|"Exceeded Limit"| Exit137["Container Killed: Exit Code 137"]
+        Heap -->|"Execution Buffer<br/>Exceeded"| SpillMemory["Spill (Memory):<br/>Deserialized Java<br/>Objects in RAM"]
+        SpillMemory -->|"Flushed to Local Disk"| SpillDisk["Spill (Disk): Compressed<br/>Blocks on SSD"]
+        TotalMem -->|"Exceeded Limit"| Exit137["Container Killed: Exit<br/>Code 137"]
     end
 
-    subgraph SkewMitigation ["3. Skew & Salting Remediation"]
-        HotKey["Hot Key Skew<br/>(e.g., NULLs or Mega Customer)"]
-        AQESkew["Level 1: Enable AQE Skew Join<br/>spark.sql.adaptive.skewJoin.enabled<br/>= true"]
-        SelectiveSalting["Level 2: Selective Two-Phase<br/>Salting<br/>Add random 0..K-1 suffix to HOT<br/>keys<br/>Replicate dimension table by K"]
+    subgraph SkewMitigation ["3. Skew & Salting<br/>Remediation"]
+        direction TB
+        HotKey["Hot Key Skew (e.g.,<br/>NULLs or Mega<br/>Customer)"]
+        AQESkew["Level 1: Enable AQE Skew<br/>Join<br/>spark.sql.adaptive.skewJoin.enabled<br/>= true"]
+        SelectiveSalting["Level 2: Selective<br/>Two-Phase Salting Add<br/>random 0..K-1 suffix<br/>to HOT keys Replicate<br/>dimension table by K"]
 
         HotKey --> AQESkew --> SelectiveSalting
     end
@@ -315,35 +327,35 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph AzureCloudPlane ["Azure Cloud Platform (Control & Public<br/>Orchestration)"]
-        ADF["Azure Data Factory / Synapse<br/>Pipeline<br/>(Master Pipeline Orchestrator)"]
-        KeyVault["Azure Key Vault<br/>(Credential & Connection Secret<br/>Vault)"]
-        EventGrid["Azure Event Grid<br/>(Storage Event Ingestion Trigger)"]
+    subgraph AzureCloudPlane ["Azure Cloud Platform<br/>(Control & Public<br/>Orchestration)"]
+        ADF["Azure Data Factory /<br/>Synapse<br/>Pipeline<br/>(Master Pipeline<br/>Orchestrator)"]
+        KeyVault["Azure Key Vault<br/>(Credential & Connection<br/>Secret<br/>Vault)"]
+        EventGrid["Azure Event Grid<br/>(Storage Event Ingestion<br/>Trigger)"]
 
         EventGrid --> ADF
         KeyVault <--> ADF
     end
 
-    subgraph HybridGateway ["Hybrid Security & Gateway Boundary"]
-        subgraph SHIR_Cluster ["Self-Hosted Integration Runtime (SHIR) HA<br/>Cluster"]
-            SHIR_Node1["SHIR Node 1 (Active)<br/>(Encrypted Outbound Port 443 only)"]
-            SHIR_Node2["SHIR Node 2 (Passive Failover)<br/>(Auto-Sync & Load Balancing)"]
+    subgraph HybridGateway ["Hybrid Security & Gateway<br/>Boundary"]
+        subgraph SHIR_Cluster ["Self-Hosted Integration<br/>Runtime (SHIR) HA<br/>Cluster"]
+            SHIR_Node1["SHIR Node 1 (Active)<br/>(Encrypted Outbound Port<br/>443 only)"]
+            SHIR_Node2["SHIR Node 2 (Passive<br/>Failover)<br/>(Auto-Sync & Load<br/>Balancing)"]
         end
     end
 
-    subgraph OnPremiseSource ["On-Premise / Private Corporate Network"]
-        OracleDB["On-Premise Oracle / SAP ERP<br/>(High-Transaction OLTP)"]
-        WatermarkTable["Watermark Control Table<br/>(LastProcessedTime / LSN)"]
+    subgraph OnPremiseSource ["On-Premise / Private<br/>Corporate Network"]
+        OracleDB["On-Premise Oracle / SAP<br/>ERP (High-Transaction<br/>OLTP)"]
+        WatermarkTable["Watermark Control Table<br/>(LastProcessedTime /<br/>LSN)"]
     end
 
-    subgraph TargetLakehouse ["Target Azure Data Lake Storage Gen2"]
-        RawParquet["Raw Zone (Delta Parquet Ingestion)<br/>(Partitioned by<br/>year/month/day/hour)"]
+    subgraph TargetLakehouse ["Target Azure Data Lake<br/>Storage Gen2"]
+        RawParquet["Raw Zone (Delta Parquet<br/>Ingestion)<br/>(Partitioned by<br/>year/month/day/hour)"]
     end
 
-    ADF -.->|"Dispatches Copy Activity<br/>(HTTPS 443)"| SHIR_Cluster
-    SHIR_Cluster -->|"Reads Delta Records (WHERE<br/>updated_at &gt; Watermark)"| OracleDB
+    ADF -.->|"Dispatches Copy<br/>Activity<br/>(HTTPS 443)"| SHIR_Cluster
+    SHIR_Cluster -->|"Reads Delta Records<br/>(WHERE<br/>updated_at &gt;<br/>Watermark)"| OracleDB
     SHIR_Cluster -->|"Updates Watermark"| WatermarkTable
-    SHIR_Cluster -->|"Streams Encrypted Payload"| RawParquet
+    SHIR_Cluster -->|"Streams Encrypted<br/>Payload"| RawParquet
 ```
 
 ### Key Architectural Takeaways:
@@ -359,17 +371,17 @@ flowchart TD
 *Archetype: 3-Panel Ingestion-to-Serving Flow*
 
 ```mermaid
-flowchart LR
-    subgraph Panel1 ["1. Upstream Staging (Sources & Raw)"]
-        Source1["Raw Lakehouse Tables<br/>(bronze.orders, bronze.customers)"]
-        Staging["Staging Models (stg_orders.sql)<br/>(Type Casting, Renaming, Cleaning)"]
+flowchart TB
+    subgraph Panel1 ["1. Upstream Staging (Sources<br/>& Raw)"]
+        Source1["Raw Lakehouse Tables<br/>(bronze.orders,<br/>bronze.customers)"]
+        Staging["Staging Models<br/>(stg_orders.sql)<br/>(Type Casting, Renaming,<br/>Cleaning)"]
         Source1 --> Staging
     end
 
-    subgraph Panel2 ["2. dbt Mesh & Core Transformations"]
+    subgraph Panel2 ["2. dbt Mesh & Core<br/>Transformations"]
         subgraph DataProduct1 ["Finance Domain Mesh Project"]
             DimCustomer["dim_customers.sql<br/>(SCD Type 1 & Type 2)"]
-            FactOrders["fct_orders.sql<br/>(Incremental: is_incremental())"]
+            FactOrders["fct_orders.sql<br/>(Incremental:<br/>is_incremental())"]
         end
         Staging --> DimCustomer
         Staging --> FactOrders
@@ -378,12 +390,12 @@ flowchart LR
         FactOrders --> Tests
     end
 
-    subgraph Panel3 ["3. Downstream Semantic Marts & Contracts"]
-        subgraph DataProduct2 ["Marketing Domain Project (Cross-Project Ref)"]
+    subgraph Panel3 ["3. Downstream Semantic Marts<br/>& Contracts"]
+        subgraph DataProduct2 ["Marketing Domain Project<br/>(Cross-Project Ref)"]
             CustomerLTV["mart_customer_ltv.sql<br/>(ref('finance_project',<br/>'fct_orders'))"]
         end
         FactOrders --> CustomerLTV
-        Docs["dbt Documentation & Lineage DAG<br/>(Catalog Metadata Generation)"]
+        Docs["dbt Documentation &<br/>Lineage DAG<br/>(Catalog Metadata<br/>Generation)"]
         CustomerLTV --> Docs
     end
 
@@ -411,29 +423,29 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph MultiEngineCompute ["Multi-Engine Fabric Compute Plane (F-SKU<br/>Capacity)"]
-        FabricSpark["Fabric Spark Engine<br/>(Notebooks, Spark Jobs)"]
-        SynapseDW["Synapse Data Warehouse<br/>(High-Performance T-SQL Engine)"]
-        KQL["KQL Eventhouse<br/>(Real-Time Streaming Telemetry)"]
-        PowerBI["Power BI Direct Lake Mode<br/>(VertiPaq In-Memory Semantic<br/>Engine)"]
+    subgraph MultiEngineCompute ["Multi-Engine Fabric<br/>Compute<br/>Plane (F-SKU<br/>Capacity)"]
+        FabricSpark["Fabric Spark Engine<br/>(Notebooks, Spark<br/>Jobs)"]
+        SynapseDW["Synapse Data<br/>Warehouse<br/>(High-Performance<br/>T-SQL<br/>Engine)"]
+        KQL["KQL Eventhouse<br/>(Real-Time Streaming<br/>Telemetry)"]
+        PowerBI["Power BI Direct Lake<br/>Mode (VertiPaq In-Memory<br/>Semantic Engine)"]
     end
 
     subgraph UnifiedOneLake ["Unified Storage: OneLake<br/>(onelake.dfs.fabric.microsoft.com)"]
         subgraph Workspaces ["Single Tenant Namespace"]
-            WorkspaceA["Finance Workspace Lakehouse<br/>(Delta Parquet with V-Order)"]
-            WorkspaceB["Marketing Workspace Lakehouse<br/>(Delta Parquet with V-Order)"]
+            WorkspaceA["Finance Workspace<br/>Lakehouse<br/>(Delta Parquet with<br/>V-Order)"]
+            WorkspaceB["Marketing Workspace<br/>Lakehouse<br/>(Delta Parquet with<br/>V-Order)"]
         end
 
-        subgraph Shortcuts ["Zero-Copy Cross-Cloud Shortcuts"]
-            S3Shortcut["Shortcut -> AWS S3 Bucket<br/>(IAM AssumedRole Delegation)"]
-            ADLSShortcut["Shortcut -> External ADLS Gen2<br/>(Zero Egress Duplication)"]
+        subgraph Shortcuts ["Zero-Copy Cross-Cloud<br/>Shortcuts"]
+            S3Shortcut["Shortcut → AWS S3<br/>Bucket<br/>(IAM AssumedRole<br/>Delegation)"]
+            ADLSShortcut["Shortcut → External ADLS<br/>Gen2 (Zero Egress<br/>Duplication)"]
         end
 
         WorkspaceA <--> Shortcuts
     end
 
-    MultiEngineCompute <-->|"Read/Write Standard Delta<br/>Format"| UnifiedOneLake
-    PowerBI -->|"Direct Memory-Mapped Column<br/>Paging (Zero-Copy)"| WorkspaceA
+    MultiEngineCompute <-->|"Read/Write<br/>Standard<br/>Delta<br/>Format"| UnifiedOneLake
+    PowerBI -->|"Direct<br/>Memory-Mapped<br/>Column<br/>Paging (Zero-Copy)"| WorkspaceA
 ```
 
 ### Key Architectural Takeaways:
@@ -449,24 +461,24 @@ flowchart TD
 *Archetype: 3-Panel Storage Engine Comparison*
 
 ```mermaid
-flowchart LR
-    subgraph Panel1 ["1. B+Tree Storage Engine (OLTP / SQL Server /<br/>Postgres)"]
+flowchart TB
+    subgraph Panel1 ["1. B+Tree Storage Engine<br/>(OLTP / SQL Server /<br/>Postgres)"]
         RootPage["Root Index Page"] --> BranchPages["Branch Index Pages"]
-        BranchPages --> LeafPages["Leaf Data Pages (Doubly-Linked)<br/>Fast Point Lookups: O(log N)<br/>Write Amplification on In-Place<br/>Updates"]
+        BranchPages --> LeafPages["Leaf Data Pages<br/>(Doubly-Linked)<br/>Fast Point Lookups:<br/>O(log N)<br/>Write Amplification on<br/>In-Place<br/>Updates"]
     end
 
-    subgraph Panel2 ["2. LSM-Tree Storage Engine (Cassandra /<br/>RocksDB / Bigtable)"]
-        MemTable["In-Memory MemTable (SkipList)<br/>(All Writes Sequential Append)"]
-        WAL["Write-Ahead Log (WAL on Disk)"]
-        MemTable -->|"Flush when Full"| SSTable1["SSTable Level 0 (Immutable)"]
-        SSTable1 -->|"Compaction"| SSTable2["SSTable Level 1 (Sorted Runs)"]
-        Bloom["Bloom Filters (Fast Key Skipping)"]
+    subgraph Panel2 ["2. LSM-Tree Storage Engine<br/>(Cassandra /<br/>RocksDB / Bigtable)"]
+        MemTable["In-Memory MemTable<br/>(SkipList)<br/>(All Writes Sequential<br/>Append)"]
+        WAL["Write-Ahead Log (WAL on<br/>Disk)"]
+        MemTable -->|"Flush when Full"| SSTable1["SSTable Level 0<br/>(Immutable)"]
+        SSTable1 -->|"Compaction"| SSTable2["SSTable Level 1 (Sorted<br/>Runs)"]
+        Bloom["Bloom Filters (Fast Key<br/>Skipping)"]
     end
 
-    subgraph Panel3 ["3. ARIES Crash Recovery (ACID Durability)"]
-        Analysis["1. Analysis Phase:<br/>Scan WAL forward from checkpoint<br/>Identify dirty pages & active txns"]
-        Redo["2. Redo Phase:<br/>Replay all logged operations<br/>forward<br/>Restore DB to exact crash moment"]
-        Undo["3. Undo Phase:<br/>Roll back uncommitted txns<br/>backward<br/>Write Compensation Log Records<br/>(CLRs)"]
+    subgraph Panel3 ["3. ARIES Crash Recovery<br/>(ACID Durability)"]
+        Analysis["1. Analysis Phase:<br/>Scan WAL forward from<br/>checkpoint<br/>Identify dirty pages &<br/>active txns"]
+        Redo["2. Redo Phase:<br/>Replay all logged<br/>operations<br/>forward<br/>Restore DB to exact<br/>crash moment"]
+        Undo["3. Undo Phase: Roll back<br/>uncommitted txns<br/>backward Write<br/>Compensation Log Records<br/>(CLRs)"]
         Analysis --> Redo --> Undo
     end
 
@@ -487,33 +499,38 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph RowstoreModel ["Traditional Rowstore (OLTP)"]
-        DataPage1["Data Page: Row 1 (ID, Name, Date,<br/>Amount)"]
-        DataPage2["Data Page: Row 2 (ID, Name, Date,<br/>Amount)"]
-        DataPage3["Data Page: Row 3 (ID, Name, Date,<br/>Amount)"]
-        DataPage1 -.->|"Scans Entire Row to read 1<br/>column"| ReadIOPenalty["High Memory & I/O Waste for<br/>Analytics"]
+    subgraph RowstoreModel ["Traditional Rowstore<br/>(OLTP)"]
+        direction TB
+        DataPage1["Data Page: Row 1 (ID,<br/>Name, Date, Amount)"]
+        DataPage2["Data Page: Row 2 (ID,<br/>Name, Date, Amount)"]
+        DataPage3["Data Page: Row 3 (ID,<br/>Name, Date, Amount)"]
+        DataPage1 -.->|"Scans Entire Row<br/>to read 1 column"| ReadIOPenalty["High Memory & I/O<br/>Waste for Analytics"]
     end
 
-    subgraph ColumnstoreModel ["Clustered Columnstore Index (CCI) (OLAP)"]
+    subgraph ColumnstoreModel ["Clustered Columnstore<br/>Index (CCI) (OLAP)"]
+        direction TB
         subgraph RowGroup1 ["Row Group (1,048,576 Rows)"]
+            direction TB
             Col1["Column Chunk: ID<br/>(Delta Encoding)"]
             Col2["Column Chunk: Name<br/>(Dictionary Encoded)"]
             Col3["Column Chunk: Date<br/>(Run-Length Encoded)"]
             Col4["Column Chunk: Amount<br/>(Bit-Packed Decimal)"]
         end
 
-        DeltaStore["Delta Store (B-Tree Rowstore<br/>Buffer)<br/>(Accepts trickle inserts until 1M<br/>rows)"]
-        TupleMover["Tuple Mover (Background Daemon)<br/>Compresses Delta Store into Row<br/>Group"]
+        DeltaStore["Delta Store (B-Tree<br/>Rowstore Buffer)<br/>(Accepts trickle<br/>inserts until 1M rows)"]
+        TupleMover["Tuple Mover<br/>(Background Daemon)<br/>Compresses Delta Store<br/>into Row Group"]
         DeltaStore --> TupleMover --> RowGroup1
     end
 
-    subgraph QueryExecution ["Vectorized Execution & Segment Elimination"]
-        Metadata["Segment Metadata<br/>(Min / Max values per Column<br/>Chunk)"]
-        VectorEngine["Batch Mode Execution (SIMD)<br/>Processes 900 Rows per Vector<br/>Instruction"]
-        Metadata -->|"Eliminates Irrelevant Segments"| VectorEngine
+    subgraph QueryExecution ["Vectorized Execution &<br/>Segment Elimination"]
+        direction TB
+        Metadata["Segment Metadata (Min<br/>/ Max values per<br/>Column Chunk)"]
+        VectorEngine["Batch Mode Execution<br/>(SIMD) Processes 900<br/>Rows per Vector<br/>Instruction"]
+        Metadata -->|"Eliminates<br/>Irrelevant<br/>Segments"| VectorEngine
     end
 
     ColumnstoreModel --> QueryExecution
+    RowstoreModel ~~~ ColumnstoreModel
 ```
 
 ### Key Architectural Takeaways:
@@ -529,26 +546,26 @@ flowchart TD
 *Archetype: 3-Panel In-Memory Transition Flow*
 
 ```mermaid
-flowchart LR
-    subgraph Panel1 ["1. Legacy CPython Overhead (Row-by-Row<br/>Serialization)"]
-        CPython["CPython Interpreter<br/>(GIL Bottleneck / Single-Threaded)"]
+flowchart TB
+    subgraph Panel1 ["1. Legacy CPython Overhead<br/>(Row-by-Row<br/>Serialization)"]
+        CPython["CPython Interpreter<br/>(GIL Bottleneck /<br/>Single-Threaded)"]
         JavaVM["JVM Spark Executor"]
-        Socket["IPC Socket / Pickle Serialization<br/>(Object Boxed in Memory: 48<br/>bytes/int)"]
+        Socket["IPC Socket / Pickle<br/>Serialization<br/>(Object Boxed in Memory:<br/>48<br/>bytes/int)"]
         JavaVM <--> Socket <--> CPython
     end
 
-    subgraph Panel2 ["2. Apache Arrow Columnar Memory (Zero-Copy<br/>Interop)"]
-        ArrowBuffer["Shared Memory: Apache Arrow<br/>RecordBatch<br/>(C++ Columnar Memory Layout)"]
+    subgraph Panel2 ["2. Apache Arrow Columnar<br/>Memory (Zero-Copy<br/>Interop)"]
+        ArrowBuffer["Shared Memory: Apache<br/>Arrow<br/>RecordBatch<br/>(C++ Columnar Memory<br/>Layout)"]
         PyProcess["PySpark Python Daemon"]
         JVM["Spark JVM Engine"]
-        ArrowBuffer -.->|"Zero-Copy Pointer Sharing (No<br/>Serialization)"| PyProcess
-        ArrowBuffer -.->|"Zero-Copy Pointer Sharing (No<br/>Serialization)"| JVM
+        ArrowBuffer -.->|"Zero-Copy Pointer<br/>Sharing (No<br/>Serialization)"| PyProcess
+        ArrowBuffer -.->|"Zero-Copy Pointer<br/>Sharing (No<br/>Serialization)"| JVM
     end
 
-    subgraph Panel3 ["3. Polars Vectorized Query Engine (Rust<br/>Multi-Threaded)"]
-        LazyFrame["Polars LazyFrame (Query Plan AST)"]
-        StreamingEngine["Rust Multi-Threaded Streaming<br/>Engine<br/>(SIMD Vectorization &<br/>Work-Stealing)"]
-        OutputMemory["Blisteringly Fast Output (10x-50x<br/>vs Pandas)"]
+    subgraph Panel3 ["3. Polars Vectorized Query<br/>Engine (Rust<br/>Multi-Threaded)"]
+        LazyFrame["Polars LazyFrame (Query<br/>Plan AST)"]
+        StreamingEngine["Rust Multi-Threaded<br/>Streaming<br/>Engine<br/>(SIMD Vectorization &<br/>Work-Stealing)"]
+        OutputMemory["Blisteringly Fast Output<br/>(10x-50x<br/>vs Pandas)"]
         LazyFrame --> StreamingEngine --> OutputMemory
     end
 
@@ -578,7 +595,7 @@ flowchart TD
         Postgres --> OutboxTable --> Debezium --> Kafka
     end
 
-    subgraph DataVaultPlane ["Data Vault 2.0 Lakehouse Architecture (Raw<br/>Vault)"]
+    subgraph DataVaultPlane ["Data Vault 2.0 Lakehouse<br/>Architecture (Raw Vault)"]
         subgraph Hubs ["Hubs (Core Business Concepts)"]
             HubCustomer["Hub_Customer<br/>(HK_Customer, Customer_ID,<br/>Load_Date, Record_Source)"]
         end
@@ -615,25 +632,25 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    subgraph Panel1 ["1. Storage & Compression (VertiPaq In-Memory<br/>DB)"]
+    subgraph Panel1 ["1. Storage & Compression<br/>(VertiPaq In-Memory DB)"]
         RawCols["Raw Relational Columns"]
-        ValueEnc["Value Encoding (Sub-tract min<br/>offset)"]
-        DictEnc["Dictionary Encoding (String -> Int<br/>ID)"]
-        RLE["Run-Length Encoding (Consecutive<br/>Count)"]
+        ValueEnc["Value Encoding<br/>(Sub-tract min<br/>offset)"]
+        DictEnc["Dictionary Encoding<br/>(String → Int ID)"]
+        RLE["Run-Length Encoding<br/>(Consecutive<br/>Count)"]
         RawCols --> ValueEnc --> DictEnc --> RLE
     end
 
-    subgraph Panel2 ["2. DAX Context Transition (Row Context -><br/>Filter Context)"]
-        RowContext["Row Context (Iterating over rows<br/>in a table)"]
-        Calculate["CALCULATE() Wrapper<br/>(Forces Context Transition)"]
-        FilterContext["Filter Context (Active filters on<br/>the data model)"]
+    subgraph Panel2 ["2. DAX Context Transition<br/>(Row Context →<br/>Filter Context)"]
+        RowContext["Row Context (Iterating<br/>over rows<br/>in a table)"]
+        Calculate["CALCULATE() Wrapper<br/>(Forces Context<br/>Transition)"]
+        FilterContext["Filter Context (Active<br/>filters on<br/>the data model)"]
         RowContext --> Calculate --> FilterContext
     end
 
-    subgraph Panel3 ["3. Query Execution & Serving Modes"]
-        FormulaEngine["Formula Engine (FE)<br/>(Single-Threaded, Evaluates DAX<br/>logic)"]
+    subgraph Panel3 ["3. Query Execution & Serving<br/>Modes"]
+        FormulaEngine["Formula Engine (FE)<br/>(Single-Threaded,<br/>Evaluates DAX<br/>logic)"]
         StorageEngine["Storage Engine (SE)<br/>(Multi-Threaded, Scans<br/>VertiPaq/OneLake)"]
-        DirectLake["Direct Lake Mode (Paging OneLake<br/>Delta Parquet)"]
+        DirectLake["Direct Lake Mode (Paging<br/>OneLake<br/>Delta Parquet)"]
         FormulaEngine <--> StorageEngine <--> DirectLake
     end
 ```
@@ -652,25 +669,25 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph IngestionStream ["Real-Time Event Stream & Multi-Tenant Gateway"]
-        APIGateway["Multi-Tenant API Gateway<br/>(Tenant ID Injected in Header)"]
-        Kafka["Kafka / Event Hubs (Tenant<br/>Partitioned)"]
+    subgraph IngestionStream ["Real-Time Event Stream &<br/>Multi-Tenant Gateway"]
+        APIGateway["Multi-Tenant API<br/>Gateway (Tenant ID<br/>Injected in Header)"]
+        Kafka["Kafka / Event Hubs<br/>(Tenant Partitioned)"]
         APIGateway --> Kafka
     end
 
-    subgraph DualPathExecution ["Dual-Path Architecture: Offline Lakehouse vs<br/>Online Store"]
-        SparkStream["Databricks Structured Streaming /<br/>Flink"]
+    subgraph DualPathExecution ["Dual-Path Architecture:<br/>Offline Lakehouse vs<br/>Online Store"]
+        SparkStream["Databricks Structured<br/>Streaming / Flink"]
         Kafka --> SparkStream
 
-        subgraph OfflineStore ["Offline Feature Store (Delta Lake Gold)"]
-            DeltaGold["Delta Lake Feature Store<br/>(Historical Training Data /<br/>Point-in-Time Lookups)"]
-            ModelTraining["ML Model Training (AutoML / Mosaic<br/>AI)"]
+        subgraph OfflineStore ["Offline Feature Store<br/>(Delta Lake Gold)"]
+            DeltaGold["Delta Lake Feature<br/>Store (Historical<br/>Training Data /<br/>Point-in-Time Lookups)"]
+            ModelTraining["ML Model Training<br/>(AutoML / Mosaic AI)"]
             DeltaGold --> ModelTraining
         end
 
-        subgraph OnlineStore ["Online Low-Latency Store (&lt; 10ms SLA)"]
-            RedisCosmos["Redis Enterprise / DynamoDB /<br/>Cosmos DB<br/>(Key-Value Lookups: customer_id -><br/>feature_vector)"]
-            ModelServing["Real-Time ML Model Serving<br/>(Fraud Detection Endpoint)"]
+        subgraph OnlineStore ["Online Low-Latency Store<br/>(&lt; 10ms SLA)"]
+            RedisCosmos["Redis Enterprise /<br/>DynamoDB / Cosmos DB<br/>(Key-Value Lookups:<br/>customer_id →<br/>feature_vector)"]
+            ModelServing["Real-Time ML Model<br/>Serving (Fraud<br/>Detection Endpoint)"]
             RedisCosmos --> ModelServing
         end
 
@@ -678,11 +695,12 @@ flowchart TD
         SparkStream -->|"Low-Latency Upsert"| RedisCosmos
     end
 
-    subgraph MultiTenantGovernance ["Unity Catalog Zero-Trust Multi-Tenancy"]
-        TenantRLS["Row-Level Security (RLS):<br/>tenant_id = CURRENT_TENANT()"]
-        TenantStorage["Dedicated Cloud Storage Container<br/>per Tenant"]
+    subgraph MultiTenantGovernance ["Unity Catalog Zero-Trust<br/>Multi-Tenancy"]
+        TenantRLS["Row-Level Security<br/>(RLS): tenant_id =<br/>CURRENT_TENANT()"]
+        TenantStorage["Dedicated Cloud<br/>Storage Container per<br/>Tenant"]
         TenantRLS -.-> DeltaGold
     end
+    IngestionStream ~~~ DualPathExecution ~~~ MultiTenantGovernance
 ```
 
 ### Key Architectural Takeaways:
@@ -714,7 +732,7 @@ flowchart TD
         Metadata --> ManifestList
     end
 
-    subgraph Tier4 ["Tier 4: Manifest Files (*.avro) & Physical<br/>Data Files"]
+    subgraph Tier4 ["Tier 4: Manifest Files<br/>(*.avro) & Physical Data<br/>Files"]
         Manifest1["manifest-1.avro<br/>List of Data Files:<br/>part-1.parquet, part-2.parquet<br/>Column Min/Max Stats | Null Counts<br/>| Positional Delete Refs"]
         ManifestList --> Manifest1
 
@@ -741,26 +759,26 @@ flowchart TD
 *Archetype: Dual-Plane Architecture (Stream Operators vs RocksDB State Store)*
 
 ```mermaid
-flowchart LR
-    subgraph StreamStream ["1. Input Stream & Checkpoint Barrier<br/>Injection"]
+flowchart TB
+    subgraph StreamStream ["1. Input Stream & Checkpoint<br/>Barrier<br/>Injection"]
         KafkaSource["Kafka Partition Stream"] --> Ingest["Flink Source Task"]
-        Barrier["Checkpoint Barrier (Epoch n)<br/>(Injected into stream without<br/>stopping data)"]
+        Barrier["Checkpoint Barrier<br/>(Epoch n)<br/>(Injected into stream<br/>without<br/>stopping data)"]
         Ingest --> Barrier
     end
 
-    subgraph OperatorPipeline ["2. Stateful Operator Pipeline"]
-        WindowOp["Sliding Window Aggregator<br/>(Keyed State: customer_id -><br/>running_total)"]
+    subgraph OperatorPipeline ["2. Stateful Operator<br/>Pipeline"]
+        WindowOp["Sliding Window<br/>Aggregator<br/>(Keyed State:<br/>customer_id →<br/>running_total)"]
         Barrier --> WindowOp
 
-        subgraph LocalState ["Local Off-Heap RocksDB State Store"]
-            SSTable["LSM-Tree Key-Value State<br/>(Spills to local NVMe SSDs)"]
-            MemTable["In-Memory MemTable (Fast Lookups)"]
+        subgraph LocalState ["Local Off-Heap RocksDB State<br/>Store"]
+            SSTable["LSM-Tree Key-Value State<br/>(Spills to local NVMe<br/>SSDs)"]
+            MemTable["In-Memory MemTable (Fast<br/>Lookups)"]
         end
         WindowOp <--> LocalState
     end
 
-    subgraph PersistentStorage ["3. Distributed Durable Storage"]
-        CheckpointDir["Checkpoint Storage (S3 / ADLS)<br/>(Asynchronous Snapshot Upload)"]
+    subgraph PersistentStorage ["3. Distributed Durable<br/>Storage"]
+        CheckpointDir["Checkpoint Storage (S3 /<br/>ADLS)<br/>(Asynchronous Snapshot<br/>Upload)"]
         LocalState -.->|"Async State Copy"| CheckpointDir
     end
 ```
@@ -779,33 +797,33 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph TrinoMPP ["Trino Distributed MPP Architecture<br/>(Multi-Node Cloud Scale)"]
-        TrinoCoord["Trino Coordinator (Parser,<br/>Planner, Cost-Based Optimizer)"]
+    subgraph TrinoMPP ["Trino Distributed MPP<br/>Architecture<br/>(Multi-Node Cloud Scale)"]
+        TrinoCoord["Trino Coordinator<br/>(Parser,<br/>Planner, Cost-Based<br/>Optimizer)"]
 
-        subgraph Workers ["Distributed Worker Nodes (In-Memory Streaming<br/>Pipeline)"]
-            W1["Worker 1 (Task Exchange / Netty)"]
-            W2["Worker 2 (Task Exchange / Netty)"]
-            W3["Worker 3 (Task Exchange / Netty)"]
+        subgraph Workers ["Distributed Worker Nodes<br/>(In-Memory Streaming<br/>Pipeline)"]
+            W1["Worker 1 (Task Exchange<br/>/ Netty)"]
+            W2["Worker 2 (Task Exchange<br/>/ Netty)"]
+            W3["Worker 3 (Task Exchange<br/>/ Netty)"]
         end
 
-        DynFilter["Dynamic Filtering Engine<br/>(Pushes Runtime Hash Join Filter<br/>down to Lakehouse Scans)"]
+        DynFilter["Dynamic Filtering Engine<br/>(Pushes Runtime Hash<br/>Join Filter<br/>down to Lakehouse Scans)"]
         TrinoCoord --> DynFilter --> Workers
     end
 
-    subgraph DuckDBEngine ["DuckDB In-Process Analytical Engine (Embedded<br/>Single-Node)"]
-        PythonProcess["Host Process (Python / Node.js /<br/>CLI)"]
-        DuckDB["DuckDB Vectorized C++ Engine<br/>(Direct Pointer Memory Sharing, No<br/>TCP Network Transfer)"]
-        SIMD["SIMD Execution Vectors (1024-Row<br/>Chunks in CPU L1/L2 Cache)"]
+    subgraph DuckDBEngine ["DuckDB In-Process Analytical<br/>Engine (Embedded<br/>Single-Node)"]
+        PythonProcess["Host Process (Python /<br/>Node.js / CLI)"]
+        DuckDB["DuckDB Vectorized C++<br/>Engine<br/>(Direct Pointer Memory<br/>Sharing, No<br/>TCP Network Transfer)"]
+        SIMD["SIMD Execution Vectors<br/>(1024-Row<br/>Chunks in CPU L1/L2<br/>Cache)"]
 
         PythonProcess <--> DuckDB --> SIMD
     end
 
-    subgraph DataLakeStorage ["Cloud Data Lake & Open Table Formats"]
-        ObjectStore["Object Storage (S3 / ADLS / GCS)<br/>(Delta Lake / Apache Iceberg /<br/>Parquet)"]
+    subgraph DataLakeStorage ["Cloud Data Lake & Open Table<br/>Formats"]
+        ObjectStore["Object Storage (S3 /<br/>ADLS / GCS)<br/>(Delta Lake / Apache<br/>Iceberg /<br/>Parquet)"]
     end
 
     Workers <-->|"Zero-Copy S3 Scan"| ObjectStore
-    DuckDB <-->|"Direct HTTP Range Request Read"| ObjectStore
+    DuckDB <-->|"Direct HTTP Range<br/>Request Read"| ObjectStore
 ```
 
 ### Key Architectural Takeaways:
@@ -831,7 +849,7 @@ flowchart TD
         Docs --> AutoLoader --> Chunker --> Embedder --> VectorIndex
     end
 
-    subgraph InferencePlane ["Real-Time Governed RAG Serving Plane (&lt;<br/>200ms SLA)"]
+    subgraph InferencePlane ["Real-Time Governed RAG<br/>Serving Plane (&lt;<br/>200ms SLA)"]
         UserQuery["User Prompt: 'What is our refund<br/>policy?'"]
         QueryEmbedding["Generate Query Embedding Vector"]
         ANN_Search["Approximate Nearest Neighbor (ANN)<br/>Vector Search<br/>Cosine Similarity Top-K Lookups"]
@@ -858,25 +876,26 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph Panel1 ["1. Workload Sizing & Compute Tier Selection"]
-        Interactive["Interactive All-Purpose Compute<br/>(Cost: 1.50 USD / DBU)"]
-        JobCluster["Automated Job Compute<br/>(Cost: 0.40 USD / DBU)<br/>🏆 70% Cheaper for Scheduled ETL"]
-        ServerlessDBSQL["Serverless SQL Warehouses<br/>(Instant Zero-Scale Idle Timeout:<br/>1 Min)"]
+    subgraph Panel1 ["1. Workload Sizing &<br/>Compute<br/>Tier Selection"]
+        Interactive["Interactive<br/>All-Purpose Compute<br/>(Cost: 1.50 USD / DBU)"]
+        JobCluster["Automated Job Compute<br/>(Cost: 0.40 USD / DBU)<br/>🏆 70% Cheaper for<br/>Scheduled ETL"]
+        ServerlessDBSQL["Serverless SQL<br/>Warehouses (Instant<br/>Zero-Scale Idle<br/>Timeout: 1 Min)"]
     end
 
-    subgraph Panel2 ["2. Spot / Preemptible VM Arbitrage"]
-        Driver["Driver Node: On-Demand VM<br/>(Guarantees Pipeline Stability)"]
-        Workers["Worker Executors: 100% Spot<br/>Instances (60-80% Discount)"]
-        Decom["Graceful Node Decommissioning<br/>(Migrates shuffle files before<br/>cloud preemption)"]
+    subgraph Panel2 ["2. Spot / Preemptible VM<br/>Arbitrage"]
+        Driver["Driver Node: On-Demand<br/>VM (Guarantees<br/>Pipeline Stability)"]
+        Workers["Worker Executors: 100%<br/>Spot Instances (60-80%<br/>Discount)"]
+        Decom["Graceful Node<br/>Decommissioning<br/>(Migrates shuffle<br/>files before cloud<br/>preemption)"]
         Driver --> Workers --> Decom
     end
 
-    subgraph Panel3 ["3. Automated FinOps Governance via System<br/>Tables"]
+    subgraph Panel3 ["3. Automated FinOps<br/>Governance via System<br/>Tables"]
         SysTables["system.billing.usage &<br/>system.compute.clusters"]
-        CostDashboard["Daily DBU Spend by Project, Domain<br/>& Owner"]
-        AutoAlert["Budget Anomaly Alerting<br/>(Slack/PagerDuty on DBU Spikes)"]
+        CostDashboard["Daily DBU Spend by<br/>Project, Domain &<br/>Owner"]
+        AutoAlert["Budget Anomaly<br/>Alerting<br/>(Slack/PagerDuty on<br/>DBU Spikes)"]
         SysTables --> CostDashboard --> AutoAlert
     end
+    Panel1 ~~~ Panel2 ~~~ Panel3
 ```
 
 ### Key Architectural Takeaways:
@@ -892,23 +911,23 @@ flowchart TD
 *Archetype: 3-Panel Quality Gate Architecture*
 
 ```mermaid
-flowchart LR
-    subgraph Panel1 ["1. Write Phase (Isolated Staging Branch)"]
+flowchart TB
+    subgraph Panel1 ["1. Write Phase (Isolated<br/>Staging Branch)"]
         Source["Upstream Raw Records"]
-        StageBranch["Write to Staging Delta Branch<br/>(e.g., gold.orders_stage / Shallow<br/>Clone)"]
+        StageBranch["Write to Staging Delta<br/>Branch<br/>(e.g., gold.orders_stage<br/>/ Shallow<br/>Clone)"]
         Source --> StageBranch
     end
 
-    subgraph Panel2 ["2. Audit Phase (Automated Circuit Breaker)"]
-        QualitySuite["Automated Quality Assertion Suite<br/>1. Zero Null Primary Keys<br/>2. Metric Drift &lt; 5% vs 30-Day<br/>Moving Avg<br/>3. Referential Integrity Join<br/>Check"]
+    subgraph Panel2 ["2. Audit Phase (Automated<br/>Circuit Breaker)"]
+        QualitySuite["Automated Quality<br/>Assertion Suite 1. Zero<br/>Null Primary Keys 2.<br/>Metric Drift &lt; 5% vs<br/>30-Day Moving Avg 3.<br/>Referential Integrity<br/>Join Check"]
         StageBranch --> QualitySuite
         GateCheck{"Pass All Tests?"}
         QualitySuite --> GateCheck
     end
 
-    subgraph Panel3 ["3. Publish or Quarantine Phase"]
-        Publish["Fast Atomic Commit to Production<br/>Gold<br/>ALTER TABLE gold.orders SWAP WITH<br/>stage"]
-        Quarantine["Trip Circuit Breaker: Halt Job<br/>Alert On-Call & Route Bad Batch to<br/>Quarantine"]
+    subgraph Panel3 ["3. Publish or Quarantine<br/>Phase"]
+        Publish["Fast Atomic Commit to<br/>Production Gold ALTER<br/>TABLE gold.orders SWAP<br/>WITH stage"]
+        Quarantine["Trip Circuit Breaker:<br/>Halt Job<br/>Alert On-Call & Route<br/>Bad Batch to<br/>Quarantine"]
         GateCheck -->|Yes| Publish
         GateCheck -->|No| Quarantine
     end
@@ -928,36 +947,36 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph KafkaSourcePlane ["1. Distributed Message Source (Apache Kafka)"]
-        K1["Partition 0 (Committed Offsets:<br/>100..250)"]
-        K2["Partition 1 (Committed Offsets:<br/>400..550)"]
-        ConsumerGroup["Spark Consumer Group (Cooperative<br/>Sticky Assignor)"]
+    subgraph KafkaSourcePlane ["1. Distributed Message<br/>Source (Apache Kafka)"]
+        K1["Partition 0 (Committed<br/>Offsets:<br/>100..250)"]
+        K2["Partition 1 (Committed<br/>Offsets:<br/>400..550)"]
+        ConsumerGroup["Spark Consumer Group<br/>(Cooperative<br/>Sticky Assignor)"]
         K1 --> ConsumerGroup
         K2 --> ConsumerGroup
     end
 
-    subgraph SparkEnginePlane ["2. Spark Structured Streaming Engine<br/>(Micro-Batch)"]
-        MicroBatch["Micro-Batch Execution (Trigger:<br/>availableNow or ProcessingTime)"]
+    subgraph SparkEnginePlane ["2. Spark Structured<br/>Streaming Engine<br/>(Micro-Batch)"]
+        MicroBatch["Micro-Batch Execution<br/>(Trigger:<br/>availableNow or<br/>ProcessingTime)"]
         ConsumerGroup --> MicroBatch
 
-        subgraph StatefulStore ["Off-Heap State Store (RocksDB)"]
-            Watermark["Event-Time Watermark:<br/>max(event_time) - 10 mins"]
-            StateKey["State Keys: user_id -> cart_events"]
+        subgraph StatefulStore ["Off-Heap State Store<br/>(RocksDB)"]
+            Watermark["Event-Time Watermark:<br/>max(event_time) - 10<br/>mins"]
+            StateKey["State Keys: user_id →<br/>cart_events"]
         end
         MicroBatch <--> StatefulStore
     end
 
-    subgraph CheckpointWAL ["3. Durable Checkpoint & Write-Ahead Log (WAL)"]
-        OffsetsDir["/checkpoints/offsets/ (Committed<br/>Micro-Batch Offsets)"]
-        CommitsDir["/checkpoints/commits/ (Batch<br/>Success Confirmation)"]
-        StateSnapshots["/checkpoints/state/ (Asynchronous<br/>RocksDB Snapshots)"]
+    subgraph CheckpointWAL ["3. Durable Checkpoint &<br/>Write-Ahead Log (WAL)"]
+        OffsetsDir["/checkpoints/offsets/<br/>(Committed<br/>Micro-Batch Offsets)"]
+        CommitsDir["/checkpoints/commits/<br/>(Batch<br/>Success Confirmation)"]
+        StateSnapshots["/checkpoints/state/<br/>(Asynchronous<br/>RocksDB Snapshots)"]
         MicroBatch -.-> OffsetsDir
         MicroBatch -.-> CommitsDir
         StatefulStore -.-> StateSnapshots
     end
 
-    subgraph IdempotentSink ["4. Idempotent Target Sink (Delta Lake)"]
-        DeltaTable["Target Delta Table<br/>(Atomic Commit with txnAppId and<br/>txnVersion)"]
+    subgraph IdempotentSink ["4. Idempotent Target Sink<br/>(Delta Lake)"]
+        DeltaTable["Target Delta Table<br/>(Atomic Commit with<br/>txnAppId and<br/>txnVersion)"]
         MicroBatch --> DeltaTable
     end
 
@@ -979,27 +998,27 @@ flowchart TD
 *Archetype: 3-Panel Concurrency & Compaction Engine*
 
 ```mermaid
-flowchart LR
-    subgraph Panel1 ["1. Concurrent Ingestion & OCC Conflict<br/>Validation"]
-        TxnA["Job A: Append (Inserts New Orders)"]
-        TxnB["Job B: Merge / Delete (Updates<br/>Status)"]
-        OCCEngine["Optimistic Concurrency Control<br/>(OCC)<br/>Validates Disjoint Partitions at<br/>Commit Time"]
+flowchart TB
+    subgraph Panel1 ["1. Concurrent Ingestion &<br/>OCC Conflict<br/>Validation"]
+        TxnA["Job A: Append (Inserts<br/>New Orders)"]
+        TxnB["Job B: Merge / Delete<br/>(Updates<br/>Status)"]
+        OCCEngine["Optimistic Concurrency<br/>Control<br/>(OCC)<br/>Validates Disjoint<br/>Partitions at<br/>Commit Time"]
         TxnA --> OCCEngine
         TxnB --> OCCEngine
     end
 
-    subgraph Panel2 ["2. Delta Lake 3.x Storage Optimization"]
+    subgraph Panel2 ["2. Delta Lake 3.x Storage<br/>Optimization"]
         DeltaLog["_delta_log/<br/>Atomic Commit Log"]
         OCCEngine --> DeltaLog
-        LiquidCluster["Liquid Clustering (CLUSTER BY)<br/>Dynamic Space-Filling Curve<br/>Sorting"]
-        DeletionVectors["Deletion Vectors (DVs)<br/>Soft-Delete Roaring Bitmaps"]
+        LiquidCluster["Liquid Clustering<br/>(CLUSTER BY)<br/>Dynamic Space-Filling<br/>Curve<br/>Sorting"]
+        DeletionVectors["Deletion Vectors (DVs)<br/>Soft-Delete Roaring<br/>Bitmaps"]
         DeltaLog --> LiquidCluster
         DeltaLog --> DeletionVectors
     end
 
-    subgraph Panel3 ["3. Background Lifecycle Maintenance"]
-        Optimize["OPTIMIZE (Bin-Packing Compaction)<br/>Consolidates Small Files into 1 GB<br/>Targets"]
-        Vacuum["VACUUM (Tombstone Purging)<br/>Removes files past retention (&gt;<br/>7 days)"]
+    subgraph Panel3 ["3. Background Lifecycle<br/>Maintenance"]
+        Optimize["OPTIMIZE (Bin-Packing<br/>Compaction)<br/>Consolidates Small Files<br/>into 1 GB<br/>Targets"]
+        Vacuum["VACUUM (Tombstone<br/>Purging)<br/>Removes files past<br/>retention (&gt;<br/>7 days)"]
         LiquidCluster --> Optimize
         DeletionVectors --> Vacuum
     end
@@ -1021,20 +1040,22 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph OrchestrationPlane ["AWS Step Functions Serverless Orchestration<br/>DAG"]
-        StartNode["Execution Trigger (EventBridge /<br/>S3 Notification)"] --> GlueJob["AWS Glue 4.0 ETL Job (Auto-Scaling<br/>DPUs)"]
-        GlueJob --> QualityCheck{"Pass Great Expectations?"}
-        QualityCheck -->|Yes| EMRServerless["EMR Serverless Spark (Heavy<br/>Transformation)"]
-        QualityCheck -->|No| SNS_Alert["SNS Alarm -> PagerDuty / Slack"]
-        EMRServerless --> AthenaCrawler["Glue Data Catalog Crawler Update"]
+    subgraph OrchestrationPlane ["AWS Step Functions<br/>Serverless Orchestration<br/>DAG"]
+        direction TB
+        StartNode["Execution Trigger<br/>(EventBridge /<br/>S3 Notification)"] --> GlueJob["AWS Glue 4.0 ETL Job<br/>(Auto-Scaling DPUs)"]
+        GlueJob --> QualityCheck{"Pass Great<br/>Expectations?"}
+        QualityCheck -->|Yes| EMRServerless["EMR Serverless Spark<br/>(Heavy Transformation)"]
+        QualityCheck -->|No| SNS_Alert["SNS Alarm → PagerDuty<br/>/ Slack"]
+        EMRServerless --> AthenaCrawler["Glue Data Catalog<br/>Crawler Update"]
     end
 
-    subgraph StorageComputePlane ["AWS Big Data Storage & Query Plane"]
-        S3Landing["Amazon S3 Raw Landing Bucket<br/>(S3 Express One Zone / Prefix<br/>Partitioned)"]
-        GlueCatalog["AWS Glue Data Catalog (Metastore)<br/>(Iceberg / Delta Table<br/>Definitions)"]
-        S3Lakehouse["Amazon S3 Lakehouse Bucket (S3<br/>Standard / Intelligent-Tiering)"]
-        AmazonAthena["Amazon Athena (Presto/Trino<br/>Serverless Ad-Hoc SQL)"]
-        AmazonRedshift["Amazon Redshift Serverless (BI<br/>Reporting Mart)"]
+    subgraph StorageComputePlane ["AWS Big Data Storage &<br/>Query Plane"]
+        direction TB
+        S3Landing["Amazon S3 Raw Landing<br/>Bucket (S3 Express One<br/>Zone / Prefix<br/>Partitioned)"]
+        GlueCatalog["AWS Glue Data Catalog<br/>(Metastore) (Iceberg /<br/>Delta Table<br/>Definitions)"]
+        S3Lakehouse["Amazon S3 Lakehouse<br/>Bucket (S3<br/>Standard /<br/>Intelligent-Tiering)"]
+        AmazonAthena["Amazon Athena<br/>(Presto/Trino<br/>Serverless Ad-Hoc SQL)"]
+        AmazonRedshift["Amazon Redshift<br/>Serverless (BI<br/>Reporting Mart)"]
     end
 
     GlueJob <--> S3Landing
@@ -1043,6 +1064,7 @@ flowchart TD
     GlueCatalog -.-> S3Lakehouse
     AmazonAthena <--> GlueCatalog
     AmazonRedshift <--> GlueCatalog
+    OrchestrationPlane ~~~ StorageComputePlane
 ```
 
 ### Key Architectural Takeaways:
@@ -1057,25 +1079,25 @@ flowchart TD
 *Archetype: 3-Panel Migration & Scale-Up Evolution*
 
 ```mermaid
-flowchart LR
-    subgraph Panel1 ["1. Legacy Bottleneck Architecture (Situation<br/>& Task)"]
-        LegacyDWH["Legacy On-Premise EDW / Hadoop"]
-        DailySLA["Daily Batch Takes 14 Hours<br/>(Frequent SLA Breaches, High<br/>Hardware Cost)"]
-        DataSilos["Siloed BI & ML Repositories"]
+flowchart TB
+    subgraph Panel1 ["1. Legacy Bottleneck<br/>Architecture (Situation<br/>& Task)"]
+        LegacyDWH["Legacy On-Premise EDW /<br/>Hadoop"]
+        DailySLA["Daily Batch Takes 14<br/>Hours (Frequent SLA<br/>Breaches, High Hardware<br/>Cost)"]
+        DataSilos["Siloed BI & ML<br/>Repositories"]
         LegacyDWH --> DailySLA --> DataSilos
     end
 
-    subgraph Panel2 ["2. Modernized Lakehouse Migration (Action)"]
-        AutoLoader["Auto Loader Event-Driven Ingestion"]
-        DLT["Delta Live Tables (Medallion<br/>Pipeline)<br/>Liquid Clustering + Photon<br/>Acceleration"]
-        UnityCatalog["Unity Catalog Zero-Trust Access<br/>Control"]
+    subgraph Panel2 ["2. Modernized Lakehouse<br/>Migration (Action)"]
+        AutoLoader["Auto Loader Event-Driven<br/>Ingestion"]
+        DLT["Delta Live Tables<br/>(Medallion<br/>Pipeline)<br/>Liquid Clustering +<br/>Photon<br/>Acceleration"]
+        UnityCatalog["Unity Catalog Zero-Trust<br/>Access<br/>Control"]
         AutoLoader --> DLT --> UnityCatalog
     end
 
-    subgraph Panel3 ["3. Business Impact & 5x Scale Resilience<br/>(Result)"]
-        SLAReduction["Pipeline Runtime: 14 Hours -> 42<br/>Minutes<br/>🏆 95% Latency Improvement"]
-        FinOpsSavings["Annual Cloud Compute Savings:<br/>650,000 USD"]
-        ScaleCapacity["Effortlessly Absorbed 5x Data<br/>Volume Spikes<br/>Zero Cluster Downtime during Peak<br/>Black Friday"]
+    subgraph Panel3 ["3. Business Impact & 5x<br/>Scale Resilience<br/>(Result)"]
+        SLAReduction["Pipeline Runtime: 14<br/>Hours → 42<br/>Minutes<br/>🏆 95% Latency<br/>Improvement"]
+        FinOpsSavings["Annual Cloud Compute<br/>Savings:<br/>650,000 USD"]
+        ScaleCapacity["Effortlessly Absorbed 5x<br/>Data Volume Spikes Zero<br/>Cluster Downtime during<br/>Peak Black Friday"]
         SLAReduction --> FinOpsSavings --> ScaleCapacity
     end
 
@@ -1095,29 +1117,29 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    subgraph IngestionStream ["High-Throughput Ingestion (1,000,000 TPS)"]
-        KafkaCluster["Multi-Cluster Kafka / Azure Event<br/>Hubs (128 Partitions)"]
+    subgraph IngestionStream ["High-Throughput Ingestion<br/>(1,000,000 TPS)"]
+        KafkaCluster["Multi-Cluster Kafka /<br/>Azure Event<br/>Hubs (128 Partitions)"]
     end
 
-    subgraph FastPath ["Real-Time Low-Latency Fraud Scoring Path<br/>(&lt; 50ms SLA)"]
-        FlinkCluster["Apache Flink Stream Processor<br/>(In-Memory Processing)"]
-        FeatureCache["Redis Enterprise / DynamoDB<br/>(Sub-5ms Feature Vector Lookup)"]
-        ScoringModel["ONNX ML Inference Engine<br/>(Vectorized Fraud Probability)"]
-        DecisionRules["Decision Engine: Allow / Challenge<br/>/ Block"]
+    subgraph FastPath ["Real-Time Low-Latency Fraud<br/>Scoring Path<br/>(&lt; 50ms SLA)"]
+        FlinkCluster["Apache Flink Stream<br/>Processor<br/>(In-Memory Processing)"]
+        FeatureCache["Redis Enterprise /<br/>DynamoDB<br/>(Sub-5ms Feature Vector<br/>Lookup)"]
+        ScoringModel["ONNX ML Inference Engine<br/>(Vectorized Fraud<br/>Probability)"]
+        DecisionRules["Decision Engine: Allow /<br/>Challenge<br/>/ Block"]
 
         KafkaCluster --> FlinkCluster
         FlinkCluster <--> FeatureCache
         FlinkCluster --> ScoringModel --> DecisionRules
     end
 
-    subgraph SlowPath ["Analytical Lakehouse & Model Retraining Path<br/>(Minutes to Hours)"]
-        DeltaBronze["Bronze Ingestion Delta Table"]
-        DLT_Silver["Silver Curated Transactions"]
-        FeatureStore["Delta Lake Feature Store (Feature<br/>Engineering)"]
-        ModelRetraining["Continuous Model Retraining<br/>Pipeline"]
+    subgraph SlowPath ["Analytical Lakehouse & Model<br/>Retraining Path<br/>(Minutes to Hours)"]
+        DeltaBronze["Bronze Ingestion Delta<br/>Table"]
+        DLT_Silver["Silver Curated<br/>Transactions"]
+        FeatureStore["Delta Lake Feature Store<br/>(Feature<br/>Engineering)"]
+        ModelRetraining["Continuous Model<br/>Retraining<br/>Pipeline"]
 
         KafkaCluster --> DeltaBronze --> DLT_Silver --> FeatureStore --> ModelRetraining
-        ModelRetraining -.->|"Publish New Model Weights"| ScoringModel
+        ModelRetraining -.->|"Publish New Model<br/>Weights"| ScoringModel
     end
 ```
 
@@ -1133,26 +1155,26 @@ flowchart TD
 *Archetype: 3-Panel Collaborative Decision Framework*
 
 ```mermaid
-flowchart LR
-    subgraph Panel1 ["1. Request for Comments (RFC) Proposal"]
-        ProblemStatement["Problem Definition & Business<br/>Justification"]
-        ArchOptions["Evaluated Options Matrix (Option A<br/>vs Option B vs Status Quo)"]
-        TradeOffs["Explicit Trade-Offs (Cost,<br/>Latency, Complexity, Operational<br/>Risk)"]
+flowchart TB
+    subgraph Panel1 ["1. Request for Comments<br/>(RFC) Proposal"]
+        ProblemStatement["Problem Definition &<br/>Business Justification"]
+        ArchOptions["Evaluated Options Matrix<br/>(Option A vs Option B vs<br/>Status Quo)"]
+        TradeOffs["Explicit Trade-Offs<br/>(Cost, Latency,<br/>Complexity,<br/>Operational Risk)"]
         ProblemStatement --> ArchOptions --> TradeOffs
     end
 
-    subgraph Panel2 ["2. Cross-Functional Architecture Review"]
-        LeadArch["Principal / Lead Architect<br/>(Security & Scalability)"]
-        StaffDE["Staff Data Engineer<br/>(Maintainability & Code Hygiene)"]
-        FinOpsLead["FinOps Lead (DBU Budget & Cloud<br/>Spend)"]
-        SecurityOfficer["Security Officer (Zero-Trust &<br/>Compliance)"]
+    subgraph Panel2 ["2. Cross-Functional<br/>Architecture Review"]
+        LeadArch["Principal / Lead<br/>Architect<br/>(Security &<br/>Scalability)"]
+        StaffDE["Staff Data Engineer<br/>(Maintainability & Code<br/>Hygiene)"]
+        FinOpsLead["FinOps Lead (DBU<br/>Budget<br/>& Cloud<br/>Spend)"]
+        SecurityOfficer["Security Officer<br/>(Zero-Trust &<br/>Compliance)"]
         LeadArch <--> StaffDE <--> FinOpsLead <--> SecurityOfficer
     end
 
-    subgraph Panel3 ["3. Consensus & Implementation Decision"]
-        ADR["Architectural Decision Record<br/>(ADR) Logged in Git"]
-        PoC["Time-Boxed 2-Week Proof-of-Concept<br/>(POC) with Success Metrics"]
-        ProductionRollout["Phased Production Rollout with<br/>Feature Flags & Rollback Plan"]
+    subgraph Panel3 ["3. Consensus &<br/>Implementation Decision"]
+        ADR["Architectural Decision<br/>Record (ADR) Logged in<br/>Git"]
+        PoC["Time-Boxed 2-Week<br/>Proof-of-Concept (POC)<br/>with Success Metrics"]
+        ProductionRollout["Phased Production<br/>Rollout with Feature<br/>Flags & Rollback Plan"]
         ADR --> PoC --> ProductionRollout
     end
 

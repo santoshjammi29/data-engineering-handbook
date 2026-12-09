@@ -14,11 +14,11 @@ Automate Power BI promotion across `DEV → TEST → SIT → UAT → PROD` using
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     PBIP["PBIP Repository"] --> Val["job-powerbi-validation.yml"]
     Val --> Dev["DEV Workspace"]
-    Dev -->|"powerbi-deploy.yml (deployAll)"| Prod["PROD Workspace"]
-    Prod --> Refresh["Post-Deploy Refresh & Check"]
+    Dev -->|"powerbi-deploy.yml<br/>(deployAll)"| Prod["PROD Workspace"]
+    Prod --> Refresh["Post-Deploy Refresh &<br/>Check"]
 ```
 
 ## 4. Repository Files Used

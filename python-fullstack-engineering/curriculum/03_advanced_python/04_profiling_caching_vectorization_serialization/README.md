@@ -11,11 +11,11 @@ Never optimize blindly—**measure first**. Use `cProfile` to locate CPU hotspot
 4. **Compact Binary Serialization (`struct`)**: Pack fixed-width telemetry/tick records with zero JSON parsing overhead.
 
 ```mermaid
-flowchart LR
-    A["Profile (cProfile + tracemalloc)"] -->|"Fix Algorithm First"| B["O(N) Hash Lookup"]
+flowchart TB
+    A["Profile (cProfile +<br/>tracemalloc)"] -->|"Fix Algorithm First"| B["O(N) Hash Lookup"]
     B -->|"Pure Hot Calls"| C["lru_cache Memoization"]
     C -->|"Analytical Arrays"| D["NumPy Vectorization"]
-    D -->|"Wire / Disk Efficiency"| E["Binary struct Packing"]
+    D -->|"Wire / Disk<br/>Efficiency"| E["Binary struct Packing"]
 ```
 
 ## Progressive Concepts

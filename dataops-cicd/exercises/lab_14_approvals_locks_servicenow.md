@@ -13,12 +13,12 @@ Implement defense-in-depth release governance separating developer-editable YAML
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
-    YAML["Pipeline YAML"] --> Env["Azure DevOps Environment: ebdp-prod"]
-    Env --> C1["Approvals (2-Person, No Self-Approve)"]
-    Env --> C2["Branch Control (refs/heads/main)"]
-    Env --> C3["Exclusive Lock (Sequential)"]
-    Env --> C4["InvokeRESTAPI@1 (ServiceNow CRQ Approved)"]
+flowchart TB
+    YAML["Pipeline YAML"] --> Env["Azure DevOps<br/>Environment: ebdp-prod"]
+    Env --> C1["Approvals (2-Person, No<br/>Self-Approve)"]
+    Env --> C2["Branch Control<br/>(refs/heads/main)"]
+    Env --> C3["Exclusive Lock<br/>(Sequential)"]
+    Env --> C4["InvokeRESTAPI@1<br/>(ServiceNow CRQ<br/>Approved)"]
     C1 & C2 & C3 & C4 --> Run["Deploy_Prod Runs Safely"]
 ```
 

@@ -9,24 +9,24 @@
 ## 1. Emergency Decision Tree
 
 ```mermaid
-flowchart TD
-    Alert["NoSQL Production Alert / P99<br/>Latency Spike"] --> Engine{"Database Type?"}
+flowchart LR
+    Alert["NoSQL Production Alert<br/>/ P99 Latency Spike"] --> Engine{"Database Type?"}
 
     Engine -->|Redis| RedisCheck{"OOM or High CPU?"}
-    RedisCheck -->|High CPU - 100% Core| RedisCmd["Run SLOWLOG GET / Check for KEYS *<br/>or large SMEMBERS"]
-    RedisCheck -->|"OOM / Eviction Alert"| RedisMem["Check maxmemory-policy & Memory<br/>Usage per Key via MEMORY USAGE"]
+    RedisCheck -->|"High CPU - 100% Core"| RedisCmd["Run SLOWLOG GET /<br/>Check for KEYS * or<br/>large SMEMBERS"]
+    RedisCheck -->|"OOM / Eviction<br/>Alert"| RedisMem["Check maxmemory-policy<br/>& Memory Usage per Key<br/>via MEMORY USAGE"]
 
-    Engine -->|"Cassandra / ScyllaDB"| CassCheck{"ReadTimeout / Tombstone Warning?"}
-    CassCheck -->|"ReadFailureException: 100k+<br/>Tombstones"| CassTomb["Identify Anti-Pattern Deletions;<br/>Run nodetool flush & nodetool<br/>compact"]
-    CassCheck -->|"Replication Lag / Hints<br/>Spooling"| CassRep["Run nodetool repair -pr & Check<br/>Disk Space on SSTables"]
+    Engine -->|"Cassandra /<br/>ScyllaDB"| CassCheck{"ReadTimeout /<br/>Tombstone Warning?"}
+    CassCheck -->|"ReadFailureException:<br/>100k+<br/>Tombstones"| CassTomb["Identify Anti-Pattern<br/>Deletions; Run<br/>nodetool flush &<br/>nodetool compact"]
+    CassCheck -->|"Replication Lag /<br/>Hints Spooling"| CassRep["Run nodetool repair -pr<br/>& Check Disk Space on<br/>SSTables"]
 
-    Engine -->|MongoDB| MongoCheck{"WiredTiger Tickets Depleted or<br/>16MB Cap?"}
-    MongoCheck -->|"WiredTiger Cache Eviction<br/>Contention"| MongoLock["Check currentOp for unindexed<br/>collscans; Scale dirty cache<br/>target"]
-    MongoCheck -->|"Document Exceeds 16MB BSON<br/>Limit"| MongoArray["Split Unbounded Array into<br/>Sub-Collection / Bucket Pattern"]
+    Engine -->|MongoDB| MongoCheck{"WiredTiger Tickets<br/>Depleted or 16MB Cap?"}
+    MongoCheck -->|"WiredTiger Cache<br/>Eviction<br/>Contention"| MongoLock["Check currentOp for<br/>unindexed collscans;<br/>Scale dirty cache<br/>target"]
+    MongoCheck -->|"Document Exceeds<br/>16MB BSON Limit"| MongoArray["Split Unbounded Array<br/>into Sub-Collection /<br/>Bucket Pattern"]
 
-    Engine -->|DynamoDB| DynamoCheck{"ProvisionedThroughputExceeded 429?"}
-    DynamoCheck -->|Hot Partition Key| DynamoSalt["Implement Random/Hash Suffix<br/>Salting on PK"]
-    DynamoCheck -->|Unthrottled Table with 429s| DynamoGSI["Check GSI Provisioned Capacity &<br/>Backpressure"]
+    Engine -->|DynamoDB| DynamoCheck{"ProvisionedThroughputExceeded<br/>429?"}
+    DynamoCheck -->|Hot Partition Key| DynamoSalt["Implement Random/Hash<br/>Suffix Salting on PK"]
+    DynamoCheck -->|"Unthrottled Table<br/>with 429s"| DynamoGSI["Check GSI Provisioned<br/>Capacity &<br/>Backpressure"]
 ```
 
 ---

@@ -85,19 +85,19 @@ A deadlock occurs when two transactions form a cyclic dependency waiting for res
 ```mermaid
 sequenceDiagram
     autonumber
-    actor T1 as Transaction 1 (Transfer A -> B)
-    actor T2 as Transaction 2 (Transfer B -> A)
+    actor T1 as Transaction 1<br/>(Transfer A →<br/>B)
+    actor T2 as Transaction 2<br/>(Transfer B →<br/>A)
     participant LockMgr as Lock Manager
 
-    T1->>LockMgr: UPDATE Account_A (Acquires Exclusive Lock on Row A)
-    T2->>LockMgr: UPDATE Account_B (Acquires Exclusive Lock on Row B)
+    T1->>LockMgr: UPDATE Account_A (Acquires<br/>Exclusive Lock on Row A)
+    T2->>LockMgr: UPDATE Account_B (Acquires<br/>Exclusive Lock on Row B)
 
-    T1->>LockMgr: UPDATE Account_B (Blocks: Waiting for T2 to release Lock B)
-    T2->>LockMgr: UPDATE Account_A (Blocks: Waiting for T1 to release Lock A)
+    T1->>LockMgr: UPDATE Account_B (Blocks:<br/>Waiting<br/>for T2 to release Lock B)
+    T2->>LockMgr: UPDATE Account_A (Blocks:<br/>Waiting<br/>for T1 to release Lock A)
 
-    Note over LockMgr: Deadlock Detected via Wait-For Graph Cycle!
-    LockMgr-->>T2: Kill Transaction 2 (Victim): Error 1205 Deadlock
-    LockMgr-->>T1: Grant Lock on Account_B (T1 completes and commits)
+    Note over LockMgr: Deadlock Detected via<br/>Wait-For<br/>Graph Cycle!
+    LockMgr-->>T2: Kill Transaction 2 (Victim):<br/>Error<br/>1205 Deadlock
+    LockMgr-->>T1: Grant Lock on Account_B (T1<br/>completes and commits)
 ```
 
 ### The Universal Deadlock Defense: **Strict Global Resource Ordering**

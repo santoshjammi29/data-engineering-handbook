@@ -6,7 +6,7 @@ Implement a local Medallion Lakehouse (Bronze -> Silver -> Gold) combining Polar
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     RAW["Synthetic CSV"] -->|"Polars"| BRONZE["Bronze Frame"] -->|"Dedup + DQ"| SILVER["Silver Frame"] -->|"DuckDB DECIMAL(18,2)"| GOLD["Gold Currency Totals"]
 ```
 

@@ -17,7 +17,7 @@ flowchart TD
     CheckSpill -->|"No, Zero Spill"| CheckSkew{"Is Single Task Row Count &gt; 10x<br/>Median?"}
 
     CheckSkew -->|"Yes, Hot Key Skew"| SkewTriage["Severe Data Skew on Join Key<br/>Remediation: Implement Key Salting<br/>or Filter NULLs"]
-    CheckSkew -->|"No, Broadcast Failure"| BroadcastTriage["Broadcast Buffer OOM Crash<br/>Remediation: Disable Broadcast<br/>Hint & Fall Back to Sort-Merge<br/>Join"]
+    CheckSkew -->|"No, Broadcast Failure"| BroadcastTriage["Broadcast Buffer OOM<br/>Crash Remediation:<br/>Disable Broadcast Hint &<br/>Fall Back to Sort-Merge<br/>Join"]
 ```
 
 ---

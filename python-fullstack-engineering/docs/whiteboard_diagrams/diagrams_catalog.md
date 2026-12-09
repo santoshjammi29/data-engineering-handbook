@@ -6,14 +6,14 @@
 
 ## DIA-01: Unified Banking Data Platform C4 Context
 ```mermaid
-flowchart LR
-    OPS["Banking Ops & Risk Analysts"] -->|"HTTPS / Entra ID"| UI["Streamlit Control Centre"]
-    EXT["Payment Gateways & Core Feeds"] -->|"mTLS / Webhook"| API["FastAPI Modular Monolith"]
+flowchart TB
+    OPS["Banking Ops & Risk<br/>Analysts"] -->|"HTTPS / Entra ID"| UI["Streamlit Control Centre"]
+    EXT["Payment Gateways & Core<br/>Feeds"] -->|"mTLS / Webhook"| API["FastAPI Modular Monolith"]
     UI -->|"Authenticated HTTPX"| API
-    API -->|"ACID SQL"| OLTP["PostgreSQL / SQLite OLTP Ledger"]
+    API -->|"ACID SQL"| OLTP["PostgreSQL / SQLite OLTP<br/>Ledger"]
     API -->|"Outbox Events"| KFK["Kafka / Event Hubs"]
-    KFK -->|"Bronze-Silver-Gold"| LH["Databricks Lakehouse & DuckDB Sandbox"]
-    LH -->|"BCBS 239 Reports"| REG["Regulatory & Audit Exports"]
+    KFK -->|"Bronze-Silver-Gold"| LH["Databricks Lakehouse &<br/>DuckDB Sandbox"]
+    LH -->|"BCBS 239 Reports"| REG["Regulatory & Audit<br/>Exports"]
 ```
 - **Related Canonical Whiteboard:** [`banking_risk_alm_bcbs239_architecture.webp`](../../../assets/whiteboards/banking_risk_alm_bcbs239_architecture.webp)
 
@@ -22,13 +22,13 @@ flowchart LR
 ## DIA-02: Modular Monolith Domain Boundaries
 ```mermaid
 flowchart TD
-    subgraph API_LAYER["FastAPI Presentation & Auth Layer"]
+    subgraph API_LAYER["FastAPI Presentation & Auth<br/>Layer"]
         R1["Transfers Router"]
         R2["Recon Router"]
         R3["Analytics Router"]
         R4["Governance Router"]
     end
-    subgraph DOMAINS["Strictly Bounded Domain Modules"]
+    subgraph DOMAINS["Strictly Bounded Domain<br/>Modules"]
         D1["Ledger & Double-Entry"]
         D2["Payments & FX"]
         D3["Reconciliation Engine"]
@@ -36,7 +36,7 @@ flowchart TD
         D5["Maker-Checker & Audit"]
     end
     R1 --> D2
-    D2 -->|"Public Service Interface"| D1
+    D2 -->|"Public Service<br/>Interface"| D1
     D2 -->|"Outbox Event"| D4
     R2 --> D3
     D3 -->|"Read-Only DTO"| D1
@@ -48,12 +48,12 @@ flowchart TD
 
 ## DIA-03: CPython GIL, Asyncio Event Loop & Worker Offloading
 ```mermaid
-flowchart LR
-    REQ["Concurrent ASGI Requests"] --> LOOP["Single-Threaded Asyncio Event Loop"]
-    LOOP -->|"Non-Blocking I/O"| HTTP["HTTPX AsyncClient / asyncpg"]
-    LOOP -->|"Sync Blocking I/O"| TP["Bounded ThreadPoolExecutor"]
-    LOOP -->|"CPU-Bound Polars / Crypto"| PP["ProcessPoolExecutor / Rust Extension"]
-    HTTP --> RES["Low-Latency JSON Response"]
+flowchart TB
+    REQ["Concurrent ASGI Requests"] --> LOOP["Single-Threaded Asyncio<br/>Event Loop"]
+    LOOP -->|"Non-Blocking I/O"| HTTP["HTTPX AsyncClient /<br/>asyncpg"]
+    LOOP -->|"Sync Blocking I/O"| TP["Bounded<br/>ThreadPoolExecutor"]
+    LOOP -->|"CPU-Bound Polars /<br/>Crypto"| PP["ProcessPoolExecutor /<br/>Rust Extension"]
+    HTTP --> RES["Low-Latency JSON<br/>Response"]
     TP --> RES
     PP --> RES
 ```
@@ -62,19 +62,20 @@ flowchart LR
 
 ## DIA-04: FastAPI Request, Middleware & Dependency Lifecycle
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     participant C as Client
     participant MW as ASGI Middleware
     participant AUTH as OIDC / RBAC Dep
-    participant VAL as Pydantic v2 Schema
+    participant VAL as Pydantic v2<br/>Schema
     participant SVC as Domain Service
-    participant DB as SQLAlchemy Session
-    C->>MW: POST /v1/transfers with Idempotency-Key
-    MW->>MW: Attach X-Correlation-ID and OTel span
-    MW->>AUTH: Verify JWT signature and scopes
-    AUTH->>VAL: Parse Decimal strings with extra forbid
-    VAL->>SVC: Execute transfer with idempotency check
-    SVC->>DB: Begin TX, lock accounts in PK order, commit
+    participant DB as SQLAlchemy<br/>Session
+    C->>MW: POST /v1/transfers with<br/>Idempotency-Key
+    MW->>MW: Attach X-Correlation-ID and<br/>OTel span
+    MW->>AUTH: Verify JWT signature and<br/>scopes
+    AUTH->>VAL: Parse Decimal strings with<br/>extra forbid
+    VAL->>SVC: Execute transfer with<br/>idempotency check
+    SVC->>DB: Begin TX, lock accounts in PK<br/>order, commit
     DB-->>C: 201 Created with audit receipt
 ```
 
@@ -82,10 +83,10 @@ sequenceDiagram
 
 ## DIA-05: Streamlit Control Centre & API-First Separation
 ```mermaid
-flowchart LR
+flowchart TB
     USER["Internal Analyst Browser"] -->|"WebSocket"| ST["Streamlit App Container"]
-    ST -->|"Session State + Cache TTL"| CLIENT["Typed HTTPX API Client"]
-    CLIENT -->|"Bearer JWT + Correlation ID"| API["FastAPI Backend"]
+    ST -->|"Session State +<br/>Cache TTL"| CLIENT["Typed HTTPX API Client"]
+    CLIENT -->|"Bearer JWT +<br/>Correlation ID"| API["FastAPI Backend"]
     API -->|"RBAC + Maker-Checker"| SVC["Domain Services"]
     SVC --> DB["OLTP Ledger & Audit DB"]
     SVC --> DDB["Read-Only DuckDB Sandbox"]
@@ -96,12 +97,12 @@ flowchart LR
 
 ## DIA-06: Pydantic v2 Strict Financial Contract Pipeline
 ```mermaid
-flowchart LR
-    RAW["Untrusted JSON Payload"] --> P1["Strict Schema (extra forbid)"]
-    P1 -->|"String to Decimal"| P2["ISO 4217 Scale & ROUND_HALF_EVEN"]
-    P2 -->|"UTC Awareness Check"| P3["Separate business_date & processed_at"]
-    P3 -->|"Pass"| DOMAIN["Frozen Domain Command DTO"]
-    P1 -->|"Fail"| ERR["RFC 7807 422 Problem Details"]
+flowchart TB
+    RAW["Untrusted JSON Payload"] --> P1["Strict Schema (extra<br/>forbid)"]
+    P1 -->|"String to Decimal"| P2["ISO 4217 Scale &<br/>ROUND_HALF_EVEN"]
+    P2 -->|"UTC Awareness Check"| P3["Separate business_date &<br/>processed_at"]
+    P3 -->|"Pass"| DOMAIN["Frozen Domain Command<br/>DTO"]
+    P1 -->|"Fail"| ERR["RFC 7807 422 Problem<br/>Details"]
     P2 -->|"Fail"| ERR
 ```
 
@@ -128,24 +129,24 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant CL as Payment Client
-    participant API as FastAPI Gateway
-    participant DB as Ledger Database
-    CL->>API: POST /payments (Key K1, Payload Hash H1)
-    API->>DB: INSERT idempotency_records (K1, H1, IN_PROGRESS)
+    participant API as FastAPI<br/>Gateway
+    participant DB as Ledger<br/>Database
+    CL->>API: POST /payments (Key K1,<br/>Payload<br/>Hash H1)
+    API->>DB: INSERT idempotency_records<br/>(K1,<br/>H1, IN_PROGRESS)
     DB-->>API: Unique Constraint OK
-    API->>DB: Post Double-Entry Ledger + Store Response R1
+    API->>DB: Post Double-Entry Ledger +<br/>Store<br/>Response R1
     API-->>CL: 201 Created (R1)
-    Note over CL,API: Network timeout triggers client retry with Key K1
-    CL->>API: Retry POST /payments (Key K1, Hash H1)
-    API->>DB: Lookup K1 - Found COMPLETED with Hash H1
-    API-->>CL: 200 OK (Replayed R1, zero duplicate posting)
+    Note over CL,API: Network timeout triggers<br/>client<br/>retry with Key K1
+    CL->>API: Retry POST /payments (Key<br/>K1, Hash<br/>H1)
+    API->>DB: Lookup K1 - Found COMPLETED<br/>with<br/>Hash H1
+    API-->>CL: 200 OK (Replayed R1, zero<br/>duplicate posting)
 ```
 
 ---
 
 ## DIA-09: Transactional Outbox & Reliable Event Relay
 ```mermaid
-flowchart LR
+flowchart TB
     SVC["Payment Service"] -->|"Single ACID TX"| DB["OLTP Postgres"]
     subgraph DB_TABLES["Atomic Commit"]
         T1["ledger_entries"]
@@ -153,9 +154,9 @@ flowchart LR
     end
     DB --> T1
     DB --> T2
-    RELAY["Outbox Poller / Debezium CDC"] -->|"Read PENDING"| T2
+    RELAY["Outbox Poller / Debezium<br/>CDC"] -->|"Read PENDING"| T2
     RELAY -->|"Publish with Event ID"| KFK["Kafka Topic"]
-    KFK -->|"Idempotent Consumer"| CONS["Fraud / Recon / Analytics"]
+    KFK -->|"Idempotent Consumer"| CONS["Fraud / Recon /<br/>Analytics"]
 ```
 - **Related Canonical Whiteboard:** [`cdc_debezium_lakehouse_pipeline.webp`](../../../assets/whiteboards/cdc_debezium_lakehouse_pipeline.webp)
 
@@ -197,13 +198,13 @@ flowchart TD
 
 ## DIA-12: Read-Only DuckDB Analytics Sandbox Architecture
 ```mermaid
-flowchart LR
-    OLTP["OLTP Ledger DB"] -->|"Async Export + PII Mask"| PARQ["Curated Silver/Gold Parquet"]
-    USER["Analyst SQL Query"] --> AST["SQL AST Allowlist (SELECT Only)"]
-    AST -->|"Rejected"| DENY["403 Forbidden + Audit Log"]
-    AST -->|"Allowed"| DDB["DuckDB In-Memory (512MB, 2 Threads, No External Access)"]
+flowchart TB
+    OLTP["OLTP Ledger DB"] -->|"Async Export + PII Mask"| PARQ["Curated Silver/Gold<br/>Parquet"]
+    USER["Analyst SQL Query"] --> AST["SQL AST Allowlist<br/>(SELECT Only)"]
+    AST -->|"Rejected"| DENY["403 Forbidden + Audit<br/>Log"]
+    AST -->|"Allowed"| DDB["DuckDB In-Memory (512MB,<br/>2 Threads, No External<br/>Access)"]
     PARQ -->|"Pre-Registered Views"| DDB
-    DDB -->|"Capped 1000 Rows"| RES["JSON / Arrow Result + Watermark"]
+    DDB -->|"Capped 1000 Rows"| RES["JSON / Arrow Result +<br/>Watermark"]
 ```
 - **Related ADR:** [ADR-004: Read-Only DuckDB Sandbox](../adr/ADR-004-readonly-duckdb-analytics-sandbox.md)
 
@@ -211,11 +212,11 @@ flowchart LR
 
 ## DIA-13: Polars, Apache Arrow & Zero-Copy Columnar Execution
 ```mermaid
-flowchart LR
-    FILES["Partitioned Parquet Files"] -->|"Predicate & Projection Pushdown"| SCAN["Polars LazyFrame (scan_parquet)"]
-    SCAN -->|"Rust Multi-Threaded Engine"| ARROW["Apache Arrow Columnar Memory"]
+flowchart TB
+    FILES["Partitioned Parquet<br/>Files"] -->|"Predicate &<br/>Projection Pushdown"| SCAN["Polars LazyFrame<br/>(scan_parquet)"]
+    SCAN -->|"Rust Multi-Threaded<br/>Engine"| ARROW["Apache Arrow Columnar<br/>Memory"]
     ARROW -->|"Zero-Copy PyCapsule"| DDB["DuckDB SQL / PyArrow"]
-    ARROW -->|"Streaming Sink"| OUT["Gold Parquet / Delta Table"]
+    ARROW -->|"Streaming Sink"| OUT["Gold Parquet / Delta<br/>Table"]
 ```
 - **Related Canonical Whiteboard:** [`python_arrow_polars_architecture.webp`](../../../assets/whiteboards/python_arrow_polars_architecture.webp)
 
@@ -223,13 +224,13 @@ flowchart LR
 
 ## DIA-14: Medallion Lakehouse with Write-Audit-Publish (WAP) & Quarantine
 ```mermaid
-flowchart LR
+flowchart TB
     SRC["Raw Banking Feeds"] --> BRZ["Bronze (Append-Only Raw)"]
     BRZ --> STAGE["Silver Staging Branch"]
-    STAGE --> DQ{"Data Quality & Contract Gate"}
-    DQ -->|"Valid Rows"| SLV["Silver (Conformed, Deduplicated)"]
+    STAGE --> DQ{"Data Quality & Contract<br/>Gate"}
+    DQ -->|"Valid Rows"| SLV["Silver (Conformed,<br/>Deduplicated)"]
     DQ -->|"Invalid Rows"| QUAR["Quarantine Table + Alert"]
-    SLV --> GLD["Gold (BCBS 239 Aggregates & Recon Views)"]
+    SLV --> GLD["Gold (BCBS 239<br/>Aggregates & Recon<br/>Views)"]
 ```
 - **Related Canonical Whiteboards:** [`databricks_medallion_architecture.webp`](../../../assets/whiteboards/databricks_medallion_architecture.webp) · [`data_quality_wap_quarantine_architecture.webp`](../../../assets/whiteboards/data_quality_wap_quarantine_architecture.webp)
 
@@ -237,11 +238,11 @@ flowchart LR
 
 ## DIA-15: CDC Debezium to Lakehouse Merge Pipeline
 ```mermaid
-flowchart LR
-    PG["PostgreSQL WAL (Logical Replication)"] --> DEB["Debezium Connector"]
-    DEB --> KFK["Kafka CDC Topics (Compacted)"]
-    KFK -->|"Structured Streaming / Polars"| BRZ["Bronze Change Log"]
-    BRZ -->|"Delta MERGE + Sequence Ordering"| SLV["Silver Current & SCD2 Tables"]
+flowchart TB
+    PG["PostgreSQL WAL (Logical<br/>Replication)"] --> DEB["Debezium Connector"]
+    DEB --> KFK["Kafka CDC Topics<br/>(Compacted)"]
+    KFK -->|"Structured Streaming<br/>/ Polars"| BRZ["Bronze Change Log"]
+    BRZ -->|"Delta MERGE +<br/>Sequence Ordering"| SLV["Silver Current & SCD2<br/>Tables"]
 ```
 - **Related Canonical Whiteboard:** [`cdc_debezium_lakehouse_pipeline.webp`](../../../assets/whiteboards/cdc_debezium_lakehouse_pipeline.webp)
 
@@ -249,13 +250,13 @@ flowchart LR
 
 ## DIA-16: Real-Time Card Fraud Scoring & DLQ Recovery
 ```mermaid
-flowchart LR
-    CARD["Card Auth Events"] --> KFK["Kafka Partitions (Key: account_id)"]
-    KFK --> ENG["Stateful Fraud Scoring Engine"]
+flowchart TB
+    CARD["Card Auth Events"] --> KFK["Kafka Partitions (Key:<br/>account_id)"]
+    KFK --> ENG["Stateful Fraud Scoring<br/>Engine"]
     ENG -->|"Velocity & Geo Rules"| SCORE{"Risk Score Threshold"}
     SCORE -->|"High Risk"| HOLD["Block & Alert Case Queue"]
     SCORE -->|"Normal"| APPROVE["Approve Event"]
-    ENG -->|"Poison Pill / Schema Error"| DLQ["Dead-Letter Queue + Replay Tool"]
+    ENG -->|"Poison Pill / Schema<br/>Error"| DLQ["Dead-Letter Queue +<br/>Replay Tool"]
 ```
 - **Related Canonical Whiteboards:** [`kafka_event_streaming_pipeline.webp`](../../../assets/whiteboards/kafka_event_streaming_pipeline.webp) · [`streaming_dlq_recovery_flow_architecture.webp`](../../../assets/whiteboards/streaming_dlq_recovery_flow_architecture.webp)
 
@@ -277,13 +278,13 @@ flowchart TD
 
 ## DIA-18: Automated GL-to-Subledger Reconciliation Engine
 ```mermaid
-flowchart LR
-    SUB["Subledger Postings (Polars)"] --> NORM["Normalize Currency & Decimal Scale"]
+flowchart TB
+    SUB["Subledger Postings<br/>(Polars)"] --> NORM["Normalize Currency &<br/>Decimal Scale"]
     GL["General Ledger Extract"] --> NORM
-    NORM --> JOIN["Full Outer Join on Journal + Business Date"]
+    NORM --> JOIN["Full Outer Join on<br/>Journal + Business Date"]
     JOIN -->|"Delta == 0.00"| MATCH["Matched & Signed Off"]
-    JOIN -->|"Delta != 0.00"| BREAK["Break Queue + Root Cause Triage"]
-    BREAK -->|"Maker-Checker"| ADJ["Compensating Adjustment Journal"]
+    JOIN -->|"Delta != 0.00"| BREAK["Break Queue + Root Cause<br/>Triage"]
+    BREAK -->|"Maker-Checker"| ADJ["Compensating Adjustment<br/>Journal"]
 ```
 
 ---
@@ -291,13 +292,13 @@ flowchart LR
 ## DIA-19: Azure Zero-Trust Landing Zone & Private Networking
 ```mermaid
 flowchart TD
-    INTERNET["External Users"] -->|"WAF + TLS 1.3"| AFD["Azure Front Door / App Gateway"]
-    subgraph VNET["Private Azure VNet (No Public IPs)"]
-        ACA["Azure Container Apps (FastAPI + Streamlit)"]
-        PE1["Private Endpoint: PostgreSQL Flexible"]
-        PE2["Private Endpoint: ADLS Gen2"]
-        PE3["Private Endpoint: Key Vault"]
-        PE4["Private Endpoint: Databricks Workspace"]
+    INTERNET["External Users"] -->|"WAF + TLS 1.3"| AFD["Azure Front Door / App<br/>Gateway"]
+    subgraph VNET["Private Azure VNet (No<br/>Public IPs)"]
+        ACA["Azure Container Apps<br/>(FastAPI +<br/>Streamlit)"]
+        PE1["Private Endpoint:<br/>PostgreSQL Flexible"]
+        PE2["Private Endpoint: ADLS<br/>Gen2"]
+        PE3["Private Endpoint: Key<br/>Vault"]
+        PE4["Private Endpoint:<br/>Databricks Workspace"]
     end
     AFD --> ACA
     ACA --> PE1
@@ -311,11 +312,11 @@ flowchart TD
 
 ## DIA-20: Databricks Unity Catalog & Asset Bundles (DABs) Promotion
 ```mermaid
-flowchart LR
+flowchart TB
     GIT["Git PR (databricks.yml)"] -->|"OIDC + CI Tests"| DEV["Dev Target (dev_catalog)"]
-    DEV -->|"Automated DQ & Integration"| STG["Staging Target (stg_catalog)"]
-    STG -->|"Change Approval + Run-As SP"| PRD["Prod Target (prod_catalog)"]
-    UC["Unity Catalog (Lineage, ABAC, Masking)"] -.->|"Governs All"| DEV
+    DEV -->|"Automated DQ &<br/>Integration"| STG["Staging Target<br/>(stg_catalog)"]
+    STG -->|"Change Approval +<br/>Run-As SP"| PRD["Prod Target<br/>(prod_catalog)"]
+    UC["Unity Catalog (Lineage,<br/>ABAC, Masking)"] -.->|"Governs All"| DEV
     UC -.->|"Governs All"| STG
     UC -.->|"Governs All"| PRD
 ```
@@ -325,12 +326,12 @@ flowchart LR
 
 ## DIA-21: Orchestration & Idempotent Backfill Lifecycle
 ```mermaid
-flowchart LR
-    TRIG["Scheduled / Manual Backfill (Date Range)"] --> PART["Partitioned Asset DAG (Airflow / Dagster)"]
-    PART -->|"Dynamic Date Partition"| RUN["Idempotent Overwrite (replaceWhere business_date)"]
-    RUN --> GATE["Automated Row-Count & Reconciliation Gate"]
-    GATE -->|"Pass"| PUB["Promote Partition & Update Watermark"]
-    GATE -->|"Fail"| ROLL["Halt Downstream & Page On-Call"]
+flowchart TB
+    TRIG["Scheduled / Manual<br/>Backfill (Date Range)"] --> PART["Partitioned Asset DAG<br/>(Airflow / Dagster)"]
+    PART -->|"Dynamic Date<br/>Partition"| RUN["Idempotent Overwrite<br/>(replaceWhere<br/>business_date)"]
+    RUN --> GATE["Automated Row-Count &<br/>Reconciliation Gate"]
+    GATE -->|"Pass"| PUB["Promote Partition &<br/>Update Watermark"]
+    GATE -->|"Fail"| ROLL["Halt Downstream & Page<br/>On-Call"]
 ```
 - **Related Canonical Whiteboards:** [`apache_airflow_architecture.webp`](../../../assets/whiteboards/apache_airflow_architecture.webp) · [`orchestration_backfill_lifecycle_architecture.webp`](../../../assets/whiteboards/orchestration_backfill_lifecycle_architecture.webp)
 
@@ -339,25 +340,25 @@ flowchart LR
 ## DIA-22: Kubernetes Production Topology & Horizontal Autoscaling
 ```mermaid
 flowchart TD
-    ING["Ingress Controller (mTLS)"] --> SVC["K8s ClusterIP Service"]
-    SVC --> P1["FastAPI Pod 1 (Non-Root, Read-Only FS)"]
-    SVC --> P2["FastAPI Pod 2 (Non-Root, Read-Only FS)"]
-    HPA["HorizontalPodAutoscaler (CPU & Request Queue)"] -.->|"Scale 2 to 20"| P1
+    ING["Ingress Controller<br/>(mTLS)"] --> SVC["K8s ClusterIP Service"]
+    SVC --> P1["FastAPI Pod 1 (Non-Root,<br/>Read-Only FS)"]
+    SVC --> P2["FastAPI Pod 2 (Non-Root,<br/>Read-Only FS)"]
+    HPA["HorizontalPodAutoscaler<br/>(CPU & Request Queue)"] -.->|"Scale 2 to 20"| P1
     HPA -.->|"Scale 2 to 20"| P2
-    PDB["PodDisruptionBudget (minAvailable 1)"] -.-> P1
-    NP["NetworkPolicy (Deny-All Default)"] -.-> P1
+    PDB["PodDisruptionBudget<br/>(minAvailable 1)"] -.-> P1
+    NP["NetworkPolicy (Deny-All<br/>Default)"] -.-> P1
 ```
 
 ---
 
 ## DIA-23: Enterprise DevSecOps CI/CD & Supply-Chain Pipeline
 ```mermaid
-flowchart LR
+flowchart TB
     PR["Pull Request"] --> LINT["Ruff + Mypy + Pytest"]
     LINT --> SAST["Bandit + Semgrep SAST"]
-    SAST --> SCA["pip-audit + Trivy Container Scan"]
-    SCA --> SBOM["CycloneDX SBOM + Cosign Image Sign"]
-    SBOM -->|"All Gates Green"| DEPLOY["Canary Rollout + Auto-Rollback"]
+    SAST --> SCA["pip-audit + Trivy<br/>Container Scan"]
+    SCA --> SBOM["CycloneDX SBOM + Cosign<br/>Image Sign"]
+    SBOM -->|"All Gates Green"| DEPLOY["Canary Rollout +<br/>Auto-Rollback"]
 ```
 - **Related Canonical Whiteboard:** [`enterprise_devsecops_scanner_pipeline.webp`](../../../assets/whiteboards/enterprise_devsecops_scanner_pipeline.webp)
 
@@ -365,11 +366,11 @@ flowchart LR
 
 ## DIA-24: Secret Scanning & Keyless Defense-in-Depth
 ```mermaid
-flowchart LR
-    DEV["Local Pre-Commit (Gitleaks)"] --> PR["GitHub Actions Secret Scan"]
+flowchart TB
+    DEV["Local Pre-Commit<br/>(Gitleaks)"] --> PR["GitHub Actions Secret<br/>Scan"]
     PR --> PUSH["Push Protection Block"]
-    PUSH --> RT["Runtime: Managed Identity + Key Vault"]
-    RT --> LOG["Log Scrubber (PAN, IBAN, JWT Redaction)"]
+    PUSH --> RT["Runtime: Managed<br/>Identity + Key Vault"]
+    RT --> LOG["Log Scrubber (PAN, IBAN,<br/>JWT Redaction)"]
 ```
 - **Related Canonical Whiteboard:** [`secret_scanning_defense_in_depth.webp`](../../../assets/whiteboards/secret_scanning_defense_in_depth.webp)
 
@@ -377,16 +378,17 @@ flowchart LR
 
 ## DIA-25: Zero-Trust Identity, OIDC Federation & Short-Lived Tokens
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
-    participant WORK as Workload / CI Runner
-    participant IDP as Entra ID / GitHub OIDC
-    participant STS as Cloud STS / Key Vault
-    participant RES as ADLS Gen2 / Databricks
-    WORK->>IDP: Request signed OIDC JWT (aud, sub, branch)
-    IDP-->>WORK: Short-lived OIDC Token (5 min TTL)
-    WORK->>STS: Exchange OIDC Token via Federated Credential
-    STS-->>WORK: Scoped Access Token (No Static Secret Stored)
-    WORK->>RES: Authorized API Call over Private Link
+    participant WORK as Workload / CI<br/>Runner
+    participant IDP as Entra ID /<br/>GitHub OIDC
+    participant STS as Cloud STS /<br/>Key<br/>Vault
+    participant RES as ADLS Gen2 /<br/>Databricks
+    WORK->>IDP: Request signed OIDC JWT<br/>(aud, sub,<br/>branch)
+    IDP-->>WORK: Short-lived OIDC Token (5<br/>min TTL)
+    WORK->>STS: Exchange OIDC Token via<br/>Federated<br/>Credential
+    STS-->>WORK: Scoped Access Token (No<br/>Static<br/>Secret Stored)
+    WORK->>RES: Authorized API Call over<br/>Private<br/>Link
 ```
 - **Related Canonical Whiteboard:** [`zero_trust_lakehouse_security_architecture.webp`](../../../assets/whiteboards/zero_trust_lakehouse_security_architecture.webp)
 
@@ -410,13 +412,13 @@ stateDiagram-v2
 
 ## DIA-27: RBAC, Row-Level Security & Dynamic Column Masking
 ```mermaid
-flowchart LR
-    Q["Authenticated Query (Role + Region Claim)"] --> POL["Policy Decision Point (FastAPI / Unity Catalog)"]
-    POL --> RLS["Row Filter (region == user.region)"]
-    POL --> MASK["Column Mask (PAN Masked to ****-1234)"]
-    RLS --> RES["Least-Privilege Result Set"]
+flowchart TB
+    Q["Authenticated Query<br/>(Role + Region Claim)"] --> POL["Policy Decision Point<br/>(FastAPI / Unity<br/>Catalog)"]
+    POL --> RLS["Row Filter (region ==<br/>user.region)"]
+    POL --> MASK["Column Mask (PAN Masked<br/>to ****-1234)"]
+    RLS --> RES["Least-Privilege Result<br/>Set"]
     MASK --> RES
-    POL --> AUD["Immutable Access Audit Log"]
+    POL --> AUD["Immutable Access Audit<br/>Log"]
 ```
 - **Related Canonical Whiteboard:** [`lakehouse_access_masking_lifecycle_architecture.webp`](../../../assets/whiteboards/lakehouse_access_masking_lifecycle_architecture.webp)
 
@@ -424,12 +426,12 @@ flowchart LR
 
 ## DIA-28: OpenTelemetry Observability & SLO Burn-Rate Alerting
 ```mermaid
-flowchart LR
-    APP["FastAPI + Workers + Polars"] -->|"OTLP gRPC"| COL["OTel Collector"]
-    COL -->|"Traces"| TR["Tempo / Application Insights"]
-    COL -->|"Metrics"| MET["Prometheus / Azure Monitor"]
+flowchart TB
+    APP["FastAPI + Workers +<br/>Polars"] -->|"OTLP gRPC"| COL["OTel Collector"]
+    COL -->|"Traces"| TR["Tempo / Application<br/>Insights"]
+    COL -->|"Metrics"| MET["Prometheus / Azure<br/>Monitor"]
     COL -->|"Structured JSON Logs"| LOG["Loki / Log Analytics"]
-    MET --> SLO["Multi-Window Error Budget Burn Alerts"]
+    MET --> SLO["Multi-Window Error<br/>Budget Burn Alerts"]
     SLO -->|"Fast Burn (2% in 1h)"| PAGE["PagerDuty P1 On-Call"]
 ```
 
@@ -437,11 +439,11 @@ flowchart LR
 
 ## DIA-29: Multi-Region Active-Passive BCDR Failover (DORA)
 ```mermaid
-flowchart LR
-    GLB["Global Traffic Manager (Health Probes)"] -->|"Active 100%"| REG1["Primary Region (UK South)"]
+flowchart TB
+    GLB["Global Traffic Manager<br/>(Health Probes)"] -->|"Active 100%"| REG1["Primary Region (UK<br/>South)"]
     GLB -.->|"Failover Target"| REG2["DR Region (UK West)"]
-    REG1 -->|"Async WAL & Delta Deep Clone"| REG2
-    DRILL["Quarterly GameDay Failover Test"] -.->|"Verify RPO & RTO"| REG2
+    REG1 -->|"Async WAL & Delta<br/>Deep Clone"| REG2
+    DRILL["Quarterly GameDay<br/>Failover Test"] -.->|"Verify RPO & RTO"| REG2
 ```
 - **Related Canonical Whiteboard:** [`lakehouse_bcdr_failover_architecture.webp`](../../../assets/whiteboards/lakehouse_bcdr_failover_architecture.webp)
 
@@ -449,12 +451,12 @@ flowchart LR
 
 ## DIA-30: Enterprise FinOps & Lakehouse Chargeback Attribution
 ```mermaid
-flowchart LR
-    TAGS["Mandatory Resource & Query Tags (domain, env, owner)"] --> SYS["Databricks system.billing.usage + Azure Cost Exports"]
-    SYS --> AGG["Daily Polars FinOps Pipeline"]
-    AGG --> SHOW["Domain Showback / Chargeback Dashboard"]
-    AGG --> ANOM{"Spend Anomaly Exceeds 20%"}
-    ANOM -->|"Yes"| ALERT["Budget Alert & Auto-Terminate Idle Compute"]
+flowchart TB
+    TAGS["Mandatory Resource &<br/>Query Tags (domain, env,<br/>owner)"] --> SYS["Databricks<br/>system.billing.usage +<br/>Azure Cost Exports"]
+    SYS --> AGG["Daily Polars FinOps<br/>Pipeline"]
+    AGG --> SHOW["Domain Showback /<br/>Chargeback Dashboard"]
+    AGG --> ANOM{"Spend Anomaly Exceeds<br/>20%"}
+    ANOM -->|"Yes"| ALERT["Budget Alert &<br/>Auto-Terminate Idle<br/>Compute"]
 ```
 - **Related Canonical Whiteboard:** [`lakehouse_finops_cost_optimization.webp`](../../../assets/whiteboards/lakehouse_finops_cost_optimization.webp)
 
@@ -462,14 +464,14 @@ flowchart LR
 
 ## DIA-31: Governed AI Copilot & Human-in-the-Loop (HITL) RAG Pipeline
 ```mermaid
-flowchart LR
-    Q["Analyst Triage Prompt"] --> RED["Deterministic PII Redaction Gateway"]
-    RED --> GUARD["Prompt-Injection & Policy Filter"]
-    GUARD --> RET["ACL-Filtered Vector & BM25 Retrieval"]
-    RET --> LLM["Private LLM Endpoint (Structured JSON Output)"]
-    LLM --> CIT["Citation & Schema Verifier"]
-    CIT --> HITL["Draft Action Ticket (Mandatory Human Approval)"]
-    HITL --> AUD["MRM Audit Trail (Model, Prompt, Decision)"]
+flowchart TB
+    Q["Analyst Triage Prompt"] --> RED["Deterministic PII<br/>Redaction Gateway"]
+    RED --> GUARD["Prompt-Injection &<br/>Policy Filter"]
+    GUARD --> RET["ACL-Filtered Vector &<br/>BM25 Retrieval"]
+    RET --> LLM["Private LLM Endpoint<br/>(Structured JSON Output)"]
+    LLM --> CIT["Citation & Schema<br/>Verifier"]
+    CIT --> HITL["Draft Action Ticket<br/>(Mandatory Human<br/>Approval)"]
+    HITL --> AUD["MRM Audit Trail (Model,<br/>Prompt, Decision)"]
 ```
 - **Related Canonical Whiteboard:** [`governed_agentic_rag_pipeline_architecture.webp`](../../../assets/whiteboards/governed_agentic_rag_pipeline_architecture.webp) · **Related ADR:** [ADR-005](../adr/ADR-005-governed-ai-hitl-architecture.md)
 
@@ -477,11 +479,11 @@ flowchart LR
 
 ## DIA-32: Legacy Mainframe Core-Banking Strangler Fig Modernization
 ```mermaid
-flowchart LR
-    CLIENTS["Channels & APIs"] --> FACADE["Strangler API Facade (FastAPI)"]
-    FACADE -->|"Migrated Domains"| NEW["Modern Python + Lakehouse Platform"]
+flowchart TB
+    CLIENTS["Channels & APIs"] --> FACADE["Strangler API Facade<br/>(FastAPI)"]
+    FACADE -->|"Migrated Domains"| NEW["Modern Python +<br/>Lakehouse Platform"]
     FACADE -->|"Unmigrated Domains"| LEG["Legacy Mainframe Core"]
-    LEG -->|"CDC Shadow Feed"| PARITY["Shadow Parity & Reconciliation Harness"]
+    LEG -->|"CDC Shadow Feed"| PARITY["Shadow Parity &<br/>Reconciliation Harness"]
     NEW --> PARITY
     PARITY -->|"Zero-Break Cutover Gate"| FACADE
 ```

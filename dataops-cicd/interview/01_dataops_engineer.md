@@ -431,11 +431,11 @@ stages:
 
 **Model Answer:**
 ```mermaid
-flowchart LR
-    Dev["Engineer Feature Branch"] -->|"PR + Build Validation"| CI["CI Pipeline: Build .sqlproj + ADF npm build"]
-    CI -->|"Publish Immutable Artifacts"| Art["Pipeline Artifacts: dacpac + ARM"]
-    Art -->|"Auto-Deploy"| DevEnv["DEV Environment: SqlPackage + ADF ARM"]
-    DevEnv -->|"Manual Approval Gate"| TestEnv["TEST Environment: Stop Triggers -> ARM -> SqlPackage -> Start Triggers"]
+flowchart TB
+    Dev["Engineer Feature Branch"] -->|"PR + Build<br/>Validation"| CI["CI Pipeline: Build<br/>.sqlproj + ADF npm build"]
+    CI -->|"Publish Immutable<br/>Artifacts"| Art["Pipeline Artifacts:<br/>dacpac + ARM"]
+    Art -->|"Auto-Deploy"| DevEnv["DEV Environment:<br/>SqlPackage + ADF ARM"]
+    DevEnv -->|"Manual Approval Gate"| TestEnv["TEST Environment: Stop<br/>Triggers → ARM →<br/>SqlPackage → Start<br/>Triggers"]
 ```
 
 **Walkthrough Talking Points:**

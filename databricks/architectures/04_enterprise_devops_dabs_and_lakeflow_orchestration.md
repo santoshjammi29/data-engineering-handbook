@@ -5,29 +5,29 @@
 Modern enterprise data platforms require automated, reproducible, multi-environment deployment pipelines. **Databricks Asset Bundles (DABs)** provide declarative Infrastructure as Code (IaC) for Lakeflow Jobs, Delta Live Tables (DLT) declarative pipelines, Unity Catalog schemas, MLflow model serving endpoints, and Databricks Apps.
 
 ```mermaid
-flowchart LR
-    subgraph Repo["Git Repository (Source Control)"]
-        YML["databricks.yml & resources/*.yml"]
-        Code["Notebooks / Wheels / DLT Code"]
-        App["Databricks App (Streamlit)"]
+flowchart TB
+    subgraph Repo["Git Repository (Source<br/>Control)"]
+        YML["databricks.yml &<br/>resources/*.yml"]
+        Code["Notebooks / Wheels / DLT<br/>Code"]
+        App["Databricks App<br/>(Streamlit)"]
     end
 
-    subgraph CI["CI/CD Automation (GitHub Actions / GitLab CI)"]
-        Lint["bundle validate (Schema Check)"]
-        Test["pytest + chispa (Unit Testing)"]
-        Deploy["bundle deploy -t {env} (Asset<br/>Sync)"]
+    subgraph CI["CI/CD Automation (GitHub<br/>Actions / GitLab CI)"]
+        Lint["bundle validate (Schema<br/>Check)"]
+        Test["pytest + chispa (Unit<br/>Testing)"]
+        Deploy["bundle deploy -t {env}<br/>(Asset<br/>Sync)"]
     end
 
     subgraph Environments["Target Databricks Workspaces"]
-        Dev["Dev Workspace (Personal Sandbox:<br/>/Users/dev/.bundle)"]
-        Staging["Staging Workspace (Integration<br/>Testing: /Shared/.bundle)"]
-        Prod["Prod Workspace (Production Service<br/>Principal Deployment)"]
+        Dev["Dev Workspace (Personal<br/>Sandbox:<br/>/Users/dev/.bundle)"]
+        Staging["Staging Workspace<br/>(Integration<br/>Testing:<br/>/Shared/.bundle)"]
+        Prod["Prod Workspace<br/>(Production Service<br/>Principal Deployment)"]
     end
 
     Repo --> Lint --> Test --> Deploy
     Deploy -->|"Target: dev"| Dev
     Deploy -->|"Target: staging"| Staging
-    Deploy -->|"Target: prod - OIDC or OAuth"| Prod
+    Deploy -->|"Target: prod - OIDC<br/>or OAuth"| Prod
 ```
 
 ### 📐 Visual Architectural Blueprint: Databricks Asset Bundles (DABs) Enterprise DevOps
@@ -107,23 +107,23 @@ The modern Databricks platform unifies data engineering with production Generati
 
 ```mermaid
 flowchart TD
-    subgraph LakeflowSuite["Databricks Lakeflow Unified Data Engineering"]
-        Connect["Lakeflow Connect (Salesforce /<br/>Postgres / Kafka CDC)"]
-        Pipelines["Lakeflow Pipelines (Declarative<br/>DLT with Expectations)"]
-        Jobs["Lakeflow Jobs (Event-Driven<br/>Serverless DAGs)"]
+    subgraph LakeflowSuite["Databricks Lakeflow Unified<br/>Data Engineering"]
+        Connect["Lakeflow Connect<br/>(Salesforce /<br/>Postgres / Kafka CDC)"]
+        Pipelines["Lakeflow Pipelines<br/>(Declarative<br/>DLT with Expectations)"]
+        Jobs["Lakeflow Jobs<br/>(Event-Driven<br/>Serverless DAGs)"]
     end
 
-    subgraph MosaicAI["Mosaic AI Enterprise GenAI Platform"]
-        VectorSearch["Mosaic AI Vector Search (Delta<br/>Sync Index)"]
+    subgraph MosaicAI["Mosaic AI Enterprise GenAI<br/>Platform"]
+        VectorSearch["Mosaic AI Vector Search<br/>(Delta<br/>Sync Index)"]
         ModelServing["Mosaic AI Model Serving<br/>(Auto-scale to Zero)"]
-        Gateway["Mosaic AI Gateway (Guardrails &<br/>Rate Limits)"]
-        AgentEval["Mosaic AI Agent Evaluation (MLflow<br/>LLM-as-a-Judge)"]
+        Gateway["Mosaic AI Gateway<br/>(Guardrails &<br/>Rate Limits)"]
+        AgentEval["Mosaic AI Agent<br/>Evaluation (MLflow<br/>LLM-as-a-Judge)"]
     end
 
-    subgraph SQLInference["In-Database GenAI SQL Execution"]
+    subgraph SQLInference["In-Database GenAI SQL<br/>Execution"]
         AI_Query["ai_query('databricks-meta-llama-3-70b',<br/>prompt)"]
-        AI_Classify["ai_classify(text, categories)"]
-        AI_Mask["ai_mask(text, ['email', 'ssn'])"]
+        AI_Classify["ai_classify(text,<br/>categories)"]
+        AI_Mask["ai_mask(text, ['email',<br/>'ssn'])"]
     end
 
     Connect --> Pipelines --> Jobs

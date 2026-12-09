@@ -13,10 +13,10 @@ Execute the full end-to-end `Enterprise Banking Data Platform (EBDP)` pipeline a
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     PR["PR_Validation"] --> Sec["Security_Validation"] --> Build["Build Once + SBOM"]
-    Build --> Env["DEV -> TEST -> SIT -> UAT -> PROD"]
-    Env -.->|"On Failure"| RB["Rollback_Orchestration + Playbook"]
+    Build --> Env["DEV → TEST → SIT → UAT →<br/>PROD"]
+    Env -.->|"On Failure"| RB["Rollback_Orchestration +<br/>Playbook"]
 ```
 
 ## 4. Repository Files Used

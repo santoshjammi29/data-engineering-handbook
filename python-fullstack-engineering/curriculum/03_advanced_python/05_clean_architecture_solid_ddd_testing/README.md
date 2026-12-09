@@ -11,10 +11,10 @@ Large financial platforms survive years of regulatory and infrastructure change 
 - **Property-Based Testing (`hypothesis`)**: Generating hundreds of randomized edge-case inputs to prove mathematical invariants (such as zero-sum conservation of money across transfers).
 
 ```mermaid
-flowchart LR
-    A["CLI / HTTP Adapter"] -->|"Calls Use Case"| B["Application Service (TransferUseCase)"]
-    B -->|"Enforces Invariants"| C["DDD Aggregate (LedgerAccount)"]
-    B -->|"Depends on Port"| D["AccountRepository Protocol"]
+flowchart TB
+    A["CLI / HTTP Adapter"] -->|"Calls Use Case"| B["Application Service<br/>(TransferUseCase)"]
+    B -->|"Enforces Invariants"| C["DDD Aggregate<br/>(LedgerAccount)"]
+    B -->|"Depends on Port"| D["AccountRepository<br/>Protocol"]
     E["InMemory / SQL Adapter"] -.->|"Implements"| D
 ```
 

@@ -21,11 +21,11 @@ Kafka partitions are organized into sequential disk segments:
 
 ```mermaid
 graph TD
-    subgraph TopicPartition["Partition 0 on Broker Disk"]
-        Seg1["0000000000.log (Closed)"]
-        Seg2["0000010000.log (Closed)"]
-        Active["0000020000.log (Active Appends)"]
-        Idx["0000020000.index (Sparse Index)"]
+    subgraph TopicPartition["Partition 0 on Broker<br/>Disk"]
+        Seg1["0000000000.log<br/>(Closed)"]
+        Seg2["0000010000.log<br/>(Closed)"]
+        Active["0000020000.log<br/>(Active<br/>Appends)"]
+        Idx["0000020000.index<br/>(Sparse<br/>Index)"]
         TIdx["0000020000.timeindex"]
     end
     Client["Producer Append"] --> Active

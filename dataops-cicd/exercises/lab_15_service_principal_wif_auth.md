@@ -15,12 +15,12 @@ Provision passwordless Workload Identity Federation (WIF) using User-Assigned Ma
 ## 3. Architecture
 ```mermaid
 sequenceDiagram
-    participant ADO as Azure DevOps (sc-ebdp-wif-prod)
-    participant Entra as Microsoft Entra ID (UAMI + FIC)
-    participant Target as Key Vault / Azure SQL / Power BI
-    ADO->>Entra: OIDC JWT (iss, sub, aud=api://AzureADTokenExchange)
-    Entra-->>ADO: Short-Lived Access Token (Zero Client Secrets)
-    ADO->>Target: Authorize via RBAC / SQL External User
+    participant ADO as Azure DevOps<br/>(sc-ebdp-wif-prod)
+    participant Entra as Microsoft<br/>Entra<br/>ID (UAMI +<br/>FIC)
+    participant Target as Key Vault /<br/>Azure SQL /<br/>Power BI
+    ADO->>Entra: OIDC JWT (iss, sub,<br/>aud=api://AzureADTokenExchange)
+    Entra-->>ADO: Short-Lived Access Token<br/>(Zero<br/>Client Secrets)
+    ADO->>Target: Authorize via RBAC / SQL<br/>External<br/>User
 ```
 
 ## 4. Repository Files Used

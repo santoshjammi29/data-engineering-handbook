@@ -26,26 +26,26 @@ In traditional database systems and early Spark versions, query execution plans 
 
 ```mermaid
 flowchart TD
-    subgraph CompileTime["1. Static Initial Physical Plan"]
+    subgraph CompileTime["1. Static Initial<br/>Physical Plan"]
         ScanA["Scan Table A"]
         ScanB["Scan Table B"]
         FilterA["Filter A"]
         FilterB["Filter B"]
-        ShuffleA["Exchange (Shuffle Write)"]
-        ShuffleB["Exchange (Shuffle Write)"]
-        SMJ["Sort-Merge Join (Static 200<br/>Partitions)"]
+        ShuffleA["Exchange (Shuffle<br/>Write)"]
+        ShuffleB["Exchange (Shuffle<br/>Write)"]
+        SMJ["Sort-Merge Join<br/>(Static 200<br/>Partitions)"]
     end
 
-    subgraph RuntimeReOpt["2. AQE Runtime Interception at Stage<br/>Boundaries"]
-        StatCollector["Stage Materialization & Shuffle<br/>Statistics Collector<br/>(Captures exact byte sizes &<br/>partition distributions)"]
+    subgraph RuntimeReOpt["2. AQE Runtime<br/>Interception<br/>at Stage<br/>Boundaries"]
+        StatCollector["Stage Materialization<br/>& Shuffle Statistics<br/>Collector (Captures<br/>exact byte sizes &<br/>partition<br/>distributions)"]
 
-        Opt1["Feature 1: Dynamically Coalesce<br/>Partitions<br/>(Merges small partitions to ~64MB<br/>target)"]
-        Opt2["Feature 2: Dynamically Switch Join<br/>Strategy<br/>(Switches SMJ to Broadcast Hash<br/>Join if size &lt;= 10MB)"]
-        Opt3["Feature 3: Dynamically Optimize<br/>Skew Join<br/>(Splits huge skewed partition into<br/>smaller sub-slices)"]
+        Opt1["Feature 1: Dynamically<br/>Coalesce Partitions<br/>(Merges small<br/>partitions to ~64MB<br/>target)"]
+        Opt2["Feature 2: Dynamically<br/>Switch Join Strategy<br/>(Switches SMJ to<br/>Broadcast Hash Join if<br/>size &lt;= 10MB)"]
+        Opt3["Feature 3: Dynamically<br/>Optimize Skew Join<br/>(Splits huge skewed<br/>partition into smaller<br/>sub-slices)"]
     end
 
-    subgraph OptimizedExecution["3. Adaptive Physical Plan Execution"]
-        ExecJoin["Optimized Join Execution<br/>(BHJ or Skew-Splitted Partition<br/>Join)"]
+    subgraph OptimizedExecution["3. Adaptive Physical<br/>Plan Execution"]
+        ExecJoin["Optimized Join<br/>Execution (BHJ or<br/>Skew-Splitted<br/>Partition Join)"]
     end
 
     FilterA --> ShuffleA
@@ -58,6 +58,7 @@ flowchart TD
     Opt1 --> ExecJoin
     Opt2 --> ExecJoin
     Opt3 --> ExecJoin
+    CompileTime ~~~ RuntimeReOpt ~~~ OptimizedExecution
 ```
 
 ---
@@ -106,14 +107,14 @@ After AQE Coalescing (Target ~64MB):
 
 ```mermaid
 flowchart LR
-    subgraph SkewedTable["Table A (Partition 42 Skewed: 500 MB)"]
+    subgraph SkewedTable["Table A (Partition 42<br/>Skewed: 500 MB)"]
         A1["Slice 42-0 (128 MB)"]
         A2["Slice 42-1 (128 MB)"]
         A3["Slice 42-2 (128 MB)"]
         A4["Slice 42-3 (116 MB)"]
     end
 
-    subgraph OtherTable["Table B (Partition 42 Normal: 20 MB)"]
+    subgraph OtherTable["Table B (Partition 42<br/>Normal: 20 MB)"]
         B["Partition 42 (20 MB)"]
     end
 

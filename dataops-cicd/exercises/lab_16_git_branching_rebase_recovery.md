@@ -13,11 +13,11 @@ Practice safe local history cleanup (`rebase`, `reset --soft`), emergency produc
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
-    Init["Scratch Repo (/tmp/lab16-git)"] --> Feat["Branch + Rebase on main"]
-    Feat --> Reset["Test reset --soft vs --hard + reflog Rescue"]
-    Reset --> Hotfix["Simulate main Bug -> revert & cherry-pick"]
-    Hotfix --> Bisect["Run git bisect to Find Bad Commit"]
+flowchart TB
+    Init["Scratch Repo<br/>(/tmp/lab16-git)"] --> Feat["Branch + Rebase on main"]
+    Feat --> Reset["Test reset --soft vs<br/>--hard + reflog Rescue"]
+    Reset --> Hotfix["Simulate main Bug →<br/>revert & cherry-pick"]
+    Hotfix --> Bisect["Run git bisect to Find<br/>Bad Commit"]
 ```
 
 ## 4. Repository Files Used

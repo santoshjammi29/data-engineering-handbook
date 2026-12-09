@@ -19,7 +19,7 @@
       </a>
       <br><strong><a href="#spark-catalyst-photon-engine">Databricks Compute: Catalyst Optimizer, AQE & Photon</a></strong><br>
       <em>4-Phase Catalyst Compilation, Whole-Stage CodeGen, and Native C++ Vectorized Photon Execution</em><br>
-      <small>`Apache Spark` · `Catalyst Optimizer` · `Photon` · `AQE`</small><br>
+      <small><code>Apache Spark</code> · <code>Catalyst Optimizer</code> · <code>Photon</code> · <code>AQE</code></small><br>
       <a href="#spark-catalyst-photon-engine">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -28,7 +28,7 @@
       </a>
       <br><strong><a href="#spark-shuffle-memory-execution">Apache Spark Memory Architecture & Shuffle Mechanics</a></strong><br>
       <em>JVM Heap Layout, Execution vs Storage Dynamic Borrowing, SortShuffleWriter, and Spilling</em><br>
-      <small>`Apache Spark` · `Memory Management` · `Shuffle` · `JVM Heap`</small><br>
+      <small><code>Apache Spark</code> · <code>Memory Management</code> · <code>Shuffle</code> · <code>JVM Heap</code></small><br>
       <a href="#spark-shuffle-memory-execution">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -39,7 +39,7 @@
       </a>
       <br><strong><a href="#sql-server-query-engine-optimization">SQL Server & Relational Query Engine Architecture</a></strong><br>
       <em>Relational Engine (CBO) vs Storage Engine (Buffer Pool), B-Tree Indexing, and Query Store</em><br>
-      <small>`SQL Server` · `Relational Engine` · `Storage Engine` · `Buffer Pool`</small><br>
+      <small><code>SQL Server</code> · <code>Relational Engine</code> · <code>Storage Engine</code> · <code>Buffer Pool</code></small><br>
       <a href="#sql-server-query-engine-optimization">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -48,7 +48,7 @@
       </a>
       <br><strong><a href="#python-arrow-polars-architecture">Modern Python Data Architecture: Apache Arrow, Polars & Zero-Copy IPC</a></strong><br>
       <em>Columnar Memory Layout, SIMD Vectorization, Polars Rust Engine, and Zero-Copy PyCapsule IPC</em><br>
-      <small>`Python` · `Apache Arrow` · `Polars` · `Rust`</small><br>
+      <small><code>Python</code> · <code>Apache Arrow</code> · <code>Polars</code> · <code>Rust</code></small><br>
       <a href="#python-arrow-polars-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -59,7 +59,7 @@
       </a>
       <br><strong><a href="#spark-data-skew-aqe-optimization">Apache Spark Data Skew Remediation & AQE Optimization</a></strong><br>
       <em>Straggler Task Diagnosis, Salting Techniques, AQE Skew Join Splitting, and Broadcast Switching</em><br>
-      <small>`Apache Spark` · `Data Skew` · `AQE` · `Stragglers`</small><br>
+      <small><code>Apache Spark</code> · <code>Data Skew</code> · <code>AQE</code> · <code>Stragglers</code></small><br>
       <a href="#spark-data-skew-aqe-optimization">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -68,7 +68,7 @@
       </a>
       <br><strong><a href="#spark-join-decision-tree">Apache Spark Join Strategy Selection Decision Tree</a></strong><br>
       <em>BHJ, SHJ, SMJ, BNLJ, and CPJ: Decision Flowchart, Memory Budgets, and Sort-Merge Optimization</em><br>
-      <small>`Apache Spark` · `Join Strategies` · `Broadcast Hash Join` · `Sort Merge Join`</small><br>
+      <small><code>Apache Spark</code> · <code>Join Strategies</code> · <code>Broadcast Hash Join</code> · <code>Sort Merge Join</code></small><br>
       <a href="#spark-join-decision-tree">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -79,7 +79,7 @@
       </a>
       <br><strong><a href="#spark-aqe-dynamic-optimization">Apache Spark Adaptive Query Execution (AQE) Architecture</a></strong><br>
       <em>Runtime Feedback Loop, Dynamic Shuffle Partition Coalescing, Join Switching, and Skew Splitting</em><br>
-      <small>`Apache Spark` · `AQE` · `Adaptive Query Execution` · `Dynamic Optimization`</small><br>
+      <small><code>Apache Spark</code> · <code>AQE</code> · <code>Adaptive Query Execution</code> · <code>Dynamic Optimization</code></small><br>
       <a href="#spark-aqe-dynamic-optimization">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -88,7 +88,7 @@
       </a>
       <br><strong><a href="#spark-memory-management-spill">Apache Spark Memory Management & Shuffle Spilling Mechanics</a></strong><br>
       <em>Execution vs Storage Dynamic Eviction, Memory Spill vs Disk Spill, and Off-Heap Tungsten Tuning</em><br>
-      <small>`Apache Spark` · `Memory Management` · `Shuffle Spill` · `Disk Spill`</small><br>
+      <small><code>Apache Spark</code> · <code>Memory Management</code> · <code>Shuffle Spill</code> · <code>Disk Spill</code></small><br>
       <a href="#spark-memory-management-spill">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -99,7 +99,7 @@
       </a>
       <br><strong><a href="#spark-streaming-state-store">Spark Structured Streaming State Store & Watermarking Mechanics</a></strong><br>
       <em>HDFSBackedStateStore vs RocksDB, Stateful Streaming Aggregations, and Watermark State Eviction</em><br>
-      <small>`Spark Streaming` · `Structured Streaming` · `State Store` · `RocksDB`</small><br>
+      <small><code>Spark Streaming</code> · <code>Structured Streaming</code> · <code>State Store</code> · <code>RocksDB</code></small><br>
       <a href="#spark-streaming-state-store">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -108,7 +108,7 @@
       </a>
       <br><strong><a href="#photon-engine-vs-jvm">Databricks Photon Native C++ Engine vs. Classic Spark JVM</a></strong><br>
       <em>Instruction-Level Vectorization, CPU Cache Locality, SIMD Registers, and Zero-GC Memory Management</em><br>
-      <small>`Databricks Photon` · `Classic Spark JVM` · `C++ Engine` · `Vectorized Execution`</small><br>
+      <small><code>Databricks Photon</code> · <code>Classic Spark JVM</code> · <code>C++ Engine</code> · <code>Vectorized Execution</code></small><br>
       <a href="#photon-engine-vs-jvm">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -119,7 +119,7 @@
       </a>
       <br><strong><a href="#spark-broadcast-accumulators">Apache Spark Broadcast Variables vs. Accumulators Architecture</a></strong><br>
       <em>Distributed Shared Variables: Peer-to-Peer BitTorrent Broadcast vs Driver-Aggregated Counters</em><br>
-      <small>`Apache Spark` · `Broadcast Variables` · `Accumulators` · `Distributed Shared Memory`</small><br>
+      <small><code>Apache Spark</code> · <code>Broadcast Variables</code> · <code>Accumulators</code> · <code>Distributed Shared Memory</code></small><br>
       <a href="#spark-broadcast-accumulators">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top"></td>

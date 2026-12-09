@@ -26,9 +26,9 @@ Enterprise data platforms commonly encounter two database delivery models:
 ## 2. Architecture & Build-Once-Deploy-Many Flow
 
 ```mermaid
-flowchart LR
-    Code["SQL Server Project<br/>.sqlproj + Tables + Procs"] -->|"dotnet build"| Dacpac["Immutable .dacpac<br/>(model.xml + Pre/Post SQL)"]
-    Dacpac -->|"SqlPackage /Action:Script and DeployReport"| Preview["Deployment Plan<br/>deploy-script.sql + report.xml"]
+flowchart TB
+    Code["SQL Server Project<br/>.sqlproj + Tables +<br/>Procs"] -->|"dotnet build"| Dacpac["Immutable .dacpac<br/>(model.xml + Pre/Post<br/>SQL)"]
+    Dacpac -->|"SqlPackage<br/>/Action:Script and<br/>DeployReport"| Preview["Deployment Plan<br/>deploy-script.sql +<br/>report.xml"]
     Preview -->|"DEV Auto-Apply"| DevDB[("Azure SQL DEV")]
     Preview -->|"DBA / Change Gate"| ProdApproval{"Manual Approval<br/>Review DROP / Rebuild"}
     ProdApproval -->|"Approved"| ProdDB[("Azure SQL PROD")]

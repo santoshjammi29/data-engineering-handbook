@@ -14,18 +14,21 @@ Continuous Integration and Continuous Deployment (CI/CD) pipelines represent the
 
 ```mermaid
 flowchart TD
-    subgraph LegacyAttackVector["Legacy Threat Vector (Static Secrets)"]
-        Repo["Git Repository Secrets"] --> Leak["Leaked in Pull Request Logs /<br/>Rogue PR"]
-        Leak --> Attacker["Attacker Obtains Permanent Cloud<br/>Master Credential"]
-        Attacker --> Exfil["Exfiltrates Entire Lakehouse<br/>Dataset"]
+    subgraph LegacyAttackVector["Legacy Threat Vector<br/>(Static Secrets)"]
+        direction TB
+        Repo["Git Repository Secrets"] --> Leak["Leaked in Pull Request<br/>Logs / Rogue PR"]
+        Leak --> Attacker["Attacker Obtains<br/>Permanent Cloud<br/>Master Credential"]
+        Attacker --> Exfil["Exfiltrates Entire<br/>Lakehouse Dataset"]
     end
 
-    subgraph OIDCModernSecurity["Modern Zero-Static-Secret Pipeline (OIDC<br/>Federation)"]
-        Runner["Ephemeral GitHub Actions Runner"] --> OIDC["GitHub OIDC Token Service"]
-        OIDC --> STS["Cloud STS (Azure Entra ID / AWS<br/>STS)"]
-        STS --> Downscoped["15-Minute Ephemeral Token (Bound<br/>to repo, branch, & job)"]
-        Downscoped --> Deploy["Deploy Infrastructure & Exit (Zero<br/>Residual Secrets)"]
+    subgraph OIDCModernSecurity["Modern Zero-Static-Secret<br/>Pipeline (OIDC Federation)"]
+        direction TB
+        Runner["Ephemeral GitHub<br/>Actions Runner"] --> OIDC["GitHub OIDC Token<br/>Service"]
+        OIDC --> STS["Cloud STS (Azure Entra<br/>ID / AWS STS)"]
+        STS --> Downscoped["15-Minute Ephemeral<br/>Token (Bound to repo,<br/>branch, & job)"]
+        Downscoped --> Deploy["Deploy Infrastructure<br/>& Exit (Zero Residual<br/>Secrets)"]
     end
+    LegacyAttackVector ~~~ OIDCModernSecurity
 ```
 
 ---
@@ -49,20 +52,21 @@ OpenID Connect (OIDC) federation establishes mutual cryptographic trust between 
 6. If claims match, the cloud provider issues a short-lived (15–60 minute) temporary cloud access token.
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
-    participant Runner as Ephemeral CI/CD Runner
-    participant GH_OIDC as GitHub OIDC Token Service
-    participant Entra as Microsoft Entra ID / AWS STS
-    participant Cloud as Cloud Provider Resource Manager
+    participant Runner as Ephemeral<br/>CI/CD<br/>Runner
+    participant GH_OIDC as GitHub OIDC<br/>Token Service
+    participant Entra as Microsoft<br/>Entra<br/>ID / AWS STS
+    participant Cloud as Cloud Provider<br/>Resource<br/>Manager
 
-    Runner->>GH_OIDC: Request ID Token (claims: repo, branch, commit)
+    Runner->>GH_OIDC: Request ID Token (claims:<br/>repo,<br/>branch, commit)
     GH_OIDC-->>Runner: Return signed RS256 JWT
-    Runner->>Entra: Exchange JWT for Cloud Access Token
-    Entra->>GH_OIDC: Fetch JWKS & verify signature
-    Entra->>Entra: Verify subject claim matches federated trust rule
-    Entra-->>Runner: Return 15-Minute Ephemeral Access Token
-    Runner->>Cloud: Execute Terraform / Deploy Pipeline Job
+    Runner->>Entra: Exchange JWT for Cloud<br/>Access<br/>Token
+    Entra->>GH_OIDC: Fetch JWKS & verify<br/>signature
+    Entra->>Entra: Verify subject claim matches<br/>federated trust rule
+    Entra-->>Runner: Return 15-Minute Ephemeral<br/>Access<br/>Token
+    Runner->>Cloud: Execute Terraform / Deploy<br/>Pipeline Job
 ```
 
 ---

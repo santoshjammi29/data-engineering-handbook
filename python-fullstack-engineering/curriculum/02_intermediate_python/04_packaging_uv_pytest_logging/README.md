@@ -7,10 +7,10 @@
 Production Python projects are packaged declaratively via `pyproject.toml` and locked reproducibly with `uv.lock`. Runtime configuration comes from environment variables (never hardcoded secrets), observability relies on structured JSON logs carrying `correlation_id`, failures use a clean custom exception hierarchy, and unit tests isolate external dependencies with `unittest.mock` / `pytest` fixtures.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["pyproject.toml + uv.lock"] -->|"Reproducible Env"| B["Typed AppConfig"]
-    B -->|"Structured JSON Logger"| C["Service Layer"]
-    C -->|"Mocked External Gateway"| D["Deterministic Pytest Suite"]
+    B -->|"Structured JSON<br/>Logger"| C["Service Layer"]
+    C -->|"Mocked External<br/>Gateway"| D["Deterministic Pytest<br/>Suite"]
 ```
 
 ## Progressive Concepts

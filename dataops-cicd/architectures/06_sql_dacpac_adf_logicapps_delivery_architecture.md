@@ -23,27 +23,27 @@
 Deploying SQL schemas, Data Factory pipelines, and Logic Apps independently without dependency ordering causes transient runtime breaks (e.g., an ADF pipeline referencing a stored procedure before the DACPAC creates it). This architecture enforces **forward-compatible Expand-and-Contract ordering**:
 
 ```mermaid
-flowchart LR
-    subgraph BuildCI["Stage 1: Build & Static Gates"]
+flowchart TB
+    subgraph BuildCI["Stage 1: Build & Static<br/>Gates"]
         BuildSQL["dotnet build .sqlproj<br/>(Compile .dacpac)"]
-        BuildADF["adf-utilities validate + export<br/>(ARMTemplateForFactory)"]
-        BuildLA["Build Logic Apps Standard Zip /<br/>Validate connections.json"]
+        BuildADF["adf-utilities validate +<br/>export<br/>(ARMTemplateForFactory)"]
+        BuildLA["Build Logic Apps<br/>Standard Zip /<br/>Validate<br/>connections.json"]
     end
 
-    subgraph PreCheck["Stage 2: Safety & Drift Gates"]
-        SqlReport["SqlPackage /Action:DeployReport<br/>(Block TableRebuild / Drop)"]
-        AdfLint["Verify Zero Hardcoded Dev URIs<br/>in ARM Parameters"]
+    subgraph PreCheck["Stage 2: Safety & Drift<br/>Gates"]
+        SqlReport["SqlPackage<br/>/Action:DeployReport<br/>(Block TableRebuild /<br/>Drop)"]
+        AdfLint["Verify Zero Hardcoded<br/>Dev URIs<br/>in ARM Parameters"]
     end
 
-    subgraph OrderedDeploy["Stage 3: Dependency-Ordered Production Deploy"]
-        S1["1. Terraform Core Infra and RBAC<br/>(Managed Identities + Connections)"]
-        S2["2. SQL DACPAC Expand-Only Publish<br/>(Backward-Compatible with N-1 Apps)"]
-        S3["3. ADF Stop Triggers -> ARM Deploy<br/>-> Cleanup -> Start Triggers"]
-        S4["4. Logic Apps Standard Slot Deploy<br/>-> Warmup -> Production Slot Swap"]
+    subgraph OrderedDeploy["Stage 3: Dependency-Ordered<br/>Production Deploy"]
+        S1["1. Terraform Core Infra<br/>and RBAC<br/>(Managed Identities +<br/>Connections)"]
+        S2["2. SQL DACPAC<br/>Expand-Only Publish<br/>(Backward-Compatible<br/>with N-1 Apps)"]
+        S3["3. ADF Stop Triggers →<br/>ARM Deploy<br/>→ Cleanup → Start<br/>Triggers"]
+        S4["4. Logic Apps Standard<br/>Slot Deploy<br/>→ Warmup → Production<br/>Slot Swap"]
     end
 
-    subgraph PostVerify["Stage 4: Synthetic Smoke & Rollback Hook"]
-        Smoke["Canary Smoke Pipeline +<br/>SQL Query Store / App Insights Check"]
+    subgraph PostVerify["Stage 4: Synthetic Smoke &<br/>Rollback Hook"]
+        Smoke["Canary Smoke Pipeline +<br/>SQL Query Store / App<br/>Insights Check"]
     end
 
     BuildSQL --> SqlReport --> S1

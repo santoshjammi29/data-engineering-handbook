@@ -7,10 +7,10 @@
 Modern Python models value objects and domain events with `@dataclass(frozen=True, slots=True)` and `StrEnum` instead of raw untyped dictionaries. Frozen dataclasses are immutable and hashable, `slots=True` cuts per-instance memory overhead, `__post_init__` enforces invariants on construction, `@property` exposes derived attributes cleanly, and descriptors generalize reusable field validation across classes.
 
 ```mermaid
-flowchart LR
-    A["Raw Dict Payload"] -->|"Validate in __post_init__"| B["Frozen Slotted Dataclass"]
-    B -->|"StrEnum States"| C["Illegal State Unrepresentable"]
-    B -->|"Descriptor / @property"| D["Safe Derived Metrics"]
+flowchart TB
+    A["Raw Dict Payload"] -->|"Validate in<br/>__post_init__"| B["Frozen Slotted Dataclass"]
+    B -->|"StrEnum States"| C["Illegal State<br/>Unrepresentable"]
+    B -->|"Descriptor /<br/>@property"| D["Safe Derived Metrics"]
 ```
 
 ## Progressive Concepts

@@ -42,11 +42,11 @@ A **toxic combination** occurs when an individual holds two conflicting entitlem
 Data warehouses and lakehouses must protect Personally Identifiable Information (PII) and Protected Health Information (PHI) without duplicating physical datasets.
 
 ```mermaid
-flowchart LR
-    Query["User / App Query: SELECT id, ssn,<br/>salary FROM hr_data"] --> Engine["Query Engine Filter & Masking<br/>Layer"]
-    Engine --> Check{"User in 'HR_PAYROLL' Group?"}
-    Check -->|Yes| Raw["Return Plaintext: 123-45-6789,<br/>$145,000"]
-    Check -->|No| Masked["Return Masked: ***-**-6789, NULL"]
+flowchart TB
+    Query["User / App Query: SELECT<br/>id, ssn,<br/>salary FROM hr_data"] --> Engine["Query Engine Filter &<br/>Masking<br/>Layer"]
+    Engine --> Check{"User in 'HR_PAYROLL'<br/>Group?"}
+    Check -->|Yes| Raw["Return Plaintext:<br/>123-45-6789,<br/>$145,000"]
+    Check -->|No| Masked["Return Masked:<br/>***-**-6789, NULL"]
 ```
 
 ### ANSI SQL / Unity Catalog Row Filter & Column Mask Implementation:

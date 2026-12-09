@@ -7,11 +7,11 @@
 DevSecOps integrates automated security controls into every stage of the software and data pipeline delivery lifecycle, preventing vulnerabilities before code reaches production environments.
 
 ```mermaid
-flowchart LR
-    Dev["1. Local Dev<br/>(Pre-commit Gitleaks, Bandit)"] --> PR["2. Pull Request<br/>(SAST, pip-audit, Checkov IaC)"]
-    PR --> Build["3. Build & Package<br/>(SBOM Generation, Trivy Container<br/>Scan)"]
-    Build --> Sign["4. Sign & Attest<br/>(Cosign Keyless Signature, SLSA)"]
-    Sign --> Deploy["5. CD Deployment<br/>(OIDC Workload Identity, Policy<br/>Gates)"]
+flowchart TB
+    Dev["1. Local Dev<br/>(Pre-commit Gitleaks,<br/>Bandit)"] --> PR["2. Pull Request<br/>(SAST, pip-audit,<br/>Checkov IaC)"]
+    PR --> Build["3. Build & Package<br/>(SBOM Generation, Trivy<br/>Container<br/>Scan)"]
+    Build --> Sign["4. Sign & Attest<br/>(Cosign Keyless<br/>Signature, SLSA)"]
+    Sign --> Deploy["5. CD Deployment<br/>(OIDC Workload Identity,<br/>Policy<br/>Gates)"]
 ```
 
 ---

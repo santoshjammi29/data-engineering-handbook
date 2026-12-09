@@ -12,14 +12,14 @@
 ```mermaid
 flowchart TD
     subgraph INGEST["1. Ingestion Tier"]
-        POS["Store POS Terminals (JSON/Parquet)"] -->|ADF Copy Activity| LND["ADLS Gen2 (/landing/sales/)"]
-        ERP["ERP SAP (Delta CDC / Tables)"] -->|"Lakeflow Connect / ADF"| LND
+        POS["Store POS Terminals<br/>(JSON/Parquet)"] -->|ADF Copy Activity| LND["ADLS Gen2<br/>(/landing/sales/)"]
+        ERP["ERP SAP (Delta CDC /<br/>Tables)"] -->|"Lakeflow Connect / ADF"| LND
         LND -->|Auto Loader cloudFiles
 addNewColumns + _rescued_data| BRZ["bronze.sales_raw
 (Managed Delta)"]
     end
 
-    subgraph CLEANSING["2. Modeling & Conforming (Lakeflow<br/>Declarative)"]
+    subgraph CLEANSING["2. Modeling & Conforming<br/>(Lakeflow<br/>Declarative)"]
         BRZ -->|DLT Expectations
 EXPECT ON VIOLATION DROP ROW| SLV_SALES["silver.sales_orders_conformed
 CLUSTER BY (store_id, order_ts)
@@ -29,12 +29,12 @@ SCD TYPE 2| SLV_PROD["silver.dim_products_scd2
 (Product Price/SKU History)"]
     end
 
-    subgraph SERVING["3. Dimensional Serving (Gold Tier)"]
+    subgraph SERVING["3. Dimensional Serving (Gold<br/>Tier)"]
         SLV_SALES & SLV_PROD -->|Photon Aggregations| GLD_LINE["gold.fact_sales_line
 (Grain: One row per order line)"]
-        SLV_SALES -->|Windowed Daily Stock Balances| GLD_INV["gold.fact_inventory_daily
+        SLV_SALES -->|"Windowed Daily Stock<br/>Balances"| GLD_INV["gold.fact_inventory_daily
 (Grain: SKU x Store x Day)"]
-        GLD_LINE & GLD_INV -->|Serverless SQL Warehouse| BI["Power BI Direct Lake / Databricks<br/>SQL"]
+        GLD_LINE & GLD_INV -->|"Serverless SQL<br/>Warehouse"| BI["Power BI Direct Lake /<br/>Databricks SQL"]
     end
 ```
 

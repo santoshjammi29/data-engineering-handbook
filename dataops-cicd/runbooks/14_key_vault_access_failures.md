@@ -11,17 +11,17 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: Pipeline or Data Workload Fails<br/>Fetching Key Vault Secret / Key / Cert"] --> ErrorType{"HTTP / Error Signature?"}
+    Alert["SEV-1 Alert:<br/>Pipeline or<br/>Data Workload Fails<br/>Fetching Key Vault<br/>Secret / Key / Cert"] --> ErrorType{"HTTP / Error<br/>Signature?"}
 
-    ErrorType -->|"PublicNetworkAccessIsDisabled or Client IP not authorized (403)"| CheckFirewall["Step 1: Verify Private Endpoint DNS Resolution<br/>and Agent / Service VNet Integration"]
-    ErrorType -->|"Caller is not authorized to perform action (RBAC 403)"| CheckRBAC["Step 1: Check enableRbacAuthorization and<br/>Assign Key Vault Secrets User"]
-    ErrorType -->|"Access policy is not set for user/app (AccessPolicy 403)"| CheckPolicy["Step 1: Check Legacy Access Policy<br/>Object ID vs Application ID"]
-    ErrorType -->|"SecretNotFound (404) or Disabled"| CheckSecret["Step 1: Inspect Secret Enabled Status,<br/>Version, and Expiration"]
+    ErrorType -->|"PublicNetworkAccessIsDisabled<br/>or Client IP not<br/>authorized (403)"| CheckFirewall["Step 1: Verify Private<br/>Endpoint DNS Resolution<br/>and Agent / Service VNet<br/>Integration"]
+    ErrorType -->|"Caller is not<br/>authorized to<br/>perform action<br/>(RBAC<br/>403)"| CheckRBAC["Step 1: Check<br/>enableRbacAuthorization<br/>and Assign Key Vault<br/>Secrets User"]
+    ErrorType -->|"Access policy is not set<br/>for user/app<br/>(AccessPolicy 403)"| CheckPolicy["Step 1: Check Legacy<br/>Access Policy Object ID<br/>vs Application ID"]
+    ErrorType -->|"SecretNotFound<br/>(404)<br/>or Disabled"| CheckSecret["Step 1: Inspect<br/>Secret<br/>Enabled Status,<br/>Version, and<br/>Expiration"]
 
-    CheckFirewall --> FixDNS["Ensure privatelink.vaultcore.azure.net Resolves<br/>to Private IP from Agent / ADF / Logic App"]
-    CheckRBAC --> GrantKVUser["Grant Key Vault Secrets User at Vault or<br/>Single-Secret Scope"]
-    CheckPolicy --> MigrateRBAC["Add Policy Temporarily and Plan RBAC Migration"]
-    CheckSecret --> RestoreOrEnable["Enable Secret Version or Update Reference"]
+    CheckFirewall --> FixDNS["Ensure<br/>privatelink.vaultcore.azure.net<br/>Resolves<br/>to Private IP from<br/>Agent<br/>/ ADF / Logic App"]
+    CheckRBAC --> GrantKVUser["Grant Key Vault<br/>Secrets<br/>User at Vault or<br/>Single-Secret Scope"]
+    CheckPolicy --> MigrateRBAC["Add Policy<br/>Temporarily<br/>and Plan RBAC<br/>Migration"]
+    CheckSecret --> RestoreOrEnable["Enable Secret<br/>Version or<br/>Update Reference"]
 ```
 
 ---

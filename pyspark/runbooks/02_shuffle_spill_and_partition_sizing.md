@@ -10,15 +10,15 @@
 
 ```mermaid
 flowchart TD
-    SpillAlert["🚨 Stage Execution Slows by 5x-10x<br/>with High Disk I/O"] --> InspectUI["Open Spark UI -> Stages Tab -><br/>Stage Details"]
-    InspectUI --> CheckSpill{"Is Spill (Memory) / Spill (Disk)<br/>Non-Zero?"}
+    SpillAlert["🚨 Stage Execution Slows<br/>by 5x-10x<br/>with High Disk I/O"] --> InspectUI["Open Spark UI → Stages<br/>Tab →<br/>Stage Details"]
+    InspectUI --> CheckSpill{"Is Spill (Memory) /<br/>Spill (Disk)<br/>Non-Zero?"}
 
-    CheckSpill -->|"Yes, Significant Spill<br/>(&gt;5GB)"| DiagnosePartitionSize{"Inspect Shuffle Read Size per<br/>Partition"}
-    CheckSpill -->|"No, Zero Spill"| CheckOther["Not a Shuffle Spill Issue<br/>Inspect GC Pauses or Data Skew"]
+    CheckSpill -->|"Yes, Significant<br/>Spill<br/>(&gt;5GB)"| DiagnosePartitionSize{"Inspect Shuffle Read<br/>Size per<br/>Partition"}
+    CheckSpill -->|"No, Zero Spill"| CheckOther["Not a Shuffle Spill<br/>Issue<br/>Inspect GC Pauses or<br/>Data Skew"]
 
-    DiagnosePartitionSize -->|"Partitions &gt; 200MB each"| UnderPartitioned["Under-Partitioned Dataset<br/>Partitions exceed executor task<br/>memory<br/>Remediation: Increase<br/>spark.sql.shuffle.partitions"]
-    DiagnosePartitionSize -->|"Partitions &lt; 20MB each but<br/>1 huge partition"| SkewSpill["Data Skew on Single Key<br/>Remediation: Key Salting / AQE<br/>Skew Join"]
-    DiagnosePartitionSize -->|"Overall Cluster Memory Too<br/>Small"| MemoryStarvation["Executor Memory Sizing Too Low<br/>Remediation: Increase executor<br/>cores / RAM ratio"]
+    DiagnosePartitionSize -->|"Partitions &gt;<br/>200MB each"| UnderPartitioned["Under-Partitioned<br/>Dataset<br/>Partitions exceed<br/>executor task<br/>memory<br/>Remediation: Increase<br/>spark.sql.shuffle.partitions"]
+    DiagnosePartitionSize -->|"Partitions &lt; 20MB<br/>each but<br/>1 huge partition"| SkewSpill["Data Skew on Single Key<br/>Remediation: Key Salting<br/>/ AQE<br/>Skew Join"]
+    DiagnosePartitionSize -->|"Overall Cluster<br/>Memory Too<br/>Small"| MemoryStarvation["Executor Memory Sizing<br/>Too Low<br/>Remediation: Increase<br/>executor<br/>cores / RAM ratio"]
 ```
 
 ---

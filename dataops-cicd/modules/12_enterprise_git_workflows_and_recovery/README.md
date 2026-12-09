@@ -8,16 +8,17 @@
 ## 1. The Four-Zone Git Lifecycle
 
 ```mermaid
-flowchart LR
-    WD["Working Directory<br/>(Untracked / Modified files)"] -->|"git add file"| SA["Staging Area / Index<br/>(Snapshot prepared)"]
-    SA -->|"git commit -m msg"| LR["Local Repository<br/>(.git/objects + refs/heads)"]
-    LR -->|"git push origin feat/x"| RR["Remote Repository<br/>(Azure Repos / GitHub)"]
+flowchart TB
+    WD["Working Directory<br/>(Untracked / Modified<br/>files)"] -->|"git add file"| SA["Staging Area / Index<br/>(Snapshot prepared)"]
+    SA -->|"git commit -m msg"| LR["Local Repository<br/>(.git/objects +<br/>refs/heads)"]
+    LR -->|"git push origin<br/>feat/x"| RR["Remote Repository<br/>(Azure Repos / GitHub)"]
     RR -->|"git fetch origin"| LR
-    RR -->|"git pull (fetch + merge/rebase)"| WD
-    LR -.->|"git restore --staged file"| WD
+    RR -->|"git pull (fetch +<br/>merge/rebase)"| WD
+    LR -.->|"git restore --staged<br/>file"| WD
 ```
 
 ### Core Daily Commands (With Real Mechanics)
+
 | Command | What Changes | Example & Output |
 |---|---|---|
 | `git init` | Initializes `.git/` object database & `HEAD -> refs/heads/main` | `Initialized empty Git repository in .../ebdp/.git/` |
@@ -42,12 +43,12 @@ flowchart LR
 
 ### 2.1 Trunk-Based Development (Recommended for Azure DevOps CI/CD) vs. GitFlow
 ```mermaid
-flowchart LR
+flowchart TB
     M1["M1: main"] --> M2["M2 (Squash PR #41)"]
     M2 --> M3["M3 (Squash PR #42)"]
     M3 --> M4["M4: Tag v1.4.0"]
-    M1 -.->|"feat/sql-idx (< 48h)"| F1["F1"] --> F2["F2"] -.->|"PR Squash Merge"| M2
-    M3 -.->|"hotfix/adf-trigger"| H1["H1"] -.->|"PR + Cherry-Pick if needed"| M4
+    M1 -.->|"feat/sql-idx (&lt;<br/>48h)"| F1["F1"] --> F2["F2"] -.->|"PR Squash Merge"| M2
+    M3 -.->|"hotfix/adf-trigger"| H1["H1"] -.->|"PR + Cherry-Pick if<br/>needed"| M4
 ```
 - **Trunk-Based Development**: Short-lived `feat/*` branches (< 48 hours) merge to `main` via PR **Squash Merge** (or Rebase + Fast-Forward). Every commit on `main` triggers CI once and promotes `DEV → TEST → SIT → UAT → PROD`.
 - **Main / Develop / Release / Hotfix (GitFlow)**: Used only when maintaining multiple concurrent released customer versions (e.g., `release/2.1` + `release/2.2` simultaneously). In single-SaaS/data platforms, long-lived `develop` branches cause `.sqlproj` and ADF JSON merge hell.

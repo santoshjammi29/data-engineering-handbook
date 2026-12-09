@@ -19,7 +19,7 @@
       </a>
       <br><strong><a href="#databricks-platform-master">Databricks Unified Data Intelligence Platform</a></strong><br>
       <em>Lakehouse Storage, Unity Catalog Governance, Multi-Engine Compute, and Mosaic AI</em><br>
-      <small>`Databricks` · `Data Intelligence Platform` · `Unity Catalog` · `Photon`</small><br>
+      <small><code>Databricks</code> · <code>Data Intelligence Platform</code> · <code>Unity Catalog</code> · <code>Photon</code></small><br>
       <a href="#databricks-platform-master">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -28,7 +28,7 @@
       </a>
       <br><strong><a href="#rag-vector-search-data-pipeline">Enterprise RAG & Vector Data Architecture</a></strong><br>
       <em>Document Ingestion, Chunking Strategies, Vector Indexing (HNSW), Hybrid Search, and LLM Reranking</em><br>
-      <small>`RAG` · `Vector Search` · `Generative AI` · `HNSW`</small><br>
+      <small><code>RAG</code> · <code>Vector Search</code> · <code>Generative AI</code> · <code>HNSW</code></small><br>
       <a href="#rag-vector-search-data-pipeline">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -39,7 +39,7 @@
       </a>
       <br><strong><a href="#enterprise-edge-client-architecture">Enterprise Edge Architecture: Data, Edge & Client Flow</a></strong><br>
       <em>IoT Edge Gateways, MQTT/OPC-UA Telemetry, Cloud Ingestion Hubs, and Offline Client Sync</em><br>
-      <small>`Edge Computing` · `IoT Hub` · `MQTT` · `OPC-UA`</small><br>
+      <small><code>Edge Computing</code> · <code>IoT Hub</code> · <code>MQTT</code> · <code>OPC-UA</code></small><br>
       <a href="#enterprise-edge-client-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -48,7 +48,7 @@
       </a>
       <br><strong><a href="#distributed-systems-resilience-architecture">Distributed Systems Design: High-Throughput & Resilient Architecture</a></strong><br>
       <em>Circuit Breakers, Bulkheads, Token Bucket Rate Limiting, Backoff with Jitter, and Idempotency Keys</em><br>
-      <small>`Distributed Systems` · `Resilience` · `Circuit Breaker` · `Bulkhead`</small><br>
+      <small><code>Distributed Systems</code> · <code>Resilience</code> · <code>Circuit Breaker</code> · <code>Bulkhead</code></small><br>
       <a href="#distributed-systems-resilience-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -59,7 +59,7 @@
       </a>
       <br><strong><a href="#lakehouse-finops-cost-optimization">Enterprise Lakehouse FinOps & Cloud Cost Optimization</a></strong><br>
       <em>Compute Unit Economics, Spot vs On-Demand, Cluster Sizing, Auto-Termination, and Storage Tiering</em><br>
-      <small>`FinOps` · `Cost Optimization` · `Databricks DBUs` · `Fabric CUs`</small><br>
+      <small><code>FinOps</code> · <code>Cost Optimization</code> · <code>Databricks DBUs</code> · <code>Fabric CUs</code></small><br>
       <a href="#lakehouse-finops-cost-optimization">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -68,7 +68,7 @@
       </a>
       <br><strong><a href="#lakehouse-cicd-promotion-lifecycle">Enterprise Lakehouse CI/CD Multi-Environment Promotion & Rollback Flow</a></strong><br>
       <em>Databricks Asset Bundles (DABs), dbt Core, Automated PR Validation & Blue/Green Table Promotion</em><br>
-      <small>`CI/CD` · `Databricks Asset Bundles` · `DABs` · `DevOps`</small><br>
+      <small><code>CI/CD</code> · <code>Databricks Asset Bundles</code> · <code>DABs</code> · <code>DevOps</code></small><br>
       <a href="#lakehouse-cicd-promotion-lifecycle">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -79,7 +79,7 @@
       </a>
       <br><strong><a href="#lakehouse-bcdr-failover">Lakehouse Disaster Recovery (BCDR) Cross-Region Failover & Split-Brain Prevention</a></strong><br>
       <em>Cross-Region Storage Replication, Catalog Metadata Sync, RPO/RTO SLAs & Split-Brain Fencing</em><br>
-      <small>`Disaster Recovery` · `BCDR` · `High Availability` · `Failover`</small><br>
+      <small><code>Disaster Recovery</code> · <code>BCDR</code> · <code>High Availability</code> · <code>Failover</code></small><br>
       <a href="#lakehouse-bcdr-failover">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -88,7 +88,7 @@
       </a>
       <br><strong><a href="#governed-agentic-rag-pipeline">Governed Agentic AI & Enterprise Vector Search Pipeline with ACL Propagation</a></strong><br>
       <em>Document Parsing, Semantic Chunking, Vector Embeddings, Hybrid Search & Preserving ACL Security</em><br>
-      <small>`Agentic AI` · `RAG` · `Vector Search` · `ACL Propagation`</small><br>
+      <small><code>Agentic AI</code> · <code>RAG</code> · <code>Vector Search</code> · <code>ACL Propagation</code></small><br>
       <a href="#governed-agentic-rag-pipeline">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>

@@ -10,20 +10,20 @@
 
 ```mermaid
 flowchart TD
-    StreamingAlert["🚨 Streaming Job Fails with State<br/>Store OOM or Dropped Data"] --> TriageCategory{"Identify Primary Symptom"}
+    StreamingAlert["🚨 Streaming Job Fails<br/>with State Store OOM or<br/>Dropped Data"] --> TriageCategory{"Identify Primary Symptom"}
 
-    TriageCategory -->|"Executor Heap OOM in Stateful<br/>Window / Join"| StateLeak["State Store Memory Leak"]
-    TriageCategory -->|"Business Complains Missing<br/>Records"| LateDrop["Late Data Silently Dropped by<br/>Watermark"]
-    TriageCategory -->|"Streaming Query Fails to<br/>Restart"| CheckpointCorrupt["Checkpoint Metadata Mismatch /<br/>Corrupt Offsets"]
+    TriageCategory -->|"Executor Heap OOM in<br/>Stateful<br/>Window / Join"| StateLeak["State Store Memory Leak"]
+    TriageCategory -->|"Business Complains<br/>Missing<br/>Records"| LateDrop["Late Data Silently<br/>Dropped by<br/>Watermark"]
+    TriageCategory -->|"Streaming Query<br/>Fails to<br/>Restart"| CheckpointCorrupt["Checkpoint Metadata<br/>Mismatch /<br/>Corrupt Offsets"]
 
-    StateLeak --> CheckWatermarkConfig{"Is withWatermark() Defined on All<br/>Streams?"}
-    CheckWatermarkConfig -->|"No Watermark"| FixAddWatermark["Unbounded State Accumulation<br/>Remediation: Add withWatermark() &<br/>time constraints"]
-    CheckWatermarkConfig -->|"Watermark Present but Default<br/>HDFS Store"| FixSwitchRocksDB["JVM Heap Exhaustion<br/>Remediation: Switch to<br/>RocksDBStateStoreProvider"]
+    StateLeak --> CheckWatermarkConfig{"Is withWatermark()<br/>Defined on All<br/>Streams?"}
+    CheckWatermarkConfig -->|"No Watermark"| FixAddWatermark["Unbounded State<br/>Accumulation<br/>Remediation: Add<br/>withWatermark() &<br/>time constraints"]
+    CheckWatermarkConfig -->|"Watermark Present<br/>but Default<br/>HDFS Store"| FixSwitchRocksDB["JVM Heap Exhaustion<br/>Remediation: Switch to<br/>RocksDBStateStoreProvider"]
 
-    LateDrop --> CheckWatermarkDelay{"Is Watermark Delay Too Aggressive?"}
-    CheckWatermarkDelay -->|"Yes (e.g. 5 minutes for mobile<br/>data)"| FixWidenWatermark["Watermark Delay &lt; Real Network<br/>Jitter<br/>Remediation: Widen watermark delay<br/>to 2-4 hours"]
+    LateDrop --> CheckWatermarkDelay{"Is Watermark Delay Too<br/>Aggressive?"}
+    CheckWatermarkDelay -->|"Yes (e.g. 5 minutes<br/>for mobile<br/>data)"| FixWidenWatermark["Watermark Delay &lt;<br/>Real Network<br/>Jitter<br/>Remediation: Widen<br/>watermark delay<br/>to 2-4 hours"]
 
-    CheckpointCorrupt --> CheckpointRecovery["Checkpoint Recovery Protocol<br/>Remediation: Clear offset locks or<br/>roll back commit"]
+    CheckpointCorrupt --> CheckpointRecovery["Checkpoint Recovery<br/>Protocol<br/>Remediation: Clear<br/>offset locks or<br/>roll back commit"]
 ```
 
 ---

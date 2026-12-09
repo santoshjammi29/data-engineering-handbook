@@ -18,9 +18,9 @@
 *(Insert high-level Mermaid diagram or link to architectural blueprint)*
 
 ```mermaid
-flowchart LR
+flowchart TB
     Source["Upstream System / Repo"] -->|"Private Link / WIF"| Platform["Proposed Component"]
-    Platform -->|"Telemetry"| Monitor["Azure Monitor / Log Analytics"]
+    Platform -->|"Telemetry"| Monitor["Azure Monitor / Log<br/>Analytics"]
 ```
 
 ---

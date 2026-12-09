@@ -22,40 +22,40 @@
 ### End-to-End Power BI Semantic Layer & CI/CD Topology
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SRC["Gold Lakehouse & Private Sources"]
-        GLD["Databricks Gold Delta (V-Order + Liquid Clustering)"]
-        OL["Fabric OneLake Shortcuts (abfss)"]
-        SQL["On-Prem / Private SQL (HA & VNet Gateways)"]
+        GLD["Databricks Gold Delta<br/>(V-Order + Liquid Cluster)"]
+        OL["Fabric OneLake<br/>Shortcuts (abfss)"]
+        SQL["On-Prem / Private SQL<br/>(HA & VNet Gateways)"]
     end
 
-    subgraph GIT["Git & Automated CI Quality Gate"]
-        PBIP["Git Repo (.pbip + TMDL + PBIR)"]
-        BPA["Tabular Editor BPA CLI (Rules + VPAX Size Check)"]
-        XMLATEST["UAT XMLA Parity Check (DAX vs Gold SQL)"]
+    subgraph GIT["Git & CI Quality Gate"]
+        PBIP["Git Repo<br/>(.pbip + TMDL + PBIR)"]
+        BPA["Tabular Editor BPA CLI<br/>(Rules + VPAX Check)"]
+        XMLATEST["UAT XMLA Parity<br/>(DAX vs Gold SQL)"]
     end
 
-    subgraph CD["Azure DevOps CD (OIDC + fabric-cicd)"]
-        DEPLOY["fabric-cicd & Tabular Editor XMLA Deploy"]
-        TMSL["Partition-Level TMSL Refresh (T-0 / T-1)"]
+    subgraph CD["Azure DevOps CD (OIDC)"]
+        DEPLOY["fabric-cicd & Tabular<br/>Editor XMLA Deploy"]
+        TMSL["Partition-Level TMSL<br/>Refresh (T-0 / T-1)"]
     end
 
     subgraph PBI["Fabric F64 PROD Capacity"]
-        MODEL["Semantic Model (Direct Lake + Hybrid Import)"]
-        RLS["Dynamic RLS & OLS + Purview Labels"]
-        APP["Thin PBIR Reports & Power BI App (5,000+ Viewers)"]
+        MODEL["Semantic Model<br/>(Direct Lake + Import)"]
+        RLS["Dynamic RLS & OLS<br/>+ Purview Labels"]
+        APP["Thin PBIR Reports &<br/>App (5,000+ Viewers)"]
     end
 
     GLD -->|"Zero-Copy Shortcut"| OL
-    OL -->|"Direct Lake Column Framing"| MODEL
-    SQL -->|"Folded M via VNet / HA Gateway"| MODEL
+    OL -->|"Direct Lake Framing"| MODEL
+    SQL -->|"Folded M via Gateway"| MODEL
     PBIP -->|"PR Diff Review"| BPA
     BPA -->|"0 Errors"| XMLATEST
     XMLATEST -->|"UAT Parity Pass"| DEPLOY
-    DEPLOY -->|"TMDL Metadata + Params"| MODEL
-    TMSL -->|"Incremental Partition Refresh"| MODEL
-    MODEL -->|"Entra ID SSO + USERPRINCIPALNAME"| RLS
-    RLS -->|"Viewer / App Audience Only"| APP
+    DEPLOY -->|"TMDL + Params"| MODEL
+    TMSL -->|"Incremental Refresh"| MODEL
+    MODEL -->|"Entra SSO +<br/>USERPRINCIPALNAME"| RLS
+    RLS -->|"Viewer / App<br/>Audience Only"| APP
 ```
 
 ---

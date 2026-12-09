@@ -5,15 +5,15 @@ A strictly typed (`mypy --strict`), modular-monolith reference implementation un
 ## Architecture Overview
 
 ```mermaid
-flowchart LR
-    UI["Streamlit Control Centre (20 Modules)"] -->|"Service / REST"| API["FastAPI REST API (JWT + RBAC + BOLA)"]
+flowchart TB
+    UI["Streamlit Control Centre<br/>(20 Modules)"] -->|"Service / REST"| API["FastAPI REST API (JWT +<br/>RBAC + BOLA)"]
     CLI["Typer CLI (bdeip)"] --> SVC["BankingPlatformService"]
-    WRK["Reconciliation & DQ Worker"] --> SVC
+    WRK["Reconciliation & DQ<br/>Worker"] --> SVC
     API --> SVC
-    SVC -->|"SQLAlchemy 2.0"| DB[("SQLite Local / PostgreSQL")]
+    SVC -->|"SQLAlchemy 2.0"| DB[("SQLite Local /<br/>PostgreSQL")]
     SVC -->|"Read-Only Guard"| DUCK[("DuckDB Analytics")]
     SVC -->|"SHA-256 Hash Chain"| AUD[("Audit Trail")]
-    PIPE["Polars + DuckDB Medallion Pipeline"] -->|"Bronze to Silver to Gold"| DUCK
+    PIPE["Polars + DuckDB<br/>Medallion Pipeline"] -->|"Bronze to Silver to Gold"| DUCK
 ```
 
 ## Quickstart (Zero-Docker Local Execution)

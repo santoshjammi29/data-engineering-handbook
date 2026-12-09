@@ -47,25 +47,26 @@ Tune producer batching, broker I/O, and consumer fetching in lockstep:
 
 **Architecture Workflow:**
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
     participant App as Payment Gateway
-    participant Kafka as Kafka (payments.inbound)
-    participant Engine as Spark Structured Streaming / Flink
-    participant Dedup as Redis / RocksDB (Idempotency)
-    participant Rules as Fraud & Scoring Engine
-    participant Delta as Delta Lake (Bronze / Silver)
-    participant Egress as Notification / Payment Core API
+    participant Kafka as Kafka<br/>(payments.inbound)
+    participant Engine as Spark Structured<br/>Streaming /<br/>Flink
+    participant Dedup as Redis / RocksDB<br/>(Idempotency)
+    participant Rules as Fraud & Scoring<br/>Engine
+    participant Delta as Delta Lake<br/>(Bronze /<br/>Silver)
+    participant Egress as Notification /<br/>Payment Core API
 
-    App->>Kafka: Produce Payment Event (Key=account_id, acks=all)
+    App->>Kafka: Produce Payment Event<br/>(Key=account_id, acks=all)
     Kafka->>Engine: Consume via read_committed
-    Engine->>Dedup: Check transaction_id in state store
+    Engine->>Dedup: Check transaction_id in state<br/>store
     alt Duplicate Detected
-        Engine->>Kafka: Route to payments.dlq.duplicates
+        Engine->>Kafka: Route to<br/>payments.dlq.duplicates
     else Unique Transaction
         Engine->>Rules: Score velocity & geo-mismatch
-        Engine->>Delta: ACID Append to Silver Orders Table
-        Engine->>Egress: Publish to payments.approved topic
+        Engine->>Delta: ACID Append to Silver Orders<br/>Table
+        Engine->>Egress: Publish to payments.approved<br/>topic
     end
 ```
 
@@ -153,6 +154,7 @@ spark.conf.set(
 ### Q59: How is Spark Structured Streaming different from DStreams?
 
 **Comparison Architecture:**
+
 | Feature | Spark Structured Streaming (Modern) | Legacy DStreams (Deprecated) |
 | :--- | :--- | :--- |
 | **Mental Model** | **Unbounded Table** continuously appended. Unified batch & streaming API. | Sequence of discrete RDDs generated every batch interval. |

@@ -9,11 +9,11 @@ Real data platforms bridge **relational databases** and **external HTTP APIs**. 
 2. **HTTP**: Wrap raw HTTP clients behind a narrow adapter interface with explicit timeouts, deterministic retry/backoff on transient failures (`429`/`503`), and idempotency keys on every mutating request.
 
 ```mermaid
-flowchart LR
-    A["Application Service"] -->|"Repository Port"| B["SQLite Parameterized Connector"]
+flowchart TB
+    A["Application Service"] -->|"Repository Port"| B["SQLite Parameterized<br/>Connector"]
     A -->|"Gateway Port"| C["Retrying HTTP Adapter"]
     B -->|"Atomic Transaction"| D["Ledger Table"]
-    C -->|"Idempotency-Key Header"| E["External Clearing API"]
+    C -->|"Idempotency-Key<br/>Header"| E["External Clearing API"]
 ```
 
 ## Progressive Concepts

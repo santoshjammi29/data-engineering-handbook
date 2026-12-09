@@ -7,11 +7,11 @@
 Level 05 covers production-grade Python backend services for financial and data platforms: FastAPI + Pydantic v2 + ASGI internals, OAuth 2.0 / OIDC / JWT / RBAC / BOLA defense, SQLAlchemy 2.0 + Alembic + ACID locking, Redis caching + HTTPX + background workers + resilience patterns, and idempotency + distributed rate limiting + observability.
 
 ```mermaid
-flowchart LR
-    A["01 FastAPI & Pydantic v2\nASGI + OpenAPI"] --> B["02 Auth & Security\nOAuth2 / OIDC / JWT / BOLA"]
-    B --> C["03 SQLAlchemy 2 & Alembic\nACID + Locking"]
-    C --> D["04 Caching, Workers & HTTPX\nRetries + Circuit Breakers"]
-    D --> E["05 Idempotency & Rate Limit\nRFC 9457 + Graceful Shutdown"]
+flowchart TB
+    A["01 FastAPI & Pydantic v2<br/>ASGI + OpenAPI"] --> B["02 Auth & Security<br/>OAuth2 / OIDC / JWT /<br/>BOLA"]
+    B --> C["03 SQLAlchemy 2 &<br/>Alembic<br/>ACID + Locking"]
+    C --> D["04 Caching, Workers &<br/>HTTPX<br/>Retries + Circuit<br/>Breakers"]
+    D --> E["05 Idempotency & Rate<br/>Limit<br/>RFC 9457 + Graceful<br/>Shutdown"]
 ```
 
 ## Modules

@@ -10,21 +10,21 @@
 
 ```mermaid
 flowchart TD
-    Start["Query Exceeds SLA (Latency &gt; 5s<br/>or CPU Spike)"] --> Capture["Capture Execution Plan (EXPLAIN<br/>ANALYZE / Query Profile)"]
+    Start["Query Exceeds SLA<br/>(Latency &gt; 5s<br/>or CPU Spike)"] --> Capture["Capture Execution Plan<br/>(EXPLAIN ANALYZE / Query<br/>Profile)"]
     Capture --> CheckScan{"Scan Type?"}
 
     CheckScan -->|"Seq Scan / Table Scan"| CheckPred{"SARGable Predicate?"}
-    CheckPred -->|No - Function wrap or Cast| FixSarg["Rewrite Predicate: Col &gt;= Start<br/>AND Col &lt; End"]
+    CheckPred -->|"No - Function wrap<br/>or Cast"| FixSarg["Rewrite Predicate: Col<br/>&gt;= Start AND Col &lt;<br/>End"]
     CheckPred -->|Yes - SARGable| CheckIdx{"Index Exists?"}
-    CheckIdx -->|No| CreateIdx["Create Targeted Composite /<br/>Covering Index"]
-    CheckIdx -->|Yes| CheckStats["Check Cardinality Stats: Stale<br/>Statistics?"]
+    CheckIdx -->|No| CreateIdx["Create Targeted<br/>Composite /<br/>Covering Index"]
+    CheckIdx -->|Yes| CheckStats["Check Cardinality<br/>Stats:<br/>Stale<br/>Statistics?"]
 
-    CheckScan -->|"Index Scan / Seek"| CheckCard{"Actual Rows >&gt; Estimated Rows?"}
-    CheckCard -->|Yes - 10x+ Drift| UpdStats["Run ANALYZE / UPDATE STATISTICS"]
-    CheckCard -->|No| CheckJoin{"Join Spill or Cartesian?"}
+    CheckScan -->|"Index Scan / Seek"| CheckCard{"Actual Rows &gt;&gt;<br/>Estimated Rows?"}
+    CheckCard -->|Yes - 10x+ Drift| UpdStats["Run ANALYZE / UPDATE<br/>STATISTICS"]
+    CheckCard -->|No| CheckJoin{"Join Spill or<br/>Cartesian?"}
 
-    CheckJoin -->|Spill to Disk| BoostMem["Increase work_mem / Shuffle<br/>Partitions"]
-    CheckJoin -->|Nested Loop Explosion| FixJoin["Optimize Join Order / Hints"]
+    CheckJoin -->|Spill to Disk| BoostMem["Increase work_mem /<br/>Shuffle<br/>Partitions"]
+    CheckJoin -->|"Nested Loop<br/>Explosion"| FixJoin["Optimize Join Order /<br/>Hints"]
 ```
 
 ---

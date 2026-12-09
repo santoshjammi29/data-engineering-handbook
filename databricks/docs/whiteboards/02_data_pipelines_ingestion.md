@@ -19,7 +19,7 @@
       </a>
       <br><strong><a href="#apache-airflow-distributed-architecture">Apache Airflow Distributed Production Architecture</a></strong><br>
       <em>High-Availability Schedulers, Celery/Kubernetes Executors, Metadata DB Pooling, and State Machines</em><br>
-      <small>`Apache Airflow` · `Orchestration` · `Celery Executor` · `Kubernetes Executor`</small><br>
+      <small><code>Apache Airflow</code> · <code>Orchestration</code> · <code>Celery Executor</code> · <code>Kubernetes Executor</code></small><br>
       <a href="#apache-airflow-distributed-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -28,7 +28,7 @@
       </a>
       <br><strong><a href="#dbt-analytics-engineering-dag">dbt (Data Build Tool) Modern Analytics Engineering DAG</a></strong><br>
       <em>Modular SQL Transformation Mesh, Incremental Strategies, Snapshot SCD2, and Semantic Layer</em><br>
-      <small>`dbt` · `Analytics Engineering` · `DAG` · `Incremental Models`</small><br>
+      <small><code>dbt</code> · <code>Analytics Engineering</code> · <code>DAG</code> · <code>Incremental Models</code></small><br>
       <a href="#dbt-analytics-engineering-dag">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -39,7 +39,7 @@
       </a>
       <br><strong><a href="#adf-hybrid-integration-runtime">Azure Data Factory Enterprise Hybrid Ingestion Architecture</a></strong><br>
       <em>Control Plane vs Data Plane, Self-Hosted Integration Runtime (SHIR), and Private Endpoints</em><br>
-      <small>`Azure Data Factory` · `SHIR` · `Integration Runtime` · `Hybrid Cloud`</small><br>
+      <small><code>Azure Data Factory</code> · <code>SHIR</code> · <code>Integration Runtime</code> · <code>Hybrid Cloud</code></small><br>
       <a href="#adf-hybrid-integration-runtime">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -48,7 +48,7 @@
       </a>
       <br><strong><a href="#kafka-event-streaming-pipeline">Real-Time Event Streaming & Kafka Architecture</a></strong><br>
       <em>Distributed Broker Clusters, KRaft Consensus, Partitioning, and Consumer Rebalance Protocols</em><br>
-      <small>`Apache Kafka` · `Event Streaming` · `KRaft` · `Partitions`</small><br>
+      <small><code>Apache Kafka</code> · <code>Event Streaming</code> · <code>KRaft</code> · <code>Partitions</code></small><br>
       <a href="#kafka-event-streaming-pipeline">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -59,7 +59,7 @@
       </a>
       <br><strong><a href="#cdc-debezium-lakehouse-pipeline">Real-Time Change Data Capture (CDC) Architecture</a></strong><br>
       <em>Transaction Log Decoding (WAL/Binlog), Kafka Connect, and Lakehouse ACID Merge Ingestion</em><br>
-      <small>`Debezium` · `CDC` · `Change Data Capture` · `PostgreSQL WAL`</small><br>
+      <small><code>Debezium</code> · <code>CDC</code> · <code>Change Data Capture</code> · <code>PostgreSQL WAL</code></small><br>
       <a href="#cdc-debezium-lakehouse-pipeline">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -68,7 +68,7 @@
       </a>
       <br><strong><a href="#databricks-medallion-pipeline">Databricks Medallion Lakehouse Architecture</a></strong><br>
       <em>Multi-Hop Refinement: Bronze (Raw Append), Silver (Cleaned/Enriched), and Gold (Business Marts)</em><br>
-      <small>`Databricks` · `Medallion` · `Bronze` · `Silver`</small><br>
+      <small><code>Databricks</code> · <code>Medallion</code> · <code>Bronze</code> · <code>Silver</code></small><br>
       <a href="#databricks-medallion-pipeline">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -79,7 +79,7 @@
       </a>
       <br><strong><a href="#delta-live-tables-pipeline">Delta Live Tables (DLT) Pipeline Architecture</a></strong><br>
       <em>Declarative Lakehouse ETL, Streaming Tables vs Materialized Views, and Quality Expectations</em><br>
-      <small>`Delta Live Tables` · `DLT` · `Declarative ETL` · `Streaming Tables`</small><br>
+      <small><code>Delta Live Tables</code> · <code>DLT</code> · <code>Declarative ETL</code> · <code>Streaming Tables</code></small><br>
       <a href="#delta-live-tables-pipeline">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -88,7 +88,7 @@
       </a>
       <br><strong><a href="#databricks-dabs-devops-pipeline">Databricks Asset Bundles (DABs) & Serverless CI/CD Architecture</a></strong><br>
       <em>Declarative Infrastructure-as-Code, Multi-Environment Targets, and GitOps Automation</em><br>
-      <small>`Databricks Asset Bundles` · `DABs` · `CI/CD` · `DevOps`</small><br>
+      <small><code>Databricks Asset Bundles</code> · <code>DABs</code> · <code>CI/CD</code> · <code>DevOps</code></small><br>
       <a href="#databricks-dabs-devops-pipeline">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -99,7 +99,7 @@
       </a>
       <br><strong><a href="#lakehouse-ingestion-autoloader">End-to-End Batch & Incremental Lakehouse Ingestion</a></strong><br>
       <em>Auto Loader (cloudFiles), File Notification Queues, Schema Evolution & Idempotent Bronze Ingestion</em><br>
-      <small>`Auto Loader` · `cloudFiles` · `Incremental Ingestion` · `Bronze Layer`</small><br>
+      <small><code>Auto Loader</code> · <code>cloudFiles</code> · <code>Incremental Ingestion</code> · <code>Bronze Layer</code></small><br>
       <a href="#lakehouse-ingestion-autoloader">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -108,7 +108,7 @@
       </a>
       <br><strong><a href="#streaming-dlq-recovery-flow">Stateful Streaming Failure Recovery & Dead-Letter Queue (DLQ) Remediation</a></strong><br>
       <em>Poison Pill Quarantine, Circuit Breakers, Checkpoint State Recovery & Replay Lifecycle</em><br>
-      <small>`Dead-Letter Queue` · `DLQ` · `Structured Streaming` · `Stateful Stream`</small><br>
+      <small><code>Dead-Letter Queue</code> · <code>DLQ</code> · <code>Structured Streaming</code> · <code>Stateful Stream</code></small><br>
       <a href="#streaming-dlq-recovery-flow">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -119,7 +119,7 @@
       </a>
       <br><strong><a href="#data-ingestion-strategy-matrix">Enterprise Data Movement & Replication Strategy Decision Flow</a></strong><br>
       <em>Evaluating Batch ELT, Log-Based CDC, Streaming, Zero-Copy Shortcuts & Database Mirroring</em><br>
-      <small>`Data Ingestion` · `CDC` · `Batch ELT` · `Streaming`</small><br>
+      <small><code>Data Ingestion</code> · <code>CDC</code> · <code>Batch ELT</code> · <code>Streaming</code></small><br>
       <a href="#data-ingestion-strategy-matrix">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -128,7 +128,7 @@
       </a>
       <br><strong><a href="#orchestration-backfill-lifecycle">Pipeline Orchestration Lifecycle, State Machine & Catchup Backfill</a></strong><br>
       <em>Task Execution States, Upstream Dependencies, SLA Monitoring, Catchup & Historical Backfilling</em><br>
-      <small>`Orchestration` · `Apache Airflow` · `State Machine` · `Backfill`</small><br>
+      <small><code>Orchestration</code> · <code>Apache Airflow</code> · <code>State Machine</code> · <code>Backfill</code></small><br>
       <a href="#orchestration-backfill-lifecycle">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>

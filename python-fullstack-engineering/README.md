@@ -9,7 +9,7 @@
 ## Track Architecture & Learning Progression
 
 ```mermaid
-flowchart LR
+flowchart TB
     L0["L0–L1<br/>Python Foundations<br/>& Decimal Finance"] --> L2["L2–L3<br/>OOP, Typing, Async,<br/>Internals & Clean Arch"]
     L2 --> L4["L4–L5<br/>Python Frontend<br/>& FastAPI Backend"]
     L4 --> L6["L6–L7<br/>Polars, DuckDB, PySpark,<br/>Azure & Databricks"]

@@ -6,19 +6,19 @@ Unity Catalog (UC) provides centralized, unified governance across all data and 
 
 ```mermaid
 flowchart TD
-    Metastore["Account-Level Unity Catalog<br/>Metastore (Region: us-east-1)"]
+    Metastore["Account-Level Unity<br/>Catalog<br/>Metastore (Region:<br/>us-east-1)"]
 
-    Metastore --> CatProd["Catalog: prod_lakehouse (Managed<br/>Storage: s3://prod-lakehouse/)"]
-    Metastore --> CatDev["Catalog: dev_lakehouse (Managed<br/>Storage: s3://dev-lakehouse/)"]
-    Metastore --> CatFed["Foreign Catalog: snowflake_dw<br/>(Federated Connection)"]
+    Metastore --> CatProd["Catalog:<br/>prod_lakehouse<br/>(Managed<br/>Storage:<br/>s3://prod-lakehouse/)"]
+    Metastore --> CatDev["Catalog:<br/>dev_lakehouse<br/>(Managed<br/>Storage:<br/>s3://dev-lakehouse/)"]
+    Metastore --> CatFed["Foreign Catalog:<br/>snowflake_dw<br/>(Federated<br/>Connection)"]
 
-    CatProd --> SchSilver["Schema: silver (Cleaned Data)"]
-    CatProd --> SchGold["Schema: gold (Marts & Models)"]
+    CatProd --> SchSilver["Schema: silver<br/>(Cleaned<br/>Data)"]
+    CatProd --> SchGold["Schema: gold (Marts &<br/>Models)"]
 
-    SchSilver --> TblOrders["Table: orders (Liquid Clustered<br/>Delta Table)"]
-    SchSilver --> VolLanding["Volume: raw_documents (Managed<br/>Unstructured PDF/Images)"]
-    SchGold --> ViewRevenue["View: monthly_revenue (Dynamic RLS<br/>Row Filter)"]
-    SchGold --> ModelProphet["Model: churn_predictor (MLflow<br/>Model)"]
+    SchSilver --> TblOrders["Table: orders<br/>(Liquid<br/>Clustered<br/>Delta Table)"]
+    SchSilver --> VolLanding["Volume:<br/>raw_documents<br/>(Managed<br/>Unstructured<br/>PDF/Images)"]
+    SchGold --> ViewRevenue["View:<br/>monthly_revenue<br/>(Dynamic RLS<br/>Row Filter)"]
+    SchGold --> ModelProphet["Model:<br/>churn_predictor<br/>(MLflow<br/>Model)"]
 ```
 
 ### 📐 Visual Architectural Blueprint: Unity Catalog Unified Governance
@@ -82,16 +82,16 @@ ALTER COLUMN national_id SET MASK prod_lakehouse.silver.ssn_mask;
 Lakehouse Federation allows data engineers and BI analysts to query remote database engines (Snowflake, Google BigQuery, PostgreSQL, MySQL, Azure Synapse, and Amazon Redshift) directly through the Unity Catalog 3-level namespace without building ETL pipelines.
 
 ```mermaid
-flowchart LR
-    Client["Client Query: SELECT * FROM<br/>sf_catalog.sales.orders JOIN<br/>prod.silver.customers"]
+flowchart TB
+    Client["Client Query: SELECT *<br/>FROM<br/>sf_catalog.sales.orders<br/>JOIN<br/>prod.silver.customers"]
 
     subgraph UC["Unity Catalog Engine"]
         Planner["Catalyst Query Planner"]
-        Pushdown["Predicate & Aggregation Pushdown<br/>Analyzer"]
+        Pushdown["Predicate & Aggregation<br/>Pushdown<br/>Analyzer"]
     end
 
     subgraph Remote["Remote External Database"]
-        Snowflake["Snowflake / BigQuery / Postgres<br/>Engine"]
+        Snowflake["Snowflake / BigQuery /<br/>Postgres<br/>Engine"]
     end
 
     subgraph Lake["Databricks Lakehouse Storage"]
@@ -99,7 +99,7 @@ flowchart LR
     end
 
     Client --> Planner --> Pushdown
-    Pushdown -->|"Pushed SQL: SELECT order_id,<br/>amount WHERE status='PAID'"| Snowflake
+    Pushdown -->|"Pushed SQL: SELECT<br/>order_id,<br/>amount WHERE<br/>status='PAID'"| Snowflake
     Pushdown -->|"Scan Pruned Parquet"| Delta
     Snowflake & Delta -->|"In-Memory Stream Join"| Planner
 ```
@@ -116,7 +116,7 @@ Unity Catalog has evolved into an open multi-engine standard (UC-OSS) governing 
 
 ```mermaid
 flowchart TD
-    subgraph MultiEngine["Multi-Engine Open Computing Layer"]
+    subgraph MultiEngine["Multi-Engine Open Computing<br/>Layer"]
         Spark["Apache Spark 3.5+"]
         Trino["Trino / Presto MPP"]
         DuckDB["DuckDB Local Analytics"]
@@ -124,16 +124,16 @@ flowchart TD
     end
 
     subgraph UCGovernance["Unified Open Catalog Core"]
-        Metastore["Open Source Unity Catalog (REST<br/>API)"]
-        ABAC["Attribute-Based Access Control<br/>(ABAC)"]
-        CleanRoom["Databricks Clean Rooms (Privacy<br/>Preserving)"]
-        Monitor["Lakehouse Monitoring (Data/AI<br/>Drift Profiler)"]
+        Metastore["Open Source Unity<br/>Catalog (REST API)"]
+        ABAC["Attribute-Based Access<br/>Control<br/>(ABAC)"]
+        CleanRoom["Databricks Clean Rooms<br/>(Privacy<br/>Preserving)"]
+        Monitor["Lakehouse Monitoring<br/>(Data/AI<br/>Drift Profiler)"]
     end
 
-    subgraph DataAIAssets["3-Level Namespace Governed Assets"]
-        Tables["Delta / Iceberg Tables (UniForm)"]
-        Volumes["UC Volumes (Unstructured Files /<br/>Models)"]
-        Functions["AI Functions & Prompt Templates"]
+    subgraph DataAIAssets["3-Level Namespace Governed<br/>Assets"]
+        Tables["Delta / Iceberg Tables<br/>(UniForm)"]
+        Volumes["UC Volumes (Unstructured<br/>Files /<br/>Models)"]
+        Functions["AI Functions & Prompt<br/>Templates"]
         Vectors["Mosaic AI Vector Indexes"]
     end
 

@@ -14,11 +14,11 @@ Configure Snyk Open Source, Code, Container, and IaC scanning in Azure Pipelines
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
-    Manifest["requirements.txt / Dockerfile / Terraform"] --> Snyk["SnykSecurityScan@1<br/>(Requires Node + Snyk Token)"]
-    Snyk -->|"testType: app/code/container"| Sev{"Severity >= High?"}
-    Sev -->|"Yes & failOnIssues=true"| Block["Block Pipeline"]
-    Sev -->|"No"| Mon["snyk monitor<br/>(Snapshot for New CVE Alerts)"]
+flowchart TB
+    Manifest["requirements.txt /<br/>Dockerfile / Terraform"] --> Snyk["SnykSecurityScan@1<br/>(Requires Node + Snyk<br/>Token)"]
+    Snyk -->|"testType:<br/>app/code/container"| Sev{"Severity &gt;= High?"}
+    Sev -->|"Yes &<br/>failOnIssues=true"| Block["Block Pipeline"]
+    Sev -->|"No"| Mon["snyk monitor<br/>(Snapshot for New CVE<br/>Alerts)"]
 ```
 
 ## 4. Repository Files Used

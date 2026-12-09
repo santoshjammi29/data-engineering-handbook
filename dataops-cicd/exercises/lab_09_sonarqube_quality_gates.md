@@ -15,12 +15,12 @@ Configure SonarQube Server (`@8`) and SonarQube Cloud (`@3`) inside Azure Pipeli
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
-    Code["PR Code Change"] --> Prep["SonarQubePrepare@8<br/>(Service Connection + ProjectKey)"]
+flowchart TB
+    Code["PR Code Change"] --> Prep["SonarQubePrepare@8<br/>(Service Connection +<br/>ProjectKey)"]
     Prep --> Build["Build & Unit Tests<br/>(Coverage XML)"]
     Build --> Analyze["SonarQubeAnalyze@8<br/>(Java 17+ Scanner)"]
     Analyze --> Pub["SonarQubePublish@8<br/>(Poll Quality Gate)"]
-    Pub -->|"Gate = ERROR"| Block["Block PR Merge via Branch Policy"]
+    Pub -->|"Gate = ERROR"| Block["Block PR Merge via<br/>Branch Policy"]
     Pub -->|"Gate = OK"| Allow["Allow Build & Promotion"]
 ```
 

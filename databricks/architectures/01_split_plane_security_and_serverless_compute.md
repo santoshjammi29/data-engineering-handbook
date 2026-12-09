@@ -6,41 +6,42 @@ The Databricks Data Intelligence Platform is engineered on a **split-plane cloud
 
 ```mermaid
 flowchart TB
-    subgraph CP["Control Plane (Databricks-Managed Cloud<br/>Tenant)"]
+    subgraph CP["Control Plane<br/>(Databricks-Managed Cloud<br/>Tenant)"]
         UI["Workspace Web UI & IDE"]
-        Scheduler["Lakeflow Jobs Scheduler"]
-        Metastore["Unity Catalog Metastore Service"]
-        ClusterMgr["Cluster Manager & Node Allocator"]
+        Scheduler["Lakeflow Jobs<br/>Scheduler"]
+        Metastore["Unity Catalog<br/>Metastore Service"]
+        ClusterMgr["Cluster Manager & Node<br/>Allocator"]
     end
 
-    subgraph NetSec["Zero-Trust Network Perimeter"]
-        PL_Front["Front-End Private Link (User -><br/>Workspace)"]
-        PL_Back["Back-End Private Link (Control<br/>Plane -> Compute Plane)"]
+    subgraph NetSec["Zero-Trust Network<br/>Perimeter"]
+        PL_Front["Front-End Private Link<br/>(User → Workspace)"]
+        PL_Back["Back-End Private Link<br/>(Control Plane →<br/>Compute Plane)"]
     end
 
-    subgraph DP["Compute Plane (Classic Customer VNet or<br/>Managed Serverless)"]
-        subgraph Classic["Classic Compute (Customer Cloud VNet)"]
+    subgraph DP["Compute Plane (Classic<br/>Customer VNet or<br/>Managed Serverless)"]
+        subgraph Classic["Classic Compute (Customer<br/>Cloud VNet)"]
             Driver["Spark Driver Node"]
             Worker1["Spark Worker Node 1"]
             Worker2["Spark Worker Node 2"]
         end
-        subgraph Serverless["Serverless Compute (Pre-warmed Container<br/>Fleet)"]
-            SQL_WH["Serverless SQL Warehouses"]
-            Serverless_Jobs["Serverless Jobs & Notebooks"]
+        subgraph Serverless["Serverless Compute<br/>(Pre-warmed Container<br/>Fleet)"]
+            SQL_WH["Serverless SQL<br/>Warehouses"]
+            Serverless_Jobs["Serverless Jobs &<br/>Notebooks"]
         end
     end
 
-    subgraph Storage["Persistent Customer Cloud Storage Layer"]
-        ADLS["Azure ADLS Gen2 / AWS S3 / Google<br/>Cloud Storage"]
-        SecCred["Unity Catalog Storage Credentials<br/>(OIDC / Managed Identity)"]
+    subgraph Storage["Persistent Customer Cloud<br/>Storage Layer"]
+        ADLS["Azure ADLS Gen2 / AWS<br/>S3 / Google Cloud<br/>Storage"]
+        SecCred["Unity Catalog Storage<br/>Credentials (OIDC /<br/>Managed Identity)"]
     end
 
     UI --> PL_Front
     ClusterMgr --> PL_Back --> Driver
     Driver --> Worker1 & Worker2
-    Worker1 & Worker2 -->|"Direct HTTPS / TLS 1.3"| ADLS
-    SQL_WH -->|Storage Credentials| ADLS
+    Worker1 & Worker2 -->|"Direct HTTPS / TLS<br/>1.3"| ADLS
+    SQL_WH -->|"Storage<br/>Credentials"| ADLS
     Metastore -.->|Metadata Grants| Driver & SQL_WH
+    CP ~~~ NetSec ~~~ DP ~~~ Storage
 ```
 
 ### 📐 Visual Architectural Blueprint: Unified Lakehouse Platform
@@ -117,7 +118,7 @@ flowchart TD
 
     subgraph CustomerCloud["Customer Cloud Storage Plane"]
         ADLS["ADLS Gen2 / AWS S3 (Data &<br/>Volumes)"]
-        PrivateLink["Private Endpoint / AWS Privatelink<br/>VPC"]
+        PrivateLink["Private Endpoint / AWS<br/>Privatelink VPC"]
     end
 
     Client --> OIDC --> OAuth

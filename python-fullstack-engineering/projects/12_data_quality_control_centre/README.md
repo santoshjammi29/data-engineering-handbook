@@ -9,7 +9,7 @@ Evaluate severity-graded banking DQ rules (positive amount, ISO currency, idempo
 flowchart LR
     IN["Incoming Batch"] --> RULES["DQ Rule Engine"]
     RULES -->|"Pass"| VALID["Valid Records"]
-    RULES -->|"Fail"| QUAR["Quarantine + Reason Codes"]
+    RULES -->|"Fail"| QUAR["Quarantine + Reason<br/>Codes"]
 ```
 
 ## Prerequisites

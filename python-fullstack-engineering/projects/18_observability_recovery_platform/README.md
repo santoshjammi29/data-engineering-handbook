@@ -6,8 +6,8 @@ Calculate availability SLIs, track remaining SLO error budgets with Decimal prec
 ## Architecture
 
 ```mermaid
-flowchart LR
-    TEL["Request Telemetry"] --> SLI["Availability SLI Calculator"] --> BUD["Error Budget Evaluator"] --> ALERT["OK / SEV-1 Alert"]
+flowchart TB
+    TEL["Request Telemetry"] --> SLI["Availability SLI<br/>Calculator"] --> BUD["Error Budget Evaluator"] --> ALERT["OK / SEV-1 Alert"]
 ```
 
 ## Prerequisites

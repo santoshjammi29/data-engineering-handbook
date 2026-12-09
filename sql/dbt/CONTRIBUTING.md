@@ -12,7 +12,7 @@ Every drill, exercise, notebook, and architecture guide in this repository must 
 
 ```mermaid
 flowchart LR
-    A["1. Theory & Mental Model<br/>(README / Docstring)"] --> B["2. Executable Implementation<br/>(Clean Idiomatic Code)"]
+    A["1. Theory & Mental Model<br/>(README / Docstring)"] --> B["2. Executable<br/>Implementation<br/>(Clean Idiomatic Code)"]
     B --> C["3. Automated Assertion<br/>(Unit Test / Doctest)"]
 ```
 

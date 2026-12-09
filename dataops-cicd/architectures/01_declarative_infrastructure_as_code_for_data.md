@@ -21,25 +21,25 @@ Enterprise data platforms split Infrastructure as Code into **distinct blast-rad
 
 ```mermaid
 flowchart TD
-    subgraph GitControl["1. Git Source of Truth (Azure Repos)"]
-        TFModules["Layer 1-2: Terraform AzureRM / Bicep<br/>(VNet, Private DNS, ADLS, SQL, KV, ADF)"]
-        DABManifest["Layer 3: Databricks Asset Bundles<br/>(databricks.yml, Jobs, DLT, Apps)"]
+    subgraph GitControl["1. Git Source of Truth<br/>(Azure Repos)"]
+        TFModules["Layer 1-2: Terraform<br/>AzureRM / Bicep<br/>(VNet, Private DNS,<br/>ADLS, SQL, KV, ADF)"]
+        DABManifest["Layer 3: Databricks<br/>Asset Bundles<br/>(databricks.yml, Jobs,<br/>DLT, Apps)"]
     end
 
-    subgraph AzDOCI["2. Azure DevOps YAML Control Plane"]
-        PlanStage["PR Plan Stage: Read-Only WIF Identity<br/>(tfsec / Checkov + terraform plan)"]
-        EnvGate["Protected Environment Gate<br/>(Branch Control + Manual Approval)"]
-        ApplyStage["Apply Stage: Scoped WIF Identity<br/>(terraform apply + bundle deploy)"]
+    subgraph AzDOCI["2. Azure DevOps YAML Control<br/>Plane"]
+        PlanStage["PR Plan Stage: Read-Only<br/>WIF Identity<br/>(tfsec / Checkov +<br/>terraform plan)"]
+        EnvGate["Protected Environment<br/>Gate (Branch Control +<br/>Manual Approval)"]
+        ApplyStage["Apply Stage: Scoped WIF<br/>Identity<br/>(terraform apply +<br/>bundle deploy)"]
     end
 
-    subgraph StatePlane["3. Azure Remote State & Lock Plane"]
-        BlobState["Azure Storage Blob State<br/>(use_azuread_auth = true + Blob Lease)"]
-        StateGuard["Versioning + Soft Delete 30d +<br/>CanNotDelete Resource Lock"]
+    subgraph StatePlane["3. Azure Remote State & Lock<br/>Plane"]
+        BlobState["Azure Storage Blob State<br/>(use_azuread_auth = true<br/>+ Blob Lease)"]
+        StateGuard["Versioning + Soft Delete<br/>30d + CanNotDelete<br/>Resource Lock"]
     end
 
-    subgraph AzureDataPlane["4. Private Azure Data Landing Zone"]
-        Foundation["VNet, Private Endpoints, Key Vault,<br/>ADLS Gen2, Azure SQL Server"]
-        Workspace["Azure Databricks Workspace +<br/>Serverless Lakeflow Jobs"]
+    subgraph AzureDataPlane["4. Private Azure Data<br/>Landing Zone"]
+        Foundation["VNet, Private Endpoints,<br/>Key Vault,<br/>ADLS Gen2, Azure SQL<br/>Server"]
+        Workspace["Azure Databricks<br/>Workspace +<br/>Serverless Lakeflow Jobs"]
     end
 
     TFModules --> PlanStage --> EnvGate --> ApplyStage
@@ -135,21 +135,21 @@ stages:
 While Terraform provisions the Databricks workspace, Unity Catalog metastore, and access connectors, **Databricks Asset Bundles (DABs)** declaratively deploy notebooks, Python wheels, Lakeflow / DLT pipelines, and Serverless Jobs:
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Repo["Git Repository"]
-        DABConfig["databricks.yml (IaC Bundle Manifest)"]
-        Pipelines["Pipeline YAML and Python Wheels"]
+        DABConfig["databricks.yml (IaC<br/>Bundle Manifest)"]
+        Pipelines["Pipeline YAML and Python<br/>Wheels"]
     end
 
-    subgraph CI["Azure Pipelines / GitHub Actions"]
-        OIDC["WIF / OIDC Token Exchange<br/>(Zero Static Secrets)"]
-        Validate["databricks bundle validate -t prod"]
-        Deploy["databricks bundle deploy -t prod"]
+    subgraph CI["Azure Pipelines / GitHub<br/>Actions"]
+        OIDC["WIF / OIDC Token<br/>Exchange<br/>(Zero Static Secrets)"]
+        Validate["databricks bundle<br/>validate -t prod"]
+        Deploy["databricks bundle deploy<br/>-t prod"]
     end
 
-    subgraph Workspace["Production Databricks Workspace"]
+    subgraph Workspace["Production Databricks<br/>Workspace"]
         ServerlessJob["Serverless Lakeflow Job"]
-        DBSQL["Serverless SQL Warehouse Schedule"]
+        DBSQL["Serverless SQL Warehouse<br/>Schedule"]
     end
 
     Repo --> OIDC --> Validate --> Deploy --> ServerlessJob

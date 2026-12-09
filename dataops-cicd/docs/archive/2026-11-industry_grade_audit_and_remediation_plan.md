@@ -235,16 +235,16 @@ lakehouse-architect/
 ```mermaid
 flowchart LR
     subgraph Data Tier
-        A1["src/data/json/*<br/>(28 loose JSON files)"] -->|"Consolidate & Partition"| B1["content/qa-bank/<br/>content/concepts/<br/>content/scenarios/"]
+        A1["src/data/json/*<br/>(28 loose JSON files)"] -->|"Consolidate &<br/>Partition"| B1["content/qa-bank/<br/>content/concepts/<br/>content/scenarios/"]
     end
     subgraph Script Tier
-        A2["scripts/*.py<br/>scripts/data_patches/*"] -->|"Package & Modularize"| B2["tools/cli/ (TypeScript)<br/>tools/generators/ (Python)"]
+        A2["scripts/*.py<br/>scripts/data_patches/*"] -->|"Package & Modularize"| B2["tools/cli/ (TypeScript)<br/>tools/generators/<br/>(Python)"]
     end
     subgraph Routing Tier
-        A3["src/app/{learn,plan,boost}/<br/>(Duplicate redirect pages)"] -->|"Delete & Defer"| B3["next.config.ts<br/>(Server-side 308 redirects)"]
+        A3["src/app/{learn,plan,boost}/<br/>(Duplicate redirect<br/>pages)"] -->|"Delete & Defer"| B3["next.config.ts<br/>(Server-side 308<br/>redirects)"]
     end
     subgraph Asset Tier
-        A4["docs/pdf/* (12.5 MB)<br/>assets/whiteboards/* (10 MB)"] -->|Deduplicate to Single Source| B4["public/artifacts/<br/>(R2 Edge Synced)"]
+        A4["docs/pdf/* (12.5 MB)<br/>assets/whiteboards/* (10<br/>MB)"] -->|"Deduplicate to<br/>Single Source"| B4["public/artifacts/<br/>(R2 Edge Synced)"]
     end
 ```
 
@@ -310,36 +310,37 @@ To enforce industry-grade code quality and automate formatting across the polygl
 A multi-tiered commit pipeline ensures that no unformatted code, failing tests, or invalid content contracts can be committed or pushed to remote branches:
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
     actor Dev as Developer
     participant Git as Git Client
-    participant Husky as Husky & lint-staged
-    participant Engine as Linters & Validators
-    participant Remote as GitHub Remote (CI)
+    participant Husky as Husky &<br/>lint-staged
+    participant Engine as Linters &<br/>Validators
+    participant Remote as GitHub Remote<br/>(CI)
 
-    Dev->>Git: git commit -m "feat(qa): add spark skew scenarios"
+    Dev->>Git: git commit -m "feat(qa): add<br/>spark skew scenarios"
     Git->>Husky: Trigger .husky/pre-commit
-    Husky->>Engine: Run lint-staged on changed files
+    Husky->>Engine: Run lint-staged on changed<br/>files
     alt Staged files have formatting/lint errors
         Engine-->>Husky: Linter/Formatter failure
-        Husky-->>Dev: ❌ COMMIT ABORTED (Fix errors shown in terminal)
+        Husky-->>Dev: ❌ COMMIT ABORTED (Fix errors<br/>shown in terminal)
     else Staged files pass
         Engine-->>Husky: Formatting applied & verified
         Husky->>Git: Trigger .husky/commit-msg
-        Git->>Engine: Commitlint checks message format
-        Engine-->>Git: ✅ Message conforms to Conventional Commits
+        Git->>Engine: Commitlint checks message<br/>format
+        Engine-->>Git: ✅ Message conforms to<br/>Conventional Commits
         Git-->>Dev: Commit created successfully
     end
 
     Dev->>Git: git push origin main
     Git->>Husky: Trigger .husky/pre-push
-    Husky->>Engine: Run tsc --noEmit && content:validate && vitest run --changed
+    Husky->>Engine: Run tsc --noEmit &&<br/>content:validate && vitest<br/>run<br/>--changed
     alt Typecheck or contract tests fail
-        Husky-->>Dev: ❌ PUSH ABORTED (Resolve regression before pushing)
+        Husky-->>Dev: ❌ PUSH ABORTED (Resolve<br/>regression<br/>before pushing)
     else All guardrails pass
         Husky->>Remote: Push authorized
-        Remote->>Remote: Run GitHub Actions CI Suite (Build & Deploy)
+        Remote->>Remote: Run GitHub Actions CI Suite<br/>(Build & Deploy)
     end
 ```
 

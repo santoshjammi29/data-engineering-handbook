@@ -11,19 +11,19 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-2 Alert: Logic App Workflow Failing<br/>with 401 / 403 / BadRequest on Connector"] --> Tier{"Logic App Hosting<br/>Model?"}
+    Alert["SEV-2 Alert: Logic App<br/>Workflow Failing with<br/>401 / 403 / BadRequest<br/>on Connector"] --> Tier{"Logic App Hosting<br/>Model?"}
 
-    Tier -->|"Consumption (ARM Workflow)"| CheckApiConn["Step 1: Check Microsoft.Web/connections<br/>statuses and Parameter Values"]
-    Tier -->|"Standard (Single-Tenant App Service)"| CheckStd["Step 1: Inspect connections.json, App Settings,<br/>and Key Vault Reference Status"]
+    Tier -->|"Consumption (ARM<br/>Workflow)"| CheckApiConn["Step 1: Check<br/>Microsoft.Web/connections<br/>statuses and<br/>Parameter<br/>Values"]
+    Tier -->|"Standard<br/>(Single-Tenant App<br/>Service)"| CheckStd["Step 1: Inspect<br/>connections.json, App<br/>Settings, and Key<br/>Vault Reference Status"]
 
-    CheckApiConn --> ConnStatus{"API Connection<br/>Status?"}
-    ConnStatus -->|"Unauthenticated / Error"| ReauthOAuth["Re-Authorize OAuth Consent or Switch to<br/>Managed Identity Auth"]
-    ConnStatus -->|"Connection Gateway / VNet Timeout"| CheckISE["Inspect On-Premises Data Gateway /<br/>Private Endpoint"]
+    CheckApiConn --> ConnStatus{"API Connection Status?"}
+    ConnStatus -->|"Unauthenticated /<br/>Error"| ReauthOAuth["Re-Authorize OAuth<br/>Consent or Switch to<br/>Managed Identity Auth"]
+    ConnStatus -->|"Connection Gateway<br/>/ VNet Timeout"| CheckISE["Inspect On-Premises<br/>Data Gateway / Private<br/>Endpoint"]
 
     CheckStd --> StdErr{"Standard Failure<br/>Cause?"}
-    StdErr -->|"Key Vault Ref Unresolved"| FixKV["Grant Logic App System/User MI<br/>Key Vault Secrets User Role"]
-    StdErr -->|"Managed API Access Policy Missing"| FixAccessPolicy["Add Logic App PrincipalId to<br/>API Connection Access Policy"]
-    StdErr -->|"Built-in Connector Auth Error"| FixBuiltIn["Verify ManagedIdentity / VNet Integration<br/>in host.json and Subnet"]
+    StdErr -->|"Key Vault Ref<br/>Unresolved"| FixKV["Grant Logic App<br/>System/User MI Key Vault<br/>Secrets User Role"]
+    StdErr -->|"Managed API Access<br/>Policy Missing"| FixAccessPolicy["Add Logic App<br/>PrincipalId to API<br/>Connection Access<br/>Policy"]
+    StdErr -->|"Built-in Connector<br/>Auth Error"| FixBuiltIn["Verify ManagedIdentity<br/>/ VNet Integration in<br/>host.json and Subnet"]
 ```
 
 ---

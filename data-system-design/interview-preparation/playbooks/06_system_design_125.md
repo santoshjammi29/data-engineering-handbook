@@ -31,14 +31,14 @@ flowchart TD
 
 **Real-Time Fraud Detection Engine:**
 ```mermaid
-flowchart LR
-    A["Inbound Payment Event"] --> B["Kafka Topic: payments.raw"]
-    B --> C["Streaming Engine (Flink / Spark<br/>Streaming)"]
-    D["Online Feature Store<br/>(Redis / Feast)"] -->|"Enrich: 30-day velocity, avg<br/>spend"| C
+flowchart TB
+    A["Inbound Payment Event"] --> B["Kafka Topic:<br/>payments.raw"]
+    B --> C["Streaming Engine (Flink<br/>/ Spark<br/>Streaming)"]
+    D["Online Feature Store<br/>(Redis / Feast)"] -->|"Enrich: 30-day<br/>velocity, avg<br/>spend"| C
     E["Rules & ML Inference<br/>(Triton / ONNX Runtime)"] -->|Evaluate Risk Score| C
-    C -->|Score above 0.85| F["Block & Alert: payments.blocked"]
-    C -->|Score 0.85 or below| G["Approve: payments.approved"]
-    C -->|All Events| H["Delta Lake Silver/Gold<br/>(Model Retraining Pipeline)"]
+    C -->|Score above 0.85| F["Block & Alert:<br/>payments.blocked"]
+    C -->|Score 0.85 or below| G["Approve:<br/>payments.approved"]
+    C -->|All Events| H["Delta Lake Silver/Gold<br/>(Model Retraining<br/>Pipeline)"]
 ```
 **Key Technical Design Elements:**
 - **Stateful Sliding Windows:** Detect card testing attacks (e.g. 5 transactions in $< 30\text{ seconds}$) using event-time sliding windows in memory.

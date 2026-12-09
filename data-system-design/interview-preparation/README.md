@@ -92,7 +92,7 @@ ls -la playbooks/
 | **11** | **Python for Data Engineering** | 15 | CPython reference counting and cyclic GC, PyArrow zero-copy IPC memory, Polars LazyFrame SIMD vectorization, asyncio vs multiprocessing, PyO3 Rust extensions. | [Pillar 11](pillars/11_python_for_data_engineering.md) |
 | **12** | **Data Modeling & CDC** | 15 | SCD Types 1-6 complete implementations, Data Vault 2.0 hash keys, Debezium Transactional Outbox CDC, Star vs Snowflake vs OBT, Bi-Temporal financial ledgers. | [Pillar 12](pillars/12_data_modeling_and_cdc.md) |
 | **13** | **Power BI & Serving Layer** | 15 | VertiPaq Value/Dict/RLE compression, DAX context transition (`CALCULATE()`), Composite Models & Aggregation Tables, XMLA partition refresh, Dynamic RLS. | [Pillar 13](pillars/13_power_bi_and_serving.md) |
-| **14** | **System Design at Scale** | 15 | Multi-tenant lakehouse isolation, dual-storage real-time feature store (< 5ms), Lakehouse FinOps auto-scaling, CQRS event sourcing, automated lineage. | [Pillar 14](pillars/14_system_design_at_scale.md) |
+| **14** | **System Design at Scale** | 15 | Multi-tenant lakehouse isolation, dual-storage real-time feature store (`< 5ms`), Lakehouse FinOps auto-scaling, CQRS event sourcing, automated lineage. | [Pillar 14](pillars/14_system_design_at_scale.md) |
 | **15** | **Apache Iceberg Deep Dive** | 10 | 4-tier metadata tree, hidden partitioning, positional vs equality deletes, schema evolution with Field IDs, REST/Nessie/Polaris catalogs, WAP pattern. | [Pillar 15](pillars/15_apache_iceberg_deep_dive.md) |
 | **16** | **Apache Flink & Stateful Streaming** | 10 | JobManager/TaskManager slots, Chandy-Lamport barriers, HashMap vs RocksDB backends, unaligned checkpoints, watermark alignment, two-phase commit EOS. | [Pillar 16](pillars/16_apache_flink_streaming.md) |
 | **17** | **Trino, Presto & DuckDB** | 10 | Trino coordinator MPP, dynamic filtering pushdown, memory pools and spill, Project Tardigrade fault tolerance, DuckDB morsel SIMD, Arrow zero-copy. | [Pillar 17](pillars/17_trino_presto_duckdb.md) |
@@ -100,8 +100,6 @@ ls -la playbooks/
 | **19** | **FinOps & Cost Engineering** | 10 | DBU cost reduction checklist, Serverless vs Classic compute cost curves, Photon ROI profiling, S3 multipart aborts, BigQuery slots vs on-demand, Spot fallback. | [Pillar 19](pillars/19_finops_compute_optimization.md) |
 | **20** | **Data Quality, Contracts & Observability** | 10 | Data Contracts YAML specification, streaming circuit breakers, 5 pillars of observability, statistical IQR anomaly detection, CDC automated checksum reconciliation. | [Pillar 20](pillars/20_data_quality_contracts_observability.md) |
 | **Σ** | **TOTAL** | **595** | **Complete Full-Stack Data Engineering & Lakehouse Architecture Mastery** | — |
-
----
 
 ---
 
@@ -185,8 +183,6 @@ The handbook incorporates publication-grade architectural whiteboard blueprints 
 
 ---
 
----
-
 ## 📚 Repository Structure
 
 ```text
@@ -235,8 +231,6 @@ data-engineering-interview-handbook/
     ├── questions_20_pillars.json     # 270 pillar questions across 20 domains
     └── all_interview_questions.json  # Complete 495-question master dataset
 ```
-
----
 
 ---
 
@@ -293,8 +287,6 @@ This handbook serves as the **Architectural Defense & Interview Playbook** withi
 | **R12** | **Banking Risk Lakehouse** | [`enterprise-banking-risk-alm-lakehouse`](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/banking-risk) | Regulated financial lakehouse | • **Regulatory Governance Defense**: Real-world implementation of BCBS 239 risk data aggregation and IFRS 9 ECL.<br>• **Dynamic Masking**: Unity Catalog attribute-based access control (ABAC) in regulated environments. |
 | **R13** | **Spark Experiments** | [`spark-experiments`](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments) | Empirical skew & spill laboratory | • **Playbook 08 Defense**: 100 Spark Data Issues & Silent Corruptions backed by reproducible empirical benchmarks.<br>• **Physical Plan Verification**: Validating query execution DAGs under extreme data skew. |
 | **R14** | **Security Handbook** | [`security-handbook`](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security) | Enterprise cloud security & governance | • **Pillars 17 & 18 Defense**: Zero Trust perimeter, workload identity federation, dynamic data masking, envelope encryption, and SOC2/ISO 27001 compliance.<br>• **Cloud Perimeter Incident Triage**: Defense playbooks for key rotation, credential leaks, and network isolation. |
-
----
 
 ---
 

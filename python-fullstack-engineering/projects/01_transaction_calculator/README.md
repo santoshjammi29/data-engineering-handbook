@@ -6,8 +6,8 @@ Compute exact settlement fees (basis points) and FX conversions without binary f
 ## Architecture
 
 ```mermaid
-flowchart LR
-    IN["Transaction Input (Decimal)"] -->|"Basis Points"| FEE["Fee Engine (ROUND_HALF_EVEN)"] --> FX["FX Converter"] --> OUT["Settlement Breakdown"]
+flowchart TB
+    IN["Transaction Input<br/>(Decimal)"] -->|"Basis Points"| FEE["Fee Engine<br/>(ROUND_HALF_EVEN)"] --> FX["FX Converter"] --> OUT["Settlement Breakdown"]
 ```
 
 ## Prerequisites

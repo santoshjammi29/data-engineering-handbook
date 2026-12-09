@@ -7,7 +7,7 @@ Compute automated column completeness, null/empty counts, and distinct cardinali
 
 ```mermaid
 flowchart LR
-    CSV["Synthetic Banking CSV"] --> PROF["Column Profiler"] --> METRICS["Completeness + Cardinality Report"]
+    CSV["Synthetic Banking CSV"] --> PROF["Column Profiler"] --> METRICS["Completeness +<br/>Cardinality Report"]
 ```
 
 ## Prerequisites

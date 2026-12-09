@@ -11,20 +11,20 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: Consumer Group<br/>Rebalance Storm & Extreme Lag"] --> InspectLag["Step 1: Check Group State via<br/>kafka-consumer-groups.sh"]
+    Alert["SEV-1 Alert: Consumer<br/>Group<br/>Rebalance Storm &<br/>Extreme Lag"] --> InspectLag["Step 1: Check Group<br/>State via<br/>kafka-consumer-groups.sh"]
     InspectLag --> StateCheck{"Group State?"}
 
     StateCheck -->|"PreparingRebalance /<br/>CompletingRebalance"| StormDetect["Rebalance Storm Active"]
-    StateCheck -->|"Dead / Empty"| DeadGroup["Consumers Disconnected or Crashed"]
-    StateCheck -->|"Stable with Growing Lag"| SlowConsumers["Consumer Processing Bottleneck"]
+    StateCheck -->|"Dead / Empty"| DeadGroup["Consumers Disconnected<br/>or Crashed"]
+    StateCheck -->|"Stable with Growing Lag"| SlowConsumers["Consumer Processing<br/>Bottleneck"]
 
     StormDetect --> PollCheck{"Poll Interval Exceeded?<br/>(max.poll.interval.ms)"}
-    PollCheck -->|Yes| FixPoll["Reduce max.poll.records & Increase<br/>max.poll.interval.ms"]
+    PollCheck -->|Yes| FixPoll["Reduce max.poll.records<br/>& Increase<br/>max.poll.interval.ms"]
     PollCheck -->|No| StickyCheck["Upgrade to<br/>CooperativeStickyAssignor"]
 
-    SlowConsumers --> DownstreamCheck{"Downstream Sink Throttling<br/>(Delta/DB)?"}
-    DownstreamCheck -->|Yes| SinkOptimize["Scale Sink Partitions & Batch<br/>Flush Size"]
-    DownstreamCheck -->|No| ScaleConsumers["Scale Consumer Pod Replicas up to<br/>Partition Count"]
+    SlowConsumers --> DownstreamCheck{"Downstream Sink<br/>Throttling<br/>(Delta/DB)?"}
+    DownstreamCheck -->|Yes| SinkOptimize["Scale Sink Partitions &<br/>Batch<br/>Flush Size"]
+    DownstreamCheck -->|No| ScaleConsumers["Scale Consumer Pod<br/>Replicas up to<br/>Partition Count"]
 ```
 
 ---

@@ -15,12 +15,12 @@ Integrate Checkmarx One (`CheckmarxAST@2` wrapping `cx scan create`) into Azure 
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
-    Src["Repo Source + Terraform + SQL"] --> CX["CheckmarxAST@2<br/>(API Key / OAuth Service Connection)"]
-    CX --> Scan["cx scan create<br/>--scan-types sast,sca,iac-security"]
-    Scan --> Gate{"High SAST > 0 or<br/>Critical SCA > 0?"}
-    Gate -->|"Yes"| Fail["Fail Pipeline + Log ScanID"]
-    Gate -->|"No"| Pass["Emit CHECKMARXAST_CXONESCANID + Continue"]
+flowchart TB
+    Src["Repo Source + Terraform<br/>+ SQL"] --> CX["CheckmarxAST@2<br/>(API Key / OAuth Service<br/>Connection)"]
+    CX --> Scan["cx scan create<br/>--scan-types<br/>sast,sca,iac-security"]
+    Scan --> Gate{"High SAST &gt; 0 or<br/>Critical SCA &gt; 0?"}
+    Gate -->|"Yes"| Fail["Fail Pipeline + Log<br/>ScanID"]
+    Gate -->|"No"| Pass["Emit<br/>CHECKMARXAST_CXONESCANID<br/>+ Continue"]
 ```
 
 ## 4. Repository Files Used

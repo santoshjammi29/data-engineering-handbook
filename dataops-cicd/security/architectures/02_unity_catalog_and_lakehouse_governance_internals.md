@@ -28,21 +28,22 @@ dbutils.fs.mount(
 Databricks Unity Catalog completely separates the **Governance & Policy Decision Point (PDP)** from the **Compute & Storage Execution Tier**.
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
-    participant User as Data Analyst / Job
-    participant Cluster as Databricks Compute Cluster (Spark Engine)
-    participant UC as Unity Catalog Control Plane (PDP)
-    participant CloudStorage as Cloud Object Storage (ADLS Gen2 / AWS S3)
+    participant User as Data Analyst /<br/>Job
+    participant Cluster as Databricks<br/>Compute<br/>Cluster<br/>(Spark Engine)
+    participant UC as Unity Catalog<br/>Control Plane<br/>(PDP)
+    participant CloudStorage as Cloud Object<br/>Storage (ADLS<br/>Gen2 / AWS S3)
 
-    User->>Cluster: Execute: SELECT * FROM prod_catalog.finance.payroll
-    Cluster->>UC: Request Table Schema & Data Access Credential
-    UC->>UC: Evaluate RBAC grants, Row Filters, and Column Masks
-    UC->>CloudStorage: Request Downscoped Ephemeral Token (Read-Only, 1 Hour, exact path prefix)
-    CloudStorage-->>UC: Return Temporary SAS Token / STS Credentials
-    UC-->>Cluster: Return Inlined Plan with Row/Column Filters + Downscoped Token
-    Cluster->>CloudStorage: Directly read encrypted Parquet files with zero master credentials!
-    Cluster-->>User: Return masked, filtered result set
+    User->>Cluster: Execute: SELECT * FROM<br/>prod_catalog.finance.payroll
+    Cluster->>UC: Request Table Schema & Data<br/>Access<br/>Credential
+    UC->>UC: Evaluate RBAC grants, Row<br/>Filters,<br/>and Column Masks
+    UC->>CloudStorage: Request Downscoped Ephemeral<br/>Token<br/>(Read-Only, 1 Hour, exact<br/>path<br/>prefix)
+    CloudStorage-->>UC: Return Temporary SAS Token /<br/>STS<br/>Credentials
+    UC-->>Cluster: Return Inlined Plan with<br/>Row/Column Filters +<br/>Downscoped<br/>Token
+    Cluster->>CloudStorage: Directly read encrypted<br/>Parquet<br/>files with zero master<br/>credentials!
+    Cluster-->>User: Return masked, filtered<br/>result set
 ```
 
 ### The Downscoped Token Security Mechanism:
@@ -58,11 +59,12 @@ In Unity Catalog, row-level security and column-level masking are not applied as
 
 ```mermaid
 flowchart TD
-    subgraph QueryCompilation["Catalyst Optimizer Compilation Pipeline"]
-        AST["Raw SQL Query AST<br/>SELECT id, ssn, salary FROM<br/>employees"] --> Resolve["Catalog Resolution (Resolve Column<br/>Types & Masks)"]
-        Resolve --> Rewrite["Plan Rewriting with Mask Function<br/>UDF"]
-        Rewrite --> PredicatePush["Predicate Pushdown & Dynamic Row<br/>Filter Inlining"]
-        PredicatePush --> ExecPlan["Physical Execution Plan (Pushdown<br/>Parquet Scan)"]
+    subgraph QueryCompilation["Catalyst Optimizer<br/>Compilation Pipeline"]
+        direction TB
+        AST["Raw SQL Query AST<br/>SELECT id, ssn, salary<br/>FROM employees"] --> Resolve["Catalog Resolution<br/>(Resolve Column<br/>Types & Masks)"]
+        Resolve --> Rewrite["Plan Rewriting with Mask<br/>Function UDF"]
+        Rewrite --> PredicatePush["Predicate Pushdown &<br/>Dynamic Row<br/>Filter Inlining"]
+        PredicatePush --> ExecPlan["Physical Execution Plan<br/>(Pushdown Parquet Scan)"]
     end
 ```
 

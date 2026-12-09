@@ -30,7 +30,7 @@ Stub module: [`exercises_intermediate.py`](exercises_intermediate.py) · Solutio
 | 22 | `ex_int_022` | Compute nearest-rank percentile (e.g., 0.95 for p95) from latency samples. | [`solutions_intermediate.py`](../../solutions/intermediate/solutions_intermediate.py) |
 | 23 | `ex_int_023` | Calculate SLO error-budget burn rate = observed_error_rate / (1 - slo). | [`solutions_intermediate.py`](../../solutions/intermediate/solutions_intermediate.py) |
 | 24 | `ex_int_024` | Compute capped exponential backoff delay in milliseconds. | [`solutions_intermediate.py`](../../solutions/intermediate/solutions_intermediate.py) |
-| 25 | `ex_int_025` | Parse a W3C traceparent header ('00-<32hex>-<16hex>-<2hex>'). | [`solutions_intermediate.py`](../../solutions/intermediate/solutions_intermediate.py) |
+| 25 | `ex_int_025` | Parse a W3C traceparent header (`00-<32hex>-<16hex>-<2hex>`). | [`solutions_intermediate.py`](../../solutions/intermediate/solutions_intermediate.py) |
 | 26 | `ex_int_026` | Split tokens into overlapping RAG chunks. | [`solutions_intermediate.py`](../../solutions/intermediate/solutions_intermediate.py) |
 | 27 | `ex_int_027` | Compute cosine similarity between two equal-length float vectors. | [`solutions_intermediate.py`](../../solutions/intermediate/solutions_intermediate.py) |
 | 28 | `ex_int_028` | Detect common prompt-injection phrases (case-insensitive). | [`solutions_intermediate.py`](../../solutions/intermediate/solutions_intermediate.py) |

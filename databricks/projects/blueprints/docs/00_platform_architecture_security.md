@@ -3,18 +3,18 @@
 ## 1. Architectural Topology: ADF vs. Lakeflow Division of Responsibilities
 
 ```mermaid
-flowchart LR
-    A["Sources: SQL, APIs, Files"] --> B["ADF: Copy & External Dependencies"]
-    B --> C["ADLS Gen2: Raw Landing Zone"]
+flowchart TB
+    A["Sources: SQL, APIs,<br/>Files"] --> B["ADF: Copy & External<br/>Dependencies"]
+    B --> C["ADLS Gen2: Raw Landing<br/>Zone"]
     C --> D["Auto Loader (cloudFiles)"]
-    E["SQL CDC via Lakeflow Connect"] --> F["Bronze Delta (Append-Only)"]
+    E["SQL CDC via Lakeflow<br/>Connect"] --> F["Bronze Delta<br/>(Append-Only)"]
     D --> F
-    G["Azure Event Hubs / Kafka"] --> H["Streaming Pipeline (RocksDB)"]
+    G["Azure Event Hubs / Kafka"] --> H["Streaming Pipeline<br/>(RocksDB)"]
     H --> F
-    F --> I["Lakeflow Declarative Pipelines:<br/>Silver & Gold"]
-    I --> J["Unity Catalog: Access, Lineage,<br/>Policies"]
-    J --> K["Databricks SQL / Power BI /<br/>Operational Sinks"]
-    B -.->|"Webhook / REST API Trigger"| L["Lakeflow Jobs & Pipelines Trigger"]
+    F --> I["Lakeflow Declarative<br/>Pipelines:<br/>Silver & Gold"]
+    I --> J["Unity Catalog: Access,<br/>Lineage,<br/>Policies"]
+    J --> K["Databricks SQL / Power<br/>BI / Operational Sinks"]
+    B -.->|"Webhook / REST API<br/>Trigger"| L["Lakeflow Jobs &<br/>Pipelines Trigger"]
 ```
 
 ### Responsibility Matrix

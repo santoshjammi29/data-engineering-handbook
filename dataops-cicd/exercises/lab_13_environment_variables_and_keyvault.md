@@ -13,9 +13,9 @@ Design and validate a 5-environment configuration architecture (`DEV â†’ TEST â†
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
-    Common["variables/common.yml"] --> Env["variables/environments/dev..prod.yml"]
-    Env --> VG["Key Vault Variable Group vg-ebdp-dev..prod"]
+flowchart TB
+    Common["variables/common.yml"] --> Env["variables/environments/<br/>dev..prod.yml"]
+    Env --> VG["Key Vault Variable Group<br/>vg-ebdp-dev..prod"]
     VG --> Stage["stage-deploy-environment.yml"]
 ```
 

@@ -19,7 +19,7 @@
       </a>
       <br><strong><a href="#delta-lake-under-the-hood">How Delta Lake Works Under the Hood</a></strong><br>
       <em>Transaction Log Protocol (_delta_log/), Checkpoint Parquet Files, State Replay, and OCC</em><br>
-      <small>`Delta Lake` · `Storage Engine` · `_delta_log` · `ACID`</small><br>
+      <small><code>Delta Lake</code> · <code>Storage Engine</code> · <code>_delta_log</code> · <code>ACID</code></small><br>
       <a href="#delta-lake-under-the-hood">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -28,7 +28,7 @@
       </a>
       <br><strong><a href="#apache-iceberg-open-table-format">Apache Iceberg Open Table Format Mechanics</a></strong><br>
       <em>3-Level Metadata Tree, Manifest Lists, In-Place Partition Evolution, and Hidden Partitioning</em><br>
-      <small>`Apache Iceberg` · `Open Table Format` · `Manifest List` · `Manifest Files`</small><br>
+      <small><code>Apache Iceberg</code> · <code>Open Table Format</code> · <code>Manifest List</code> · <code>Manifest Files</code></small><br>
       <a href="#apache-iceberg-open-table-format">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -39,7 +39,7 @@
       </a>
       <br><strong><a href="#open-table-formats-lakehouse">Open Table Formats Blueprint: Lakehouse Storage Engines</a></strong><br>
       <em>Comparative Technical Architecture: Delta Lake vs Apache Iceberg vs Apache Hudi</em><br>
-      <small>`Open Table Formats` · `Delta Lake` · `Apache Iceberg` · `Apache Hudi`</small><br>
+      <small><code>Open Table Formats</code> · <code>Delta Lake</code> · <code>Apache Iceberg</code> · <code>Apache Hudi</code></small><br>
       <a href="#open-table-formats-lakehouse">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -48,7 +48,7 @@
       </a>
       <br><strong><a href="#open-file-formats-storage">Open File Formats Blueprint: Physical Storage Engines</a></strong><br>
       <em>Columnar vs Row-Based: Parquet, ORC, and Avro Encoding, Compression, and Memory Layouts</em><br>
-      <small>`File Formats` · `Parquet` · `ORC` · `Avro`</small><br>
+      <small><code>File Formats</code> · <code>Parquet</code> · <code>ORC</code> · <code>Avro</code></small><br>
       <a href="#open-file-formats-storage">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -59,7 +59,7 @@
       </a>
       <br><strong><a href="#databricks-optimization-techniques-architecture">6 Delta Lake Optimization Techniques: Lakehouse Performance & Storage Hygiene</a></strong><br>
       <em>Compaction (OPTIMIZE), Z-Ordering, Liquid Clustering, VACUUM, Partitioning, and Deletion Vectors</em><br>
-      <small>`Delta Lake` · `Optimization` · `Compaction` · `Z-Order`</small><br>
+      <small><code>Delta Lake</code> · <code>Optimization</code> · <code>Compaction</code> · <code>Z-Order</code></small><br>
       <a href="#databricks-optimization-techniques-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -68,7 +68,7 @@
       </a>
       <br><strong><a href="#spark-savemode-architecture">Apache Spark SaveMode Handling & Storage Execution Architecture</a></strong><br>
       <em>Append, Overwrite, ErrorIfExists, Ignore: File vs Partition vs Table Overwrite Mechanics</em><br>
-      <small>`Apache Spark` · `SaveMode` · `Append` · `Overwrite`</small><br>
+      <small><code>Apache Spark</code> · <code>SaveMode</code> · <code>Append</code> · <code>Overwrite</code></small><br>
       <a href="#spark-savemode-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -79,7 +79,7 @@
       </a>
       <br><strong><a href="#delta-vs-iceberg-architecture">Delta Lake vs. Apache Iceberg Storage & Metadata Architecture</a></strong><br>
       <em>Single-Directory Transaction Logs vs Hierarchical Snapshot Trees: Concurrency, Evolution & Interoperability</em><br>
-      <small>`Delta Lake` · `Apache Iceberg` · `Storage Architecture` · `UniForm`</small><br>
+      <small><code>Delta Lake</code> · <code>Apache Iceberg</code> · <code>Storage Architecture</code> · <code>UniForm</code></small><br>
       <a href="#delta-vs-iceberg-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -88,7 +88,7 @@
       </a>
       <br><strong><a href="#lakehouse-acid-concurrency">Lakehouse ACID Concurrency & Write Conflict Resolution Matrix</a></strong><br>
       <em>Optimistic Concurrency Control (OCC), Conflict Scenarios, and Serializable vs WriteSerializable Isolation</em><br>
-      <small>`ACID` · `Concurrency Control` · `Optimistic Concurrency Control` · `OCC`</small><br>
+      <small><code>ACID</code> · <code>Concurrency Control</code> · <code>Optimistic Concurrency Control</code> · <code>OCC</code></small><br>
       <a href="#lakehouse-acid-concurrency">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -99,7 +99,7 @@
       </a>
       <br><strong><a href="#table-maintenance-compaction-vacuum">Open Table Maintenance Lifecycle: Bin-Packing, Liquid Clustering & Safe VACUUM</a></strong><br>
       <em>Small-File Bin-Packing (OPTIMIZE), Liquid Clustering, Deletion Vector Merging & Safe VACUUM Retention</em><br>
-      <small>`Table Maintenance` · `Delta Lake` · `Compaction` · `Bin-Packing`</small><br>
+      <small><code>Table Maintenance</code> · <code>Delta Lake</code> · <code>Compaction</code> · <code>Bin-Packing</code></small><br>
       <a href="#table-maintenance-compaction-vacuum">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top"></td>

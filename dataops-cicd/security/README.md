@@ -87,12 +87,13 @@ Under the **NIST SP 800-207 Zero-Trust Architecture**, network location provides
 
 ```mermaid
 flowchart TD
-    subgraph ZeroTrustFlow["Zero-Trust Continuous Verification Engine"]
-        User["Client / Microservice / Pipeline"] --> Context["Context Evaluator (Identity,<br/>Device, Network, Time)"]
-        Context --> PDP["Policy Decision Point (IdP / Entra<br/>ID / Okta / AWS IAM)"]
-        PDP -->|"Validate Claims & MFA"| PEP["Policy Enforcement Point (API<br/>Gateway / Envoy / Lakehouse<br/>Gateway)"]
-        PEP -->|"Issue Ephemeral Downscoped<br/>Token 15-60 min"| Resource["Protected Resource (Databricks,<br/>ADF, SQL, S3/ADLS)"]
-        PEP -.-> Audit["Tamper-Evident Audit Stream<br/>(CloudTrail / Azure Monitor /<br/>system.access.audit)"]
+    subgraph ZeroTrustFlow["Zero-Trust Continuous<br/>Verification Engine"]
+        direction TB
+        User["Client / Microservice<br/>/ Pipeline"] --> Context["Context Evaluator<br/>(Identity, Device,<br/>Network, Time)"]
+        Context --> PDP["Policy Decision Point<br/>(IdP / Entra ID / Okta<br/>/ AWS IAM)"]
+        PDP -->|"Validate Claims & MFA"| PEP["Policy Enforcement<br/>Point (API Gateway /<br/>Envoy / Lakehouse<br/>Gateway)"]
+        PEP -->|"Issue Ephemeral<br/>Downscoped<br/>Token 15-60 min"| Resource["Protected Resource<br/>(Databricks,<br/>ADF, SQL, S3/ADLS)"]
+        PEP -.-> Audit["Tamper-Evident Audit<br/>Stream (CloudTrail /<br/>Azure Monitor /<br/>system.access.audit)"]
     end
 ```
 
@@ -155,7 +156,7 @@ The repository incorporates publication-grade architectural whiteboard blueprint
         <img src="../../assets/whiteboards/lakehouse_bcdr_failover_architecture.webp" alt="Lakehouse Business Continuity, Ransomware Recovery & Multi-Region DR" width="100%" />
       </a>
       <br><strong>Lakehouse Business Continuity, Ransomware Recovery & Multi-Region DR</strong><br>
-      <em>Active-passive failover, Delta Time Travel restoration (`RESTORE TABLE`), immutable WORM storage locks, and RPO/RTO SLAs.</em>
+      <em>Active-passive failover, Delta Time Travel restoration (<code>RESTORE TABLE</code>), immutable WORM storage locks, and RPO/RTO SLAs.</em>
     </td>
   </tr>
   <tr>

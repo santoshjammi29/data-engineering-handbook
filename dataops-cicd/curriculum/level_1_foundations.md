@@ -27,9 +27,9 @@ In enterprise Azure environments (such as regulated banking delivery pipelines),
 
 ### Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     Dev["Developer Workstation<br/>git commit"] --> Feature["feature/ticket-123"]
-    Feature -->|"Pull Request + Branch Policy"| Main["main (Protected Trunk)"]
+    Feature -->|"Pull Request +<br/>Branch Policy"| Main["main (Protected Trunk)"]
     Main -->|"CI Trigger"| Build["Azure Pipelines Build<br/>Immutable Artifact"]
 ```
 
@@ -96,10 +96,10 @@ Manual handoffs between developers, DBAs, and release teams cause configuration 
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Plan["Plan<br/>Azure Boards"] --> Code["Code<br/>Azure Repos"]
+flowchart TB
+    Plan["Plan Azure Boards"] --> Code["Code Azure Repos"]
     Code --> Build["Build<br/>CI Pipeline"]
-    Build --> Test["Test<br/>PR Validation"]
+    Build --> Test["Test PR Validation"]
     Test --> Release["Release<br/>Approvals & Gates"]
     Release --> Deploy["Deploy<br/>DEV to PROD"]
     Deploy --> Operate["Operate & Monitor<br/>Azure Monitor"]
@@ -160,12 +160,12 @@ Enterprise Microsoft-centric organizations frequently standardize on Azure DevOp
 ### Architecture
 ```mermaid
 flowchart TD
-    Org["Azure DevOps Organization"] --> Proj["Project (e.g., Enterprise-Data-Platform)"]
+    Org["Azure DevOps<br/>Organization"] --> Proj["Project (e.g.,<br/>Enterprise-Data-Platform)"]
     Proj --> Repos["Azure Repos (Git)"]
-    Proj --> Boards["Azure Boards (Work Items)"]
-    Proj --> Pipelines["Azure Pipelines (YAML + Environments)"]
+    Proj --> Boards["Azure Boards (Work<br/>Items)"]
+    Proj --> Pipelines["Azure Pipelines (YAML +<br/>Environments)"]
     Proj --> Artifacts["Azure Artifacts (Feeds)"]
-    Pipelines -->|"Service Connection (WIF/OIDC)"| Azure["Azure Subscriptions"]
+    Pipelines -->|"Service Connection<br/>(WIF/OIDC)"| Azure["Azure Subscriptions"]
 ```
 
 ### Technical Mechanics
@@ -290,10 +290,10 @@ CI catches syntax, schema, and security defects within minutes on small PRs; CD 
 
 ### Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     PR["Pull Request"] -->|"CI Trigger"| Lint["Lint & Static Scan"]
     Lint --> Build["Compile & Unit Test"]
-    Build -->|"Merge to main"| Package["Publish Versioned Artifact"]
+    Build -->|"Merge to main"| Package["Publish Versioned<br/>Artifact"]
     Package --> DEV["Auto Deploy DEV"]
     DEV -->|"Gate + Approval"| PROD["Deploy PROD + Verify"]
 ```
@@ -341,7 +341,7 @@ Every Azure DevOps service connection, Terraform module, ADF linked service, and
 ### Architecture
 ```mermaid
 flowchart TD
-    Root["Entra ID Tenant & Root Management Group"] --> SubDev["Subscription: Data-NonProd"]
+    Root["Entra ID Tenant & Root<br/>Management Group"] --> SubDev["Subscription:<br/>Data-NonProd"]
     Root --> SubProd["Subscription: Data-Prod"]
     SubDev --> RGDev["RG: rg-data-dev-weu"]
     RGDev --> ADLS["ADLS Gen2 Storage"]

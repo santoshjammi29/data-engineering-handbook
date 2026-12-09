@@ -20,24 +20,24 @@ Instead of static, rigid memory boundaries that cause premature OOMs, the Unifie
 
 ```mermaid
 flowchart TD
-    subgraph Container["Total Container Memory (spark.executor.memory<br/>+ spark.executor.memoryOverhead)"]
-        Overhead["Executor Overhead Memory<br/>(10% of heap or min 384MB)<br/>Native libraries, PyArrow, Python<br/>worker, Netty buffers"]
+    subgraph Container["Total Container Memory<br/>(spark.executor.memory +<br/>spark.executor.memoryOverhead)"]
+        Overhead["Executor Overhead Memory<br/>(10% of heap or min<br/>384MB)<br/>Native libraries,<br/>PyArrow, Python<br/>worker, Netty buffers"]
 
-        subgraph JVM["JVM Heap (spark.executor.memory)"]
-            Reserved["Reserved Memory<br/>(Strictly 300 MB fixed)<br/>Internal Spark system metadata"]
+        subgraph JVM["JVM Heap<br/>(spark.executor.memory)"]
+            Reserved["Reserved Memory<br/>(Strictly 300 MB fixed)<br/>Internal Spark system<br/>metadata"]
 
-            subgraph Usable["Usable Memory: (Heap - 300MB)"]
-                User["User Memory<br/>(1 - spark.memory.fraction = 40%)<br/>UDF data structures, internal<br/>metadata, user objects"]
+            subgraph Usable["Usable Memory: (Heap -<br/>300MB)"]
+                User["User Memory (1 -<br/>spark.memory.fraction =<br/>40%) UDF data<br/>structures, internal<br/>metadata, user objects"]
 
-                subgraph SparkMemory["Unified Spark Memory Pool<br/>(spark.memory.fraction = 60%)"]
-                    Storage["Storage Pool<br/>(Default 50% = 30% of total)<br/>Cached tables & broadcast<br/>variables"]
-                    Execution["Execution Pool<br/>(Default 50% = 30% of total)<br/>Shuffle, Joins, Sorts,<br/>Aggregations"]
+                subgraph SparkMemory["Unified Spark Memory Pool<br/>(spark.memory.fraction =<br/>60%)"]
+                    Storage["Storage Pool<br/>(Default 50% = 30% of<br/>total)<br/>Cached tables &<br/>broadcast<br/>variables"]
+                    Execution["Execution Pool<br/>(Default 50% = 30% of<br/>total)<br/>Shuffle, Joins, Sorts,<br/>Aggregations"]
                 end
             end
         end
     end
 
-    Execution <-->|"Dynamic Cross-Borrowing<br/>(Execution has eviction<br/>priority!)"| Storage
+    Execution <-->|"Dynamic<br/>Cross-Borrowing<br/>(Execution has<br/>eviction<br/>priority!)"| Storage
 ```
 
 ---
@@ -70,20 +70,21 @@ $$\text{Storage Immunity Boundary} = \text{Unified Spark Memory} \times \text{sp
 When a wide transformation (such as a large `groupByKey`, window function, or sort-merge join) exceeds the available Execution Memory allocated to a task, Spark does not crash immediately. Instead, it triggers **Tungsten Memory Spill**:
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 18, 'width': 115}}}%%
 sequenceDiagram
-    participant Task as Spark Executor Task
-    participant Sorter as Tungsten Append-Only Buffer
-    participant Unified as Unified Memory Pool
-    participant Disk as Local Scratch NVMe SSD
+    participant Task as Spark Executor<br/>Task
+    participant Sorter as Tungsten<br/>Append-Only<br/>Buffer
+    participant Unified as Unified Memory<br/>Pool
+    participant Disk as Local Scratch<br/>NVMe SSD
 
     Task->>Sorter: Inserts UnsafeRow records
-    Sorter->>Unified: Requests additional memory page (8MB)
+    Sorter->>Unified: Requests additional memory<br/>page<br/>(8MB)
     Unified-->>Sorter: Page Granted
-    Note over Sorter: Memory fills, Unified Pool reports OUT_OF_MEMORY
-    Sorter->>Disk: Spills sorted chunk to disk (compressed block)
+    Note over Sorter: Memory fills, Unified Pool<br/>reports<br/>OUT_OF_MEMORY
+    Sorter->>Disk: Spills sorted chunk to disk<br/>(compressed block)
     Note over Disk: Writes Spill (Disk) = 1.2 GB
-    Note over Sorter: Spill (Memory) was 4.8 GB (uncompressed)
-    Sorter->>Sorter: Re-initializes memory buffer for next chunk
+    Note over Sorter: Spill (Memory) was 4.8 GB<br/>(uncompressed)
+    Sorter->>Sorter: Re-initializes memory buffer<br/>for<br/>next chunk
 ```
 
 ### The Spill Disparity: Why is Spill (Memory) $3\times$ to $5\times$ Larger than Spill (Disk)?
@@ -169,19 +170,19 @@ print(f"--conf spark.executor.memoryOverhead={int(memory_overhead)}g")
 To eliminate Python worker serialization bottlenecks, modern PySpark leverages **Apache Arrow** for zero-copy inter-process communication (IPC) between the JVM executor and Python daemon processes.
 
 ```mermaid
-flowchart LR
-    subgraph JVMExecutor["JVM / Tungsten Executor Memory"]
-        RowData["Tungsten Row Format (Binary<br/>Off-Heap)"]
-        ArrowBatch["Arrow RecordBatch (Columnar<br/>Memory)"]
+flowchart TB
+    subgraph JVMExecutor["JVM / Tungsten Executor<br/>Memory"]
+        RowData["Tungsten Row Format<br/>(Binary<br/>Off-Heap)"]
+        ArrowBatch["Arrow RecordBatch<br/>(Columnar<br/>Memory)"]
     end
 
-    subgraph ZeroCopyBridge["Shared Memory / UNIX Domain Socket"]
-        SharedMem["Shared Memory IPC Buffer (Zero JVM<br/>Serialization)"]
+    subgraph ZeroCopyBridge["Shared Memory / UNIX Domain<br/>Socket"]
+        SharedMem["Shared Memory IPC Buffer<br/>(Zero JVM<br/>Serialization)"]
     end
 
     subgraph PythonDaemon["Python Worker Daemon"]
-        PyArrow["PyArrow Table / NumPy Contiguous<br/>Array"]
-        PandasUDF["Vectorized Pandas / Polars Kernel"]
+        PyArrow["PyArrow Table / NumPy<br/>Contiguous<br/>Array"]
+        PandasUDF["Vectorized Pandas /<br/>Polars Kernel"]
     end
 
     RowData --> ArrowBatch --> SharedMem --> PyArrow --> PandasUDF

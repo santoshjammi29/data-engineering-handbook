@@ -6,7 +6,7 @@ Represent Source-to-Gold dataset dependencies as a directed graph and compute do
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     SRC["src.core_transactions"] --> B["bronze.transactions"] --> S["silver.transactions_validated"] --> G["gold.daily_ledger"] --> R["gold.regulatory_reconciliation"]
 ```
 

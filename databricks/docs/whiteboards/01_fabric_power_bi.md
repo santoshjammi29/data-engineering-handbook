@@ -19,7 +19,7 @@
       </a>
       <br><strong><a href="#fabric-onelake-architecture">Microsoft Fabric Unified Architecture & OneLake</a></strong><br>
       <em>Single SaaS Lakehouse with Zero Data Duplication, Multi-Engine Compute, and Cross-Cloud Shortcuts</em><br>
-      <small>`Microsoft Fabric` · `OneLake` · `Delta Lake` · `Direct Lake`</small><br>
+      <small><code>Microsoft Fabric</code> · <code>OneLake</code> · <code>Delta Lake</code> · <code>Direct Lake</code></small><br>
       <a href="#fabric-onelake-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -28,7 +28,7 @@
       </a>
       <br><strong><a href="#powerbi-direct-lake-vertipaq">Power BI Direct Lake Mode & VertiPaq Semantic Engine</a></strong><br>
       <em>Memory-Mapped Delta Parquet vs Legacy Import and DirectQuery Modes</em><br>
-      <small>`Power BI` · `Direct Lake` · `VertiPaq` · `DAX`</small><br>
+      <small><code>Power BI</code> · <code>Direct Lake</code> · <code>VertiPaq</code> · <code>DAX</code></small><br>
       <a href="#powerbi-direct-lake-vertipaq">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>
@@ -39,7 +39,7 @@
       </a>
       <br><strong><a href="#powerbi-dax-engine-context">Power BI DAX Engine Mechanics & Context Transition</a></strong><br>
       <em>Formula Engine vs Storage Engine (VertiPaq) Mechanics, xmSQL Generation, and Context Transition</em><br>
-      <small>`DAX` · `Power BI` · `VertiPaq` · `Formula Engine`</small><br>
+      <small><code>DAX</code> · <code>Power BI</code> · <code>VertiPaq</code> · <code>Formula Engine</code></small><br>
       <a href="#powerbi-dax-engine-context">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
     <td width="50%" valign="top">
@@ -48,7 +48,7 @@
       </a>
       <br><strong><a href="#fabric-onelake-direct-lake-architecture">Microsoft Fabric OneLake Shortcuts & Direct Lake Mode</a></strong><br>
       <em>Cross-Cloud Zero-Copy Virtualization, ADLS/S3/GCS Integration, and Direct Lake Paging</em><br>
-      <small>`OneLake Shortcuts` · `Direct Lake` · `Cross-Cloud` · `AWS S3`</small><br>
+      <small><code>OneLake Shortcuts</code> · <code>Direct Lake</code> · <code>Cross-Cloud</code> · <code>AWS S3</code></small><br>
       <a href="#fabric-onelake-direct-lake-architecture">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
   </tr>

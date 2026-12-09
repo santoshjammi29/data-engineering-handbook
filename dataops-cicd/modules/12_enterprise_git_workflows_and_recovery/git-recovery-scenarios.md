@@ -7,22 +7,22 @@
 ## 1. "Which Git Command Should I Use?" Decision Tree
 
 ```mermaid
-flowchart TD
-    Start["Git Problem: What do you need to do?"] --> Q1{"Has the change<br/>been pushed?"}
+flowchart LR
+    Start["Git Problem:<br/>What do you need?"] --> Q1{"Has the change<br/>been pushed?"}
 
-    Q1 -->|"No: Unstaged local edit"| A1["SAFE: git restore -- file.yml<br/>(Discards uncommitted edit)"]
-    Q1 -->|"No: Staged via git add"| A2["SAFE: git restore --staged file.yml<br/>(Unstages without deleting edits)"]
-    Q1 -->|"No: Committed locally only"| Q2{"Keep edits or<br/>discard completely?"}
-    Q2 -->|"Keep edits staged (squash/reword)"| A3["SAFE: git reset --soft HEAD~1"]
-    Q2 -->|"Keep edits unstaged"| A4["SAFE: git reset --mixed HEAD~1"]
-    Q2 -->|"Discard commit AND edits"| A5["DANGEROUS: git reset --hard HEAD~1"]
+    Q1 -->|"No: Unstaged local edit"| A1["SAFE: git restore --<br/>file.yml (Discards<br/>uncommitted edit)"]
+    Q1 -->|"No: Staged via git add"| A2["SAFE: git restore<br/>--staged file.yml<br/>(Unstages without<br/>deleting edits)"]
+    Q1 -->|"No: Committed<br/>locally only"| Q2{"Keep edits or<br/>discard completely?"}
+    Q2 -->|"Keep edits staged<br/>(squash/reword)"| A3["SAFE: git reset<br/>--soft<br/>HEAD~1"]
+    Q2 -->|"Keep edits<br/>unstaged"| A4["SAFE: git reset<br/>--mixed<br/>HEAD~1"]
+    Q2 -->|"Discard commit AND<br/>edits"| A5["DANGEROUS: git reset<br/>--hard HEAD~1"]
 
-    Q1 -->|"Yes: Pushed to shared main/release"| Q3{"Need to undo or<br/>move a commit?"}
-    Q3 -->|"Undo pushed commit safely"| A6["SAFE: git revert commit_sha"]
-    Q3 -->|"Move one commit to release branch"| A7["SAFE: git cherry-pick -x commit_sha"]
-    Q3 -->|"Find which commit broke tests"| A8["SAFE: git bisect start HEAD good_tag"]
-    Q3 -->|"Recover deleted local branch/commit"| A9["SAFE: git reflog + git switch -c recover sha"]
-    Q3 -->|"Sync feature branch with main"| A10["SAFE: git fetch origin && git rebase origin/main"]
+    Q1 -->|"Yes: Pushed to<br/>shared<br/>main/release"| Q3{"Need to undo or<br/>move a commit?"}
+    Q3 -->|"Undo pushed commit<br/>safely"| A6["SAFE: git revert<br/>commit_sha"]
+    Q3 -->|"Move one commit to<br/>release branch"| A7["SAFE: git cherry-pick<br/>-x commit_sha"]
+    Q3 -->|"Find which commit<br/>broke tests"| A8["SAFE: git bisect start<br/>HEAD good_tag"]
+    Q3 -->|"Recover deleted<br/>local<br/>branch/commit"| A9["SAFE: git reflog + git<br/>switch -c recover sha"]
+    Q3 -->|"Sync feature<br/>branch with main"| A10["SAFE: git fetch origin<br/>&& git rebase<br/>origin/main"]
 ```
 
 ---

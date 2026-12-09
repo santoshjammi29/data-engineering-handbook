@@ -37,15 +37,15 @@ Exposing cloud data lakes (ADLS Gen2, AWS S3) or analytical query engines (Snowf
 3. **Storage Firewall Enforcement**: The cloud storage account sets `publicNetworkAccess = "Disabled"`, rejecting any request whose packet headers do not originate from an approved Private Endpoint connection.
 
 ```mermaid
-flowchart LR
-    subgraph CustomerVNet["Enterprise Spoke VNet (10.200.0.0/16)"]
-        SparkDriver["Spark Driver / Worker Node<br/>(IP: 10.200.1.5)"]
-        PrivateNIC["Private Endpoint Virtual NIC<br/>(IP: 10.200.4.10)"]
+flowchart TB
+    subgraph CustomerVNet["Enterprise Spoke VNet<br/>(10.200.0.0/16)"]
+        SparkDriver["Spark Driver / Worker<br/>Node (IP: 10.200.1.5)"]
+        PrivateNIC["Private Endpoint Virtual<br/>NIC (IP: 10.200.4.10)"]
         SparkDriver -->|Local VNet Routing| PrivateNIC
     end
 
-    subgraph CloudBackbone["Cloud Provider Internal Backbone (Encrypted<br/>Tunnel)"]
-        PrivateNIC -->|Private Link Tunnel| ADLS["Azure Data Lake Storage Gen2 / S3<br/>(Public Access: Disabled)"]
+    subgraph CloudBackbone["Cloud Provider Internal<br/>Backbone (Encrypted<br/>Tunnel)"]
+        PrivateNIC -->|Private Link Tunnel| ADLS["Azure Data Lake Storage<br/>Gen2 / S3<br/>(Public Access:<br/>Disabled)"]
     end
 ```
 

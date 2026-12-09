@@ -11,17 +11,17 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: Pipelines Queued Indefinitely<br/>or Agent Disconnected Mid-Job"] --> PoolType{"Agent Pool Type?"}
+    Alert["SEV-1 Alert: Pipelines<br/>Queued Indefinitely or<br/>Agent Disconnected<br/>Mid-Job"] --> PoolType{"Agent Pool Type?"}
 
     PoolType -->|"Microsoft-Hosted Pool"| CheckLimits["Check Parallel Job Concurrency and<br/>Azure DevOps Service Status"]
     PoolType -->|"Self-Hosted VMSS / AKS / Managed Pool"| CheckOnline{"Are Agents Online<br/>in Pool?"}
 
-    CheckOnline -->|"All Offline"| CheckCompute["Check VMSS / AKS / Managed Pool<br/>Scaling, Quota, and Outbound HTTPS 443"]
-    CheckOnline -->|"Online but Jobs Pending"| CheckDemands["Inspect Agent Capabilities vs Pipeline<br/>Demands (SqlPackage, az, terraform)"]
+    CheckOnline -->|"All Offline"| CheckCompute["Check VMSS / AKS /<br/>Managed Pool Scaling,<br/>Quota, and Outbound<br/>HTTPS 443"]
+    CheckOnline -->|"Online but Jobs Pending"| CheckDemands["Inspect Agent<br/>Capabilities vs Pipeline<br/>Demands (SqlPackage, az,<br/>terraform)"]
     CheckOnline -->|"Disconnected Mid-Job"| CheckDiskOOM["Check Agent Disk Space (_work) and<br/>Exit Code 137 OOM"]
 
     CheckCompute --> RestartOrScale["Scale Pool / Re-image VMSS / Fix NSG"]
-    CheckDemands --> InstallTool["Bake Missing Tool into Packer Image or<br/>Use Tool Installer Task"]
+    CheckDemands --> InstallTool["Bake Missing Tool into<br/>Packer Image or Use Tool<br/>Installer Task"]
     CheckDiskOOM --> CleanWork["Prune _work/_diag and Enable Auto-Clean"]
 ```
 

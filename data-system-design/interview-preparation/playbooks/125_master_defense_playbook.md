@@ -181,6 +181,7 @@ Both assign ranks based on an ordering within a partition, but they handle ties 
 - **`ROW_NUMBER()`:** Strictly sequential without ties (Sequence: 1, 2, 3, 4), breaking ties arbitrarily unless secondary sort keys are specified.
 
 **Comparison Table:**
+
 | Salary | `ROW_NUMBER()` | `RANK()` | `DENSE_RANK()` |
 | :--- | :--- | :--- | :--- |
 | $150,000 | 1 | 1 | 1 |
@@ -568,6 +569,7 @@ Spark achieves fault tolerance through **RDD Lineage Graphs (Lazy Evaluation)** 
 ### Q25: What is difference between Broadcast Join vs Sort Merge Join?
 
 **Comparison Architecture:**
+
 | Attribute | Broadcast Join (`BroadcastHashJoin`) | Sort-Merge Join (`SortMergeJoin`) |
 | :--- | :--- | :--- |
 | **Data Size** | Small table ($\le 10\text{MB}$ default, tuneable to a few GBs) | Any size (Petabyte-scale) |
@@ -845,6 +847,7 @@ WHERE ts_2_txns_ago IS NOT NULL
 ### Q39: Difference between Repartition vs Coalesce.
 
 **Comparison Architecture:**
+
 | Dimension | `repartition(N)` | `coalesce(N)` |
 | :--- | :--- | :--- |
 | **Shuffle Phase** | **Full Shuffle Exchange**. Shuffles 100% of data across the network. | **No Shuffle**. Merges adjacent local partitions on the same worker node. |
@@ -1024,25 +1027,26 @@ Tune producer batching, broker I/O, and consumer fetching in lockstep:
 
 **Architecture Workflow:**
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
     participant App as Payment Gateway
-    participant Kafka as Kafka (payments.inbound)
-    participant Engine as Spark Structured Streaming / Flink
-    participant Dedup as Redis / RocksDB (Idempotency)
-    participant Rules as Fraud & Scoring Engine
-    participant Delta as Delta Lake (Bronze / Silver)
-    participant Egress as Notification / Payment Core API
+    participant Kafka as Kafka<br/>(payments.inbound)
+    participant Engine as Spark Structured<br/>Streaming /<br/>Flink
+    participant Dedup as Redis / RocksDB<br/>(Idempotency)
+    participant Rules as Fraud & Scoring<br/>Engine
+    participant Delta as Delta Lake<br/>(Bronze /<br/>Silver)
+    participant Egress as Notification /<br/>Payment Core API
 
-    App->>Kafka: Produce Payment Event (Key=account_id, acks=all)
+    App->>Kafka: Produce Payment Event<br/>(Key=account_id, acks=all)
     Kafka->>Engine: Consume via read_committed
-    Engine->>Dedup: Check transaction_id in state store
+    Engine->>Dedup: Check transaction_id in state<br/>store
     alt Duplicate Detected
-        Engine->>Kafka: Route to payments.dlq.duplicates
+        Engine->>Kafka: Route to<br/>payments.dlq.duplicates
     else Unique Transaction
         Engine->>Rules: Score velocity & geo-mismatch
-        Engine->>Delta: ACID Append to Silver Orders Table
-        Engine->>Egress: Publish to payments.approved topic
+        Engine->>Delta: ACID Append to Silver Orders<br/>Table
+        Engine->>Egress: Publish to payments.approved<br/>topic
     end
 ```
 
@@ -1130,6 +1134,7 @@ spark.conf.set(
 ### Q59: How is Spark Structured Streaming different from DStreams?
 
 **Comparison Architecture:**
+
 | Feature | Spark Structured Streaming (Modern) | Legacy DStreams (Deprecated) |
 | :--- | :--- | :--- |
 | **Mental Model** | **Unbounded Table** continuously appended. Unified batch & streaming API. | Sequence of discrete RDDs generated every batch interval. |
@@ -1284,10 +1289,10 @@ Execute a 4-step Lakehouse compaction and pruning regime:
 
 **Incremental Pipeline Design (Auto Loader + Delta Merge):**
 ```mermaid
-flowchart LR
-    A["Raw S3/ADLS Gen2 Bucket"] -->|"cloudFiles incremental<br/>discovery"| B["Auto Loader (Bronze)"]
-    B -->|readStream Change Data Feed| C["Silver Cleaning & De-duplication"]
-    C -->|MERGE INTO| D["Gold Aggregations (SCD Type 2)"]
+flowchart TB
+    A["Raw S3/ADLS Gen2 Bucket"] -->|"cloudFiles<br/>incremental<br/>discovery"| B["Auto Loader (Bronze)"]
+    B -->|"readStream Change<br/>Data Feed"| C["Silver Cleaning &<br/>De-duplication"]
+    C -->|MERGE INTO| D["Gold Aggregations (SCD<br/>Type 2)"]
 ```
 ```python
 # Production Auto Loader Stream
@@ -1436,12 +1441,13 @@ Design a Kimball dimensional model (Star Schema) on top of the Lakehouse Gold la
 ### Q79: What is the primary use case difference between ADF vs Databricks?
 
 **Comparison Matrix:**
+
 | Capability | Azure Data Factory (ADF) | Azure Databricks |
 | :--- | :--- | :--- |
 | **Primary Strength** | **Orchestration & Data Movement** (Hybrid connectivity, ELT scheduling, REST calls). | **Complex Heavy Compute & Transformation** (Distributed PySpark, Machine Learning, ACID Delta Lake). |
 | **Code Paradigm** | Low-Code / GUI Drag-and-Drop pipelines. | Code-First (Python, SQL, Scala, R) with full Git version control. |
 | **Streaming** | Limited micro-batch copy activities. | True real-time sub-second streaming with Structured Streaming. |
-| **Best Practice Synergy** | Use ADF as the outer orchestrator and file mover; trigger Databricks Job clusters for all heavy transformations. |
+| **Best Practice Synergy** | Use ADF as the outer orchestrator and file mover. | Trigger Databricks Job clusters for all heavy transformations. |
 
 ---
 
@@ -1449,11 +1455,11 @@ Design a Kimball dimensional model (Star Schema) on top of the Lakehouse Gold la
 
 **Medallion Architecture Blueprint:**
 ```mermaid
-flowchart LR
+flowchart TB
     A["Raw Sources<br/>(APIs, Kafka, DBs)"] -->|Auto Loader Append| B["Bronze Layer<br/>(Raw Delta Dump)"]
-    B -->|Cleanse, Deduplicate, Validate| C["Silver Layer<br/>(Enriched Enterprise Data)"]
+    B -->|"Cleanse,<br/>Deduplicate,<br/>Validate"| C["Silver Layer<br/>(Enriched Enterprise<br/>Data)"]
     C -->|"Aggregate & Model"| D["Gold Layer<br/>(Star Schema & Features)"]
-    D --> E["Power BI / ML / Analytics"]
+    D --> E["Power BI / ML /<br/>Analytics"]
 ```
 - **Bronze Layer (Raw History):** Ingestion zone. Data is appended in its rawest state with ingestion timestamps and filename metadata. Schema enforcement is minimal to prevent ingestion failure.
 - **Silver Layer (Enterprise Truth):** Cleaning and conformance zone. Data types are validated, strings normalized, nulls sanitized, and duplicates eliminated. Provides an enterprise-wide single source of truth.
@@ -1502,6 +1508,7 @@ flowchart LR
 ### Q85: Explain Managed vs External tables.
 
 **Comparison:**
+
 | Attribute | Managed Tables | External (Unmanaged) Tables |
 | :--- | :--- | :--- |
 | **Metadata Location** | Unity Catalog metastore. | Unity Catalog metastore. |
@@ -1559,6 +1566,7 @@ Delta Lake handles concurrent transactions without locking the entire table:
 ### Q90: Compare Parquet vs Avro vs Delta vs Iceberg.
 
 **Enterprise Lakehouse Storage Comparison:**
+
 | Dimension | Parquet | Avro | Delta Lake 3.x | Apache Iceberg |
 | :--- | :--- | :--- | :--- | :--- |
 | **Storage Model** | Columnar file | Row-based file | ACID Layer over Parquet | ACID Layer over Parquet/ORC |
@@ -1575,13 +1583,13 @@ Delta Lake handles concurrent transactions without locking the entire table:
 
 **End-to-End AWS Pipeline Architecture:**
 ```mermaid
-flowchart LR
+flowchart TB
     A["Sources<br/>(IoT, CDC, APIs)"] -->|Kinesis Data Streams| B["Kinesis Firehose"]
     B -->|Micro-batch dump| C["Amazon S3<br/>(Raw Landing)"]
     C -->|"Crawlers / Catalog"| D["AWS Glue Data Catalog"]
     D -->|Distributed PySpark| E["AWS Glue Jobs / EMR"]
-    E -->|"Cleaned Parquet/Iceberg"| F["Amazon S3<br/>(Curated Lake)"]
-    F -->|Query Engine| G["Amazon Athena / Redshift Spectrum"]
+    E -->|"Cleaned<br/>Parquet/Iceberg"| F["Amazon S3<br/>(Curated Lake)"]
+    F -->|Query Engine| G["Amazon Athena / Redshift<br/>Spectrum"]
     G --> H["Amazon QuickSight / BI"]
 ```
 1. **Ingest:** Capture real-time events via Kinesis Data Streams and stream batch files to S3 via Kinesis Firehose.
@@ -1614,6 +1622,7 @@ AWS Glue is a fully managed, serverless ETL service built on Apache Spark.
 ### Q94: When will you use AWS Glue and when AWS Lambda?
 
 **Decision Framework:**
+
 | Criteria | AWS Lambda (Event-Driven Micro-ETL) | AWS Glue (Distributed Spark ETL) |
 | :--- | :--- | :--- |
 | **Data Size per Execution** | Megabytes ($< 500\text{MB}$). | Gigabytes to Terabytes ($> 1\text{GB}$). |
@@ -1836,14 +1845,14 @@ flowchart TD
 
 **Real-Time Fraud Detection Engine:**
 ```mermaid
-flowchart LR
-    A["Inbound Payment Event"] --> B["Kafka Topic: payments.raw"]
-    B --> C["Streaming Engine (Flink / Spark<br/>Streaming)"]
-    D["Online Feature Store<br/>(Redis / Feast)"] -->|"Enrich: 30-day velocity, avg<br/>spend"| C
+flowchart TB
+    A["Inbound Payment Event"] --> B["Kafka Topic:<br/>payments.raw"]
+    B --> C["Streaming Engine (Flink<br/>/ Spark<br/>Streaming)"]
+    D["Online Feature Store<br/>(Redis / Feast)"] -->|"Enrich: 30-day<br/>velocity, avg<br/>spend"| C
     E["Rules & ML Inference<br/>(Triton / ONNX Runtime)"] -->|Evaluate Risk Score| C
-    C -->|Score above 0.85| F["Block & Alert: payments.blocked"]
-    C -->|Score 0.85 or below| G["Approve: payments.approved"]
-    C -->|All Events| H["Delta Lake Silver/Gold<br/>(Model Retraining Pipeline)"]
+    C -->|Score above 0.85| F["Block & Alert:<br/>payments.blocked"]
+    C -->|Score 0.85 or below| G["Approve:<br/>payments.approved"]
+    C -->|All Events| H["Delta Lake Silver/Gold<br/>(Model Retraining<br/>Pipeline)"]
 ```
 **Key Technical Design Elements:**
 - **Stateful Sliding Windows:** Detect card testing attacks (e.g. 5 transactions in $< 30\text{ seconds}$) using event-time sliding windows in memory.

@@ -10,18 +10,18 @@
 ## 1. End-to-End Delivery Architecture
 
 ```mermaid
-flowchart LR
-    Dev["Engineer PR<br/>Trunk-Based Git"] --> CI["PR_Validation Stage<br/>TF fmt/validate, JSON check,<br/>.sqlproj -> .dacpac"]
-    CI -->|"Immutable Pipeline Artifacts"| DevStage["DEV Stage<br/>Auto-Deploy via OIDC"]
-    DevStage -->|"Automated Smoke Tests"| TestStage["TEST Stage<br/>Integration Gate"]
-    TestStage -->|"QA Sign-Off"| UatStage["UAT Stage<br/>Private Endpoints Enabled"]
-    UatStage -->|"CAB + Change Approval"| ProdStage["PROD Stage<br/>Zone Redundant + Audit"]
+flowchart TB
+    Dev["Engineer PR<br/>Trunk-Based Git"] --> CI["PR_Validation Stage<br/>TF fmt/validate, JSON<br/>check,<br/>.sqlproj → .dacpac"]
+    CI -->|"Immutable Pipeline<br/>Artifacts"| DevStage["DEV Stage<br/>Auto-Deploy via OIDC"]
+    DevStage -->|"Automated Smoke<br/>Tests"| TestStage["TEST Stage<br/>Integration Gate"]
+    TestStage -->|"QA Sign-Off"| UatStage["UAT Stage<br/>Private Endpoints<br/>Enabled"]
+    UatStage -->|"CAB + Change<br/>Approval"| ProdStage["PROD Stage<br/>Zone Redundant + Audit"]
 
-    subgraph Targets["Provisioned Azure Platform Stack"]
-        TF["Terraform AzureRM<br/>RG, ADLS Gen2, KV, SQL, ADF, LA, DBW"]
+    subgraph Targets["Provisioned Azure Platform<br/>Stack"]
+        TF["Terraform AzureRM<br/>RG, ADLS Gen2, KV, SQL,<br/>ADF, LA, DBW"]
         SQL["Azure SQL DWH<br/>SqlPackage + Entra Token"]
-        ADF["Azure Data Factory<br/>Trigger Stop/Deploy/Start"]
-        LA["Logic Apps<br/>Standard Zip + Consumption ARM"]
+        ADF["Azure Data Factory<br/>Trigger<br/>Stop/Deploy/Start"]
+        LA["Logic Apps<br/>Standard Zip +<br/>Consumption ARM"]
         Lake["Databricks DABs + Fabric<br/>Stage Parameter Rules"]
     end
 

@@ -23,20 +23,21 @@ A real ITSM integration must verify **server-side state** against ServiceNow:
 ## 2. End-to-End Change Lifecycle Sequence
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
-    participant ADO as Azure DevOps Pipeline
-    participant Gate as ADO Environment Gate<br/>(InvokeRESTAPI@1 / Check)
-    participant SNOW as ServiceNow<br/>(sn_chg_rest API)
-    participant CAB as CAB / Technical Approvers
+    participant ADO as Azure DevOps<br/>Pipeline
+    participant Gate as ADO<br/>Environment<br/>Gate<br/>(InvokeRESTAPI@1<br/>/ Check)
+    participant SNOW as ServiceNow<br/>(sn_chg_rest<br/>API)
+    participant CAB as CAB /<br/>Technical<br/>Approvers
 
-    ADO->>SNOW: 1. POST /api/sn_chg_rest/v1/change/normal (Create CRQ or link existing)
-    SNOW-->>ADO: Return sys_id + number (CHG0042108)
-    CAB->>SNOW: 2. Review Risk, Implementation Plan, Backout Plan & Approve
-    ADO->>Gate: 3. Deploy_PROD stage requests ebdp-prod Environment
-    Gate->>SNOW: 4. GET /api/sn_chg_rest/v1/change/{sys_id} (Verify state=Implement, approval=approved, window active)
-    SNOW-->>Gate: 200 OK (Approved & within window)
-    Gate-->>ADO: 5. Gate Passed -> Execute PROD Deployment
-    ADO->>SNOW: 6. PATCH /api/sn_chg_rest/v1/change/{sys_id} (Record BuildId, Commit SHA, Smoke Status, Close Code)
+    ADO->>SNOW: 1. POST<br/>/api/sn_chg_rest/v1/change/normal<br/>(Create CRQ or link<br/>existing)
+    SNOW-->>ADO: Return sys_id + number<br/>(CHG0042108)
+    CAB->>SNOW: 2. Review Risk,<br/>Implementation<br/>Plan, Backout Plan & Approve
+    ADO->>Gate: 3. Deploy_PROD stage<br/>requests<br/>ebdp-prod Environment
+    Gate->>SNOW: 4. GET<br/>/api/sn_chg_rest/v1/change/<br/>{sys_id}<br/>(Verify state=Implement,<br/>approval=approved, window<br/>active)
+    SNOW-->>Gate: 200 OK (Approved & within<br/>window)
+    Gate-->>ADO: 5. Gate Passed → Execute<br/>PROD<br/>Deployment
+    ADO->>SNOW: 6. PATCH<br/>/api/sn_chg_rest/v1/change/<br/>{sys_id}<br/>(Record BuildId, Commit SHA,<br/>Smoke<br/>Status, Close Code)
 ```
 
 ---

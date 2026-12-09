@@ -18,15 +18,15 @@ A production-grade guide to reducing cloud waste, rightsizing infrastructure, an
 ## 1. The 5 Pillars of Azure Cost Optimization
 
 ```mermaid
-flowchart LR
-    Pillar1[1. Rightsizing & Architecture] --> Pillar2[2. Commitment Discounts]
+flowchart TB
+    Pillar1["1. Rightsizing &<br/>Architecture"] --> Pillar2[2. Commitment Discounts]
     Pillar2 --> Pillar3[3. Storage Tiering]
     Pillar3 --> Pillar4[4. Automated Schedules]
     Pillar4 --> Pillar5[5. Orphan Hunting]
 
     Pillar1 -.->|15-30% Savings| Target((Total 40-70% Cost Reduction))
     Pillar2 -.->|30-65% Savings| Target
-    Pillar3 -.->|40-80% Storage Savings| Target
+    Pillar3 -.->|"40-80% Storage<br/>Savings"| Target
     Pillar4 -.->|70% Non-Prod Savings| Target
     Pillar5 -.->|Eliminates Waste| Target
 ```

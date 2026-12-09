@@ -9,12 +9,12 @@
 ### 1.1 Complete Execution Path Verification
 Whenever an ADF failure occurs, trace the full dependency chain in order rather than guessing:
 ```mermaid
-flowchart LR
-    T["1. ADF Trigger<br/>(Schedule / Tumbling / Event)"] --> P["2. Pipeline Run<br/>(Parameters + Global Params)"]
-    P --> A["3. Activity Run<br/>(Copy / DataFlow / Databricks / StoredProc)"]
-    A --> LS["4. Linked Service<br/>(Managed Identity / Key Vault Ref)"]
-    LS --> IR["5. Integration Runtime<br/>(Azure / Managed VNet / SHIR)"]
-    IR --> End["6. Source & Sink<br/>(ADLS Gen2 / Azure SQL / SFTP)"]
+flowchart TB
+    T["1. ADF Trigger<br/>(Schedule / Tumbling /<br/>Event)"] --> P["2. Pipeline Run<br/>(Parameters + Global<br/>Params)"]
+    P --> A["3. Activity Run<br/>(Copy / DataFlow /<br/>Databricks / StoredProc)"]
+    A --> LS["4. Linked Service<br/>(Managed Identity / Key<br/>Vault Ref)"]
+    LS --> IR["5. Integration Runtime<br/>(Azure / Managed VNet /<br/>SHIR)"]
+    IR --> End["6. Source & Sink<br/>(ADLS Gen2 / Azure SQL /<br/>SFTP)"]
 ```
 
 ### 1.2 Timeline Checks & Diagnostic Commands
@@ -73,6 +73,7 @@ ADFPipelineRun
 ```
 
 ### 1.3 Common ADF Failure Catalog & Recovery
+
 | Failure Area | Root Cause | Containment & Recovery |
 |---|---|---|
 | **Trigger unexpectedly stopped** | Pre-deploy `Stop` step ran, ARM deploy failed, `Start` step skipped | `[MUTATING]` Re-run `Manage-AdfTriggers.ps1 -Action Start` after validating parameter integrity |
@@ -164,6 +165,7 @@ WHERE dp.type IN ('E', 'X', 'S');
 ## 3. Azure Logic Apps Production Troubleshooting (Consumption & Standard)
 
 ### 3.1 Consumption vs. Standard Diagnostic Matrix
+
 | Failure Mode | Logic Apps Consumption (Multi-Tenant ARM) | Logic Apps Standard (Single-Tenant App Service) |
 |---|---|---|
 | **Connector Auth / Expired OAuth** | Inspect `Microsoft.Web/connections` status (`Unauthenticated`); re-authorize OAuth consent or migrate to Managed Identity. | Check `connections.json` (`managedApiConnections` vs `serviceProviderConnections`) and verify Logic App `principalId` is in the API Connection `accessPolicies`. |

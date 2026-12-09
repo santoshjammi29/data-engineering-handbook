@@ -27,11 +27,11 @@ In enterprise Azure DataOps platforms, Logic Apps orchestrate event-driven alert
 ## 2. CI/CD Flow Architecture
 
 ```mermaid
-flowchart LR
-    Code["Git Repo<br/>workflows/ + connections.json + parameters.json"] -->|"CI: ArchiveFiles@2"| Zip["Immutable Artifact<br/>logicapp-standard-drop.zip"]
-    Zip -->|"DEV Zip Deploy"| DevLA["Logic App Standard DEV<br/>App Settings + Managed Identity"]
-    DevLA -->|"Manual Approval Gate"| ProdLA["Logic App Standard PROD<br/>VNet Integrated + Key Vault Refs"]
-    ARM["Consumption ARM Template<br/>template.json + parameters.env.json"] -->|"AzureResourceManagerTemplateDeployment@3"| ConsLA["Logic App Consumption<br/>Workflow + API Connections"]
+flowchart TB
+    Code["Git Repo<br/>workflows/ +<br/>connections.json +<br/>parameters.json"] -->|"CI: ArchiveFiles@2"| Zip["Immutable Artifact<br/>logicapp-standard-drop.zip"]
+    Zip -->|"DEV Zip Deploy"| DevLA["Logic App Standard DEV<br/>App Settings + Managed<br/>Identity"]
+    DevLA -->|"Manual Approval Gate"| ProdLA["Logic App Standard PROD<br/>VNet Integrated + Key<br/>Vault Refs"]
+    ARM["Consumption ARM Template<br/>template.json +<br/>parameters.env.json"] -->|"AzureResourceManagerTemplateDeployment@3"| ConsLA["Logic App Consumption<br/>Workflow + API<br/>Connections"]
 ```
 
 ---

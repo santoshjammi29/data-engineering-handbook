@@ -8,20 +8,20 @@
 ## 1. End-to-End 14-Point Enterprise CI/CD Lifecycle
 
 ```mermaid
-flowchart LR
+flowchart TB
     WS["1. Developer Workstation<br/>pre-commit + gitleaks"] --> FB["2. Git Feature Branch<br/>feat/* from main"]
     FB --> PR["3. Pull Request<br/>2 Reviewers + Work Item"]
-    PR --> PRVal["4. PR Validation Stage<br/>TF fmt/validate, JSON, YAML"]
-    PRVal --> Sec["5. Quality & Security Gates<br/>SonarQube, Checkmarx, Snyk, Gitleaks"]
-    Sec --> Build["6. Build & Packaging<br/>.sqlproj -> .dacpac + SBOM + SHA256"]
-    Build --> Pub["7. Artifact Publication<br/>ebdp-dacpac + ebdp-platform-bundle"]
+    PR --> PRVal["4. PR Validation Stage<br/>TF fmt/validate, JSON,<br/>YAML"]
+    PRVal --> Sec["5. Quality & Security<br/>Gates<br/>SonarQube, Checkmarx,<br/>Snyk, Gitleaks"]
+    Sec --> Build["6. Build & Packaging<br/>.sqlproj → .dacpac +<br/>SBOM + SHA256"]
+    Build --> Pub["7. Artifact Publication<br/>ebdp-dacpac +<br/>ebdp-platform-bundle"]
     Pub --> Dev["8. DEV Deploy<br/>Auto-Deploy via WIF"]
-    Dev --> Test["9. TEST Deploy<br/>Automated Smoke + SQL Check"]
-    Test --> Sit["10. SIT Deploy<br/>Integration + Exclusive Lock"]
-    Sit --> Uat["11. UAT Deploy<br/>Business Sign-Off + Private Link"]
-    Uat --> Gate["12. PROD Approval Gate<br/>CAB + ServiceNow CRQ + 2-Person Rule"]
-    Gate --> Prod["13. PROD Deployment<br/>Sequential Lock + Blue-Green"]
-    Prod --> Verify["14. Post-Deploy & Monitor<br/>7-Point Smoke + Log Analytics KQL"]
+    Dev --> Test["9. TEST Deploy<br/>Automated Smoke + SQL<br/>Check"]
+    Test --> Sit["10. SIT Deploy<br/>Integration + Exclusive<br/>Lock"]
+    Sit --> Uat["11. UAT Deploy<br/>Business Sign-Off +<br/>Private Link"]
+    Uat --> Gate["12. PROD Approval Gate<br/>CAB + ServiceNow CRQ +<br/>2-Person Rule"]
+    Gate --> Prod["13. PROD Deployment<br/>Sequential Lock +<br/>Blue-Green"]
+    Prod --> Verify["14. Post-Deploy &<br/>Monitor<br/>7-Point Smoke + Log<br/>Analytics KQL"]
 ```
 
 ---
@@ -74,6 +74,7 @@ variables:
 ## 4. Reusable Template Inventory
 
 ### Stage Templates (`templates/stages/`)
+
 | Template | Purpose | Inputs | Dependencies | Expected Artifacts |
 |---|---|---|---|---|
 | [`stage-pr-validation.yml`](./templates/stages/stage-pr-validation.yml) | PR static checks across code, TF, ADF, Logic Apps, Power BI/Fabric | `projectRoot`, `vmImageName`, `terraformVersion`, `enableSonarQube`, `sonarFlavor` | None | Test logs (no CD bundle published on PR) |
@@ -83,6 +84,7 @@ variables:
 | [`stage-post-deploy.yml`](./templates/stages/stage-post-deploy.yml) | Post-deploy artifact SHA verification & 7-point smoke tests | `stageName`, `dependsOnStage`, `environmentName`, `serviceConnection`, `resourceGroupName`, `agentPoolName` | `Deploy_Prod` | Passed smoke telemetry |
 
 ### Job Templates (`templates/jobs/`)
+
 | Template | Purpose | Output / Artifact |
 |---|---|---|
 | [`job-code-quality.yml`](./templates/jobs/job-code-quality.yml) | Runs `scripts/run_tests.py`, git metadata & SonarQube gate | `gitMeta.shortSha`, `gitMeta.semanticVersion` |

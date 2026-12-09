@@ -7,11 +7,11 @@
 Level 06 takes Python from single-node analytical engines (**Pandas**, **Polars**, **Apache Arrow**, **DuckDB**) through file formats, metadata-driven ingestion, **CDC & Data Contracts**, **Medallion / SCD Type 2 / Bitemporal Reconciliation**, and distributed **PySpark, Streaming & OpenLineage** patterns.
 
 ```mermaid
-flowchart LR
-    A["01 Engines\nPython / Pandas / Polars / DuckDB"] --> B["02 Formats & Ingestion\nCSV / JSON / Parquet / Delta"]
-    B --> C["03 CDC & Data Quality\nWatermarks + Contracts + Quarantine"]
-    C --> D["04 Medallion & SCD2\nBitemporal + Reconciliation"]
-    D --> E["05 Distributed & Lineage\nPySpark + Streaming + OpenLineage"]
+flowchart TB
+    A["01 Engines<br/>Python / Pandas / Polars<br/>/ DuckDB"] --> B["02 Formats & Ingestion<br/>CSV / JSON / Parquet /<br/>Delta"]
+    B --> C["03 CDC & Data Quality<br/>Watermarks + Contracts +<br/>Quarantine"]
+    C --> D["04 Medallion & SCD2<br/>Bitemporal +<br/>Reconciliation"]
+    D --> E["05 Distributed & Lineage<br/>PySpark + Streaming +<br/>OpenLineage"]
 ```
 
 ## Modules

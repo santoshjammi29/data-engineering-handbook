@@ -23,21 +23,21 @@ Data layout optimization determines the efficiency of query engines. Lakehouses 
 3. **Liquid Clustering (2025/2026 Standard)**: Incremental, flexible clustering that adapts to query access patterns without full data rewrites.
 
 ```mermaid
-flowchart LR
-    subgraph LegacyPartitioning["Era 1: Hive Partitioning (Fragile)"]
-        HP1["/region=EMEA/year=2026/date=11-20/"]
-        HP2["1,000,000 directories, tiny 50KB<br/>files"]
+flowchart TB
+    subgraph LegacyPartitioning["Era 1: Hive Partitioning<br/>(Fragile)"]
+        HP1["/region=EMEA/year=2026/<br/>date=11-20/"]
+        HP2["1,000,000 directories,<br/>tiny 50KB<br/>files"]
     end
 
-    subgraph ZOrderEra["Era 2: Z-Order Indexing (Destructive)"]
-        ZO1["OPTIMIZE table ZORDER BY (user_id,<br/>date)"]
-        ZO2["Expensive full table rewrite each<br/>night"]
+    subgraph ZOrderEra["Era 2: Z-Order Indexing<br/>(Destructive)"]
+        ZO1["OPTIMIZE table ZORDER BY<br/>(user_id,<br/>date)"]
+        ZO2["Expensive full table<br/>rewrite each<br/>night"]
     end
 
-    subgraph LiquidEra["Era 3: Liquid Clustering (Incremental)"]
+    subgraph LiquidEra["Era 3: Liquid Clustering<br/>(Incremental)"]
         LQ1["CLUSTER BY (customer_id,<br/>event_date)"]
-        LQ2["Incremental bin clustering at<br/>write time"]
-        LQ3["No directory hierarchy; zero<br/>rewrite penalty"]
+        LQ2["Incremental bin<br/>clustering at<br/>write time"]
+        LQ3["No directory hierarchy;<br/>zero rewrite penalty"]
     end
 
     LegacyPartitioning --> ZOrderEra --> LiquidEra

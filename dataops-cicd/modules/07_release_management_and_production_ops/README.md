@@ -16,12 +16,12 @@
 In regulated enterprises (banking, insurance, healthcare), code and infrastructure must never be rebuilt per environment. Instead, a single immutable artifact is compiled once in CI and promoted deterministically across five isolated environments, each governed by **Azure DevOps Environment Approvals and Checks**:
 
 ```mermaid
-flowchart LR
-    CI["CI Build Stage<br/>Immutable Artifact + SBOM + SHA256"] --> DEV["DEV<br/>Auto-Deploy on main"]
-    DEV --> TEST["TEST<br/>Automated Validation + Smoke"]
-    TEST --> SIT["SIT<br/>Integration + Exclusive Lock"]
-    SIT -->|"QA / Business Sign-Off"| UAT["UAT<br/>Business Acceptance + Branch Control"]
-    UAT -->|"2-Person Approval + ServiceNow CRQ + Business Hours + Lock"| PROD["PROD<br/>Blue-Green Swap + Smoke Test"]
+flowchart TB
+    CI["CI Build Stage<br/>Immutable Artifact +<br/>SBOM + SHA256"] --> DEV["DEV Auto-Deploy on main"]
+    DEV --> TEST["TEST Automated<br/>Validation + Smoke"]
+    TEST --> SIT["SIT Integration +<br/>Exclusive Lock"]
+    SIT -->|"QA / Business<br/>Sign-Off"| UAT["UAT Business Acceptance<br/>+ Branch Control"]
+    UAT -->|"2-Person Approval +<br/>ServiceNow CRQ +<br/>Business Hours + Lock"| PROD["PROD Blue-Green Swap +<br/>Smoke Test"]
 ```
 
 ---

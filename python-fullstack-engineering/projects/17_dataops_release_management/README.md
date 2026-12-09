@@ -7,7 +7,7 @@ Enforce automated release gates validating Semantic Versioning, change ticket ev
 
 ```mermaid
 flowchart LR
-    RC["Release Candidate"] --> GATE["SemVer + Ticket + CI + Maker-Checker Gate"]
+    RC["Release Candidate"] --> GATE["SemVer + Ticket + CI +<br/>Maker-Checker Gate"]
     GATE -->|"All Pass"| PROD["Approved for Prod"]
     GATE -->|"Any Fail"| BLOCK["Blocked + Reasons"]
 ```

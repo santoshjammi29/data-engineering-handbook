@@ -9,23 +9,23 @@
 ## 1. Emergency Decision Tree
 
 ```mermaid
-flowchart TD
-    Alert["Production Database Incident<br/>Detected"] --> Classify{"Incident Classification"}
+flowchart LR
+    Alert["Production DB<br/>Incident Detected"] --> Classify{"Incident<br/>Classification"}
 
-    Classify -->|"Immediate Outage / Panic"| Sev1{"Severity 1 Root Cause?"}
-    Sev1 -->|TXID Wraparound Shutdown| FixTXID["Run Emergency VACUUM FREEZE in<br/>Single-User Mode"]
-    Sev1 -->|Deadlock Cascade on FK Delete| FixFK["Identify Missing FK Indexes;<br/>Cancel Blocking Queries"]
-    Sev1 -->|"Lock Escalation / Table Lock"| FixLock["Kill Long-Running Lock Holder via<br/>pg_terminate_backend / KILL"]
+    Classify -->|"Immediate Outage /<br/>Panic"| Sev1{"Severity 1 Root Cause?"}
+    Sev1 -->|"TXID Wraparound<br/>Shutdown"| FixTXID["Run Emergency VACUUM<br/>FREEZE in Single-User<br/>Mode"]
+    Sev1 -->|"Deadlock Cascade<br/>on FK Delete"| FixFK["Identify Missing FK<br/>Indexes; Cancel<br/>Blocking Queries"]
+    Sev1 -->|"Lock Escalation /<br/>Table Lock"| FixLock["Kill Long-Running Lock<br/>Holder via<br/>pg_terminate_backend /<br/>KILL"]
 
-    Classify -->|"Performance Degradation /<br/>Latency Spike"| Perf{"Bottleneck Type?"}
-    Perf -->|"Unindexed Foreign Key / Seq<br/>Scan"| AddIdx["Create Index Concurrently<br/>(Postgres) / Online (MySQL/MSSQL)"]
-    Perf -->|"High CPU / Missing SARGability"| FixQuery["Eliminate Column Wrapping Scalar<br/>Functions & Implicit Casts"]
-    Perf -->|"Connection Pool Saturation<br/>100%"| FixPool["Scale PgBouncer / Adjust Max<br/>Connections & Set Statement<br/>Timeout"]
+    Classify -->|"Performance<br/>Degradation /<br/>Latency Spike"| Perf{"Bottleneck Type?"}
+    Perf -->|"Unindexed Foreign<br/>Key / Seq Scan"| AddIdx["Create Index<br/>Concurrently<br/>(Postgres) / Online<br/>(MySQL/MSSQL)"]
+    Perf -->|"High CPU / Missing<br/>SARGability"| FixQuery["Eliminate Column<br/>Wrapping Scalar<br/>Functions & Implicit<br/>Casts"]
+    Perf -->|"Connection Pool<br/>Saturation 100%"| FixPool["Scale PgBouncer /<br/>Adjust Max Connections<br/>& Set Statement<br/>Timeout"]
 
-    Classify -->|Pre-Flight Release Audit| Audit["Execute Production Pre-Flight<br/>Checklist"]
-    Audit --> DDLCheck["Verify Non-Blocking DDL &<br/>Zero-Downtime Migration"]
-    Audit --> BackupCheck["Verify Automated PITR Snapshot &<br/>Restoration Drill"]
-    Audit --> TimeoutCheck["Verify statement_timeout,<br/>lock_timeout & idle_in_transaction"]
+    Classify -->|"Pre-Flight Release<br/>Audit"| Audit["Execute Production<br/>Pre-Flight Checklist"]
+    Audit --> DDLCheck["Verify Non-Blocking<br/>DDL & Zero-Downtime<br/>Migration"]
+    Audit --> BackupCheck["Verify Automated PITR<br/>Snapshot & Restoration<br/>Drill"]
+    Audit --> TimeoutCheck["Verify<br/>statement_timeout,<br/>lock_timeout &<br/>idle_in_transaction"]
 ```
 
 ---

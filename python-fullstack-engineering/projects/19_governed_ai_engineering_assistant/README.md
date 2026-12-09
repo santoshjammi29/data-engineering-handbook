@@ -6,10 +6,10 @@ Redact customer PII, block prompt-injection attempts, and enforce a mandatory hu
 ## Architecture
 
 ```mermaid
-flowchart LR
-    PROMPT["User Prompt"] --> PII["PII Redactor (Email / PAN)"] --> INJ{"Prompt Injection?"}
+flowchart TB
+    PROMPT["User Prompt"] --> PII["PII Redactor (Email /<br/>PAN)"] --> INJ{"Prompt Injection?"}
     INJ -->|"Yes"| BLK["Block + Audit"]
-    INJ -->|"No"| ANS["Read-Only Guidance + HITL Flag"]
+    INJ -->|"No"| ANS["Read-Only Guidance +<br/>HITL Flag"]
 ```
 
 ## Prerequisites

@@ -7,10 +7,10 @@
 Python's elegance comes from its **Data Model** (dunder protocols). Instead of special syntax for every feature, `for` loops speak `__iter__`/`__next__`, `with` blocks speak `__enter__`/`__exit__`, attribute access speaks descriptors (`__get__`/`__set__`), class creation speaks metaclasses (`__new__`/`__init_subclass__`), and decorators compose cross-cutting concerns (audit logging, timing, authorization) cleanly around pure functions.
 
 ```mermaid
-flowchart LR
-    A["Raw Ledger Stream"] -->|"Lazy Generator (yield)"| B["Filtered Postings"]
-    B -->|"Decorator (@audit_call)"| C["Domain Handler"]
-    C -->|"Context Manager (with)"| D["Scoped Audit Transaction"]
+flowchart TB
+    A["Raw Ledger Stream"] -->|"Lazy Generator<br/>(yield)"| B["Filtered Postings"]
+    B -->|"Decorator<br/>(@audit_call)"| C["Domain Handler"]
+    C -->|"Context Manager<br/>(with)"| D["Scoped Audit Transaction"]
 ```
 
 ## Progressive Concepts

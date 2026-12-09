@@ -7,9 +7,9 @@
 Operators let you express business rules cleanly: arithmetic operators compute fees and installments, chained comparisons enforce risk thresholds (`0 <= score <= 100`), logical operators short-circuit expensive checks, membership operators (`in` / `not in`) validate currency allowlists, and f-strings format audit-ready financial statements with aligned columns and exact decimal precision.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Raw Transaction Fields"] -->|"Arithmetic & Decimal Ops"| B["Fee & Net Settlement"]
-    B -->|"Comparison & Logical Ops"| C["Policy Gate (Pass or Review)"]
+    B -->|"Comparison & Logical Ops"| C["Policy Gate (Pass or<br/>Review)"]
     C -->|"f-String Formatting"| D["Aligned Audit Statement"]
 ```
 

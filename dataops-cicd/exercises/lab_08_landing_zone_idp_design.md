@@ -19,15 +19,15 @@
 Draw and document the enterprise hierarchy for the anonymized financial-services platform:
 ```mermaid
 flowchart TB
-    Root["Tenant Root Group"] --> Platform["Platform Management Group"]
-    Root --> LandingZones["Landing Zones Management Group"]
+    Root["Tenant Root Group"] --> Platform["Platform Management<br/>Group"]
+    Root --> LandingZones["Landing Zones<br/>Management Group"]
 
-    Platform --> Identity["sub-platform-identity<br/>Entra Domain Services / WIF"]
-    Platform --> Connectivity["sub-platform-connectivity<br/>Hub VNet, Azure Firewall, Private DNS"]
-    Platform --> Management["sub-platform-management<br/>Central Log Analytics, Defender"]
+    Platform --> Identity["sub-platform-identity<br/>Entra Domain Services<br/>/ WIF"]
+    Platform --> Connectivity["sub-platform-connectivity<br/>Hub VNet, Azure<br/>Firewall, Private DNS"]
+    Platform --> Management["sub-platform-management<br/>Central Log<br/>Analytics,<br/>Defender"]
 
-    LandingZones --> NonProd["Non-Prod Data LZ<br/>sub-ebdp-dev / test / uat"]
-    LandingZones --> Prod["Prod Data LZ<br/>sub-ebdp-prod<br/>Deny Public IP + Enforce Purge Protection"]
+    LandingZones --> NonProd["Non-Prod Data LZ<br/>sub-ebdp-dev / test /<br/>uat"]
+    LandingZones --> Prod["Prod Data LZ<br/>sub-ebdp-prod Deny<br/>Public IP + Enforce<br/>Purge Protection"]
 ```
 
 ### Exercise 8.2 — Define an Azure Policy FinOps & Security Guardrail Spec

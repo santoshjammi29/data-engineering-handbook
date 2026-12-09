@@ -12,7 +12,7 @@ In production analytics engineering, a dbt project must maintain strict separati
 - `models/marts/`: Business-facing dimensional models (`dim_*`) and fact tables (`fct_*`). Star schema or denormalized reporting entities.
 
 ```mermaid
-graph LR
+graph TB
     subgraph Sources["Raw Data Sources"]
         S1["raw_ecommerce.orders"]
         S2["raw_ecommerce.customers"]

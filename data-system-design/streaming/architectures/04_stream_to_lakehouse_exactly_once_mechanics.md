@@ -21,7 +21,7 @@ flowchart TD
         S2["Contract & Metadata Registry"]
     end
 
-    subgraph Engine["2. Core Execution Engine (Event Streaming &<br/>Real-Time Processing)"]
+    subgraph Engine["2. Core Execution Engine<br/>(Event Streaming &<br/>Real-Time Processing)"]
         P1["Parser & Semantic Analyzer"]
         DAG["Topological DAG Scheduler"]
         Exec["Physical Execution & State Backend"]
@@ -89,20 +89,20 @@ assert pipeline_config["checkpoint_interval_seconds"] > 0
 Ingesting high-velocity streaming records directly into Delta Lake 3.x utilizes **Merge-on-Read Deletion Vectors**, eliminating write-amplification and write-write conflicts across concurrent streaming sinks.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph StreamSource["High-Velocity Event Stream"]
-        Kafka["Kafka Orders Topic (10,000<br/>events/sec)"]
+        Kafka["Kafka Orders Topic<br/>(10,000<br/>events/sec)"]
     end
 
     subgraph StreamEngine["Structured Streaming Engine"]
-        Engine["Micro-Batch Execution (1-Second<br/>Trigger)"]
-        Checkpoint["ACID Checkpoint WAL (State<br/>Isolation)"]
+        Engine["Micro-Batch Execution<br/>(1-Second<br/>Trigger)"]
+        Checkpoint["ACID Checkpoint WAL<br/>(State<br/>Isolation)"]
     end
 
-    subgraph LakehouseStorage["Target Delta Table with Deletion Vectors"]
-        DeltaCommit["Atomic Commit (000042.json)"]
-        RoaringBitmap["Deletion Vector (.bin) Marks<br/>Deleted Rows"]
-        ParquetAppend["Append-Only Parquet Data Files"]
+    subgraph LakehouseStorage["Target Delta Table with<br/>Deletion Vectors"]
+        DeltaCommit["Atomic Commit<br/>(000042.json)"]
+        RoaringBitmap["Deletion Vector (.bin)<br/>Marks<br/>Deleted Rows"]
+        ParquetAppend["Append-Only Parquet Data<br/>Files"]
     end
 
     Kafka --> Engine --> Checkpoint --> DeltaCommit

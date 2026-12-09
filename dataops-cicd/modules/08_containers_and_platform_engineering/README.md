@@ -15,12 +15,12 @@
 Modern enterprise data platforms rely on containers for deterministic dependency isolation across custom ingestion workers, dbt runners, self-hosted Azure DevOps agents, and distributed Spark/Airflow workloads on **Azure Kubernetes Service (AKS)**:
 
 ```mermaid
-flowchart LR
-    Dev["Platform / Data Engineer"] -->|"1. Push Code + Helm Values"| Repo["Azure Repos / GitHub"]
-    Repo -->|"2. CI Pipeline (Build & Trivy Scan)"| ACR["Azure Container Registry\n(Private Endpoint + Immutable Tags)"]
-    Repo -->|"3. Update Image Digest in GitOps Repo"| GitOpsRepo["GitOps Config Repo\n(helm/values-aks.yaml)"]
-    Argo["Argo CD / Flux v2\n(Inside Private AKS Cluster)"] -->|"4. Pull & Reconcile State"| GitOpsRepo
-    Argo -->|"5. Sync Deployment + HPA + PDB"| AKS["Private AKS Cluster\n(Entra Workload Identity + AcrPull)"]
+flowchart TB
+    Dev["Platform / Data Engineer"] -->|"1. Push Code + Helm<br/>Values"| Repo["Azure Repos / GitHub"]
+    Repo -->|"2. CI Pipeline<br/>(Build & Trivy Scan)"| ACR["Azure Container Registry<br/>(Private Endpoint +<br/>Immutable Tags)"]
+    Repo -->|"3. Update Image Digest<br/>in GitOps Repo"| GitOpsRepo["GitOps Config Repo<br/>(helm/values-aks.yaml)"]
+    Argo["Argo CD / Flux v2<br/>(Inside Private AKS<br/>Cluster)"] -->|"4. Pull & Reconcile<br/>State"| GitOpsRepo
+    Argo -->|"5. Sync Deployment +<br/>HPA + PDB"| AKS["Private AKS Cluster<br/>(Entra Workload Identity<br/>+ AcrPull)"]
     AKS -->|"6. Pull Signed Image"| ACR
 ```
 

@@ -22,40 +22,40 @@
 ### Databricks Medallion & Compute Architecture
 
 ```mermaid
-flowchart LR
-    subgraph ING["Upstream Seam (ADF & Operational Landing)"]
-        ADF["Azure Data Factory (mi-finscale-adf-prod)"]
-        LAND["ADLS Gen2 Landing Zone (Parquet & JSON)"]
-    end
-
-    subgraph UC["Unity Catalog Governance (finscale_prod)"]
-        SC["Storage Credential (ac-finscale-uc-prod)"]
-        BRZ["finscale_prod.bronze (Auto Loader + _rescued_data)"]
-        SLV["finscale_prod.silver (MERGE INTO + Liquid Clustering + DVs + CDF)"]
-        QUAR["finscale_prod.silver.settlement_quarantine (WAP Audit Table)"]
-        GLD["finscale_prod.gold (Fact & Dim Delta 3.2+ Tables)"]
+flowchart TB
+    subgraph ING["Upstream Seam (ADF & Landing)"]
+        ADF["Azure Data Factory<br/>(mi-finscale-adf-prod)"]
+        LAND["ADLS Gen2 Landing<br/>(Parquet & JSON)"]
     end
 
     subgraph COMP["Databricks Compute & DABs"]
-        JOBS["Ephemeral Job Compute (DBR 15.4 LTS + Photon)"]
-        DABS["DABs Bundle (databricks.yml + finscale_lakehouse.whl)"]
+        DABS["DABs Bundle<br/>(databricks.yml + .whl)"]
+        JOBS["Ephemeral Job Compute<br/>(DBR 15.4 LTS + Photon)"]
+    end
+
+    subgraph UC["Unity Catalog (finscale_prod)"]
+        SC["Storage Credential<br/>(ac-finscale-uc-prod)"]
+        BRZ["finscale_prod.bronze<br/>(Auto Loader + _rescued_data)"]
+        SLV["finscale_prod.silver<br/>(MERGE + Liquid + DVs + CDF)"]
+        QUAR["silver.settlement_quarantine<br/>(WAP Audit Table)"]
+        GLD["finscale_prod.gold<br/>(Fact & Dim Delta 3.2+)"]
     end
 
     subgraph SERVE["Downstream Serving Seam"]
-        OL["Microsoft Fabric OneLake Shortcut (abfss://gold@stfinscalepayprod01)"]
+        OL["Microsoft Fabric OneLake Shortcut<br/>(abfss://gold@stfinscalepayprod01)"]
     end
 
-    ADF -->|"Jobs API 2.1 run-now (idempotency_token)"| JOBS
-    LAND -->|"Auto Loader cloudFiles"| BRZ
-    DABS -->|"Deploys python_wheel_task & pipelines"| JOBS
-    SC -.->|"Managed Identity RBAC"| BRZ
-    SC -.->|"Managed Identity RBAC"| SLV
-    SC -.->|"Managed Identity RBAC"| GLD
-    BRZ -->|"PySpark + Spark SQL Transform"| JOBS
-    JOBS -->|"Idempotent Upsert"| SLV
-    JOBS -->|"Failed DQ Expectations"| QUAR
-    SLV -->|"Gold Aggregation + OPTIMIZE"| GLD
-    GLD -->|"Zero-Copy Delta Read"| OL
+    ADF -->|"Jobs API 2.1<br/>run-now"| JOBS
+    LAND -->|"Auto Loader<br/>cloudFiles"| BRZ
+    DABS -->|"Deploys wheel<br/>& pipelines"| JOBS
+    SC -.->|"MI RBAC"| BRZ
+    SC -.->|"MI RBAC"| SLV
+    SC -.->|"MI RBAC"| GLD
+    BRZ -->|"PySpark + SQL<br/>Transform"| JOBS
+    JOBS -->|"Idempotent<br/>Upsert"| SLV
+    JOBS -->|"Failed DQ<br/>Expectations"| QUAR
+    SLV -->|"Gold Agg +<br/>OPTIMIZE"| GLD
+    GLD -->|"Zero-Copy<br/>Delta Read"| OL
 ```
 
 ---
@@ -936,14 +936,14 @@ Before tuning cluster sizes, FinScale engineers inspect the **Physical Plan** vi
 
 ```mermaid
 flowchart TD
-    Q["PySpark / Spark SQL Query"] --> CAT["Catalyst Logical to Physical Plan"]
-    CAT -->|"Static Stats Estimate"| INIT["Initial Plan (e.g. SortMergeJoin, 200 Shuffle Partitions)"]
-    INIT --> STAGE1["Execute Upstream Map Stage & Collect Runtime Byte Stats"]
-    STAGE1 --> AQE{"AQE Runtime Re-Optimization"}
-    AQE -->|"Post-shuffle bytes under 10 MB / 100 MB"| BHJ["Convert SortMergeJoin to BroadcastHashJoin"]
-    AQE -->|"Skewed partition over 5x median & 256 MB"| SKEW["Split Skewed Partition into Sub-Tasks (Skew Join)"]
-    AQE -->|"Many tiny partitions after filter"| COAL["Coalesce Shuffle Partitions (e.g. 200 down to 14)"]
-    BHJ --> PHOTON["Photon C++ Vectorized Execution Engine"]
+    Q["PySpark / Spark SQL Query"] --> CAT["Catalyst Logical to<br/>Physical Plan"]
+    CAT -->|"Static Stats<br/>Estimate"| INIT["Initial Plan<br/>(SortMergeJoin, 200 Partitions)"]
+    INIT --> STAGE1["Execute Map Stage &<br/>Collect Runtime Byte Stats"]
+    STAGE1 --> AQE{"AQE Runtime<br/>Re-Optimization"}
+    AQE -->|"Post-shuffle bytes<br/>under 10 MB / 100 MB"| BHJ["Convert SortMergeJoin<br/>to BroadcastHashJoin"]
+    AQE -->|"Skewed partition over<br/>5x median & 256 MB"| SKEW["Split Skewed Partition<br/>into Sub-Tasks (Skew Join)"]
+    AQE -->|"Many tiny partitions<br/>after filter"| COAL["Coalesce Partitions<br/>(200 down to 14)"]
+    BHJ --> PHOTON["Photon C++ Vectorized<br/>Execution Engine"]
     SKEW --> PHOTON
     COAL --> PHOTON
 ```
@@ -991,25 +991,26 @@ flowchart TD
 * **Alert (`02:38 UTC`):** PagerDuty fired **`SEV-1: Databricks Job finscale-silver-gold-settlement FAILED (JobRun 984122)`** with Task `gold_merchant_summary` aborting after 4 task retries (`ExecutorLostFailure: Container killed by YARN/cgroup for exceeding memory limits — Exit Code 137 / SIGKILL`) followed by a **Driver `OutOfMemoryError: GC overhead limit exceeded`**.
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
-    participant Job as Nightly Gold Workflow (02:00 UTC)
-    participant Drv as Spark Driver (Standard_E8ds_v5, 64 GB)
-    participant Exec as Executor 04 (Spot E8ds_v5)
-    participant UI as Spark UI & Driver Logs
-    participant OnCall as Staff Data Engineer
+    participant Job as Nightly Gold<br/>(02:00 UTC)
+    participant Drv as Spark Driver<br/>(64 GB RAM)
+    participant Exec as Executor 04<br/>(Spot E8ds)
+    participant UI as Spark UI &<br/>Logs
+    participant OnCall as Staff Data<br/>Engineer
 
-    Job->>Drv: Execute gold_merchant_summary with explicit broadcast(dim_merchant)
-    Note over Drv: Weekend backfill bloated dim_merchant from 45 MB to 6.2 GB
-    Drv->>Drv: Collect 6.2 GB dim_merchant into Driver JVM heap triggering GC OOM pauses
-    Job->>Exec: Shuffle 180M settlement rows joined on merchant_id
-    Note over Exec: 78 percent of rows carry NULL or UNKNOWN merchant_id hashing to Task 114
-    Exec->>Exec: Task 114 spills 42 GB memory-to-disk and breaches cgroup RSS limit
-    Exec-->Drv: Abort with ExecutorLostFailure (Exit Code 137 SIGKILL)
-    OnCall->>UI: Inspect Spark UI Stages, Executors, and SQL Plan tabs
-    UI-->OnCall: Expose 6.2 GB explicit broadcast and 179/200 tasks finishing in 4s vs Task 114 OOM
-    OnCall->>Job: Remove broadcast hint, split NULL/UNKNOWN keys, enable AQE skewJoin, scale E16ds_v5
-    Job-->OnCall: Batch finishes in 11m 20s and meets 05:30 UTC regulatory close
+    Job->>Drv: Run gold_merchant_summary<br/>with explicit broadcast(dim_merchant)
+    Note over Drv: Weekend backfill bloated dim_merchant<br/>from 45 MB to 6.2 GB
+    Drv->>Drv: Collect 6.2 GB into Driver heap<br/>triggering GC OOM pauses
+    Job->>Exec: Shuffle 180M settlement rows<br/>joined on merchant_id
+    Note over Exec: 78% of rows have NULL/UNKNOWN<br/>hashing to Task 114
+    Exec->>Exec: Task 114 spills 42 GB to disk<br/>and breaches cgroup RSS limit
+    Exec-->Drv: Abort with ExecutorLostFailure<br/>(Exit Code 137 SIGKILL)
+    OnCall->>UI: Inspect Spark UI Stages,<br/>Executors, and SQL Plan tabs
+    UI-->OnCall: Expose 6.2 GB broadcast &<br/>179/200 tasks 4s vs Task 114 OOM
+    OnCall->>Job: Drop broadcast hint, salt NULLs,<br/>enable AQE skewJoin, use E16ds_v5
+    Job-->OnCall: Batch finishes in 11m 20s<br/>before 05:30 UTC close
 ```
 
 ### Triage Sequence (Exact Checks Executed in Spark UI & Logs)

@@ -39,5 +39,5 @@ Solution module: [`solutions_architect.py`](solutions_architect.py) · Stub modu
 | 31 | `ex_arc_031` | Validate AI Model Risk Management (SR 11-7) governance gate before production promotion. | [`exercises_architect.py`](../../exercises/architect/exercises_architect.py) |
 | 32 | `ex_arc_032` | Trace upstream BCBS-239 regulatory report lineage back to all source tables. | [`exercises_architect.py`](../../exercises/architect/exercises_architect.py) |
 | 33 | `ex_arc_033` | Evaluate ROI of high-availability architecture upgrade against expected outage loss. | [`exercises_architect.py`](../../exercises/architect/exercises_architect.py) |
-| 34 | `ex_arc_034` | Identify eligible low-risk maintenance windows (traffic_pct < 15 and no_settlement_cutoff). | [`exercises_architect.py`](../../exercises/architect/exercises_architect.py) |
+| 34 | `ex_arc_034` | Identify eligible low-risk maintenance windows (`traffic_pct < 15` and `no_settlement_cutoff`). | [`exercises_architect.py`](../../exercises/architect/exercises_architect.py) |
 | 35 | `ex_arc_035` | Evaluate Well-Architected Banking Platform readiness across 6 pillars (each 0-100). | [`exercises_architect.py`](../../exercises/architect/exercises_architect.py) |

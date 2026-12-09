@@ -29,11 +29,11 @@ Basic linear YAML scripts break down as soon as a pipeline must conditionally de
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Commit["Git Push / PR"] --> Compile["1. Compile Time<br/>Expand templates + ${{ parameters }}"]
-    Compile --> Queue["2. Queue & Runtime Expressions<br/>Evaluate $[ dependencies... ] & conditions"]
-    Queue --> Agent["3. Agent Step Execution<br/>Expand $(macro) & ##vso outputs"]
-    Agent --> Artifact["Immutable Pipeline Artifact"]
+flowchart TB
+    Commit["Git Push / PR"] --> Compile["1. Compile Time<br/>Expand templates + ${{<br/>parameters }}"]
+    Compile --> Queue["2. Queue & Runtime<br/>Expressions<br/>Evaluate $[<br/>dependencies... ] &<br/>conditions"]
+    Queue --> Agent["3. Agent Step Execution<br/>Expand $(macro) & ##vso<br/>outputs"]
+    Agent --> Artifact["Immutable Pipeline<br/>Artifact"]
 ```
 
 ### Technical Mechanics
@@ -233,11 +233,11 @@ Multi-stage YAML replaces legacy Classic Release Pipelines with Git-tracked prom
 
 ### Architecture
 ```mermaid
-flowchart LR
-    CI["Stage 1: CI_Build<br/>Compile + Lint + Publish Artifact"] --> DEV["Stage 2: Deploy_DEV<br/>Auto Deploy"]
+flowchart TB
+    CI["Stage 1: CI_Build<br/>Compile + Lint + Publish<br/>Artifact"] --> DEV["Stage 2: Deploy_DEV<br/>Auto Deploy"]
     DEV --> TEST["Stage 3: Deploy_TEST<br/>Integration Tests"]
-    TEST -->|"Approval + Branch Check"| UAT["Stage 4: Deploy_UAT<br/>Business Sign-Off"]
-    UAT -->|"CAB / Peer Approval + Business Hours"| PROD["Stage 5: Deploy_PROD<br/>Production + Smoke Verify"]
+    TEST -->|"Approval + Branch<br/>Check"| UAT["Stage 4: Deploy_UAT<br/>Business Sign-Off"]
+    UAT -->|"CAB / Peer Approval<br/>+ Business Hours"| PROD["Stage 5: Deploy_PROD<br/>Production + Smoke<br/>Verify"]
 ```
 
 ### Technical Mechanics
@@ -325,11 +325,11 @@ In enterprise SQL Server and Azure SQL Data Warehouses, DACPAC ensures determini
 
 ### Architecture
 ```mermaid
-flowchart LR
-    SqlProj[".sqlproj Source in Git<br/>Tables, Procs, Pre/Post Scripts"] -->|"dotnet build / MSBuild"| Dacpac["Immutable .dacpac Artifact"]
-    Dacpac -->|"SqlPackage /Action:DeployReport"| Report["XML Drift & Impact Report"]
-    Dacpac -->|"SqlPackage /Action:Script"| Script["Reviewable T-SQL Migration Script"]
-    Dacpac -->|"SqlPackage /Action:Publish"| TargetDB["Azure SQL / SQL Server<br/>Pre → Schema Diff → Post"]
+flowchart TB
+    SqlProj[".sqlproj Source in Git<br/>Tables, Procs, Pre/Post<br/>Scripts"] -->|"dotnet build /<br/>MSBuild"| Dacpac["Immutable .dacpac<br/>Artifact"]
+    Dacpac -->|"SqlPackage<br/>/Action:DeployReport"| Report["XML Drift & Impact<br/>Report"]
+    Dacpac -->|"SqlPackage<br/>/Action:Script"| Script["Reviewable T-SQL<br/>Migration Script"]
+    Dacpac -->|"SqlPackage<br/>/Action:Publish"| TargetDB["Azure SQL / SQL Server<br/>Pre → Schema Diff → Post"]
 ```
 
 ### Technical Mechanics
@@ -414,7 +414,7 @@ sqlpackage /Action:Script \
 ```mermaid
 flowchart TD
     Cmd["SqlPackage CLI"] --> Action{"Select /Action"}
-    Action -->|"/Action:DeployReport"| XML["XML Impact Summary<br/>Alerts on DataLoss / Drops"]
+    Action -->|"/Action:DeployReport"| XML["XML Impact Summary<br/>Alerts on DataLoss /<br/>Drops"]
     Action -->|"/Action:Script"| SQL["Idempotent T-SQL DDL<br/>Human / DBA Review"]
     Action -->|"/Action:Publish"| Live["Direct Target Execution<br/>+ Drift Check"]
     Action -->|"/Action:DriftReport"| Drift["Detect Manual PROD Edits"]
@@ -508,11 +508,11 @@ In Microsoft's recommended ADF model, **only the DEV Data Factory is connected t
 
 ### Architecture
 ```mermaid
-flowchart LR
-    DevUI["DEV ADF Studio<br/>(Git Integrated)"] -->|"PR to main"| CI["CI: @microsoft/azure-data-factory-utilities<br/>validate & export ARMTemplateForFactory.json"]
+flowchart TB
+    DevUI["DEV ADF Studio<br/>(Git Integrated)"] -->|"PR to main"| CI["CI: @microsoft/<br/>azure-data-factory-utilities<br/>validate & export<br/>ARMTemplateForFactory.json"]
     CI -->|"Immutable Artifact"| Stop["CD: Stop Active Triggers<br/>(Stop-AzDataFactoryV2Trigger)"]
     Stop --> Deploy["CD: Deploy ARM Template<br/>+ env.parameters.json"]
-    Deploy --> Clean["CD: Delete Orphaned Resources<br/>+ Start Configured Triggers"]
+    Deploy --> Clean["CD: Delete Orphaned<br/>Resources<br/>+ Start Configured<br/>Triggers"]
 ```
 
 ### Technical Mechanics
@@ -617,13 +617,14 @@ Enterprise data platforms rely heavily on Logic Apps for pipeline alert dispatch
 ### Architecture
 ```mermaid
 flowchart TB
-    subgraph Consumption["Logic Apps Consumption (Multi-Tenant)"]
-        ARM["ARM / Bicep Template<br/>Workflow + API Connections"] -->|"AzureResourceManagerTemplateDeployment@3"| ConsApp["Workflow Resource"]
+    subgraph Consumption["Logic Apps Consumption<br/>(Multi-Tenant)"]
+        ARM["ARM / Bicep Template<br/>Workflow + API<br/>Connections"] -->|"AzureResourceManagerTemplateDeployment@3"| ConsApp["Workflow Resource"]
     end
-    subgraph Standard["Logic Apps Standard (Single-Tenant)"]
-        Infra["Terraform / Bicep<br/>App Service Plan + Storage + Logic App"] --> Zip["CI: Zip workflows + connections.json + host.json"]
-        Zip -->|"AzureFunctionApp@2 / az logicapp deploy"| StdApp["Logic App Standard Runtime"]
+    subgraph Standard["Logic Apps Standard<br/>(Single-Tenant)"]
+        Infra["Terraform / Bicep<br/>App Service Plan +<br/>Storage + Logic App"] --> Zip["CI: Zip workflows +<br/>connections.json +<br/>host.json"]
+        Zip -->|"AzureFunctionApp@2<br/>/ az logicapp<br/>deploy"| StdApp["Logic App Standard<br/>Runtime"]
     end
+    Consumption ~~~ Standard
 ```
 
 ### Technical Mechanics
@@ -724,11 +725,11 @@ Manual Azure Portal clicks ("ClickOps") create undocumented configuration drift,
 
 ### Architecture
 ```mermaid
-flowchart LR
-    HCL["HCL Files (.tf)<br/>Desired Azure State"] --> Init["terraform init<br/>Download azurerm + Connect Backend"]
-    Init --> Plan["terraform plan -out=tfplan<br/>Diff HCL vs Remote State + Live Azure"]
+flowchart TB
+    HCL["HCL Files (.tf)<br/>Desired Azure State"] --> Init["terraform init<br/>Download azurerm +<br/>Connect Backend"]
+    Init --> Plan["terraform plan<br/>-out=tfplan<br/>Diff HCL vs Remote State<br/>+ Live Azure"]
     Plan -->|"Manual Approval Gate"| Apply["terraform apply tfplan<br/>Mutate Azure ARM APIs"]
-    Apply --> State["Remote State (.tfstate)<br/>Azure Storage Blob + Lease Lock"]
+    Apply --> State["Remote State (.tfstate)<br/>Azure Storage Blob +<br/>Lease Lock"]
 ```
 
 ### Technical Mechanics
@@ -824,10 +825,10 @@ While Terraform and Bicep handle declarative infrastructure, real-world pipeline
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Task["Pipeline Task<br/>AzureCLI@2 / AzurePowerShell@5"] -->|"WIF / OIDC Token"| Auth["Microsoft Entra ID<br/>Service Connection"]
-    Auth -->|"ARM / Data Plane REST"| Az["az CLI (Bash/JMESPath)<br/>or Az PowerShell (pwsh Objects)"]
-    Az --> Output["Structured Output<br/>##vso[task.setvariable] / Smoke Assertions"]
+flowchart TB
+    Task["Pipeline Task<br/>AzureCLI@2 /<br/>AzurePowerShell@5"] -->|"WIF / OIDC Token"| Auth["Microsoft Entra ID<br/>Service Connection"]
+    Auth -->|"ARM / Data Plane REST"| Az["az CLI (Bash/JMESPath)<br/>or Az PowerShell (pwsh<br/>Objects)"]
+    Az --> Output["Structured Output<br/>##vso[task.setvariable]<br/>/ Smoke Assertions"]
 ```
 
 ### Technical Mechanics
@@ -904,11 +905,11 @@ Hardcoding connection strings, server names, or environment flags inside code or
 ### Architecture
 ```mermaid
 flowchart LR
-    Build["Immutable Artifact<br/>(One Binary / Template)"] --> Inject["Late-Bound Config Injection at Stage Time"]
-    VarGroup["Azure DevOps Variable Group<br/>(Non-Secret Env Metadata)"] --> Inject
-    KV["Azure Key Vault<br/>(Secrets via Linked Group / Task)"] --> Inject
-    ParamFile["Git Config Files<br/>(dev.tfvars / prod.publish.xml)"] --> Inject
-    Inject --> Target["Target Environment (DEV / TEST / UAT / PROD)"]
+    Build["Immutable Artifact<br/>(One Binary / Template)"] --> Inject["Late-Bound Config<br/>Injection at Stage Time"]
+    VarGroup["Azure DevOps Variable<br/>Group<br/>(Non-Secret Env<br/>Metadata)"] --> Inject
+    KV["Azure Key Vault<br/>(Secrets via Linked<br/>Group / Task)"] --> Inject
+    ParamFile["Git Config Files<br/>(dev.tfvars /<br/>prod.publish.xml)"] --> Inject
+    Inject --> Target["Target Environment (DEV<br/>/ TEST / UAT / PROD)"]
 ```
 
 ### Technical Mechanics

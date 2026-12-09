@@ -10,28 +10,29 @@
 ## 2. End-to-End Architecture Flow
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
-    participant Legacy as Legacy Warehouse (On-Prem / Synapse)
-    participant ADF as ADF (Self-Hosted IR + Managed VNet)
-    participant Lakehouse as Azure Databricks Lakehouse
-    participant Reconcile as Parity & Validation Engine
-    participant PBI as Power BI / Executive Consumers
+    participant Legacy as Legacy Warehouse<br/>(On-Prem /<br/>Synapse)
+    participant ADF as ADF (Self-Hosted<br/>IR + Managed<br/>VNet)
+    participant Lakehouse as Azure Databricks<br/>Lakehouse
+    participant Reconcile as Parity &<br/>Validation<br/>Engine
+    participant PBI as Power BI /<br/>Executive<br/>Consumers
 
-    Note over Legacy,Lakehouse: Phase 1: Parallel Ingestion & Historical Backfill
-    ADF->>Legacy: Extract historical partitions (Chunked by Month)
-    ADF->>Lakehouse: Land raw files into ADLS Gen2 Bronze
-    Lakehouse->>Lakehouse: Run Medallion transformations via Lakeflow Jobs (DABs)
+    Note over Legacy,Lakehouse: Phase 1: Parallel Ingestion &<br/>Historical Backfill
+    ADF->>Legacy: Extract historical<br/>partitions<br/>(Chunked by Month)
+    ADF->>Lakehouse: Land raw files into ADLS Gen2<br/>Bronze
+    Lakehouse->>Lakehouse: Run Medallion<br/>transformations via<br/>Lakeflow Jobs (DABs)
 
-    Note over Legacy,Reconcile: Phase 2: Dual-Run Verification (2 Financial Closes)
-    Legacy->>Reconcile: Export daily ledger balances (Output A)
-    Lakehouse->>Reconcile: Export Lakehouse Gold balances (Output B)
-    Reconcile->>Reconcile: Run automated hash, count, and delta checks
+    Note over Legacy,Reconcile: Phase 2: Dual-Run<br/>Verification (2<br/>Financial Closes)
+    Legacy->>Reconcile: Export daily ledger balances<br/>(Output A)
+    Lakehouse->>Reconcile: Export Lakehouse Gold balances<br/>(Output B)
+    Reconcile->>Reconcile: Run automated hash, count, and<br/>delta checks
 
-    Note over Lakehouse,PBI: Phase 3: Controlled Cutover & Retirement
-    Reconcile-->>PBI: Parity Sign-off Passed (0.0000% financial variance)
-    PBI->>Lakehouse: Repoint Semantic Models to Databricks SQL Serverless
-    Legacy->>Legacy: Decommission legacy compute clusters (Save $1.8M/yr)
+    Note over Lakehouse,PBI: Phase 3: Controlled Cutover &<br/>Retirement
+    Reconcile-->>PBI: Parity Sign-off Passed<br/>(0.0000% financial variance)
+    PBI->>Lakehouse: Repoint Semantic Models to<br/>Databricks SQL Serverless
+    Legacy->>Legacy: Decommission legacy compute<br/>clusters (Save $1.8M/yr)
 ```
 
 ### DataOps Implementation

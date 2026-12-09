@@ -10,16 +10,16 @@ Legacy Databricks deployments relied on root DBFS mounts (`/mnt/...`), AWS IAM i
 
 ```mermaid
 flowchart TD
-    subgraph UC3Tier["Unity Catalog 3-Tier Namespace Structure"]
-        Catalog["1. Catalog (e.g. prod_lakehouse)"] --> Schema["2. Schema / Database (e.g.<br/>finance)"]
-        Schema --> Table["3. Table (Delta Lake Table)"]
-        Schema --> View["3. View (Dynamic Masking View)"]
-        Schema --> Volume["3. Volume (Unstructured / Parquet<br/>Files)"]
+    subgraph UC3Tier["Unity Catalog 3-Tier<br/>Namespace Structure"]
+        Catalog["1. Catalog (e.g.<br/>prod_lakehouse)"] --> Schema["2. Schema / Database<br/>(e.g.<br/>finance)"]
+        Schema --> Table["3. Table (Delta Lake<br/>Table)"]
+        Schema --> View["3. View (Dynamic Masking<br/>View)"]
+        Schema --> Volume["3. Volume (Unstructured<br/>/ Parquet<br/>Files)"]
     end
 
-    subgraph SecurityTier["Decoupled Storage & Credential Tier"]
-        ExtLoc["External Location (s3://... or<br/>abfss://...)"]
-        StorageCred["Storage Credential (Managed<br/>Identity / IAM Role)"]
+    subgraph SecurityTier["Decoupled Storage &<br/>Credential Tier"]
+        ExtLoc["External Location<br/>(s3://... or<br/>abfss://...)"]
+        StorageCred["Storage Credential<br/>(Managed<br/>Identity / IAM Role)"]
         ExtLoc --> StorageCred
     end
 

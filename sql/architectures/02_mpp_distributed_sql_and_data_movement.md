@@ -19,7 +19,7 @@ flowchart TD
     DistPlan --> Worker3["Compute Worker 3 (Slice/Core)"]
     DistPlan --> WorkerN["Compute Worker N (Slice/Core)"]
 
-    subgraph DataExchange["Distributed Data Exchange / Interconnect<br/>(Shuffle)"]
+    subgraph DataExchange["Distributed Data<br/>Exchange / Interconnect<br/>(Shuffle)"]
         Worker1 <--> Worker2
         Worker2 <--> Worker3
         Worker3 <--> WorkerN
@@ -50,25 +50,26 @@ How rows are distributed across parallel compute nodes dictates whether a join i
 When two distributed tables are joined, the query coordinator must align matching join keys onto the exact same physical node before evaluating the join predicate.
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
     actor User as Query Client
     participant Coord as Coordinator Node
     participant W1 as Compute Worker 1
     participant W2 as Compute Worker 2
-    participant Net as Interconnect (Shuffle Bus)
+    participant Net as Interconnect<br/>(Shuffle Bus)
 
-    User->>Coord: SELECT * FROM FactA JOIN DimB ON FactA.id = DimB.id
-    Coord->>W1: Assign Scan & Hash Partitioning Task
-    Coord->>W2: Assign Scan & Hash Partitioning Task
+    User->>Coord: SELECT * FROM FactA JOIN DimB<br/>ON FactA.id = DimB.id
+    Coord->>W1: Assign Scan & Hash<br/>Partitioning Task
+    Coord->>W2: Assign Scan & Hash<br/>Partitioning Task
 
     Note over W1, W2: Stage 1: Local Scan & Filter
-    W1->>Net: Send mismatched hash buckets to W2
-    W2->>Net: Send mismatched hash buckets to W1
-    Note over Net: Stage 2: Data Movement Service (DMS) / Shuffle
+    W1->>Net: Send mismatched hash buckets<br/>to W2
+    W2->>Net: Send mismatched hash buckets<br/>to W1
+    Note over Net: Stage 2: Data Movement Service<br/>(DMS) / Shuffle
 
-    W1->>W1: Execute Local Hash Join on received keys
-    W2->>W2: Execute Local Hash Join on received keys
+    W1->>W1: Execute Local Hash Join on<br/>received keys
+    W2->>W2: Execute Local Hash Join on<br/>received keys
     Note over W1, W2: Stage 3: Local Join Evaluation
 
     W1->>Coord: Emit Aggregated Result Stream

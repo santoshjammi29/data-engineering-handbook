@@ -86,22 +86,23 @@ with open("annual_report.pdf", "rb") as f:
 Pure vector search struggles on exact product serial numbers, legal codes, and acronyms; pure keyword search fails on semantic intent. **Hybrid Retrieval + Semantic Ranker** delivers state-of-the-art accuracy:
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 120}}}%%
 sequenceDiagram
     autonumber
-    participant Client as User Application
-    participant APIM as API Management Gateway
-    participant Search as Azure AI Search
-    participant LLM as Azure OpenAI (GPT-4o)
+    participant Client as User<br/>Application
+    participant APIM as API Management<br/>Gateway
+    participant Search as Azure AI<br/>Search
+    participant LLM as Azure OpenAI<br/>(GPT-4o)
 
-    Client->>APIM: 1. Send query("What are termination clauses in<br/>Section 14.2?")
-    APIM->>Search: 2. Submit Hybrid Search (Vector + BM25) with tenant filter
-    Search->>Search: 3. Compute HNSW dense vector distance & BM25 score
-    Search->>Search: 4. Reciprocal Rank Fusion (RRF) combines candidate chunks
-    Search->>Search: 5. Semantic Ranker (Cross-Encoder) reranks Top 5 chunks
-    Search-->>APIM: 6. Return Top 5 highly relevant grounded chunks
-    APIM->>LLM: 7. Forward system prompt + context chunks + user question
-    LLM-->>APIM: 8. Stream response tokens with verifiable citations
-    APIM-->>Client: 9. Render grounded answer to user
+    Client->>APIM: 1. Send query("What are<br/>termination clauses in<br/>Section 14.2?")
+    APIM->>Search: 2. Submit Hybrid Search<br/>(Vector +<br/>BM25) with tenant filter
+    Search->>Search: 3. Compute HNSW dense vector<br/>distance & BM25 score
+    Search->>Search: 4. Reciprocal Rank Fusion<br/>(RRF)<br/>combines candidate chunks
+    Search->>Search: 5. Semantic Ranker<br/>(Cross-Encoder)<br/>reranks Top 5 chunks
+    Search-->>APIM: 6. Return Top 5 highly<br/>relevant<br/>grounded chunks
+    APIM->>LLM: 7. Forward system prompt +<br/>context<br/>chunks + user question
+    LLM-->>APIM: 8. Stream response tokens<br/>with<br/>verifiable citations
+    APIM-->>Client: 9. Render grounded answer to<br/>user
 ```
 
 ---

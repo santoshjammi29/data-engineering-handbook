@@ -26,13 +26,13 @@ The CAP theorem only describes behavior **during** a network partition. The PACE
 flowchart TD
     subgraph PACELC["PACELC Distributed Taxonomy"]
         P{"Network Partition (P)?"}
-        P -->|Yes| P_Trade["Trade-Off: Availability (A) vs<br/>Consistency (C)"]
-        P_Trade --> PA["AP: Cassandra, DynamoDB, Couchbase"]
-        P_Trade --> PC["CP: MongoDB, HBase, Bigtable,<br/>Spanner"]
+        P -->|Yes| P_Trade["Trade-Off: Availability<br/>(A) vs<br/>Consistency (C)"]
+        P_Trade --> PA["AP: Cassandra, DynamoDB,<br/>Couchbase"]
+        P_Trade --> PC["CP: MongoDB, HBase,<br/>Bigtable,<br/>Spanner"]
 
-        P -->|No| E_Trade["Normal Operation (Else - E):<br/>Latency (L) vs Consistency (C)"]
-        E_Trade --> EL["PA/EL: DynamoDB, Cassandra<br/>(Default: Low Latency)"]
-        E_Trade --> EC["PC/EC: Spanner, CockroachDB,<br/>Bigtable (Strong Consistency)"]
+        P -->|No| E_Trade["Normal Operation (Else -<br/>E): Latency (L) vs<br/>Consistency (C)"]
+        E_Trade --> EL["PA/EL: DynamoDB,<br/>Cassandra<br/>(Default: Low Latency)"]
+        E_Trade --> EC["PC/EC: Spanner,<br/>CockroachDB,<br/>Bigtable (Strong<br/>Consistency)"]
     end
 ```
 
@@ -54,19 +54,19 @@ The fundamental performance trade-off in modern databases comes down to disk acc
 
 ```mermaid
 flowchart LR
-    subgraph BTree["B+Tree Storage Engine (Postgres, InnoDB,<br/>WiredTiger)"]
+    subgraph BTree["B+Tree Storage Engine<br/>(Postgres, InnoDB,<br/>WiredTiger)"]
         Root["Root Node (Page 0)"] --> Internal["Internal Routing Pages"]
         Internal --> Leaf1["Leaf Page A (8KB/16KB)"]
         Internal --> Leaf2["Leaf Page B (8KB/16KB)"]
         Leaf1 <-->|Doubly Linked List| Leaf2
     end
 
-    subgraph LSM["LSM-Tree Storage Engine (RocksDB, Cassandra,<br/>Bigtable)"]
+    subgraph LSM["LSM-Tree Storage Engine<br/>(RocksDB, Cassandra,<br/>Bigtable)"]
         Write["Incoming Writes"] --> WAL["Write-Ahead Log (Disk)"]
-        Write --> MemTable["MemTable (In-Memory SkipList /<br/>RB-Tree)"]
-        MemTable -->|Flush when full| L0["Level 0 SSTables (Disk, Unsorted)"]
-        L0 -->|Compaction| L1["Level 1 SSTables (Key-Partitioned)"]
-        L1 -->|Compaction| L2["Level 2 SSTables (10x Size)"]
+        Write --> MemTable["MemTable (In-Memory<br/>SkipList /<br/>RB-Tree)"]
+        MemTable -->|Flush when full| L0["Level 0 SSTables (Disk,<br/>Unsorted)"]
+        L0 -->|Compaction| L1["Level 1 SSTables<br/>(Key-Partitioned)"]
+        L1 -->|Compaction| L2["Level 2 SSTables (10x<br/>Size)"]
     end
 ```
 

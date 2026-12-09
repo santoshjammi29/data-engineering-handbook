@@ -12,13 +12,13 @@
 
 **End-to-End AWS Pipeline Architecture:**
 ```mermaid
-flowchart LR
+flowchart TB
     A["Sources<br/>(IoT, CDC, APIs)"] -->|Kinesis Data Streams| B["Kinesis Firehose"]
     B -->|Micro-batch dump| C["Amazon S3<br/>(Raw Landing)"]
     C -->|"Crawlers / Catalog"| D["AWS Glue Data Catalog"]
     D -->|Distributed PySpark| E["AWS Glue Jobs / EMR"]
-    E -->|"Cleaned Parquet/Iceberg"| F["Amazon S3<br/>(Curated Lake)"]
-    F -->|Query Engine| G["Amazon Athena / Redshift Spectrum"]
+    E -->|"Cleaned<br/>Parquet/Iceberg"| F["Amazon S3<br/>(Curated Lake)"]
+    F -->|Query Engine| G["Amazon Athena / Redshift<br/>Spectrum"]
     G --> H["Amazon QuickSight / BI"]
 ```
 1. **Ingest:** Capture real-time events via Kinesis Data Streams and stream batch files to S3 via Kinesis Firehose.
@@ -51,6 +51,7 @@ AWS Glue is a fully managed, serverless ETL service built on Apache Spark.
 ### Q94: When will you use AWS Glue and when AWS Lambda?
 
 **Decision Framework:**
+
 | Criteria | AWS Lambda (Event-Driven Micro-ETL) | AWS Glue (Distributed Spark ETL) |
 | :--- | :--- | :--- |
 | **Data Size per Execution** | Megabytes ($< 500\text{MB}$). | Gigabytes to Terabytes ($> 1\text{GB}$). |

@@ -9,6 +9,7 @@
 ## 🧭 Interview Tiers & Role Mapping
 
 <!-- BEGIN GENERATED_INDEX -->
+
 *Manifest count: **5** tiered guides + **1** flashcard deck.*
 
 | Guide | Level | File |
@@ -19,6 +20,7 @@
 | Tier 4: DevOps Architect / Platform Engineering Lead — Strategy, Landing Zones & FinOps | `L4` | [`04_staff_data_platform_architect.md`](04_staff_data_platform_architect.md) |
 | Tier 5: DevSecOps, Production Support, SRE & Power BI Scenario Bank | `L3` | [`05_devsecops_and_production_support_scenarios.md`](05_devsecops_and_production_support_scenarios.md) |
 | 50-Card Active Recall Flashcard Deck | `L2` | [`06_flashcards_deck_50.md`](06_flashcards_deck_50.md) |
+
 <!-- END GENERATED_INDEX -->
 
 ---

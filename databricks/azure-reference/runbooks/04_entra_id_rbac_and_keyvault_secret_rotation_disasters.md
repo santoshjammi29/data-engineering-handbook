@@ -10,17 +10,17 @@
 
 ```mermaid
 flowchart TD
-    AuthAlert["🚨 Application Crashes with 401/403<br/>Authentication Failure"] --> IdentifyType{"What Identity Mechanism is Used?"}
+    AuthAlert["🚨 Application Crashes<br/>with 401/403<br/>Authentication Failure"] --> IdentifyType{"What Identity Mechanism<br/>is Used?"}
 
-    IdentifyType -->|"Service Principal (App<br/>Registration)"| SPTriage["Check Client Secret / Certificate<br/>Expiration"]
-    IdentifyType -->|"Azure Key Vault Secret Access"| KVTriage["Check Key Vault Access Policy vs<br/>RBAC Mode"]
-    IdentifyType -->|"Managed Identity"| MITriage["Check Role Assignment at Scope<br/>(Subscription/RG/Resource)"]
+    IdentifyType -->|"Service Principal (App<br/>Registration)"| SPTriage["Check Client Secret /<br/>Certificate<br/>Expiration"]
+    IdentifyType -->|"Azure Key Vault<br/>Secret Access"| KVTriage["Check Key Vault Access<br/>Policy vs<br/>RBAC Mode"]
+    IdentifyType -->|"Managed Identity"| MITriage["Check Role Assignment at<br/>Scope<br/>(Subscription/RG/Resource)"]
 
-    SPTriage --> SecretExpired{"Is Secret Expired in Entra ID?"}
-    SecretExpired -->|"Yes, Expired"| RotateSecret["Remediation: Generate new secret,<br/>update Key Vault, restart App"]
-    SecretExpired -->|"No, Secret Valid"| CheckPermissions["Verify API Permissions and Admin<br/>Consent"]
+    SPTriage --> SecretExpired{"Is Secret Expired in<br/>Entra ID?"}
+    SecretExpired -->|"Yes, Expired"| RotateSecret["Remediation: Generate<br/>new secret,<br/>update Key Vault,<br/>restart App"]
+    SecretExpired -->|"No, Secret Valid"| CheckPermissions["Verify API Permissions<br/>and Admin<br/>Consent"]
 
-    KVTriage --> FixKVRBAC["Remediation: Assign 'Key Vault<br/>Secrets User' role to Managed<br/>Identity"]
+    KVTriage --> FixKVRBAC["Remediation: Assign 'Key<br/>Vault<br/>Secrets User' role to<br/>Managed<br/>Identity"]
 ```
 
 ---

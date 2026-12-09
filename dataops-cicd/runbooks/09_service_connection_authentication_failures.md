@@ -11,17 +11,17 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: AzureCLI / Terraform / ARM Task<br/>Fails Auth or Authorization"] --> ErrType{"Error Code Pattern?"}
+    Alert["SEV-1 Alert: AzureCLI /<br/>Terraform / ARM Task<br/>Fails Auth or<br/>Authorization"] --> ErrType{"Error Code Pattern?"}
 
-    ErrType -->|"AADSTS70021: No matching federated identity"| CheckFIC["Step 1: Compare Entra App FIC Issuer / Subject<br/>Against AzDO Service Connection"]
-    ErrType -->|"AADSTS7000222 / 7000215: Expired Secret"| RotateOrWIF["Step 1: Convert Service Connection to<br/>Workload Identity Federation"]
-    ErrType -->|"AuthorizationFailed (HTTP 403)"| CheckRBAC["Step 1: Audit Subscription / RG RBAC<br/>and Key Vault / Storage Roles"]
-    ErrType -->|"Conditional Access / CAE / IP Block"| CheckCA["Step 1: Inspect Entra Workload ID<br/>Conditional Access Policies"]
+    ErrType -->|"AADSTS70021: No<br/>matching federated<br/>identity"| CheckFIC["Step 1: Compare Entra<br/>App FIC Issuer / Subject<br/>Against AzDO Service<br/>Connection"]
+    ErrType -->|"AADSTS7000222 /<br/>7000215: Expired<br/>Secret"| RotateOrWIF["Step 1: Convert Service<br/>Connection to<br/>Workload Identity<br/>Federation"]
+    ErrType -->|"AuthorizationFailed<br/>(HTTP 403)"| CheckRBAC["Step 1: Audit<br/>Subscription / RG RBAC<br/>and Key Vault / Storage<br/>Roles"]
+    ErrType -->|"Conditional Access /<br/>CAE / IP Block"| CheckCA["Step 1: Inspect Entra<br/>Workload ID<br/>Conditional Access<br/>Policies"]
 
-    CheckFIC --> FixSubject["Update Federated Credential Subject to<br/>sc://Org/Project/ServiceConnection"]
-    RotateOrWIF --> VerifySC["Verify Service Connection in AzDO UI"]
-    CheckRBAC --> AssignLeastPriv["Assign Scoped RBAC Role via IaC PR"]
-    CheckCA --> WhitelistWIF["Adjust Workload ID Policy or Agent NAT IP"]
+    CheckFIC --> FixSubject["Update Federated<br/>Credential Subject to<br/>sc://Org/Project/<br/>ServiceConnection"]
+    RotateOrWIF --> VerifySC["Verify Service<br/>Connection in AzDO UI"]
+    CheckRBAC --> AssignLeastPriv["Assign Scoped RBAC Role<br/>via IaC PR"]
+    CheckCA --> WhitelistWIF["Adjust Workload ID<br/>Policy or Agent NAT IP"]
 ```
 
 ---

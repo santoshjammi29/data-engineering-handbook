@@ -15,7 +15,7 @@ flowchart TD
     QueryTop --> RuleType{"Failing Alert<br/>Pattern?"}
 
     RuleType -->|"Static Row Count Fails Weekends / Holidays"| DynamicIQR["Switch to 14-Day Moving IQR or<br/>3-Sigma Baseline"]
-    RuleType -->|"Static Freshness Fires Before Batch Window"| ScheduleSLA["Align Alert Window to Expected Cron /<br/>ADF Trigger SLA"]
+    RuleType -->|"Static Freshness Fires Before Batch Window"| ScheduleSLA["Align Alert Window to<br/>Expected Cron / ADF<br/>Trigger SLA"]
     RuleType -->|"Duplicate Alerts for Same Upstream Failure"| CorrelateParent["Mute Child Alerts and Alert Only on<br/>Root-Cause Upstream Gate"]
 
     DynamicIQR --> ShadowTest["Run 7-Day Silent Shadow Validation"]

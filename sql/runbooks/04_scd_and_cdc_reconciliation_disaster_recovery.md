@@ -28,16 +28,16 @@ sequenceDiagram
     autonumber
     participant App as OLTP App
     participant CDC as Debezium / Kafka
-    participant DWH as SCD Type 2 Dimension Table
+    participant DWH as SCD Type 2<br/>Dimension Table
 
-    App->>CDC: Event 1 (10:00 AM): Customer moves to London
-    App->>CDC: Event 2 (10:05 AM): Customer moves to Paris
+    App->>CDC: Event 1 (10:00 AM): Customer moves<br/>to London
+    App->>CDC: Event 2 (10:05 AM): Customer moves<br/>to Paris
 
-    Note over CDC: Network delay on partition worker 1!
-    CDC->>DWH: Ingest Event 2 (10:05 AM Paris) -> Sets is_current = true
-    CDC->>DWH: Ingest Event 1 (10:00 AM London) -> LATE ARRIVAL!
+    Note over CDC: Network delay on partition worker<br/>1!
+    CDC->>DWH: Ingest Event 2 (10:05 AM Paris) →<br/>Sets is_current = true
+    CDC->>DWH: Ingest Event 1 (10:00 AM London) →<br/>LATE ARRIVAL!
 
-    Note over DWH: CORRUPTED TIMELINE! Both records marked active, or invalid date overlap!
+    Note over DWH: CORRUPTED TIMELINE! Both records<br/>marked active, or invalid date<br/>overlap!
 ```
 
 ---

@@ -11,12 +11,12 @@
 ## 1. End-to-End Power BI & Fabric CI/CD Architecture
 
 ```mermaid
-flowchart LR
-    PBI["Power BI Desktop<br/>PBIP (TMDL + PBIR) in Git"] -->|"PR + Validation"| Repo["Azure Repos / GitHub<br/>(main branch)"]
-    Repo -->|"Git Sync (updateFromGit)"| DevWS["DEV Workspace<br/>(pbi-ebdp-dev-banking)"]
-    DevWS -->|"REST API: deployAll + Deployment Rules"| TestWS["TEST / SIT Workspaces<br/>(Rebind SQL & Gateway)"]
+flowchart TB
+    PBI["Power BI Desktop PBIP<br/>(TMDL + PBIR) in Git"] -->|"PR + Validation"| Repo["Azure Repos / GitHub<br/>(main branch)"]
+    Repo -->|"Git Sync<br/>(updateFromGit)"| DevWS["DEV Workspace<br/>(pbi-ebdp-dev-banking)"]
+    DevWS -->|"REST API: deployAll<br/>+ Deployment Rules"| TestWS["TEST / SIT Workspaces<br/>(Rebind SQL & Gateway)"]
     TestWS -->|"ADO Approval Gate"| UatWS["UAT Workspace<br/>(Business Sign-Off)"]
-    UatWS -->|"CRQ + Service Principal"| ProdWS["PROD Workspace<br/>(pbi-ebdp-prod-banking)"]
+    UatWS -->|"CRQ + Service<br/>Principal"| ProdWS["PROD Workspace<br/>(pbi-ebdp-prod-banking)"]
     ProdWS -->|"Post-Deploy Refresh API"| Refresh["Semantic Model Refresh<br/>& Smoke Verification"]
 ```
 

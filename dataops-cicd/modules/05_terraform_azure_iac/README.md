@@ -28,13 +28,13 @@ Declarative Infrastructure as Code (IaC) requires **centralized, locked remote s
 ## 2. Enterprise Terraform CI/CD Architecture
 
 ```mermaid
-flowchart LR
-    PR["Pull Request to main"] -->|"fmt + validate + tflint"| PlanPR["PR Stage: terraform plan<br/>Read-Only Preview in PR"]
-    Main["Merge to main"] -->|"CI Stage"| PlanArtifact["Save tfplan + Checkov Scan<br/>PublishPipelineArtifact@1"]
+flowchart TB
+    PR["Pull Request to main"] -->|"fmt + validate +<br/>tflint"| PlanPR["PR Stage: terraform plan<br/>Read-Only Preview in PR"]
+    Main["Merge to main"] -->|"CI Stage"| PlanArtifact["Save tfplan + Checkov<br/>Scan<br/>PublishPipelineArtifact@1"]
     PlanArtifact -->|"DEV Auto-Apply"| ApplyDev["Apply DEV<br/>backend: dev.tfstate"]
-    ApplyDev -->|"Manual Approval + Plan Review"| ApplyProd["Apply PROD<br/>backend: prod.tfstate"]
-    ApplyDev -.->|"OIDC Token + Blob Lease"| BlobState[("Azure Blob tfstate<br/>Versioning + Soft Delete")]
-    ApplyProd -.->|"OIDC Token + Blob Lease"| BlobState
+    ApplyDev -->|"Manual Approval +<br/>Plan Review"| ApplyProd["Apply PROD<br/>backend: prod.tfstate"]
+    ApplyDev -.->|"OIDC Token + Blob<br/>Lease"| BlobState[("Azure Blob tfstate<br/>Versioning + Soft Delete")]
+    ApplyProd -.->|"OIDC Token + Blob<br/>Lease"| BlobState
 ```
 
 ---

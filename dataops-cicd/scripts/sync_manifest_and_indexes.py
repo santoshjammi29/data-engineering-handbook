@@ -110,11 +110,11 @@ def _render_readme(manifest: dict, versions: dict) -> str:
         "## Architecture Flow",
         "",
         "```mermaid",
-        "flowchart LR",
+        "flowchart TB",
         '    PR["PR Validation + DevSecOps<br/>YAML, TF, .sqlproj, Gitleaks"] -->|"Build Once"| Pkg["Immutable Artifacts<br/>DACPAC + Bundle + SBOM"]',
-        '    Pkg -->|"Entra WIF OIDC"| NonProd["DEV -> TEST -> SIT -> UAT<br/>Smoke & Approval Gates"]',
-        '    NonProd -->|"CAB + Exclusive Lock"| Prod["PROD Release<br/>Azure SQL, ADF, Logic Apps, Fabric"]',
-        '    Prod -->|"Telemetry & Recovery"| Ops["Azure Monitor KQL & Runbooks"]',
+        '    Pkg -->|"Entra WIF OIDC"| NonProd["DEV → TEST → SIT → UAT<br/>Smoke & Approval Gates"]',
+        '    NonProd -->|"CAB + Exclusive Lock"| Prod["PROD Release<br/>SQL, ADF, Logic Apps, Fabric"]',
+        '    Prod -->|"Telemetry & Recovery"| Ops["Azure Monitor KQL &<br/>Runbooks"]',
         "```",
         "",
         "<a id=\"quickstart--local-validation\"></a>",
@@ -230,7 +230,7 @@ def _render_docs_index(manifest: dict, versions: dict) -> str:
 
 def _replace_generated_block(path: Path, block_lines: list[str]) -> str:
     content = path.read_text(encoding="utf-8")
-    block = "\n".join([BEGIN_MARKER, *block_lines, END_MARKER])
+    block = "\n".join([BEGIN_MARKER, "", *block_lines, "", END_MARKER])
     if BEGIN_MARKER in content and END_MARKER in content:
         pre = content.split(BEGIN_MARKER, 1)[0]
         post = content.split(END_MARKER, 1)[1]

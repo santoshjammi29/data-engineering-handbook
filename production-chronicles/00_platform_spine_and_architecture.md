@@ -31,54 +31,59 @@ FinScale executes a zero-downtime, dual-run migration onto a governed **Azure La
 ## 2. End-to-End Architecture Diagram
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SRC["Operational & Legacy Sources"]
-        SQL["On-Prem / IaaS SQL Server (SSMS & T-SQL)"]
-        SAAS["Payment Gateway & SaaS APIs (REST / Webhook)"]
-        SYN["Azure Synapse Dedicated SQL Pool (Legacy DW1000c)"]
+        direction TB
+        SQL["On-Prem / IaaS<br/>SQL Server (SSMS & T-SQL)"]
+        SAAS["Payment Gateway &<br/>SaaS APIs (REST)"]
+        SYN["Azure Synapse<br/>Dedicated Pool (DW1000c)"]
     end
 
     subgraph ING["Orchestration & Ingestion"]
-        SHIR["SHIR Cluster (ExpressRoute)"]
-        ADF["Azure Data Factory (Managed VNet IR)"]
+        direction TB
+        SHIR["SHIR Cluster<br/>(ExpressRoute)"]
+        ADF["Azure Data Factory<br/>(Managed VNet IR)"]
     end
 
-    subgraph LH["Azure Databricks Medallion Lakehouse (Unity Catalog)"]
-        BRZ["ADLS Gen2 Bronze (Raw Append + Audit)"]
-        SLV["ADLS Gen2 Silver (CDC Merge + DQ Quarantine)"]
-        GLD["ADLS Gen2 Gold (Delta 3.2+ Liquid Clustering + V-Order)"]
-        DBX["Databricks Compute (PySpark / Spark SQL / Photon)"]
+    subgraph LH["Databricks Medallion (Unity Catalog)"]
+        direction TB
+        BRZ["ADLS Bronze<br/>(Raw Append)"]
+        DBX["Databricks Compute<br/>(PySpark / Photon)"]
+        SLV["ADLS Silver<br/>(CDC Merge + DQ)"]
+        GLD["ADLS Gold<br/>(Liquid Cluster + V-Order)"]
     end
 
-    subgraph FAB["Serving & Semantic BI Tier"]
-        OL["Microsoft Fabric OneLake (Zero-Copy Shortcuts)"]
-        PBI["Power BI Semantic Model (Direct Lake / TMDL / .pbip)"]
+    subgraph FAB["Serving & BI Tier"]
+        direction TB
+        OL["Fabric OneLake<br/>(Zero-Copy Shortcuts)"]
+        PBI["Power BI Model<br/>(Direct Lake / TMDL)"]
     end
 
     subgraph DEVOPS["Control Plane (Zero-Trust CI/CD)"]
-        ADO["Azure DevOps YAML (OIDC WIF + DevSecOps Gates)"]
-        KV["Azure Key Vault & Entra ID Managed Identities"]
+        direction TB
+        ADO["Azure DevOps YAML<br/>(OIDC WIF & DevSecOps)"]
+        KV["Azure Key Vault &<br/>Managed Identities"]
     end
 
-    SQL -->|"Change Tracking LSN & Keyset Read"| SHIR
-    SHIR -->|"Encrypted Tunnel (TLS 1.3)"| ADF
-    SAAS -->|"Private Endpoint / OAuth2"| ADF
-    ADF -->|"Copy Activity (Parquet Landing)"| BRZ
-    ADF -->|"Jobs Run Now (2.1 API + Params)"| DBX
+    SQL -->|"Change Tracking<br/>LSN Read"| SHIR
+    SHIR -->|"TLS 1.3 Tunnel"| ADF
+    SAAS -->|"Private Endpoint<br/>OAuth2"| ADF
+    ADF -->|"Parquet Copy"| BRZ
+    ADF -->|"Jobs Run Now<br/>(2.1 API)"| DBX
     BRZ --> DBX
     DBX --> SLV
     SLV --> GLD
-    SYN -.->|"Dual-Run Parquet Export & Parity Check"| GLD
-    GLD -->|"OneLake Shortcut (abfss)"| OL
-    OL -->|"Direct Lake Column Framing"| PBI
+    SYN -.->|"Dual-Run Parity"| GLD
+    GLD -->|"OneLake Shortcut<br/>(abfss)"| OL
+    OL -->|"Direct Lake<br/>Framing"| PBI
 
-    ADO -->|"Deploys Bicep & ARM (ADF)"| ADF
-    ADO -->|"Deploys .dacpac (SqlPackage)"| SQL
-    ADO -->|"Deploys DABs (Databricks)"| DBX
-    ADO -->|"Deploys fabric-cicd"| OL
-    ADO -->|"Deploys .pbip & XMLA"| PBI
-    KV -.->|"RBAC & Federated Token Auth"| ADF
-    KV -.->|"Storage Credential & UC Access"| DBX
+    ADO -.->|"Bicep & ARM"| ADF
+    ADO -.->|".dacpac"| SQL
+    ADO -.->|"DABs Bundle"| DBX
+    ADO -.->|"fabric-cicd"| OL
+    ADO -.->|".pbip & XMLA"| PBI
+    KV -.->|"Federated Auth"| ADF
+    KV -.->|"Storage Creds"| DBX
 ```
 
 ---
@@ -88,33 +93,34 @@ flowchart LR
 FinScale prohibits long-lived service principal secrets (`client_secret`), SAS tokens, and storage account keys in CI/CD variable groups or runtime notebooks. Every deployment exchanges a short-lived Git/Pipeline OIDC JWT for an Entra ID access token scoped to the target environment.
 
 ```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 115, 'boxMargin': 6}}}%%
 sequenceDiagram
     autonumber
-    actor Dev as Data Engineer
-    participant PR as Azure Repos Pull Request
-    participant CI as Azure DevOps CI Agent
-    participant Sec as DevSecOps Scanners (Gitleaks / Checkov / Trivy)
-    participant Entra as Microsoft Entra ID (OIDC WIF)
-    participant UAT as UAT Environment (Approval Gate)
-    participant Prod as PROD Platform (Bicep / DacPac / ADF / DABs / Fabric / PBI)
+    actor Dev as Data<br/>Engineer
+    participant PR as Azure<br/>Repos PR
+    participant CI as AzDO<br/>CI Agent
+    participant Sec as DevSecOps<br/>Scanners
+    participant Entra as Entra ID<br/>(OIDC)
+    participant UAT as UAT<br/>Env
+    participant Prod as PROD<br/>Platform
 
-    Dev->>PR: Push feature branch (SQL, PySpark, DABs, TMDL, Bicep)
+    Dev->>PR: Push feature branch<br/>(SQL, PySpark, DABs, Bicep)
     PR->>CI: Trigger PR validation pipeline
-    CI->>Sec: Run secret scan, IaC policy check, and container CVE scan
-    Sec-->CI: Zero critical findings (SARIF uploaded)
-    CI->>CI: Run sqlfluff, pytest, databricks bundle validate, and build immutable artifact
-    CI-->PR: Mark build checks green for peer review
-    Dev->>PR: Complete 2-reviewer code approval and merge to main
-    CI->>Entra: Request federated OIDC token for UAT Service Connection
-    Entra-->CI: Issue short-lived JWT scoped to rg-finscale-data-uat
-    CI->>UAT: Deploy Bicep, .dacpac, ADF ARM, DABs, fabric-cicd, and .pbip
-    UAT->>UAT: Execute synthetic ledger smoke test and Direct Lake framing check
-    UAT-->Prod: Request manual CAB / Staff Engineer environment approval
-    CI->>Entra: Request federated OIDC token for PROD Service Connection
-    Entra-->CI: Issue short-lived JWT scoped to rg-finscale-data-prod
-    CI->>Prod: Deploy immutable CI artifact across all 6 data stacks
-    Prod-->CI: Verify post-deploy health, UC permissions, and SLA heartbeat
-    Note over CI,Prod: Build-once artifact promotion with zero static secrets and automated smoke gate
+    CI->>Sec: Run Gitleaks, Checkov,<br/>and Trivy CVE scans
+    Sec-->CI: Zero critical findings<br/>(SARIF uploaded)
+    CI->>CI: Run sqlfluff, pytest, DABs<br/>validate, build artifact
+    CI-->PR: Mark PR checks green
+    Dev->>PR: Complete 2-reviewer approval<br/>and merge to main
+    CI->>Entra: Request OIDC token<br/>for UAT connection
+    Entra-->CI: Issue short-lived JWT<br/>(rg-finscale-data-uat)
+    CI->>UAT: Deploy Bicep, .dacpac, ADF,<br/>DABs, fabric-cicd, .pbip
+    UAT->>UAT: Run ledger smoke test<br/>& Direct Lake check
+    UAT-->Prod: Request manual CAB<br/>environment approval
+    CI->>Entra: Request OIDC token<br/>for PROD connection
+    Entra-->CI: Issue short-lived JWT<br/>(rg-finscale-data-prod)
+    CI->>Prod: Deploy immutable CI artifact<br/>across all 6 data stacks
+    Prod-->CI: Verify health, UC ACLs,<br/>and SLA heartbeat
+    Note over CI,Prod: Build-once promotion with zero<br/>static secrets & smoke gate
 ```
 
 ---

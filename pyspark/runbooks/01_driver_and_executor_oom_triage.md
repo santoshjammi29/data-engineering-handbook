@@ -9,21 +9,21 @@
 ## 1. Emergency Decision Tree
 
 ```mermaid
-flowchart TD
-    Start["🚨 Spark Job Fails with OOM /<br/>Container Killed"] --> CheckWhere{"Where Did the Failure Occur?"}
+flowchart LR
+    Start["🚨 Spark Job Fails with<br/>OOM / Container Killed"] --> CheckWhere{"Where Did the Failure<br/>Occur?"}
 
-    CheckWhere -->|"Driver Node Crashed"| DriverTriage["Driver OOM Triage"]
+    CheckWhere -->|"Driver Node<br/>Crashed"| DriverTriage["Driver OOM Triage"]
     CheckWhere -->|"Executor Node Died"| ExecTriage["Executor OOM Triage"]
 
-    DriverTriage --> CheckDriverCause{"Identify Driver Crash Cause"}
-    CheckDriverCause -->|"df.collect() / take(1000000)"| FixCollect["Anti-Pattern: Action Pulled Entire<br/>Dataset to Driver<br/>Fix: Replace with .write.parquet()<br/>or .limit(10)"]
-    CheckDriverCause -->|"Broadcast Join Table &gt; 2GB"| FixBroadcast["Table Exceeded Driver Broadcast<br/>Buffer<br/>Fix: Increase<br/>spark.driver.maxResultSize or<br/>switch to SMJ"]
-    CheckDriverCause -->|"Too Many Partitions / Metadata"| FixMetadata["Metadata Overhead (1M+ partitions)<br/>Fix: Coalesce partitions, compact<br/>Delta table"]
+    DriverTriage --> CheckDriverCause{"Identify Driver Crash<br/>Cause"}
+    CheckDriverCause -->|"df.collect() /<br/>take(1000000)"| FixCollect["Anti-Pattern: Action<br/>Pulled Entire<br/>Dataset to Driver<br/>Fix: Replace with<br/>.write.parquet()<br/>or .limit(10)"]
+    CheckDriverCause -->|"Broadcast Join<br/>Table &gt; 2GB"| FixBroadcast["Table Exceeded Driver<br/>Broadcast Buffer Fix:<br/>Increase<br/>spark.driver.maxResultSize<br/>or switch to SMJ"]
+    CheckDriverCause -->|"Too Many<br/>Partitions /<br/>Metadata"| FixMetadata["Metadata Overhead (1M+<br/>partitions) Fix:<br/>Coalesce partitions,<br/>compact Delta table"]
 
-    ExecTriage --> CheckExecCause{"Examine Executor Error Log"}
-    CheckExecCause -->|"Java heap space"| FixHeap["Heap Exhaustion in Execution Pool<br/>Fix: Increase<br/>spark.executor.memory, repartition<br/>skewed data"]
-    CheckExecCause -->|"Exit code 137 / OS OOM Killer"| FixOverhead["Off-Heap / Overhead Starvation<br/>(PyArrow/Native C++)<br/>Fix: Bump<br/>spark.executor.memoryOverhead to<br/>20-30%"]
-    CheckExecCause -->|"GC overhead limit exceeded"| FixGC["Severe JVM Garbage Collection<br/>Pauses<br/>Fix: Switch to G1GC, avoid custom<br/>Python UDF row looping"]
+    ExecTriage --> CheckExecCause{"Examine Executor Error<br/>Log"}
+    CheckExecCause -->|"Java heap space"| FixHeap["Heap Exhaustion in<br/>Execution Pool<br/>Fix: Increase<br/>spark.executor.memory,<br/>repartition<br/>skewed data"]
+    CheckExecCause -->|"Exit code 137 / OS<br/>OOM Killer"| FixOverhead["Off-Heap / Overhead<br/>Starvation<br/>(PyArrow/Native C++)<br/>Fix: Bump<br/>spark.executor.memoryOverhead<br/>to 20-30%"]
+    CheckExecCause -->|"GC overhead limit<br/>exceeded"| FixGC["Severe JVM Garbage<br/>Collection Pauses Fix:<br/>Switch to G1GC, avoid<br/>custom Python UDF row<br/>looping"]
 ```
 
 ---

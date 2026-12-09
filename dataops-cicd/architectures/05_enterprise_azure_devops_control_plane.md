@@ -21,26 +21,26 @@ In regulated enterprises (banking, financial services, healthcare), **CI/CD runn
 
 ```mermaid
 flowchart TD
-    subgraph GovernanceRepo["1. Central Platform Governance (Protected Repo)"]
+    subgraph GovernanceRepo["1. Central Platform<br/>Governance (Protected Repo)"]
         CoreTemplates["platform-templates Repo<br/>(SemVer Tags v2.x.y)"]
-        PolicyChecks["Required Template Check +<br/>Branch Control + Approvals"]
+        PolicyChecks["Required Template Check<br/>+ Branch Control +<br/>Approvals"]
     end
 
     subgraph AppRepo["2. Domain Team Repository"]
-        AppYAML["azure-pipelines.yml<br/>(Extends Central Template)"]
-        AppCode["Terraform / .sqlproj / ADF /<br/>Logic Apps / DABs"]
+        AppYAML["azure-pipelines.yml<br/>(Extends Central<br/>Template)"]
+        AppCode["Terraform / .sqlproj /<br/>ADF /<br/>Logic Apps / DABs"]
     end
 
-    subgraph ControlPlane["3. Azure DevOps Multi-Stage Pipeline"]
-        CI["Stage 1: Build, Lint, Test, Trivy/Gitleaks<br/>(Publish Immutable Artifacts)"]
+    subgraph ControlPlane["3. Azure DevOps Multi-Stage<br/>Pipeline"]
+        CI["Stage 1: Build, Lint,<br/>Test, Trivy/Gitleaks<br/>(Publish Immutable<br/>Artifacts)"]
         Dev["Stage 2: Deploy Dev<br/>(Auto on main)"]
-        Stg["Stage 3: Deploy Staging +<br/>Smoke / DeployReport Gate"]
-        Prod["Stage 4: Deploy Prod<br/>(CAB Approval + Sequential Lock)"]
+        Stg["Stage 3: Deploy Staging<br/>+ Smoke / DeployReport<br/>Gate"]
+        Prod["Stage 4: Deploy Prod<br/>(CAB Approval +<br/>Sequential Lock)"]
     end
 
-    subgraph PrivateExec["4. Private VNet Execution & Identity"]
-        AgentPool["Managed DevOps Pool / VMSS Agents<br/>(No Public Inbound, Private DNS)"]
-        WIF["Entra ID Workload Identity Federation<br/>(OIDC JWT Exchange, Zero Secrets)"]
+    subgraph PrivateExec["4. Private VNet Execution &<br/>Identity"]
+        AgentPool["Managed DevOps Pool /<br/>VMSS Agents<br/>(No Public Inbound,<br/>Private DNS)"]
+        WIF["Entra ID Workload<br/>Identity Federation<br/>(OIDC JWT Exchange, Zero<br/>Secrets)"]
         KV["Private Link Key Vault<br/>(Runtime Secrets Only)"]
     end
 

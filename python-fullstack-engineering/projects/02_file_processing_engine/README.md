@@ -6,9 +6,9 @@ Ingest batch banking CSV files deterministically while routing malformed amounts
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     CSV["Synthetic CSV Feed"] -->|"Stream Reader"| VAL["Decimal + ISO Validator"]
-    VAL -->|"Valid"| TOT["Control Total Accumulator"]
+    VAL -->|"Valid"| TOT["Control Total<br/>Accumulator"]
     VAL -->|"Invalid"| DLQ["Dead-Letter Quarantine"]
 ```
 

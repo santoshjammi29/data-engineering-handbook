@@ -6,7 +6,7 @@ Search synthetic banking customers by segment while enforcing PII masking on ema
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     CLI["CLI Operator"] -->|"Segment Filter"| LOAD["CSV Customer Reader"] --> MASK["PII Email Masker"] --> OUT["Masked Customer Summary"]
 ```
 

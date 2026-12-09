@@ -32,12 +32,12 @@ Technical automation alone fails when organizational incentives are broken. Silo
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Platform["Platform Team<br/>Golden Paths, Templates, Landing Zones"] -->|"Self-Service as a Product"| StreamA["Stream-Aligned Squad A<br/>(Payments Data)"]
-    Platform -->|"Self-Service as a Product"| StreamB["Stream-Aligned Squad B<br/>(Risk & Regulatory)"]
-    Enabling["Enabling Team / CoE<br/>Coaching, DORA Reviews, Pairing"] -.->|"Upskill (Temporary)"| StreamA
+flowchart TB
+    Platform["Platform Team<br/>Golden Paths, Templates,<br/>Landing Zones"] -->|"Self-Service as a<br/>Product"| StreamA["Stream-Aligned Squad A<br/>(Payments Data)"]
+    Platform -->|"Self-Service as a<br/>Product"| StreamB["Stream-Aligned Squad B<br/>(Risk & Regulatory)"]
+    Enabling["Enabling Team / CoE<br/>Coaching, DORA Reviews,<br/>Pairing"] -.->|"Upskill (Temporary)"| StreamA
     Enabling -.->|"Upskill (Temporary)"| StreamB
-    StreamA -->|"Owns Runtime SLOs & On-Call"| Prod["Production Workloads"]
+    StreamA -->|"Owns Runtime SLOs &<br/>On-Call"| Prod["Production Workloads"]
 ```
 
 ### Technical Mechanics
@@ -98,9 +98,9 @@ flowchart TD
     Root["Tenant Root Group"] --> Org["mg-enterprise-root"]
     Org --> Plat["mg-platform"]
     Org --> LZ["mg-landing-zones"]
-    Org --> Sand["mg-sandbox (Auto-Budget Cap)"]
-    Plat --> SubConn["sub-connectivity-hub<br/>Azure Firewall + Private DNS"]
-    Plat --> SubMgmt["sub-management<br/>Central Log Analytics + Sentinel"]
+    Org --> Sand["mg-sandbox (Auto-Budget<br/>Cap)"]
+    Plat --> SubConn["sub-connectivity-hub<br/>Azure Firewall + Private<br/>DNS"]
+    Plat --> SubMgmt["sub-management<br/>Central Log Analytics +<br/>Sentinel"]
     LZ --> Corp["mg-corp (Private Only)"]
     Corp --> SubNonProd["sub-data-nonprod<br/>DEV / TEST / UAT"]
     Corp --> SubProd["sub-data-prod<br/>PROD Regulated"]
@@ -156,12 +156,12 @@ Without automated Landing Zones, onboarding a new banking data product takes 4�
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Req["Squad Onboarding PR<br/>(vending/payments-domain.tfvars)"] -->|"Approved by Platform"| Vend["Terraform Subscription Vending Pipeline"]
-    Vend --> Sub["1. Provision / Configure Subscription"]
-    Sub --> Net["2. Create Spoke VNet + Peer to Hub + Link Private DNS"]
-    Net --> Pol["3. Assign Corp Azure Policies + Diagnostic Settings"]
-    Pol --> Id["4. Create UAMI + WIF Federated Credential + AzDO Project Scopes"]
+flowchart TB
+    Req["Squad Onboarding PR<br/>(vending/<br/>payments-domain.tfvars)"] -->|"Approved by Platform"| Vend["Terraform Subscription<br/>Vending Pipeline"]
+    Vend --> Sub["1. Provision / Configure<br/>Subscription"]
+    Sub --> Net["2. Create Spoke VNet +<br/>Peer to Hub + Link<br/>Private DNS"]
+    Net --> Pol["3. Assign Corp Azure<br/>Policies + Diagnostic<br/>Settings"]
+    Pol --> Id["4. Create UAMI + WIF<br/>Federated Credential +<br/>AzDO Project Scopes"]
 ```
 
 ### Technical Mechanics
@@ -225,7 +225,7 @@ When 60 squads author independent pipelines, a single team disabling `BlockOnPos
 ### Architecture
 ```mermaid
 flowchart TB
-    Policy["Org Security Settings<br/>Limit Job Auth Scope, No Fork Secrets"] --> Check["Required Template Check<br/>on All UAT/PROD Service Connections"]
+    Policy["Org Security Settings<br/>Limit Job Auth Scope, No<br/>Fork Secrets"] --> Check["Required Template Check<br/>on All UAT/PROD Service Connections"]
     Check --> MasterExt["Central extends/master-data-pipeline.yml"]
     MasterExt --> MandatoryPre["Pre-Steps: Gitleaks + Trivy + SBOM"]
     MasterExt --> SquadSteps["Squad Parameters: Build/Test Steps"]
@@ -293,10 +293,10 @@ Most organizations focus exclusively on "Day 1" provisioning (`terraform apply`)
 
 ### Architecture
 ```mermaid
-flowchart LR
-    V1["Module v1.x"] -->|"Automated Canary Test + Changelog"| V2["Module v2.x"]
+flowchart TB
+    V1["Module v1.x"] -->|"Automated Canary<br/>Test + Changelog"| V2["Module v2.x"]
     Live["Live Azure Resources"] -->|"Nightly Read-Only Plan"| Drift{"Drift Detected?<br/>(Exit Code 2)"}
-    Drift -->|"Yes"| Alert["Alert Domain Owner + Auto-Ticket"]
+    Drift -->|"Yes"| Alert["Alert Domain Owner +<br/>Auto-Ticket"]
     Drift -->|"No"| Clean["Healthy Parity"]
     PR["Ephemeral PR Environment"] -->|"PR Closed / Merged"| Destroy["Scheduled Auto-Destroy"]
 ```
@@ -369,7 +369,7 @@ flowchart TB
     Golden --> Modules["Verified Terraform / Bicep Modules"]
     Golden --> Templates["Standardized YAML extends: Templates"]
     Golden --> Obs["Out-of-the-Box Azure Monitor + FinOps"]
-    Modules & Templates & Obs --> Devs["Data & App Engineers<br/>Deploy Faster with Less Cognitive Load"]
+    Modules & Templates & Obs --> Devs["Data & App Engineers<br/>Deploy Faster with Less<br/>Cognitive Load"]
 ```
 
 ### Technical Mechanics
@@ -421,12 +421,12 @@ Even with great Terraform modules and YAML templates in Git, discovering *which*
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Dev["Engineer in IDP Portal<br/>(Backstage / Azure Dev Environments)"] -->|"Select 'New Azure Data Domain' Template"| Scaffolder["Scaffolder Engine"]
-    Scaffolder -->|"1. Create Repo"| AzDO["Azure Repos + Branch Policies"]
-    Scaffolder -->|"2. Open Vending PR"| IaC["Terraform Landing Zone + WIF"]
-    Scaffolder -->|"3. Wire CI/CD"| Pipe["Azure Pipelines extends: Framework"]
-    AzDO & IaC & Pipe --> Catalog["Service Catalog & Ownership Graph<br/>Docs, SLOs, Runbooks, Cost"]
+flowchart TB
+    Dev["Engineer in IDP Portal<br/>(Backstage / Azure Dev<br/>Environments)"] -->|"Select 'New Azure<br/>Data Domain'<br/>Template"| Scaffolder["Scaffolder Engine"]
+    Scaffolder -->|"1. Create Repo"| AzDO["Azure Repos + Branch<br/>Policies"]
+    Scaffolder -->|"2. Open Vending PR"| IaC["Terraform Landing Zone +<br/>WIF"]
+    Scaffolder -->|"3. Wire CI/CD"| Pipe["Azure Pipelines extends:<br/>Framework"]
+    AzDO & IaC & Pipe --> Catalog["Service Catalog &<br/>Ownership Graph Docs,<br/>SLOs, Runbooks, Cost"]
 ```
 
 ### Technical Mechanics
@@ -488,11 +488,11 @@ Demanding "100% uptime and zero failures" freezes innovation and encourages hidd
 
 ### Architecture
 ```mermaid
-flowchart LR
-    SLI["Measured SLIs<br/>Data Freshness, Pipeline Success %, SQL Latency"] --> SLO["SLO Target (e.g., 99.9% Monthly)"]
+flowchart TB
+    SLI["Measured SLIs<br/>Data Freshness, Pipeline<br/>Success %, SQL Latency"] --> SLO["SLO Target (e.g., 99.9%<br/>Monthly)"]
     SLO --> Budget{"Error Budget Remaining?"}
-    Budget -->|"Healthy (above 0%)"| Ship["Continue Feature Releases & Experiments"]
-    Budget -->|"Exhausted (0%)"| Freeze["Prioritize Reliability, Hardening & Toil Reduction"]
+    Budget -->|"Healthy (above 0%)"| Ship["Continue Feature<br/>Releases & Experiments"]
+    Budget -->|"Exhausted (0%)"| Freeze["Prioritize Reliability,<br/>Hardening & Toil<br/>Reduction"]
 ```
 
 ### Technical Mechanics
@@ -553,11 +553,11 @@ Cloud data platforms scale spend effortlessly—forgotten Databricks clusters, o
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Tags["Mandatory IaC Tags<br/>CostCenter, Domain, Env"] --> Export["Azure Cost Management Exports"]
-    Export --> Analyze["FinOps Hub / Power BI<br/>Unit Economics (Cost per Pipeline / TB)"]
-    Analyze --> Optimize["Automated Optimization<br/>Dev Auto-Pause, Spot/RI, ADLS Lifecycle"]
-    PR["Terraform PR"] -->|"Infracost / Budget Check"| Guard["Shift-Left Cost Gate Before Apply"]
+flowchart TB
+    Tags["Mandatory IaC Tags<br/>CostCenter, Domain, Env"] --> Export["Azure Cost Management<br/>Exports"]
+    Export --> Analyze["FinOps Hub / Power BI<br/>Unit Economics (Cost per<br/>Pipeline / TB)"]
+    Analyze --> Optimize["Automated Optimization<br/>Dev Auto-Pause, Spot/RI,<br/>ADLS Lifecycle"]
+    PR["Terraform PR"] -->|"Infracost / Budget<br/>Check"| Guard["Shift-Left Cost Gate<br/>Before Apply"]
 ```
 
 ### Technical Mechanics
@@ -633,8 +633,8 @@ In financial services and regulated enterprises, security cannot depend on devel
 ### Architecture
 ```mermaid
 flowchart TB
-    Entra["Zero Trust Identity<br/>Entra PIM (Just-in-Time) + WIF OIDC"] --> Policy["Preventive Guardrails<br/>Azure Policy (Deny Public Access / Enforce TLS 1.2)"]
-    Policy --> Data["Encrypted Data Plane<br/>CMK Key Vault + Private Endpoints + RBAC"]
+    Entra["Zero Trust Identity<br/>Entra PIM (Just-in-Time) + WIF OIDC"] --> Policy["Preventive Guardrails<br/>Azure Policy (Deny<br/>Public Access / Enforce<br/>TLS 1.2)"]
+    Policy --> Data["Encrypted Data Plane CMK<br/>Key Vault + Private<br/>Endpoints + RBAC"]
     Data --> Posture["Continuous CSPM<br/>Defender for Cloud + Sentinel Audit"]
 ```
 
@@ -694,12 +694,12 @@ flowchart LR
         ADLS1["ADLS Gen2 (GZRS)"]
         ADF1["ADF / Logic Apps Active"]
     end
-    subgraph Secondary["Paired / DR Region: North Europe"]
-        SQL2["Azure SQL Geo-Replica<br/>(Failover Group Listener)"]
+    subgraph Secondary["Paired / DR Region: North<br/>Europe"]
+        SQL2["Azure SQL Geo-Replica<br/>(Failover Group<br/>Listener)"]
         ADLS2["ADLS Read-Only Geo-Copy"]
-        IaC2["Terraform Multi-Region / Passive Standby"]
+        IaC2["Terraform Multi-Region /<br/>Passive Standby"]
     end
-    SQL1 -->|"Async Geo-Replication (RPO under 5s)"| SQL2
+    SQL1 -->|"Async<br/>Geo-Replication (RPO<br/>under 5s)"| SQL2
     ADLS1 -->|"Geo-Replication"| ADLS2
 ```
 
@@ -774,10 +774,10 @@ At Principal/Lead level, projects rarely fail due to missing HCL syntax—they f
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Problem["Enterprise Problem<br/>(e.g., Slow Manual Releases)"] --> TDR["TDR / RFC Document<br/>Options, Trade-Offs, Cost, Security"]
-    TDR --> Align["Stakeholder Alignment<br/>Squads, InfoSec, FinOps, Architecture"]
-    Align --> Pilot["Thin Vertical Slice Pilot<br/>(1 Domain in PROD)"]
+flowchart TB
+    Problem["Enterprise Problem<br/>(e.g., Slow Manual<br/>Releases)"] --> TDR["TDR / RFC Document<br/>Options, Trade-Offs,<br/>Cost, Security"]
+    TDR --> Align["Stakeholder Alignment<br/>Squads, InfoSec, FinOps,<br/>Architecture"]
+    Align --> Pilot["Thin Vertical Slice<br/>Pilot<br/>(1 Domain in PROD)"]
     Pilot --> Scale["Rollout & Measure<br/>DORA Metrics & Adoption"]
 ```
 
@@ -832,11 +832,11 @@ A Staff/Lead engineer multiplies impact not by personally writing 100% of the or
 
 ### Architecture
 ```mermaid
-flowchart LR
-    Std["Clear Written Standards<br/>PR Checklists, Naming, Linters"] --> Auto["Automated Enforcement<br/>Pre-Commit, CI Checks, Ruff/TFLint"]
-    Auto --> Review["High-Signal Human PR Reviews<br/>Architecture, Security, Blast Radius"]
-    Review --> Guild["Mentoring & Guilds<br/>Brown Bags, Game Days, Pairing"]
-    Guild --> Growth["Engineers Progress L1 → L2 → L3 → L4"]
+flowchart TB
+    Std["Clear Written Standards<br/>PR Checklists, Naming,<br/>Linters"] --> Auto["Automated Enforcement<br/>Pre-Commit, CI Checks,<br/>Ruff/TFLint"]
+    Auto --> Review["High-Signal Human PR<br/>Reviews<br/>Architecture, Security,<br/>Blast Radius"]
+    Review --> Guild["Mentoring & Guilds<br/>Brown Bags, Game Days,<br/>Pairing"]
+    Guild --> Growth["Engineers Progress L1 →<br/>L2 → L3 → L4"]
 ```
 
 ### Technical Mechanics

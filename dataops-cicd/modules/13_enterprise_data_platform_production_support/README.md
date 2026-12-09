@@ -12,17 +12,17 @@
 
 ```mermaid
 flowchart TD
-    S1["1. Incident Detected<br/>(Azure Monitor / Logic App / PagerDuty)"] --> S2["2. Determine Severity & Business Impact<br/>(SEV-1 / SEV-2 / SEV-3)"]
-    S2 --> S3["3. Identify Affected Workload & Environment<br/>(DEV / TEST / SIT / UAT / PROD)"]
-    S3 --> S4["4. Check Recent Changes & Releases<br/>(ADO Builds, Activity Log, DeploymentAuditLog)"]
-    S4 --> S5["5. Identify Failed Dependency<br/>(Auth, Network, Schema, Quota, Upstream)"]
-    S5 --> S6["6. Collect Logs, IDs & Timestamps<br/>(RunId, CorrelationId, Commit SHA, UTC)"]
-    S6 --> S7["7. Contain the Incident<br/>(Pause Triggers, Isolate Slot, Halt Batch)"]
-    S7 --> S8["8. Diagnose Root Cause<br/>(Separate Symptom from Primary Failure)"]
-    S8 --> S9["9. Recover or Roll Back<br/>(Forward-Fix, PITR, Slot Swap, Re-Run)"]
-    S9 --> S10["10. Validate End-to-End Processing<br/>(Row Counts, Smoke Checks, PBI Refresh)"]
+    S1["1. Incident Detected<br/>(Azure Monitor / Logic<br/>App / PagerDuty)"] --> S2["2. Determine Severity &<br/>Business Impact (SEV-1 /<br/>SEV-2 / SEV-3)"]
+    S2 --> S3["3. Identify Affected<br/>Workload & Environment<br/>(DEV / TEST / SIT / UAT<br/>/ PROD)"]
+    S3 --> S4["4. Check Recent Changes<br/>& Releases (ADO Builds,<br/>Activity Log,<br/>DeploymentAuditLog)"]
+    S4 --> S5["5. Identify Failed<br/>Dependency (Auth,<br/>Network, Schema, Quota,<br/>Upstream)"]
+    S5 --> S6["6. Collect Logs, IDs &<br/>Timestamps (RunId,<br/>CorrelationId, Commit<br/>SHA, UTC)"]
+    S6 --> S7["7. Contain the Incident<br/>(Pause Triggers, Isolate<br/>Slot, Halt Batch)"]
+    S7 --> S8["8. Diagnose Root Cause<br/>(Separate Symptom from<br/>Primary Failure)"]
+    S8 --> S9["9. Recover or Roll Back<br/>(Forward-Fix, PITR, Slot<br/>Swap, Re-Run)"]
+    S9 --> S10["10. Validate End-to-End<br/>Processing (Row Counts,<br/>Smoke Checks, PBI<br/>Refresh)"]
     S10 --> S11["11. Monitor for Recurrence<br/>(KQL Watchdog + Capacity Metrics)"]
-    S11 --> S12["12. Root Cause Analysis & Prevention<br/>(48h Blameless Post-Mortem + CI Guardrail)"]
+    S11 --> S12["12. Root Cause Analysis<br/>& Prevention (48h<br/>Blameless Post-Mortem +<br/>CI Guardrail)"]
 ```
 
 ---
