@@ -41,6 +41,25 @@ resource "azurerm_subnet" "private_endpoints" {
   private_endpoint_network_policies = "Enabled"
 }
 
+resource "azurerm_network_security_group" "private_endpoints" {
+  name                = "nsg-pe-${var.project_name}-${var.environment}"
+  location            = azurerm_resource_group.platform.location
+  resource_group_name = azurerm_resource_group.platform.name
+  tags                = var.tags
+}
+
+resource "azurerm_subnet_network_security_group_association" "private_endpoints" {
+  subnet_id                 = azurerm_subnet.private_endpoints.id
+  network_security_group_id = azurerm_network_security_group.private_endpoints.id
+}
+
+resource "azurerm_user_assigned_identity" "adls_cmk" {
+  name                = "id-adls-cmk-${var.project_name}-${var.environment}"
+  location            = azurerm_resource_group.platform.location
+  resource_group_name = azurerm_resource_group.platform.name
+  tags                = var.tags
+}
+
 resource "azurerm_key_vault" "platform" {
   name                          = "kv-${var.project_name}-${var.environment}"
   location                      = azurerm_resource_group.platform.location
@@ -52,6 +71,27 @@ resource "azurerm_key_vault" "platform" {
   purge_protection_enabled      = true
   public_network_access_enabled = false
   tags                          = var.tags
+
+  network_acls {
+    default_action = "Deny"
+    bypass         = "AzureServices"
+  }
+}
+
+resource "azurerm_role_assignment" "adls_kv_crypto" {
+  scope                = azurerm_key_vault.platform.id
+  role_definition_name = "Key Vault Crypto Service Encryption User"
+  principal_id         = azurerm_user_assigned_identity.adls_cmk.principal_id
+}
+
+resource "azurerm_key_vault_key" "adls_cmk" {
+  name            = "cmk-adls-${var.project_name}-${var.environment}"
+  key_vault_id    = azurerm_key_vault.platform.id
+  key_type        = "RSA"
+  key_size        = 2048
+  expiration_date = "2028-12-31T23:59:59Z"
+  key_opts        = ["decrypt", "encrypt", "sign", "unwrapKey", "verify", "wrapKey"]
+  tags            = var.tags
 }
 
 resource "azurerm_storage_account" "adls" {
@@ -59,14 +99,47 @@ resource "azurerm_storage_account" "adls" {
   resource_group_name             = azurerm_resource_group.platform.name
   location                        = azurerm_resource_group.platform.location
   account_tier                    = "Standard"
-  account_replication_type        = var.environment == "prod" ? "ZRS" : "LRS"
+  account_replication_type        = var.environment == "prod" ? "GZRS" : "ZRS"
   account_kind                    = "StorageV2"
   is_hns_enabled                  = true
   min_tls_version                 = "TLS1_2"
   allow_nested_items_to_be_public = false
   public_network_access_enabled   = false
   shared_access_key_enabled       = false
+  local_user_enabled              = false
   tags                            = var.tags
+
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.adls_cmk.id]
+  }
+
+  blob_properties {
+    delete_retention_policy {
+      days = 30
+    }
+    container_delete_retention_policy {
+      days = 30
+    }
+  }
+
+  queue_properties {
+    logging {
+      delete                = true
+      read                  = true
+      write                 = true
+      version               = "1.0"
+      retention_policy_days = 10
+    }
+  }
+}
+
+resource "azurerm_storage_account_customer_managed_key" "adls" {
+  storage_account_id        = azurerm_storage_account.adls.id
+  key_vault_id              = azurerm_key_vault.platform.id
+  key_name                  = azurerm_key_vault_key.adls_cmk.name
+  user_assigned_identity_id = azurerm_user_assigned_identity.adls_cmk.id
+  depends_on                = [azurerm_role_assignment.adls_kv_crypto]
 }
 
 resource "azurerm_storage_data_lake_gen2_filesystem" "medallion" {

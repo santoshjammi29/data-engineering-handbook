@@ -8,8 +8,9 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
-import pulumi
 import pytest
+
+pulumi = pytest.importorskip("pulumi")
 
 TRACK_ROOT = Path(__file__).resolve().parents[1]
 PULUMI_MAIN = TRACK_ROOT / "infrastructure" / "pulumi" / "__main__.py"
@@ -50,11 +51,11 @@ def _build_fake_azure_native() -> ModuleType:
             self._rg_location = pulumi.Output.from_input(str(props.get("location", "uksouth")))
 
         @property
-        def name(self) -> pulumi.Output[str]:
+        def name(self) -> Any:
             return self._rg_name
 
         @property
-        def location(self) -> pulumi.Output[str]:
+        def location(self) -> Any:
             return self._rg_location
 
     resources.ResourceGroup = ResourceGroup  # type: ignore[attr-defined]
@@ -80,7 +81,7 @@ def _build_fake_azure_native() -> ModuleType:
             self._acct_name = pulumi.Output.from_input(str(props["name"]))
 
         @property
-        def name(self) -> pulumi.Output[str]:
+        def name(self) -> Any:
             return self._acct_name
 
     storage.Kind = Kind  # type: ignore[attr-defined]
