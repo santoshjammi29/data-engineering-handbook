@@ -21,7 +21,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/19_governed_ai_engineering_assistant/app.py
+uv run python projects/19_governed_ai_engineering_assistant/governed_ai_engineering_assistant.py
 ```
 
 ## Security Controls

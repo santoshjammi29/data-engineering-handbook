@@ -38,8 +38,9 @@ PROJECT_SLUGS: tuple[str, ...] = (
 
 
 def _load_project_app(slug: str) -> Any:
-    app_path = PROJECTS_DIR / slug / "app.py"
-    assert app_path.exists(), f"Missing app.py for {slug}"
+    py_name = f"{slug[3:]}.py"
+    app_path = PROJECTS_DIR / slug / py_name
+    assert app_path.exists(), f"Missing {py_name} for {slug}"
     mod_name = f"project_app_{slug}"
     spec = importlib.util.spec_from_file_location(mod_name, app_path)
     assert spec is not None and spec.loader is not None

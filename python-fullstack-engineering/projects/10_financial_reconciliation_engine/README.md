@@ -22,7 +22,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/10_financial_reconciliation_engine/app.py
+uv run python projects/10_financial_reconciliation_engine/financial_reconciliation_engine.py
 ```
 
 ## Security Controls

@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/05_backend_engineering/04_caching_workers_httpx_resilience/examples.py
+uv run python curriculum/05_backend_engineering/04_caching_workers_httpx_resilience/caching_workers_httpx_resilience.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`caching_workers_httpx_resilience.py`](caching_workers_httpx_resilience.py):
 1. `example_cache_aside_with_ttl` — Simulates Redis cache-aside hits, misses, and TTL expiry.
 2. `example_httpx_mock_transport_client` — Exercises a real `httpx.Client` with `MockTransport` and strict timeout configuration.
 3. `example_worker_queue_and_dlq` — Processes messages with max-delivery attempts and routes poison pills to a DLQ.

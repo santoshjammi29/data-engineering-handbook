@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/09_staff_principal_architecture/01_enterprise_and_distributed_architecture/examples.py
+uv run python curriculum/09_staff_principal_architecture/01_enterprise_and_distributed_architecture/enterprise_and_distributed_architecture.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`enterprise_and_distributed_architecture.py`](enterprise_and_distributed_architecture.py):
 1. `example_ddd_anti_corruption_layer` — Translates legacy mainframe payment payloads into a clean Domain-Driven Design bounded context.
 2. `example_cap_pacelc_tradeoff_evaluator` — Maps banking workloads to CP/PC-EC vs AP/PA-EL consistency profiles.
 3. `example_transactional_outbox_relay` — Persists ledger mutation + outbox event atomically and relays with idempotent deduplication.

@@ -26,5 +26,5 @@ flowchart TD
 ## Run Locally
 
 ```bash
-uv run python curriculum/00_absolute_beginner/04_control_flow_and_loops/examples.py
+uv run python curriculum/00_absolute_beginner/04_control_flow_and_loops/control_flow_and_loops.py
 ```

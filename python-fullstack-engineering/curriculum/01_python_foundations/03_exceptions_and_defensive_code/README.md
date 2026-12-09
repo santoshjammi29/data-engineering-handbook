@@ -26,5 +26,5 @@ flowchart TD
 ## Run Locally
 
 ```bash
-uv run python curriculum/01_python_foundations/03_exceptions_and_defensive_code/examples.py
+uv run python curriculum/01_python_foundations/03_exceptions_and_defensive_code/exceptions_and_defensive_code.py
 ```

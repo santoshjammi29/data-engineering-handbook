@@ -21,7 +21,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/09_secure_administration_portal/app.py
+uv run python projects/09_secure_administration_portal/secure_administration_portal.py
 ```
 
 ## Security Controls

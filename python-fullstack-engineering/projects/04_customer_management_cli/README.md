@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/04_customer_management_cli/app.py
+uv run python projects/04_customer_management_cli/customer_management_cli.py
 ```
 
 ## Security Controls

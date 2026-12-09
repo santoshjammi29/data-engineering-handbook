@@ -21,7 +21,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/17_dataops_release_management/app.py
+uv run python projects/17_dataops_release_management/dataops_release_management.py
 ```
 
 ## Security Controls

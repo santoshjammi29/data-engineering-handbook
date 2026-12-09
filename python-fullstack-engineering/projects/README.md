@@ -40,7 +40,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/01_transaction_calculator/app.py
+uv run python projects/01_transaction_calculator/transaction_calculator.py
 ```
 
 ## Verifying All 20 Projects

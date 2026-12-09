@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/06_data_engineering/03_cdc_watermarking_contracts_dq/examples.py
+uv run python curriculum/06_data_engineering/03_cdc_watermarking_contracts_dq/cdc_watermarking_contracts_dq.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`cdc_watermarking_contracts_dq.py`](cdc_watermarking_contracts_dq.py):
 1. `example_high_watermark_incremental_load` — Extracts only rows strictly newer than the last committed watermark and advances state atomically.
 2. `example_cdc_event_merge_applier` — Applies ordered `I` (insert), `U` (update), and `D` (delete) CDC events to a target state table.
 3. `example_data_contract_and_schema_evolution` — Detects breaking vs backward-compatible schema changes between contract versions.

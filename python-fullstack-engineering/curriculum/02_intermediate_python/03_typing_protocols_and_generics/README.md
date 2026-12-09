@@ -25,5 +25,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/02_intermediate_python/03_typing_protocols_and_generics/examples.py
+uv run python curriculum/02_intermediate_python/03_typing_protocols_and_generics/typing_protocols_and_generics.py
 ```

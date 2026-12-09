@@ -15,10 +15,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/06_data_engineering/01_pandas_polars_arrow_duckdb/examples.py
+uv run python curriculum/06_data_engineering/01_pandas_polars_arrow_duckdb/pandas_polars_arrow_duckdb.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`pandas_polars_arrow_duckdb.py`](pandas_polars_arrow_duckdb.py):
 1. `example_pure_python_decimal_aggregation` — Aggregates synthetic banking transactions in pure Python using `Decimal`.
 2. `example_pandas_aggregation` — Runs the identical aggregation in `pandas` using integer minor units (pence).
 3. `example_polars_lazy_aggregation` — Runs the identical aggregation in `polars` lazy mode with predicate pushdown.

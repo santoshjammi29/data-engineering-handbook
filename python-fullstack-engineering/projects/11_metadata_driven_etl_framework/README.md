@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/11_metadata_driven_etl_framework/app.py
+uv run python projects/11_metadata_driven_etl_framework/metadata_driven_etl_framework.py
 ```
 
 ## Security Controls

@@ -47,7 +47,7 @@ EXPECTED_MODULES: list[tuple[str, str]] = [
 
 
 def _load_examples_module(level: str, module: str):
-    path = CURRICULUM_ROOT / level / module / "examples.py"
+    path = CURRICULUM_ROOT / level / module / f"{module[3:]}.py"
     module_name = f"curr_{level}_{module}"
     spec = importlib.util.spec_from_file_location(module_name, path)
     assert spec is not None and spec.loader is not None, f"Failed to load spec for {path}"
@@ -68,8 +68,9 @@ def test_curriculum_index_and_level_readmes_exist() -> None:
 @pytest.mark.parametrize(("level", "module"), EXPECTED_MODULES)
 def test_module_readme_and_all_examples_run(level: str, module: str) -> None:
     module_dir = CURRICULUM_ROOT / level / module
+    py_name = f"{module[3:]}.py"
     assert (module_dir / "README.md").is_file(), f"Missing README.md in {module_dir}"
-    assert (module_dir / "examples.py").is_file(), f"Missing examples.py in {module_dir}"
+    assert (module_dir / py_name).is_file(), f"Missing {py_name} in {module_dir}"
 
     loaded = _load_examples_module(level, module)
     example_funcs = [

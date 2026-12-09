@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/18_observability_recovery_platform/app.py
+uv run python projects/18_observability_recovery_platform/observability_recovery_platform.py
 ```
 
 ## Security Controls

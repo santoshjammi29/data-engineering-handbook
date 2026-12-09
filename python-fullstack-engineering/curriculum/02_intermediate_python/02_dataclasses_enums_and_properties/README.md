@@ -25,5 +25,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/02_intermediate_python/02_dataclasses_enums_and_properties/examples.py
+uv run python curriculum/02_intermediate_python/02_dataclasses_enums_and_properties/dataclasses_enums_and_properties.py
 ```

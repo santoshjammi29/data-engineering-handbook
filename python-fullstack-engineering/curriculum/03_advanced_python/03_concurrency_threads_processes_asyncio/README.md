@@ -28,5 +28,5 @@ flowchart TD
 ## Run Locally
 
 ```bash
-uv run python curriculum/03_advanced_python/03_concurrency_threads_processes_asyncio/examples.py
+uv run python curriculum/03_advanced_python/03_concurrency_threads_processes_asyncio/concurrency_threads_processes_asyncio.py
 ```

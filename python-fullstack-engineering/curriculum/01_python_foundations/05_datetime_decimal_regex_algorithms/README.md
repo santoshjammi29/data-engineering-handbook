@@ -30,5 +30,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/01_python_foundations/05_datetime_decimal_regex_algorithms/examples.py
+uv run python curriculum/01_python_foundations/05_datetime_decimal_regex_algorithms/datetime_decimal_regex_algorithms.py
 ```

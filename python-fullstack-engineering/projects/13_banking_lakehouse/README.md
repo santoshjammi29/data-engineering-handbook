@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/13_banking_lakehouse/app.py
+uv run python projects/13_banking_lakehouse/banking_lakehouse.py
 ```
 
 ## Security Controls

@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/08_production_engineering/04_observability_sre_bcdr_finops/examples.py
+uv run python curriculum/08_production_engineering/04_observability_sre_bcdr_finops/observability_sre_bcdr_finops.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`observability_sre_bcdr_finops.py`](observability_sre_bcdr_finops.py):
 1. `example_structlog_pii_redaction_logger` — Configures a real `structlog` processor chain that redacts sensitive fields into clean JSON logs.
 2. `example_otel_traceparent_propagation` — Generates and parses a W3C Trace Context `traceparent` header for distributed tracing.
 3. `example_slo_error_budget_and_burn_rate` — Calculates remaining 30-day error budget and flags fast burn-rate paging alerts.

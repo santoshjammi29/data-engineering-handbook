@@ -21,7 +21,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/08_account_transaction_services/app.py
+uv run python projects/08_account_transaction_services/account_transaction_services.py
 ```
 
 ## Security Controls

@@ -14,10 +14,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/04_frontend_engineering/03_reflex_nicegui_panel_comparison/examples.py
+uv run python curriculum/04_frontend_engineering/03_reflex_nicegui_panel_comparison/reflex_nicegui_panel_comparison.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`reflex_nicegui_panel_comparison.py`](reflex_nicegui_panel_comparison.py):
 1. `example_reactive_state_store` — Simulates a Reflex/NiceGUI-style reactive state container with immutable change logs.
 2. `example_computed_signal_dependency_graph` — Implements Panel/Param-style derived computed properties that auto-invalidate on upstream mutation.
 3. `example_websocket_delta_patch` — Computes minimal JSON Patch deltas sent over WebSockets between server state snapshots.

@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/09_staff_principal_architecture/03_governance_modernization_adrs/examples.py
+uv run python curriculum/09_staff_principal_architecture/03_governance_modernization_adrs/governance_modernization_adrs.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`governance_modernization_adrs.py`](governance_modernization_adrs.py):
 1. `example_build_vs_buy_tco_and_exit_strategy` — Computes 3-year TCO in `Decimal` and checks open-format portability (Parquet/Delta/Iceberg) for exit readiness.
 2. `example_architecture_risk_assessment_matrix` — Scores likelihood x impact across vendor lock-in, single-region SPOF, and schema drift.
 3. `example_strangler_fig_shadow_parity_router` — Routes canary traffic to the modernized Python service while asserting exact `Decimal` parity with legacy output.

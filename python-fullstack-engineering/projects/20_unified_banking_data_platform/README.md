@@ -22,7 +22,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/20_unified_banking_data_platform/app.py
+uv run python projects/20_unified_banking_data_platform/unified_banking_data_platform.py
 ```
 
 ## Security Controls

@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/08_production_engineering/01_zero_trust_owasp_stride_appsec/examples.py
+uv run python curriculum/08_production_engineering/01_zero_trust_owasp_stride_appsec/zero_trust_owasp_stride_appsec.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`zero_trust_owasp_stride_appsec.py`](zero_trust_owasp_stride_appsec.py):
 1. `example_zero_trust_policy_engine` — Evaluates identity, MFA, managed device, and private-network posture on every API call.
 2. `example_abac_jurisdiction_guard` — Enforces Attribute-Based Access Control restricting UK/EU customer PII by analyst jurisdiction.
 3. `example_owasp_api_security_checks` — Audits an API route catalog for authentication, rate limits, and mass-assignment field allowlists.

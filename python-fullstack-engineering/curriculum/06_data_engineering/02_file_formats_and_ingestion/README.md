@@ -10,10 +10,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/06_data_engineering/02_file_formats_and_ingestion/examples.py
+uv run python curriculum/06_data_engineering/02_file_formats_and_ingestion/file_formats_and_ingestion.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`file_formats_and_ingestion.py`](file_formats_and_ingestion.py):
 1. `example_csv_and_json_strict_ingestion` — Parses CSV and NDJSON payloads while enforcing required columns and non-null keys.
 2. `example_parquet_zstd_projection_and_filter` — Writes a ZSTD Parquet file to a temp path and reads back with column projection + row-group filters.
 3. `example_avro_vs_parquet_vs_delta_matrix` — Compares storage format capabilities (ACID, time travel, schema registry, columnar pushdown).

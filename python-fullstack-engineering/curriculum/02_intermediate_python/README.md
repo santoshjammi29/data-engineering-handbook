@@ -15,15 +15,15 @@ Level 02 transitions you from writing standalone scripts to engineering maintain
 
 | # | Module | Core Concepts | Runnable Examples |
 | :--- | :--- | :--- | :--- |
-| 01 | [OOP, Classes & Composition](01_oop_classes_and_composition/README.md) | Classes, constructors, `@classmethod`/`@staticmethod`, encapsulation, composition over inheritance, polymorphism, `ABC` | [`examples.py`](01_oop_classes_and_composition/examples.py) |
-| 02 | [Dataclasses, Enums & Properties](02_dataclasses_enums_and_properties/README.md) | `@dataclass(frozen=True, slots=True)`, `__post_init__`, `StrEnum`, `@property`, descriptors intro | [`examples.py`](02_dataclasses_enums_and_properties/examples.py) |
-| 03 | [Typing, Protocols & Generics](03_typing_protocols_and_generics/README.md) | Type annotations, structural `Protocol`, `TypeVar` & `Generic[T]`, `TypedDict`, `TypeGuard`, mypy patterns | [`examples.py`](03_typing_protocols_and_generics/examples.py) |
-| 04 | [Packaging, uv, Pytest & Logging](04_packaging_uv_pytest_logging/README.md) | `pyproject.toml`, `uv`, `unittest.mock`, structured JSON logging, typed config, custom exception hierarchies | [`examples.py`](04_packaging_uv_pytest_logging/examples.py) |
-| 05 | [SQL & HTTP Connectors](05_sql_and_http_connectors/README.md) | Parameterized `sqlite3` queries, SQL injection prevention, transactions, HTTP client abstraction, retries, repository separation | [`examples.py`](05_sql_and_http_connectors/examples.py) |
+| 01 | [OOP, Classes & Composition](01_oop_classes_and_composition/README.md) | Classes, constructors, `@classmethod`/`@staticmethod`, encapsulation, composition over inheritance, polymorphism, `ABC` | [`examples.py`](01_oop_classes_and_composition/oop_classes_and_composition.py) |
+| 02 | [Dataclasses, Enums & Properties](02_dataclasses_enums_and_properties/README.md) | `@dataclass(frozen=True, slots=True)`, `__post_init__`, `StrEnum`, `@property`, descriptors intro | [`examples.py`](02_dataclasses_enums_and_properties/dataclasses_enums_and_properties.py) |
+| 03 | [Typing, Protocols & Generics](03_typing_protocols_and_generics/README.md) | Type annotations, structural `Protocol`, `TypeVar` & `Generic[T]`, `TypedDict`, `TypeGuard`, mypy patterns | [`examples.py`](03_typing_protocols_and_generics/typing_protocols_and_generics.py) |
+| 04 | [Packaging, uv, Pytest & Logging](04_packaging_uv_pytest_logging/README.md) | `pyproject.toml`, `uv`, `unittest.mock`, structured JSON logging, typed config, custom exception hierarchies | [`examples.py`](04_packaging_uv_pytest_logging/packaging_uv_pytest_logging.py) |
+| 05 | [SQL & HTTP Connectors](05_sql_and_http_connectors/README.md) | Parameterized `sqlite3` queries, SQL injection prevention, transactions, HTTP client abstraction, retries, repository separation | [`examples.py`](05_sql_and_http_connectors/sql_and_http_connectors.py) |
 
 ## Quick Verification
 
 ```bash
-uv run python curriculum/02_intermediate_python/01_oop_classes_and_composition/examples.py
+uv run python curriculum/02_intermediate_python/01_oop_classes_and_composition/oop_classes_and_composition.py
 uv run pytest -q tests/test_curriculum_l0_l3.py
 ```

@@ -20,7 +20,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/07_banking_customer_api/app.py
+uv run python projects/07_banking_customer_api/banking_customer_api.py
 ```
 
 ## Security Controls

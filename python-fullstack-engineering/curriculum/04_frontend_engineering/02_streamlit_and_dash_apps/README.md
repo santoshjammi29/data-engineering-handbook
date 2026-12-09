@@ -14,10 +14,10 @@ Never embed interest, FX, or reconciliation math directly inside Streamlit `st.n
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/04_frontend_engineering/02_streamlit_and_dash_apps/examples.py
+uv run python curriculum/04_frontend_engineering/02_streamlit_and_dash_apps/streamlit_and_dash_apps.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`streamlit_and_dash_apps.py`](streamlit_and_dash_apps.py):
 1. `example_shared_decimal_loan_calculator` — Computes exact monthly payment and total interest with `Decimal` + `ROUND_HALF_EVEN`.
 2. `example_csv_explorer_profiler` — Parses CSV transaction data into `polars` and computes summary metrics for a UI explorer.
 3. `example_plotly_cashflow_figure` — Builds a real `plotly.graph_objects.Figure` bar/line chart and validates serialized JSON traces.

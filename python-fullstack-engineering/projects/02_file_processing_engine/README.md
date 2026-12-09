@@ -21,7 +21,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/02_file_processing_engine/app.py
+uv run python projects/02_file_processing_engine/file_processing_engine.py
 ```
 
 ## Security Controls

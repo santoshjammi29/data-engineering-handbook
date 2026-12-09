@@ -10,10 +10,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/08_production_engineering/02_devsecops_supply_chain_cicd/examples.py
+uv run python curriculum/08_production_engineering/02_devsecops_supply_chain_cicd/devsecops_supply_chain_cicd.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`devsecops_supply_chain_cicd.py`](devsecops_supply_chain_cicd.py):
 1. `example_sca_cvss_release_gate` — Evaluates Trivy/SCA findings and blocks deployment on `CRITICAL` or unwaived `HIGH` CVEs.
 2. `example_secret_scanner_detector` — Scans code lines for synthetic high-risk token patterns (AWS/Azure/GitHub/private key headers).
 3. `example_cyclonedx_sbom_generator` — Builds a valid CycloneDX 1.5 JSON Software Bill of Materials for Python dependencies.

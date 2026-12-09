@@ -25,5 +25,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/02_intermediate_python/04_packaging_uv_pytest_logging/examples.py
+uv run python curriculum/02_intermediate_python/04_packaging_uv_pytest_logging/packaging_uv_pytest_logging.py
 ```

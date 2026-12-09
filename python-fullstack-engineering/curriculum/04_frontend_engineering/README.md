@@ -17,10 +17,10 @@ flowchart LR
 
 | # | Module | Key Topics | Runnable Examples |
 | :--- | :--- | :--- | :--- |
-| 01 | [Web Fundamentals, Jinja2 & HTMX](01_web_fundamentals_jinja_htmx/README.md) | HTTP lifecycle, HTML/CSS/JS essentials, Jinja2 SSR, HTMX partials, Pyodide | [`examples.py`](01_web_fundamentals_jinja_htmx/examples.py) |
-| 02 | [Streamlit & Plotly Dash Apps](02_streamlit_and_dash_apps/README.md) | Financial calculator parity, CSV explorer, Plotly/Altair, AG Grid | [`examples.py`](02_streamlit_and_dash_apps/examples.py) |
-| 03 | [Reflex, NiceGUI & Panel Comparison](03_reflex_nicegui_panel_comparison/README.md) | Reactive state, WebSocket delta updates, when to pick React/TypeScript | [`examples.py`](03_reflex_nicegui_panel_comparison/examples.py) |
-| 04 | [Enterprise UI: RBAC, Accessibility & Audit](04_enterprise_ui_rbac_a11y_audit/README.md) | Multi-page nav, forms/validation, server-side pagination, WS jobs, WCAG 2.2 AA, audit | [`examples.py`](04_enterprise_ui_rbac_a11y_audit/examples.py) |
+| 01 | [Web Fundamentals, Jinja2 & HTMX](01_web_fundamentals_jinja_htmx/README.md) | HTTP lifecycle, HTML/CSS/JS essentials, Jinja2 SSR, HTMX partials, Pyodide | [`examples.py`](01_web_fundamentals_jinja_htmx/web_fundamentals_jinja_htmx.py) |
+| 02 | [Streamlit & Plotly Dash Apps](02_streamlit_and_dash_apps/README.md) | Financial calculator parity, CSV explorer, Plotly/Altair, AG Grid | [`examples.py`](02_streamlit_and_dash_apps/streamlit_and_dash_apps.py) |
+| 03 | [Reflex, NiceGUI & Panel Comparison](03_reflex_nicegui_panel_comparison/README.md) | Reactive state, WebSocket delta updates, when to pick React/TypeScript | [`examples.py`](03_reflex_nicegui_panel_comparison/reflex_nicegui_panel_comparison.py) |
+| 04 | [Enterprise UI: RBAC, Accessibility & Audit](04_enterprise_ui_rbac_a11y_audit/README.md) | Multi-page nav, forms/validation, server-side pagination, WS jobs, WCAG 2.2 AA, audit | [`examples.py`](04_enterprise_ui_rbac_a11y_audit/enterprise_ui_rbac_a11y_audit.py) |
 
 ## Verification
 

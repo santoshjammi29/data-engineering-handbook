@@ -21,7 +21,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/12_data_quality_control_centre/app.py
+uv run python projects/12_data_quality_control_centre/data_quality_control_centre.py
 ```
 
 ## Security Controls

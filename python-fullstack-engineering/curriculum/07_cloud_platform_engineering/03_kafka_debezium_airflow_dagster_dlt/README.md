@@ -12,10 +12,10 @@ For full Kafka KRaft, Flink, and streaming architecture blueprints, see [`../../
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/07_cloud_platform_engineering/03_kafka_debezium_airflow_dagster_dlt/examples.py
+uv run python curriculum/07_cloud_platform_engineering/03_kafka_debezium_airflow_dagster_dlt/kafka_debezium_airflow_dagster_dlt.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`kafka_debezium_airflow_dagster_dlt.py`](kafka_debezium_airflow_dagster_dlt.py):
 1. `example_kafka_deterministic_partitioner` — Routes account events to consistent partitions via SHA-256 key hashing and tracks consumer offsets.
 2. `example_debezium_cdc_envelope_parser` — Parses Debezium `c`/`u`/`d` envelopes into normalized Silver mutation records.
 3. `example_airflow_dag_topological_validator` — Validates an Airflow task DAG for acyclicity and computes topological execution order.

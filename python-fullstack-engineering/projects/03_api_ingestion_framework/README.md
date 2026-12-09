@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/03_api_ingestion_framework/app.py
+uv run python projects/03_api_ingestion_framework/api_ingestion_framework.py
 ```
 
 ## Security Controls

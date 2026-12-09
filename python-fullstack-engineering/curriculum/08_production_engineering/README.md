@@ -17,10 +17,10 @@ flowchart LR
 
 | # | Module | Key Topics | Runnable Examples |
 | :--- | :--- | :--- | :--- |
-| 01 | [Zero Trust, OWASP, STRIDE & AppSec](01_zero_trust_owasp_stride_appsec/README.md) | Zero Trust, Entra ID/WIF, RBAC/ABAC, OWASP ASVS/API, STRIDE, envelope encryption & masking | [`examples.py`](01_zero_trust_owasp_stride_appsec/examples.py) |
-| 02 | [DevSecOps, Supply Chain & CI/CD](02_devsecops_supply_chain_cicd/README.md) | SAST/DAST/SCA, secret scanning, CycloneDX SBOM, Cosign, GitHub Actions/ADO, Maker-Checker | [`examples.py`](02_devsecops_supply_chain_cicd/examples.py) |
-| 03 | [Banking Controls & Regulations](03_banking_controls_and_regulations/README.md) | BCBS 239, Basel, DORA, GDPR, RBI, PCI DSS, ISO 27001/22301, NIST SSDF/ZT (legal vs supervisory vs voluntary) | [`examples.py`](03_banking_controls_and_regulations/examples.py) |
-| 04 | [Observability, SRE, BC/DR & FinOps](04_observability_sre_bcdr_finops/README.md) | OpenTelemetry, structlog, Prometheus/Grafana, SLI/SLO, RTO/RPO, chaos engineering, FinOps | [`examples.py`](04_observability_sre_bcdr_finops/examples.py) |
+| 01 | [Zero Trust, OWASP, STRIDE & AppSec](01_zero_trust_owasp_stride_appsec/README.md) | Zero Trust, Entra ID/WIF, RBAC/ABAC, OWASP ASVS/API, STRIDE, envelope encryption & masking | [`examples.py`](01_zero_trust_owasp_stride_appsec/zero_trust_owasp_stride_appsec.py) |
+| 02 | [DevSecOps, Supply Chain & CI/CD](02_devsecops_supply_chain_cicd/README.md) | SAST/DAST/SCA, secret scanning, CycloneDX SBOM, Cosign, GitHub Actions/ADO, Maker-Checker | [`examples.py`](02_devsecops_supply_chain_cicd/devsecops_supply_chain_cicd.py) |
+| 03 | [Banking Controls & Regulations](03_banking_controls_and_regulations/README.md) | BCBS 239, Basel, DORA, GDPR, RBI, PCI DSS, ISO 27001/22301, NIST SSDF/ZT (legal vs supervisory vs voluntary) | [`examples.py`](03_banking_controls_and_regulations/banking_controls_and_regulations.py) |
+| 04 | [Observability, SRE, BC/DR & FinOps](04_observability_sre_bcdr_finops/README.md) | OpenTelemetry, structlog, Prometheus/Grafana, SLI/SLO, RTO/RPO, chaos engineering, FinOps | [`examples.py`](04_observability_sre_bcdr_finops/observability_sre_bcdr_finops.py) |
 
 ## Verification
 

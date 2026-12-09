@@ -6,8 +6,8 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
-from .example import reconcile_ledgers
-from .solution import classify_breaks_with_tolerance
+from .decimal_reconciliation_example import reconcile_ledgers
+from .decimal_reconciliation_solution import classify_breaks_with_tolerance
 
 
 def test_reconcile_ledgers() -> None:

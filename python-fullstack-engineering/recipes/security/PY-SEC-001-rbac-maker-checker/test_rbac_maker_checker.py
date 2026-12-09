@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from .example import Actor, RbacMakerCheckerEngine
-from .solution import requires_dual_checker
+from .rbac_maker_checker_example import Actor, RbacMakerCheckerEngine
+from .rbac_maker_checker_solution import requires_dual_checker
 
 
 def test_rbac_and_maker_checker() -> None:

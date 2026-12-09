@@ -26,5 +26,5 @@ flowchart TD
 ## Run Locally
 
 ```bash
-uv run python curriculum/03_advanced_python/02_cpython_memory_gil_and_gc/examples.py
+uv run python curriculum/03_advanced_python/02_cpython_memory_gil_and_gc/cpython_memory_gil_and_gc.py
 ```

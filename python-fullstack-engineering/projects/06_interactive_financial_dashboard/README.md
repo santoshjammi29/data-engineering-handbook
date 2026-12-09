@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/06_interactive_financial_dashboard/app.py
+uv run python projects/06_interactive_financial_dashboard/interactive_financial_dashboard.py
 ```
 
 ## Security Controls

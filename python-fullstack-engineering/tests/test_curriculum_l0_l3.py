@@ -53,10 +53,11 @@ EXPECTED_LEVELS: list[str] = [
 
 
 def _load_module(level: str, module_name: str) -> ModuleType:
-    """Dynamically import a curriculum examples.py module by file path."""
-    examples_path = CURRICULUM_ROOT / level / module_name / "examples.py"
-    assert examples_path.is_file(), f"Missing examples.py: {examples_path}"
-    unique_name = f"curriculum_{level}_{module_name}_examples"
+    """Dynamically import a curriculum module by its domain-specific filename."""
+    py_name = f"{module_name[3:]}.py"
+    examples_path = CURRICULUM_ROOT / level / module_name / py_name
+    assert examples_path.is_file(), f"Missing {py_name}: {examples_path}"
+    unique_name = f"curriculum_{level}_{module_name}"
     spec = importlib.util.spec_from_file_location(unique_name, examples_path)
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
@@ -75,10 +76,9 @@ def test_level_readme_navigation(level: str) -> None:
     level_modules = [m for lvl, m in EXPECTED_MODULES if lvl == level]
     assert len(level_modules) == 5
     for mod in level_modules:
+        py_name = f"{mod[3:]}.py"
         assert f"{mod}/README.md" in content, f"{level}/README.md missing link to {mod}/README.md"
-        assert f"{mod}/examples.py" in content, (
-            f"{level}/README.md missing link to {mod}/examples.py"
-        )
+        assert f"{mod}/{py_name}" in content, f"{level}/README.md missing link to {mod}/{py_name}"
 
 
 @pytest.mark.unit
@@ -88,8 +88,9 @@ def test_module_readme_exists_and_has_mermaid(level: str, module_name: str) -> N
     readme = CURRICULUM_ROOT / level / module_name / "README.md"
     assert readme.is_file(), f"Missing module README: {readme}"
     content = readme.read_text(encoding="utf-8")
+    py_name = f"{module_name[3:]}.py"
     assert "```mermaid" in content, f"Missing Mermaid diagram in {readme}"
-    assert "examples.py" in content, f"Missing execution reference in {readme}"
+    assert py_name in content, f"Missing execution reference to {py_name} in {readme}"
 
 
 @pytest.mark.unit

@@ -28,5 +28,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/02_intermediate_python/05_sql_and_http_connectors/examples.py
+uv run python curriculum/02_intermediate_python/05_sql_and_http_connectors/sql_and_http_connectors.py
 ```

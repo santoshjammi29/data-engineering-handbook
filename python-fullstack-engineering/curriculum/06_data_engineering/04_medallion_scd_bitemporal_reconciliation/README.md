@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/06_data_engineering/04_medallion_scd_bitemporal_reconciliation/examples.py
+uv run python curriculum/06_data_engineering/04_medallion_scd_bitemporal_reconciliation/medallion_scd_bitemporal_reconciliation.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`medallion_scd_bitemporal_reconciliation.py`](medallion_scd_bitemporal_reconciliation.py):
 1. `example_medallion_bronze_silver_gold` — Runs a 3-layer Bronze -> Silver -> Gold pipeline in `polars`.
 2. `example_scd_type1_vs_type2` — Applies customer risk-tier updates as SCD Type 1 overwrite vs SCD Type 2 versioned history.
 3. `example_bitemporal_as_of_query` — Answers "what did we believe the rate was on Jan 10 as of Jan 11 vs as of Jan 15?".

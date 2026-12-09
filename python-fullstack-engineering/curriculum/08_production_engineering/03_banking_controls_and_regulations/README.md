@@ -19,10 +19,10 @@ Engineers in financial services must never conflate statutory law with superviso
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/08_production_engineering/03_banking_controls_and_regulations/examples.py
+uv run python curriculum/08_production_engineering/03_banking_controls_and_regulations/banking_controls_and_regulations.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`banking_controls_and_regulations.py`](banking_controls_and_regulations.py):
 1. `example_authority_taxonomy_classifier` — Classifies regulatory and technical frameworks by legal vs supervisory vs contractual vs voluntary authority.
 2. `example_bcbs239_risk_data_quality_gate` — Evaluates BCBS 239 accuracy, completeness, timeliness, and lineage readiness for a risk report.
 3. `example_dora_ict_incident_classifier` — Classifies an ICT incident as major/non-major and computes initial notification deadlines.

@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from .example import IdempotencyConflictError, IdempotentPaymentService
-from .solution import TtlIdempotencyStore
+from .idempotent_api_example import IdempotencyConflictError, IdempotentPaymentService
+from .idempotent_api_solution import TtlIdempotencyStore
 
 
 def test_idempotent_replay_and_conflict() -> None:

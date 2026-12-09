@@ -29,28 +29,32 @@ def _load_module(name: str, file_path: Path) -> ModuleType:
 # 1. Flagship Multi-File Recipes (5 suites x 6 mandated files)
 # ---------------------------------------------------------------------------
 
-FLAGSHIP_DIRS = [
-    TRACK_ROOT / "recipes/backend/PY-BE-023-idempotent-api",
-    TRACK_ROOT / "recipes/banking/PY-BK-001-decimal-reconciliation",
-    TRACK_ROOT / "recipes/transformations/PY-DE-001-polars-duckdb-etl",
-    TRACK_ROOT / "recipes/security/PY-SEC-001-rbac-maker-checker",
-    TRACK_ROOT / "recipes/core_python/PY-CORE-001-streaming-csv-quarantine",
+FLAGSHIP_SPECS = [
+    (TRACK_ROOT / "recipes/backend/PY-BE-023-idempotent-api", "idempotent_api"),
+    (TRACK_ROOT / "recipes/banking/PY-BK-001-decimal-reconciliation", "decimal_reconciliation"),
+    (TRACK_ROOT / "recipes/transformations/PY-DE-001-polars-duckdb-etl", "polars_duckdb_etl"),
+    (TRACK_ROOT / "recipes/security/PY-SEC-001-rbac-maker-checker", "rbac_maker_checker"),
+    (
+        TRACK_ROOT / "recipes/core_python/PY-CORE-001-streaming-csv-quarantine",
+        "streaming_csv_quarantine",
+    ),
 ]
-
-REQUIRED_FLAGSHIP_FILES = (
-    "README.md",
-    "example.py",
-    "test_example.py",
-    "exercise.py",
-    "solution.py",
-    "sample_data.json",
-)
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("recipe_dir", FLAGSHIP_DIRS, ids=lambda p: p.name)
-def test_flagship_recipe_structure_and_tests(recipe_dir: Path) -> None:
-    for fname in REQUIRED_FLAGSHIP_FILES:
+@pytest.mark.parametrize(
+    ("recipe_dir", "slug"), FLAGSHIP_SPECS, ids=lambda p: p.name if isinstance(p, Path) else p
+)
+def test_flagship_recipe_structure_and_tests(recipe_dir: Path, slug: str) -> None:
+    required_files = (
+        "README.md",
+        f"{slug}_example.py",
+        f"test_{slug}.py",
+        f"{slug}_exercise.py",
+        f"{slug}_solution.py",
+        "sample_data.json",
+    )
+    for fname in required_files:
         assert (recipe_dir / fname).is_file(), f"Missing {fname} in {recipe_dir}"
 
     pkg_name = f"flagship_{recipe_dir.name.replace('-', '_')}"
@@ -58,9 +62,9 @@ def test_flagship_recipe_structure_and_tests(recipe_dir: Path) -> None:
     pkg.__path__ = [str(recipe_dir)]
     sys.modules[pkg_name] = pkg
 
-    _load_module(f"{pkg_name}.example", recipe_dir / "example.py")
-    _load_module(f"{pkg_name}.solution", recipe_dir / "solution.py")
-    test_mod = _load_module(f"{pkg_name}.test_example", recipe_dir / "test_example.py")
+    _load_module(f"{pkg_name}.{slug}_example", recipe_dir / f"{slug}_example.py")
+    _load_module(f"{pkg_name}.{slug}_solution", recipe_dir / f"{slug}_solution.py")
+    test_mod = _load_module(f"{pkg_name}.test_{slug}", recipe_dir / f"test_{slug}.py")
 
     test_fns = [
         fn

@@ -25,5 +25,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/00_absolute_beginner/03_operators_io_and_fstrings/examples.py
+uv run python curriculum/00_absolute_beginner/03_operators_io_and_fstrings/operators_io_and_fstrings.py
 ```

@@ -30,5 +30,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/03_advanced_python/05_clean_architecture_solid_ddd_testing/examples.py
+uv run python curriculum/03_advanced_python/05_clean_architecture_solid_ddd_testing/clean_architecture_solid_ddd_testing.py
 ```

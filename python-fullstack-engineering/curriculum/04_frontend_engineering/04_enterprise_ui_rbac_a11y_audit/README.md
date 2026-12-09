@@ -12,10 +12,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/04_frontend_engineering/04_enterprise_ui_rbac_a11y_audit/examples.py
+uv run python curriculum/04_frontend_engineering/04_enterprise_ui_rbac_a11y_audit/enterprise_ui_rbac_a11y_audit.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`enterprise_ui_rbac_a11y_audit.py`](enterprise_ui_rbac_a11y_audit.py):
 1. `example_rbac_navigation_guard` — Filters multi-page routes by user role and verifies unauthorized access denial.
 2. `example_pydantic_form_validation` — Validates a wire-transfer form with `Decimal` bounds and returns accessible field error mappings.
 3. `example_server_side_cursor_pagination` — Paginates a dataset deterministically using opaque base64 cursors.

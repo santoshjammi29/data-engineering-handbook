@@ -26,5 +26,5 @@ flowchart TD
 ## Run Locally
 
 ```bash
-uv run python curriculum/00_absolute_beginner/05_debugging_vscode_and_git/examples.py
+uv run python curriculum/00_absolute_beginner/05_debugging_vscode_and_git/debugging_vscode_and_git.py
 ```

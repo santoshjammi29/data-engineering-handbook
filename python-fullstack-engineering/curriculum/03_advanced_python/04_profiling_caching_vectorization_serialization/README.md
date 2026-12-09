@@ -30,5 +30,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/03_advanced_python/04_profiling_caching_vectorization_serialization/examples.py
+uv run python curriculum/03_advanced_python/04_profiling_caching_vectorization_serialization/profiling_caching_vectorization_serialization.py
 ```

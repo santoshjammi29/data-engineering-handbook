@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/05_data_profiling_application/app.py
+uv run python projects/05_data_profiling_application/data_profiling_application.py
 ```
 
 ## Security Controls

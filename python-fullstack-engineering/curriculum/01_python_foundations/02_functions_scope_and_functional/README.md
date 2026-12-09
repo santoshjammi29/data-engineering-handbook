@@ -26,5 +26,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/01_python_foundations/02_functions_scope_and_functional/examples.py
+uv run python curriculum/01_python_foundations/02_functions_scope_and_functional/functions_scope_and_functional.py
 ```

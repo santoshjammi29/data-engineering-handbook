@@ -41,5 +41,5 @@ classDiagram
 ## Run Locally
 
 ```bash
-uv run python curriculum/02_intermediate_python/01_oop_classes_and_composition/examples.py
+uv run python curriculum/02_intermediate_python/01_oop_classes_and_composition/oop_classes_and_composition.py
 ```

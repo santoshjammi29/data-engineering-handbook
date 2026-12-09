@@ -26,5 +26,5 @@ flowchart TD
 ## Run Locally
 
 ```bash
-uv run python curriculum/00_absolute_beginner/02_variables_types_and_precision/examples.py
+uv run python curriculum/00_absolute_beginner/02_variables_types_and_precision/variables_types_and_precision.py
 ```

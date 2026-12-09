@@ -18,10 +18,10 @@
 
 Run directly:
 ```bash
-uv run python curriculum/04_frontend_engineering/01_web_fundamentals_jinja_htmx/examples.py
+uv run python curriculum/04_frontend_engineering/01_web_fundamentals_jinja_htmx/web_fundamentals_jinja_htmx.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`web_fundamentals_jinja_htmx.py`](web_fundamentals_jinja_htmx.py):
 1. `example_http_security_headers` — Builds hardened HTTP response headers and validates CSP directives.
 2. `example_jinja2_ssr_ledger_table` — Renders an autoescaped Jinja2 SSR banking ledger table with `Decimal` formatting.
 3. `example_jinja2_xss_autoescape_defense` — Demonstrates automatic HTML entity escaping against script injection payloads.

@@ -10,10 +10,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/05_backend_engineering/02_auth_oauth2_oidc_jwt_rbac/examples.py
+uv run python curriculum/05_backend_engineering/02_auth_oauth2_oidc_jwt_rbac/auth_oauth2_oidc_jwt_rbac.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`auth_oauth2_oidc_jwt_rbac.py`](auth_oauth2_oidc_jwt_rbac.py):
 1. `example_rs256_jwt_issue_and_verify` — Generates an ephemeral RSA-2048 keypair, signs an RS256 JWT, and verifies claims.
 2. `example_oidc_id_token_claims_validation` — Validates OIDC `iss`, `aud`, `nonce`, and `sub` claims.
 3. `example_rbac_permission_evaluator` — Evaluates least-privilege RBAC scopes (`payments:read`, `payments:approve`).

@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/09_staff_principal_architecture/04_governed_ai_rag_and_mrm/examples.py
+uv run python curriculum/09_staff_principal_architecture/04_governed_ai_rag_and_mrm/governed_ai_rag_and_mrm.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`governed_ai_rag_and_mrm.py`](governed_ai_rag_and_mrm.py):
 1. `example_governed_rag_acl_retrieval` — Filters vector/document chunks by caller RBAC role *prior* to LLM context assembly and attaches citations.
 2. `example_bounded_tool_agent_sandbox` — Enforces an explicit tool allowlist and blocks unauthorized destructive tool calls.
 3. `example_mrm_model_card_validation_gate` — Validates a Model Risk Management (MRM) card for owner, tier, eval accuracy, and hallucination ceiling.

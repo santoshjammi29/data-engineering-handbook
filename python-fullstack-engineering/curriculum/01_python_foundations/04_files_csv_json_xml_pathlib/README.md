@@ -25,5 +25,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/01_python_foundations/04_files_csv_json_xml_pathlib/examples.py
+uv run python curriculum/01_python_foundations/04_files_csv_json_xml_pathlib/files_csv_json_xml_pathlib.py
 ```

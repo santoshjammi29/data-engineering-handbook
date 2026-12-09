@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/05_backend_engineering/03_sqlalchemy_alembic_acid_locking/examples.py
+uv run python curriculum/05_backend_engineering/03_sqlalchemy_alembic_acid_locking/sqlalchemy_alembic_acid_locking.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`sqlalchemy_alembic_acid_locking.py`](sqlalchemy_alembic_acid_locking.py):
 1. `example_sqlalchemy2_decimal_ledger_crud` — Creates an in-memory SQLAlchemy 2.0 schema with `Numeric(18, 2)` and runs typed queries.
 2. `example_acid_transfer_rollback` — Demonstrates full transaction rollback when the debit leg would overdraw an account.
 3. `example_optimistic_locking_conflict` — Detects concurrent write conflicts using an integer `version` column.

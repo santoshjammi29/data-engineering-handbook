@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/05_backend_engineering/05_idempotency_ratelimit_observability/examples.py
+uv run python curriculum/05_backend_engineering/05_idempotency_ratelimit_observability/idempotency_ratelimit_observability.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`idempotency_ratelimit_observability.py`](idempotency_ratelimit_observability.py):
 1. `example_idempotency_key_store` — Replays identical retries and rejects payload tampering with `409 Conflict`.
 2. `example_token_bucket_rate_limiter` — Enforces burst capacity and sustained refill rate, returning `429` when exhausted.
 3. `example_rfc9457_problem_details` — Formats machine-readable RFC 9457 error responses without leaking stack traces.

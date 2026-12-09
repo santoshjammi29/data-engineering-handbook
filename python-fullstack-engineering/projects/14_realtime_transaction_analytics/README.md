@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/14_realtime_transaction_analytics/app.py
+uv run python projects/14_realtime_transaction_analytics/realtime_transaction_analytics.py
 ```
 
 ## Security Controls

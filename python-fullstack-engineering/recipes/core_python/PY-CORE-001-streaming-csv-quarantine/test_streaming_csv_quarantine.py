@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .example import stream_parse_csv
-from .solution import evaluate_quarantine_circuit_breaker
+from .streaming_csv_quarantine_example import stream_parse_csv
+from .streaming_csv_quarantine_solution import evaluate_quarantine_circuit_breaker
 
 
 def test_stream_parse_csv() -> None:

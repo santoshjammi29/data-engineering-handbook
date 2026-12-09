@@ -25,5 +25,5 @@ flowchart LR
 ## Run Locally
 
 ```bash
-uv run python curriculum/03_advanced_python/01_iterators_generators_decorators_context/examples.py
+uv run python curriculum/03_advanced_python/01_iterators_generators_decorators_context/iterators_generators_decorators_context.py
 ```

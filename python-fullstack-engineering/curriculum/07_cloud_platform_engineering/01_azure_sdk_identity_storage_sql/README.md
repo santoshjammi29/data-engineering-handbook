@@ -11,13 +11,13 @@
 - **Estimated Sandbox Cost**: Key Vault Standard (~\$0.03 / 10k ops), ADLS Gen2 LRS (~\$0.02/GB/month), Event Hubs Basic (~\$11/month), Azure SQL Serverless (auto-pause enabled).
 - **Cleanup**: Always deploy into an ephemeral resource group (`rg-bdeip-dev-sandbox`) and tear down with `az group delete --name rg-bdeip-dev-sandbox --yes --no-wait`.
 
-## Runnable Local Simulations (`examples.py`)
+## Runnable Local Simulations (`azure_sdk_identity_storage_sql.py`)
 
 ```bash
-uv run python curriculum/07_cloud_platform_engineering/01_azure_sdk_identity_storage_sql/examples.py
+uv run python curriculum/07_cloud_platform_engineering/01_azure_sdk_identity_storage_sql/azure_sdk_identity_storage_sql.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`azure_sdk_identity_storage_sql.py`](azure_sdk_identity_storage_sql.py):
 1. `example_default_azure_credential_chain` — Simulates the `DefaultAzureCredential` resolution order (Env -> Workload Identity -> Managed Identity -> Azure CLI).
 2. `example_key_vault_secret_rotation_policy` — Builds a Key Vault secret URI & expiry-check rotation policy (no plaintext secrets).
 3. `example_adls_gen2_hierarchical_path_builder` — Constructs deterministic `abfss://` Medallion paths and POSIX ACL specs.

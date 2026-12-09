@@ -16,18 +16,18 @@ Level 00 establishes rock-solid Python fundamentals from first principles using 
 
 | # | Module | Core Concepts | Runnable Examples |
 | :--- | :--- | :--- | :--- |
-| 01 | [Python Runtime & REPL](01_python_runtime_and_repl/README.md) | CPython interpreter, REPL, scripts vs modules vs packages, `sys.path`, terminal execution | [`examples.py`](01_python_runtime_and_repl/examples.py) |
-| 02 | [Variables, Types & Precision](02_variables_types_and_precision/README.md) | Dynamic typing, `int`, `float`, `str`, `bool`, `None`, binary float drift vs `Decimal` | [`examples.py`](02_variables_types_and_precision/examples.py) |
-| 03 | [Operators, I/O & f-Strings](03_operators_io_and_fstrings/README.md) | Arithmetic, comparison, logical, membership, buffered I/O, formatted statements | [`examples.py`](03_operators_io_and_fstrings/examples.py) |
-| 04 | [Control Flow & Loops](04_control_flow_and_loops/README.md) | `if`/`elif`/`else`, `for`, `while`, `break`, `continue`, `pass`, ledger batch scanning | [`examples.py`](04_control_flow_and_loops/examples.py) |
-| 05 | [Debugging, VS Code & Git](05_debugging_vscode_and_git/README.md) | Reading tracebacks, `assert` invariants, debugger workflows, Git hygiene | [`examples.py`](05_debugging_vscode_and_git/examples.py) |
+| 01 | [Python Runtime & REPL](01_python_runtime_and_repl/README.md) | CPython interpreter, REPL, scripts vs modules vs packages, `sys.path`, terminal execution | [`examples.py`](01_python_runtime_and_repl/python_runtime_and_repl.py) |
+| 02 | [Variables, Types & Precision](02_variables_types_and_precision/README.md) | Dynamic typing, `int`, `float`, `str`, `bool`, `None`, binary float drift vs `Decimal` | [`examples.py`](02_variables_types_and_precision/variables_types_and_precision.py) |
+| 03 | [Operators, I/O & f-Strings](03_operators_io_and_fstrings/README.md) | Arithmetic, comparison, logical, membership, buffered I/O, formatted statements | [`examples.py`](03_operators_io_and_fstrings/operators_io_and_fstrings.py) |
+| 04 | [Control Flow & Loops](04_control_flow_and_loops/README.md) | `if`/`elif`/`else`, `for`, `while`, `break`, `continue`, `pass`, ledger batch scanning | [`examples.py`](04_control_flow_and_loops/control_flow_and_loops.py) |
+| 05 | [Debugging, VS Code & Git](05_debugging_vscode_and_git/README.md) | Reading tracebacks, `assert` invariants, debugger workflows, Git hygiene | [`examples.py`](05_debugging_vscode_and_git/debugging_vscode_and_git.py) |
 
 ## Quick Verification
 
 Run any module directly from the repository root:
 
 ```bash
-uv run python curriculum/00_absolute_beginner/01_python_runtime_and_repl/examples.py
+uv run python curriculum/00_absolute_beginner/01_python_runtime_and_repl/python_runtime_and_repl.py
 ```
 
 Or run the entire Level 00–03 automated verification suite:

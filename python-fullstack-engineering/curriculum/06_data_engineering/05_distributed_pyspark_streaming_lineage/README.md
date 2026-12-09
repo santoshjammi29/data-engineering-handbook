@@ -16,10 +16,10 @@ This module bridges Python data engineering into distributed Spark/Databricks ex
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/06_data_engineering/05_distributed_pyspark_streaming_lineage/examples.py
+uv run python curriculum/06_data_engineering/05_distributed_pyspark_streaming_lineage/distributed_pyspark_streaming_lineage.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`distributed_pyspark_streaming_lineage.py`](distributed_pyspark_streaming_lineage.py):
 1. `example_skew_detection_and_salting` — Detects a hot partition key (> 80% volume) and redistributes it across `N` salt buckets.
 2. `example_broadcast_vs_sort_merge_join_planner` — Estimates join strategy (BHJ vs SMJ) from table memory footprint and broadcast threshold.
 3. `example_streaming_watermark_late_data_router` — Tracks event-time watermarks, updates checkpoint offsets, and routes late events to a side output.

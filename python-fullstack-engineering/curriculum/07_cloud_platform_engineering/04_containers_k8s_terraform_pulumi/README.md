@@ -7,13 +7,13 @@
 - **Security Controls**: Non-root container user (`UID >= 10001`), read-only root filesystem, Workload Identity Federation (OIDC — zero static cloud keys), Azure Private Link / Private Endpoints (`public_network_access_enabled = false`).
 - **FinOps & Cleanup**: Enforce mandatory cost tags (`owner`, `cost_center`, `environment`), scale non-prod AKS/ACA to 0 outside business hours, and run `terraform destroy` / `pulumi destroy` for ephemeral sandboxes.
 
-## Runnable Local Simulations (`examples.py`)
+## Runnable Local Simulations (`containers_k8s_terraform_pulumi.py`)
 
 ```bash
-uv run python curriculum/07_cloud_platform_engineering/04_containers_k8s_terraform_pulumi/examples.py
+uv run python curriculum/07_cloud_platform_engineering/04_containers_k8s_terraform_pulumi/containers_k8s_terraform_pulumi.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`containers_k8s_terraform_pulumi.py`](containers_k8s_terraform_pulumi.py):
 1. `example_dockerfile_security_linter` — Audits a multi-stage Dockerfile for non-root `USER`, pinned base tags, and absence of `COPY .env`.
 2. `example_k8s_hardened_deployment_manifest` — Generates a hardened Kubernetes `Deployment` spec with `runAsNonRoot`, resource limits, and liveness/readiness probes.
 3. `example_terraform_private_endpoint_policy_check` — Evaluates Terraform plan JSON to block public storage/DB exposure (`public_network_access_enabled`).

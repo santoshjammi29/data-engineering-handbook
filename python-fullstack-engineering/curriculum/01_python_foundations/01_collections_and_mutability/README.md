@@ -31,5 +31,5 @@ flowchart TD
 ## Run Locally
 
 ```bash
-uv run python curriculum/01_python_foundations/01_collections_and_mutability/examples.py
+uv run python curriculum/01_python_foundations/01_collections_and_mutability/collections_and_mutability.py
 ```

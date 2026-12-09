@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .example import run_polars_duckdb_etl
-from .solution import top_accounts_by_volume
+from .polars_duckdb_etl_example import run_polars_duckdb_etl
+from .polars_duckdb_etl_solution import top_accounts_by_volume
 
 
 def test_polars_duckdb_etl() -> None:

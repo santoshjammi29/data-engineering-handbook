@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/05_backend_engineering/01_fastapi_pydantic_asgi/examples.py
+uv run python curriculum/05_backend_engineering/01_fastapi_pydantic_asgi/fastapi_pydantic_asgi.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`fastapi_pydantic_asgi.py`](fastapi_pydantic_asgi.py):
 1. `example_fastapi_versioned_payment_endpoint` — Runs a real FastAPI `/api/v1/payments` endpoint via `TestClient` with `Decimal` validation.
 2. `example_pydantic_settings_config` — Loads typed, validated service settings with `pydantic_settings.BaseSettings`.
 3. `example_openapi_schema_contract` — Generates and validates the OpenAPI 3.1 schema for versioned endpoints.

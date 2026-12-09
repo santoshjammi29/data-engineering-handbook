@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/16_data_lineage_metadata_portal/app.py
+uv run python projects/16_data_lineage_metadata_portal/data_lineage_metadata_portal.py
 ```
 
 ## Security Controls

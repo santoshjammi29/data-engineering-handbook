@@ -19,7 +19,7 @@ flowchart LR
 
 ```bash
 cd python-fullstack-engineering
-uv run python projects/15_databricks_management_portal/app.py
+uv run python projects/15_databricks_management_portal/databricks_management_portal.py
 ```
 
 ## Security Controls

@@ -11,10 +11,10 @@
 ## Runnable Examples
 
 ```bash
-uv run python curriculum/09_staff_principal_architecture/02_multi_region_multitenancy_data_mesh/examples.py
+uv run python curriculum/09_staff_principal_architecture/02_multi_region_multitenancy_data_mesh/multi_region_multitenancy_data_mesh.py
 ```
 
-Functions in [`examples.py`](examples.py):
+Functions in [`multi_region_multitenancy_data_mesh.py`](multi_region_multitenancy_data_mesh.py):
 1. `example_active_active_vs_active_passive_router` — Routes traffic across regions with health-checked failover and zero-split-brain fencing.
 2. `example_multitenant_isolation_tier_planner` — Maps customer tiers (Retail, Corporate, Sovereign) to Pool/RLS, Bridge, and Silo topologies.
 3. `example_data_mesh_product_contract_validator` — Validates a federated Data Product descriptor (owner, SLA, schema port, Unity Catalog lineage).
