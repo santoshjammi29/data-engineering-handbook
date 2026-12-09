@@ -13,6 +13,7 @@
 | What Are You Doing Today? | Direct Entry Point | What You Get |
 | :--- | :--- | :--- |
 | **Preparing for a Tech Interview** | **[90 Master Talking Points](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)** · **[Interview Prep Hub](data-system-design/interview-preparation/README.md)** · **[Python Full-Stack Interviews](python-fullstack-engineering/interview/README.md)** | Role-tiered Q&A (`Junior` → `Distinguished`), 1,000+ Qs & scenarios, 660+ active-recall flashcards |
+| **Walking End-to-End Production Stories** | **[Production Chronicles](production-chronicles/README.md)** · **[FinScale Platform Spine](production-chronicles/00_platform_spine_and_architecture.md)** | 7 full-lifecycle FinScale stories (ADF, SSMS/T-SQL, Databricks, Azure DevOps YAML, Power BI, Fabric, Synapse): Config → Dev → Test → CI/CD → Security → Tuning → `SEV-1` |
 | **Building Full-Stack Python & Banking Data Platforms** | **[Python Full-Stack Engineering](python-fullstack-engineering/README.md)** · **[Flagship Platform](python-fullstack-engineering/flagship-platform/README.md)** · **[20 Projects](python-fullstack-engineering/projects/README.md)** | 10-level curriculum (`46` modules, `558` examples), FastAPI + Streamlit + Polars + DuckDB + 32 banking controls |
 | **Reviewing Architecture Diagrams** | **[58 Visual Whiteboards Gallery](assets/whiteboards/README.md)** | Instant access to all 58 high-resolution `1376×768` diagrams organized by domain |
 | **Learning a Core Technology** | **[Databricks](databricks/README.md)** · **[PySpark](pyspark/README.md)** · **[SQL](sql/README.md)** · **[dbt](sql/dbt/README.md)** | 105-recipe curricula, Bad-vs-Good patterns, runnable notebooks & SQL exercises |
@@ -83,6 +84,7 @@ All **58 deduplicated `1376×768` `.webp` architecture whiteboards** live in [`a
 - **Day 5 (Streaming & CDC):** Read `TP-STR-01..08` · Review [Flink Streaming](assets/whiteboards/flink_stateful_streaming_architecture.webp), [Debezium CDC](assets/whiteboards/cdc_debezium_lakehouse_pipeline.webp), and [DLQ Recovery](assets/whiteboards/streaming_dlq_recovery_flow_architecture.webp).
 - **Day 6 (DevOps, DevSecOps, Ansible & Security):** Read `TP-OPS-01..10` + `TP-SEC-01..08` + [20 DevSecOps Scenarios](dataops-cicd/interview/05_devsecops_and_production_support_scenarios.md) · Review [DevSecOps Pipeline](assets/whiteboards/enterprise_devsecops_scanner_pipeline.webp), [Secret Scanning](assets/whiteboards/secret_scanning_defense_in_depth.webp), and [Ansible Automation](assets/whiteboards/ansible_data_platform_automation_architecture.webp).
 - **Day 7 (Mock Whiteboarding & Flashcards):** Run 2 timed system design mocks from [`data-system-design/interview-preparation/`](data-system-design/interview-preparation/README.md) + rapid-fire flashcards from your target tracks.
+- **Cross-Tool Lifecycle Synthesis:** Read [**Production Chronicles**](production-chronicles/README.md) (`00` Spine + `01`–`07` FinScale stories) to trace end-to-end operational seams and `SEV-1` incident recovery across ADF, SSMS/T-SQL, Databricks, Azure DevOps, Power BI, Fabric, and Synapse.
 
 ### Path B — Full Curriculum Mastery Order
 1. **Python & Core Engineering Foundations:** [`python-fullstack-engineering/`](python-fullstack-engineering/README.md) (Levels 00–05) → [`sql/`](sql/README.md) → [`pyspark/`](pyspark/README.md) → [`pyspark/experiments/`](pyspark/experiments/README.md)
@@ -115,6 +117,7 @@ data-engineering-handbook/
 ├── dataops-cicd/                                 # 15 modules: GitOps, DevSecOps (Fortify/SonarQube/Secrets), Ansible, IaC
 │   └── security/                                 # Zero Trust cloud perimeter, OIDC/WIF, UC masking/RLS, cryptography
 ├── python-fullstack-engineering/                 # Track 6: 10 levels, 558 examples, 205 exercises/solutions, 20 projects, Flagship Platform
+├── production-chronicles/                        # End-to-end FinScale production lifecycle stories (00 Spine + 01–07 stack chapters)
 └── .github/                                      # Unified Monorepo CI, Python Full-Stack CI, monthly Gitleaks scan & validator
 ```
 
@@ -139,7 +142,7 @@ Run individual track test suites:
 # PySpark (handbook & link integrity tests)
 (cd pyspark && pytest -q tests/)
 
-# Stdlib / PyYAML track runners (SQL, dbt, System Design, Streaming, DataOps, Security, Blueprints, Experiments)
+# Stdlib / PyYAML track runners (SQL, dbt, System Design, Streaming, DataOps, Security, Blueprints, Experiments, Production Chronicles)
 (cd sql && python3 scripts/run_tests.py)
 (cd sql/dbt && python3 scripts/run_tests.py)
 (cd data-system-design && python3 scripts/run_tests.py)
@@ -151,6 +154,7 @@ Run individual track test suites:
 (cd databricks/projects/banking-risk && python3 scripts/run_tests.py)
 (cd pyspark/experiments && python3 scripts/run_tests.py)
 (cd python-fullstack-engineering && python3 scripts/run_tests.py)
+(cd production-chronicles && python3 scripts/run_tests.py)
 
 # Python Full-Stack Engineering full suite (uv + ruff + mypy --strict + pytest)
 (cd python-fullstack-engineering && uv sync --extra dev && make lint && make typecheck && make test && make validate)

@@ -2,6 +2,8 @@
 
 > **Scope**: Cross-track index of **90 production-grade Staff & Principal interview questions and architecture talking points** embedded across every sub-track of `data-engineering-handbook` (plus 105 full-stack Python & banking platform talking points in Track 6).  
 > Each entry links directly to the full model answer inside its owning track's Staff/Principal interview guide.
+>
+> **End-to-End Operational Narratives**: Looking for connected lifecycle stories across tool seams rather than rapid-recall Q&A? Read [**Production Lifecycle Chronicles**](production-chronicles/README.md) — tracing the FinScale platform across ADF, SSMS/T-SQL, Databricks, Azure DevOps YAML, Power BI, Fabric, and Synapse (Config → Dev → Test → CI/CD → Security → Tuning → `SEV-1` War Stories).
 
 ---
 
