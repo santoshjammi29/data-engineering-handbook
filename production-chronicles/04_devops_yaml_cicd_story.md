@@ -341,20 +341,25 @@ jobs:
 
       - script: |
           set -euo pipefail
-          # Gate 1: Gitleaks Secret Scan
-          docker run --rm -v "$(Build.SourcesDirectory):/repo" zricethezav/gitleaks:v8.21.2 \
-            detect --source="/repo" --redact --report-format=sarif --report-path="/repo/gitleaks.sarif" --exit-code 1
+          # Gate 1: Gitleaks Secret Scan (write SARIF directly to ArtifactStagingDirectory)
+          docker run --rm \
+            -v "$(Build.SourcesDirectory):/repo:ro" \
+            -v "$(Build.ArtifactStagingDirectory):/out" \
+            zricethezav/gitleaks:v8.21.2 \
+            detect --source="/repo" --redact --report-format=sarif --report-path="/out/gitleaks.sarif" --exit-code 1
 
           # Gate 2: Checkov IaC Compliance Scan on Bicep & ARM
-          pip install --no-cache-dir checkov==3.2.300 pip-audit==2.7.3 cyclonedx-bom==4.6.0
+          pip install --no-cache-dir uv checkov==3.2.300 pip-audit==2.7.3 cyclonedx-bom==4.6.0
           checkov -d "$(Build.SourcesDirectory)/infra/bicep" \
             --framework bicep --soft-fail-on LOW,MEDIUM --hard-fail-on HIGH,CRITICAL \
             -o sarif --output-file-path "$(Build.ArtifactStagingDirectory)"
 
-          # Gate 3: Trivy FS + pip-audit CVE Gate
+          # Gate 3: Trivy FS + uv.lock-aligned pip-audit CVE Gate
           trivy fs "$(Build.SourcesDirectory)" --scanners vuln,misconfig \
-            --severity HIGH,CRITICAL --exit-code 1 --format sarif -o trivy.sarif
-          pip-audit -r requirements-lock.txt --strict
+            --severity HIGH,CRITICAL --exit-code 1 --format sarif \
+            -o "$(Build.ArtifactStagingDirectory)/trivy.sarif"
+          uv export --frozen --no-hashes -o "$(Build.ArtifactStagingDirectory)/requirements-lock.txt"
+          pip-audit -r "$(Build.ArtifactStagingDirectory)/requirements-lock.txt" --strict
 
           # Gate 4: CycloneDX SBOM Generation
           cyclonedx-py environment -o "$(Build.ArtifactStagingDirectory)/sbom.cdx.json"
@@ -683,4 +688,4 @@ sequenceDiagram
 
 ---
 
-> **Next Chapters (FinScale Index):** `05_powerbi_production_story.md` *(Semantic Layer & Direct Lake)* · `06_microsoft_fabric_production_story.md` *(Fabric OneLake & `fabric-cicd`)* · **Previous Chapter:** [`03_databricks_spark_python_story.md`](03_databricks_spark_python_story.md) · **Spine:** [`00_platform_spine_and_architecture.md`](00_platform_spine_and_architecture.md)
+> **Next Chapters (FinScale Index):** [`05_powerbi_production_story.md`](05_powerbi_production_story.md) *(Semantic Layer & Direct Lake)* · [`06_microsoft_fabric_production_story.md`](06_microsoft_fabric_production_story.md) *(Fabric OneLake & `fabric-cicd`)* · **Previous Chapter:** [`03_databricks_spark_python_story.md`](03_databricks_spark_python_story.md) · **Spine:** [`00_platform_spine_and_architecture.md`](00_platform_spine_and_architecture.md)

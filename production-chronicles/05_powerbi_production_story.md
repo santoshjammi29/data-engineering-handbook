@@ -229,7 +229,7 @@ table FactLedger
             SUM(FactLedger[GrossAmount]),
             KEEPFILTERS(DimStatus[StatusCode] = "SETTLED")
         )
-        formatString: \$#,0.00
+        formatString: $#,0.00
         displayFolder: "01 - Core Volume"
 
     measure 'Net Margin %' =
@@ -255,7 +255,7 @@ table FactLedger
             )
         RETURN
             ActualNet - BudgetNet
-        formatString: \$#,0.00
+        formatString: $#,0.00
         displayFolder: "03 - Budget & FX"
 
     column DateKey
@@ -268,7 +268,7 @@ table FactLedger
     column GrossAmount
         dataType: decimal
         isHidden
-        formatString: \$#,0.00
+        formatString: $#,0.00
         summarizeBy: sum
         sourceColumn: gross_amount_decimal
 

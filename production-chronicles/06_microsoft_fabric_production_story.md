@@ -210,7 +210,8 @@ import pyarrow.parquet as pq
 F64_MAX_PARQUET_FILES = 5_000
 F64_MAX_ROW_GROUPS = 5_000
 F64_MAX_ROWS_PER_TABLE = 1_500_000_000  # 1.5B rows per table on F64-F256
-UAT_F16_PARITY_MAX_FILES = 1_000        # Stricter F2-F32 ceiling enforced as UAT safety budget
+UAT_F16_PARITY_MAX_FILES = 1_000        # Stricter F2-F32 file ceiling enforced as UAT safety budget
+UAT_F16_PARITY_MAX_ROW_GROUPS = 1_000   # Stricter F2-F32 row-group ceiling enforced as UAT safety budget
 MIN_AVG_ROWS_PER_GROUP = 500_000        # Optimal V-Order / VertiPaq sweet spot is 1M+; fail below 500k
 
 
@@ -249,11 +250,12 @@ def test_delta_table_direct_lake_guardrails(delta_table_dir: Path, enforce_uat_f
     """Fail if active Delta Parquet files or row groups breach Direct Lake SKU ceilings."""
     health = inspect_delta_table_health(delta_table_dir)
     max_files = UAT_F16_PARITY_MAX_FILES if enforce_uat_f16 else F64_MAX_PARQUET_FILES
+    max_row_groups = UAT_F16_PARITY_MAX_ROW_GROUPS if enforce_uat_f16 else F64_MAX_ROW_GROUPS
     assert health["file_count"] <= max_files, (
         f"Active Parquet files ({health['file_count']}) exceed Direct Lake ceiling ({max_files}). Run OPTIMIZE VORDER."
     )
-    assert health["row_group_count"] <= F64_MAX_ROW_GROUPS, (
-        f"Row groups ({health['row_group_count']}) exceed F64 limit ({F64_MAX_ROW_GROUPS})."
+    assert health["row_group_count"] <= max_row_groups, (
+        f"Row groups ({health['row_group_count']}) exceed Direct Lake ceiling ({max_row_groups})."
     )
     assert health["total_rows"] <= F64_MAX_ROWS_PER_TABLE, (
         f"Row count ({health['total_rows']}) exceeds F64 limit ({F64_MAX_ROWS_PER_TABLE})."
@@ -315,7 +317,7 @@ jobs:
             - task: AzureCLI@2
               displayName: 'Deploy Fabric Artifacts via fabric-cicd & Sync SQL Endpoint (OIDC)'
               inputs:
-                azureSubscription: 'sc-finscale-ado-wif-${{ parameters.targetEnv }}'
+                azureSubscription: 'sc-ado-wif-finscale-${{ parameters.targetEnv }}'
                 scriptType: bash
                 scriptLocation: inlineScript
                 inlineScript: |
@@ -541,4 +543,4 @@ model Model
 
 ---
 
-> **Next Chapter:** `07_azure_synapse_production_story.md` *(Azure Synapse Dedicated & Serverless SQL Pools, Dual-Run Parity & Cutover)* · **Previous Chapter:** [`05_powerbi_production_story.md`](05_powerbi_production_story.md) · **Spine:** [`00_platform_spine_and_architecture.md`](00_platform_spine_and_architecture.md)
+> **Next Chapter:** [`07_azure_synapse_production_story.md`](07_azure_synapse_production_story.md) *(Azure Synapse Dedicated & Serverless SQL Pools, Dual-Run Parity & Cutover)* · **Previous Chapter:** [`05_powerbi_production_story.md`](05_powerbi_production_story.md) · **Spine:** [`00_platform_spine_and_architecture.md`](00_platform_spine_and_architecture.md)

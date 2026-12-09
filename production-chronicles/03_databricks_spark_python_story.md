@@ -338,7 +338,10 @@ def transform_bronze_to_silver(
     with_fees = (
         bounded.withColumn(
             "active_fees",
-            F.filter(F.col("fee_line_items"), lambda item: item["amount"] > F.lit(0)),
+            F.filter(
+                F.coalesce(F.col("fee_line_items"), F.array()),
+                lambda item: item["amount"] > F.lit(0),
+            ),
         )
         .withColumn(
             "computed_fee_total",
@@ -394,8 +397,8 @@ def merge_silver_settlements(
     """Idempotent Delta MERGE with partition/clustering pruning guard."""
     staged_df.createOrReplaceTempView("vw_staged_settlements")
     spark.sql(
-        f"""
-        MERGE INTO {target_table} AS tgt
+        """
+        MERGE INTO IDENTIFIER(:target_table) AS tgt
         USING vw_staged_settlements AS src
            ON tgt.transaction_id = src.transaction_id
           AND tgt.settlement_date = src.settlement_date
@@ -413,7 +416,8 @@ def merge_silver_settlements(
                 tgt._updated_at_utc   = src._updated_at_utc
         WHEN NOT MATCHED THEN
             INSERT *
-        """
+        """,
+        args={"target_table": target_table},
     )
 ```
 
@@ -781,7 +785,7 @@ resources:
 
 ### Azure DevOps YAML Pipeline (OIDC WIF & Build-Once Promotion)
 
-Azure DevOps builds the `.whl` **once** during the CI stage, publishes it as a Pipeline Artifact, validates the DABs bundle against that exact wheel path, and authenticates to `UAT` and `PROD` workspaces exclusively via **OIDC Workload Identity Federation** (exchanging a short-lived Azure DevOps JWT for an Entra ID Databricks resource token `2ff814a6-3304-4ab8-85cb-cd0e6f879c1d`—zero PAT tokens or client secrets). Because `databricks.yml` omits any `artifacts:` build hook, `Deploy_PROD` only installs the Databricks CLI and promotes the immutable `.whl` downloaded from CI—zero wheel rebuilds occur in CD:
+Azure DevOps builds the `.whl` **once** during the CI stage, stages it alongside `databricks.yml` and `resources/` into a Pipeline Artifact (`finscale-dabs-bundle`), validates the DABs bundle against that exact wheel path, and authenticates to `UAT` and `PROD` workspaces exclusively via **OIDC Workload Identity Federation** (exchanging a short-lived Azure DevOps JWT for an Entra ID Databricks resource token `2ff814a6-3304-4ab8-85cb-cd0e6f879c1d`—zero PAT tokens or client secrets). Because `databricks.yml` omits any `artifacts:` build hook and `deployment:` jobs skip `checkout: self` by default, `Deploy_PROD` only installs the Databricks CLI and promotes the immutable `finscale-dabs-bundle` downloaded from CI—zero wheel rebuilds or repo drift occur in CD:
 
 ```yaml
 # .azuredevops/pipelines/databricks-dabs-cd.yml
@@ -806,12 +810,15 @@ stages:
               uv run ruff check src/ tests/
               uv run mypy --strict src/
               uv run pytest -q tests/
-              uv build --wheel
-              WHEEL_FILE=$(ls dist/*.whl | head -n 1)
-              databricks bundle validate -t prod --var="wheel_path=${WHEEL_FILE}"
+              uv build --wheel --out-dir "$(Build.ArtifactStagingDirectory)/wheel"
+              WHEEL_FILE=$(ls "$(Build.ArtifactStagingDirectory)"/wheel/*.whl | head -n 1)
+              mkdir -p "$(Build.ArtifactStagingDirectory)/dabs"
+              cp databricks.yml "$(Build.ArtifactStagingDirectory)/dabs/"
+              cp -r resources "$(Build.ArtifactStagingDirectory)/dabs/resources"
+              (cd "$(Build.ArtifactStagingDirectory)/dabs" && databricks bundle validate -t prod --var="wheel_path=${WHEEL_FILE}")
             displayName: "Lint, Typecheck, Pytest, Build Wheel & Validate DABs"
-          - publish: dist
-            artifact: finscale-wheel-dist
+          - publish: $(Build.ArtifactStagingDirectory)
+            artifact: finscale-dabs-bundle
 
   - stage: Deploy_PROD
     dependsOn: CI_Build_And_Test
@@ -826,7 +833,7 @@ stages:
             deploy:
               steps:
                 - download: current
-                  artifact: finscale-wheel-dist
+                  artifact: finscale-dabs-bundle
                 - script: |
                     set -euo pipefail
                     curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
@@ -839,11 +846,12 @@ stages:
                     scriptLocation: inlineScript
                     inlineScript: |
                       set -euo pipefail
-                      WHEEL_FILE=$(ls "$(Pipeline.Workspace)"/finscale-wheel-dist/*.whl | head -n 1)
+                      BUNDLE="$(Pipeline.Workspace)/finscale-dabs-bundle"
+                      WHEEL_FILE=$(ls "${BUNDLE}"/wheel/*.whl | head -n 1)
                       export DATABRICKS_TOKEN=$(az account get-access-token \
                         --resource 2ff814a6-3304-4ab8-85cb-cd0e6f879c1d \
                         --query accessToken -o tsv)
-                      databricks bundle deploy -t prod --var="wheel_path=${WHEEL_FILE}"
+                      (cd "${BUNDLE}/dabs" && databricks bundle deploy -t prod --var="wheel_path=${WHEEL_FILE}")
 ```
 
 ### Schema Evolution Guardrails & Safe Rollback
@@ -1077,4 +1085,4 @@ sequenceDiagram
 
 ---
 
-> **Next Chapter:** [`04_devops_yaml_cicd_story.md`](00_platform_spine_and_architecture.md) *(see `04_devops_yaml_cicd_story.md` in the FinScale index for the full Azure DevOps YAML OIDC WIF & DevSecOps scanner pipeline)* · **Previous Chapter:** [`02_ssms_tsql_production_story.md`](02_ssms_tsql_production_story.md)
+> **Next Chapter:** [`04_devops_yaml_cicd_story.md`](04_devops_yaml_cicd_story.md) *(Azure DevOps YAML OIDC WIF & DevSecOps scanner pipeline)* · **Previous Chapter:** [`02_ssms_tsql_production_story.md`](02_ssms_tsql_production_story.md) · **Spine:** [`00_platform_spine_and_architecture.md`](00_platform_spine_and_architecture.md)

@@ -64,7 +64,7 @@ flowchart LR
     SHIR -->|"Encrypted Tunnel (TLS 1.3)"| ADF
     SAAS -->|"Private Endpoint / OAuth2"| ADF
     ADF -->|"Copy Activity (Parquet Landing)"| BRZ
-    ADF -->|"Jobs Runs Submit (2.1 API + Params)"| DBX
+    ADF -->|"Jobs Run Now (2.1 API + Params)"| DBX
     BRZ --> DBX
     DBX --> SLV
     SLV --> GLD
@@ -155,7 +155,7 @@ Staff and Principal architecture reviews focus on the **seams between tools**, w
 | Upstream Producer | Downstream Consumer | Exact Handoff Artifact / Protocol | Contract Invariants & Failure Guardrails |
 | :--- | :--- | :--- | :--- |
 | **SSMS / T-SQL** | **Azure Data Factory** | Control table `dbo.etl_watermark` (`table_name`, `last_lsn`, `last_committed_at_utc`) + SQL Server Change Tracking (`CHANGETABLE(CHANGES ...)`) | Read under `READ COMMITTED SNAPSHOT`; keyset pagination (`>= @last_lsn AND <= @upper_lsn`); schema-drift check blocks incompatible column drops before ADF Copy begins; auth via `SHIR` + Managed Identity / Key Vault secret rotation. |
-| **Azure Data Factory** | **Azure Databricks** | `Jobs Runs Submit` / `2.1` REST API payload passing JSON base parameters: `batch_id`, `source_system`, `source_table`, `landing_uri`, `window_start_utc`, `window_end_utc` | ADF injects deterministic `idempotency_token` (`pipeline_run_id`) to prevent duplicate Bronze/Silver runs on retry; Databricks Job Cluster authenticates via `mi-finscale-adf-prod` (Entra ID bearer token); strict `timeoutInSeconds` + dead-letter alert to Ops channel. |
+| **Azure Data Factory** | **Azure Databricks** | `Jobs Run Now` (`POST /api/2.1/jobs/run-now`) payload passing `job_id`, `idempotency_token`, and `notebook_params`: `batch_id`, `source_system`, `source_table`, `landing_uri`, `window_start_utc`, `window_end_utc` | ADF injects deterministic `idempotency_token` (`@pipeline().RunId`) to prevent duplicate Bronze/Silver runs on retry; Databricks Job Cluster authenticates via `mi-finscale-adf-prod` (Entra ID bearer token); strict `timeoutInSeconds` + dead-letter alert to Ops channel. |
 | **Azure Synapse (Legacy)** | **Databricks / Fabric** | Dual-run Parquet/Delta exports (`CETAS` / `COPY INTO` to ADLS Gen2 `migration_stage/`) + automated parity views | Before any dashboard or downstream consumer cuts over from Dedicated SQL Pool, automated reconciliation asserts **exact row count**, **decimal currency `SUM()`**, and **`HASHBYTES('SHA2_256', ...)`** equality across a 14-day parallel window. |
 | **Azure Databricks** | **Microsoft Fabric** | ADLS Gen2 **OneLake Shortcuts** (`abfss://gold@stfinscalepayprod01.dfs.core.windows.net/...`) pointing to Unity Catalog managed/external Delta tables | Databricks writes **Delta Lake 3.2+** tables with `delta.enableDeletionVectors = true` (or materialized without DVs if a legacy reader requires), `OPTIMIZE` target file size (`128 MB–512 MB`), and `V-Order` Parquet encoding where serving read-heavy Direct Lake models; small-file sprawl is blocked by post-write compaction. |
 | **Microsoft Fabric** | **Power BI** | **Direct Lake** semantic model (`expressions.tmdl` binding `@fabric/lakehouse` via `AzureStorage.DataLake` / `Sql.Database` SQL Analytics Endpoint) + `.pbip` / XMLA deployment | Enforce **Framing Guardrails**: never bind Direct Lake tables to T-SQL views in the SQL Analytics Endpoint, avoid unsupported row-level security constructs that silently trigger **DirectQuery fallback**, and validate resident VertiPaq memory stays within `F64` SKU limits (`MaxMemory` guardrail). |

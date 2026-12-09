@@ -40,7 +40,7 @@ INLINE_CODE_RE = re.compile(r"`+[^`\n]*`+")
 MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 UNESCAPED_DOLLAR_RE = re.compile(r"(?<!\\)\$")
 MERMAID_ARROW_AND_ENTITY_RE = re.compile(
-    r"(?:<-->|-.->|==>|-->|<--|<->|-->>|->>|<<--|&lt;|&gt;)"
+    r"(?:<<->>|<-->|-->>|<<--|-.->|==>|-->|<--|<->|->>|&lt;|&gt;)"
 )
 TRAP_QUESTION_RE = re.compile(
     r"^(?:\s*\d+\.\s+\*\*|###\s+(?:Trap|Q)\s*\d+|\s*\*\*Q?\d+[:.])",
