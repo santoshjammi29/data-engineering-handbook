@@ -1,0 +1,64 @@
+trigger: none
+
+resources:
+  pipelines:
+    - pipeline: ci_pipeline
+      source: python-fullstack-ci
+      trigger:
+        branches:
+          include:
+            - main
+
+pool:
+  vmImage: ubuntu-24.04
+
+stages:
+  - stage: DeployDev
+    displayName: Deploy to Dev (Auto)
+    jobs:
+      - deployment: DevRollout
+        environment: bdeip-dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: echo "Deploying signed artifact $(Build.BuildId) to dev via OIDC"
+                  displayName: Deploy Dev
+
+  - stage: DeployStaging
+    displayName: Promote to Staging (Integration & Security Gate)
+    dependsOn: DeployDev
+    condition: succeeded()
+    jobs:
+      - deployment: StagingRollout
+        environment: bdeip-staging
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: echo "Promoting signed artifact $(Build.BuildId) to staging after smoke & Trivy gates"
+                  displayName: Deploy Staging
+
+  - stage: DeployProd
+    displayName: Promote to Prod (Maker-Checker + ServiceNow Change Gate)
+    dependsOn: DeployStaging
+    condition: succeeded()
+    jobs:
+      - deployment: ProdRollout
+        environment: bdeip-prod
+        strategy:
+          canary:
+            increments: [10, 50, 100]
+            deploy:
+              steps:
+                - script: echo "Canary rollout step $(Strategy.CycleName) for $(Build.BuildId)"
+                  displayName: Canary Promotion
+            postRouteTraffic:
+              steps:
+                - script: echo "Verifying p99 latency < 250ms and 5xx rate < 0.1%"
+                  displayName: SLO Verification Gate
+            on:
+              failure:
+                steps:
+                  - script: echo "SLO breach detected — executing automatic rollback"
+                    displayName: Automatic Rollback

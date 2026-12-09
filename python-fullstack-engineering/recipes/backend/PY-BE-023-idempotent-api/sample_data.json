@@ -1,0 +1,14 @@
+[
+  {
+    "idempotency_key": "idem-2026-0001",
+    "payload": {"account_id": "ACC-1001", "amount": "250.00", "currency": "GBP"}
+  },
+  {
+    "idempotency_key": "idem-2026-0001",
+    "payload": {"account_id": "ACC-1001", "amount": "250.00", "currency": "GBP"}
+  },
+  {
+    "idempotency_key": "idem-2026-0001",
+    "payload": {"account_id": "ACC-1001", "amount": "999.00", "currency": "GBP"}
+  }
+]

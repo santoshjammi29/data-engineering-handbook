@@ -1,0 +1,27 @@
+environments:
+  local:
+    database_backend: sqlite
+    sql_max_rows: 200
+    require_oidc_jwks: false
+    databricks_mode: simulator
+    audit_hash_chain: enabled
+  dev:
+    database_backend: postgresql
+    sql_max_rows: 500
+    require_oidc_jwks: true
+    databricks_mode: sdk
+    databricks_host: https://adb-0000000000000000.0.azuredatabricks.net
+    audit_hash_chain: enabled
+  staging:
+    database_backend: postgresql
+    sql_max_rows: 500
+    require_oidc_jwks: true
+    databricks_mode: sdk
+    audit_hash_chain: enabled
+  prod:
+    database_backend: postgresql
+    sql_max_rows: 250
+    require_oidc_jwks: true
+    maker_checker_enforced: true
+    databricks_mode: sdk
+    audit_hash_chain: enabled

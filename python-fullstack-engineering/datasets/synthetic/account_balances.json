@@ -1,0 +1,542 @@
+[
+  {
+    "balance_id": "BAL-0000001",
+    "account_id": "ACC-0000001",
+    "currency": "EUR",
+    "ledger_balance": "22959.73",
+    "available_balance": "22500.54",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000002",
+    "account_id": "ACC-0000002",
+    "currency": "USD",
+    "ledger_balance": "18198.52",
+    "available_balance": "17834.55",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000003",
+    "account_id": "ACC-0000003",
+    "currency": "INR",
+    "ledger_balance": "26897.09",
+    "available_balance": "26359.15",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000004",
+    "account_id": "ACC-0000004",
+    "currency": "GBP",
+    "ledger_balance": "42378.55",
+    "available_balance": "41530.98",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000005",
+    "account_id": "ACC-0000005",
+    "currency": "EUR",
+    "ledger_balance": "38991.28",
+    "available_balance": "38211.45",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000006",
+    "account_id": "ACC-0000006",
+    "currency": "USD",
+    "ledger_balance": "22719.75",
+    "available_balance": "22265.36",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000007",
+    "account_id": "ACC-0000007",
+    "currency": "INR",
+    "ledger_balance": "21188.61",
+    "available_balance": "20764.84",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000008",
+    "account_id": "ACC-0000008",
+    "currency": "GBP",
+    "ledger_balance": "45712.69",
+    "available_balance": "44798.44",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000009",
+    "account_id": "ACC-0000009",
+    "currency": "EUR",
+    "ledger_balance": "49538.62",
+    "available_balance": "48547.85",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000010",
+    "account_id": "ACC-0000010",
+    "currency": "USD",
+    "ledger_balance": "49450.28",
+    "available_balance": "48461.27",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000011",
+    "account_id": "ACC-0000011",
+    "currency": "INR",
+    "ledger_balance": "30866.46",
+    "available_balance": "30249.13",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000012",
+    "account_id": "ACC-0000012",
+    "currency": "GBP",
+    "ledger_balance": "12104.10",
+    "available_balance": "11862.02",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000013",
+    "account_id": "ACC-0000013",
+    "currency": "EUR",
+    "ledger_balance": "41899.10",
+    "available_balance": "41061.12",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000014",
+    "account_id": "ACC-0000014",
+    "currency": "USD",
+    "ledger_balance": "4452.40",
+    "available_balance": "4363.35",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000015",
+    "account_id": "ACC-0000015",
+    "currency": "INR",
+    "ledger_balance": "13321.25",
+    "available_balance": "13054.82",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000016",
+    "account_id": "ACC-0000016",
+    "currency": "GBP",
+    "ledger_balance": "13920.26",
+    "available_balance": "13641.85",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000017",
+    "account_id": "ACC-0000017",
+    "currency": "EUR",
+    "ledger_balance": "5829.09",
+    "available_balance": "5712.51",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000018",
+    "account_id": "ACC-0000018",
+    "currency": "USD",
+    "ledger_balance": "32512.54",
+    "available_balance": "31862.29",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000019",
+    "account_id": "ACC-0000019",
+    "currency": "INR",
+    "ledger_balance": "39762.87",
+    "available_balance": "38967.61",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000020",
+    "account_id": "ACC-0000020",
+    "currency": "GBP",
+    "ledger_balance": "21590.14",
+    "available_balance": "21158.34",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000021",
+    "account_id": "ACC-0000021",
+    "currency": "EUR",
+    "ledger_balance": "1463.09",
+    "available_balance": "1433.83",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000022",
+    "account_id": "ACC-0000022",
+    "currency": "USD",
+    "ledger_balance": "45544.33",
+    "available_balance": "44633.44",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000023",
+    "account_id": "ACC-0000023",
+    "currency": "INR",
+    "ledger_balance": "29035.98",
+    "available_balance": "28455.26",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000024",
+    "account_id": "ACC-0000024",
+    "currency": "GBP",
+    "ledger_balance": "25120.57",
+    "available_balance": "24618.16",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000025",
+    "account_id": "ACC-0000025",
+    "currency": "EUR",
+    "ledger_balance": "13767.23",
+    "available_balance": "13491.89",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000026",
+    "account_id": "ACC-0000026",
+    "currency": "USD",
+    "ledger_balance": "772.23",
+    "available_balance": "756.79",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000027",
+    "account_id": "ACC-0000027",
+    "currency": "INR",
+    "ledger_balance": "42492.20",
+    "available_balance": "41642.36",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000028",
+    "account_id": "ACC-0000028",
+    "currency": "GBP",
+    "ledger_balance": "43087.42",
+    "available_balance": "42225.67",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000029",
+    "account_id": "ACC-0000029",
+    "currency": "EUR",
+    "ledger_balance": "25535.36",
+    "available_balance": "25024.65",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000030",
+    "account_id": "ACC-0000030",
+    "currency": "USD",
+    "ledger_balance": "43085.84",
+    "available_balance": "42224.12",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000031",
+    "account_id": "ACC-0000031",
+    "currency": "INR",
+    "ledger_balance": "17185.87",
+    "available_balance": "16842.15",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000032",
+    "account_id": "ACC-0000032",
+    "currency": "GBP",
+    "ledger_balance": "31866.16",
+    "available_balance": "31228.84",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000033",
+    "account_id": "ACC-0000033",
+    "currency": "EUR",
+    "ledger_balance": "45746.39",
+    "available_balance": "44831.46",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000034",
+    "account_id": "ACC-0000034",
+    "currency": "USD",
+    "ledger_balance": "547.97",
+    "available_balance": "537.01",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000035",
+    "account_id": "ACC-0000035",
+    "currency": "INR",
+    "ledger_balance": "27692.18",
+    "available_balance": "27138.34",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000036",
+    "account_id": "ACC-0000036",
+    "currency": "GBP",
+    "ledger_balance": "2133.82",
+    "available_balance": "2091.14",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000037",
+    "account_id": "ACC-0000037",
+    "currency": "EUR",
+    "ledger_balance": "30949.03",
+    "available_balance": "30330.05",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000038",
+    "account_id": "ACC-0000038",
+    "currency": "USD",
+    "ledger_balance": "20586.71",
+    "available_balance": "20174.98",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000039",
+    "account_id": "ACC-0000039",
+    "currency": "INR",
+    "ledger_balance": "20705.77",
+    "available_balance": "20291.65",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000040",
+    "account_id": "ACC-0000040",
+    "currency": "GBP",
+    "ledger_balance": "7106.62",
+    "available_balance": "6964.49",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000041",
+    "account_id": "ACC-0000041",
+    "currency": "EUR",
+    "ledger_balance": "41267.83",
+    "available_balance": "40442.47",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000042",
+    "account_id": "ACC-0000042",
+    "currency": "USD",
+    "ledger_balance": "45186.63",
+    "available_balance": "44282.90",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000043",
+    "account_id": "ACC-0000043",
+    "currency": "INR",
+    "ledger_balance": "11270.25",
+    "available_balance": "11044.84",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000044",
+    "account_id": "ACC-0000044",
+    "currency": "GBP",
+    "ledger_balance": "40369.57",
+    "available_balance": "39562.18",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000045",
+    "account_id": "ACC-0000045",
+    "currency": "EUR",
+    "ledger_balance": "14351.85",
+    "available_balance": "14064.81",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000046",
+    "account_id": "ACC-0000046",
+    "currency": "USD",
+    "ledger_balance": "44764.48",
+    "available_balance": "43869.19",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000047",
+    "account_id": "ACC-0000047",
+    "currency": "INR",
+    "ledger_balance": "35995.38",
+    "available_balance": "35275.47",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000048",
+    "account_id": "ACC-0000048",
+    "currency": "GBP",
+    "ledger_balance": "45739.43",
+    "available_balance": "44824.64",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000049",
+    "account_id": "ACC-0000049",
+    "currency": "EUR",
+    "ledger_balance": "26648.65",
+    "available_balance": "26115.68",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000050",
+    "account_id": "ACC-0000050",
+    "currency": "USD",
+    "ledger_balance": "31824.78",
+    "available_balance": "31188.28",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000051",
+    "account_id": "ACC-0000051",
+    "currency": "INR",
+    "ledger_balance": "43917.40",
+    "available_balance": "43039.05",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000052",
+    "account_id": "ACC-0000052",
+    "currency": "GBP",
+    "ledger_balance": "10650.56",
+    "available_balance": "10437.55",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000053",
+    "account_id": "ACC-0000053",
+    "currency": "EUR",
+    "ledger_balance": "19348.97",
+    "available_balance": "18961.99",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000054",
+    "account_id": "ACC-0000054",
+    "currency": "USD",
+    "ledger_balance": "28860.67",
+    "available_balance": "28283.46",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000055",
+    "account_id": "ACC-0000055",
+    "currency": "INR",
+    "ledger_balance": "49850.91",
+    "available_balance": "48853.89",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000056",
+    "account_id": "ACC-0000056",
+    "currency": "GBP",
+    "ledger_balance": "19803.42",
+    "available_balance": "19407.35",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000057",
+    "account_id": "ACC-0000057",
+    "currency": "EUR",
+    "ledger_balance": "18973.17",
+    "available_balance": "18593.71",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000058",
+    "account_id": "ACC-0000058",
+    "currency": "USD",
+    "ledger_balance": "6455.33",
+    "available_balance": "6326.22",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000059",
+    "account_id": "ACC-0000059",
+    "currency": "INR",
+    "ledger_balance": "5438.68",
+    "available_balance": "5329.91",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  },
+  {
+    "balance_id": "BAL-0000060",
+    "account_id": "ACC-0000060",
+    "currency": "GBP",
+    "ledger_balance": "6153.94",
+    "available_balance": "6030.86",
+    "business_date": "2026-01-15",
+    "as_of_timestamp": "2026-01-15T08:00:00+00:00"
+  }
+]

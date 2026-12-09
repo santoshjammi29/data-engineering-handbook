@@ -1,0 +1,542 @@
+[
+  {
+    "account_id": "ACC-0000001",
+    "customer_id": "CUST-000001",
+    "branch_id": "BR-0001",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2025-10-25"
+  },
+  {
+    "account_id": "ACC-0000002",
+    "customer_id": "CUST-000002",
+    "branch_id": "BR-0002",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2024-05-30"
+  },
+  {
+    "account_id": "ACC-0000003",
+    "customer_id": "CUST-000003",
+    "branch_id": "BR-0003",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2025-05-28"
+  },
+  {
+    "account_id": "ACC-0000004",
+    "customer_id": "CUST-000004",
+    "branch_id": "BR-0004",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2024-11-21"
+  },
+  {
+    "account_id": "ACC-0000005",
+    "customer_id": "CUST-000005",
+    "branch_id": "BR-0005",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2025-08-07"
+  },
+  {
+    "account_id": "ACC-0000006",
+    "customer_id": "CUST-000006",
+    "branch_id": "BR-0006",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2025-08-11"
+  },
+  {
+    "account_id": "ACC-0000007",
+    "customer_id": "CUST-000007",
+    "branch_id": "BR-0007",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2024-06-05"
+  },
+  {
+    "account_id": "ACC-0000008",
+    "customer_id": "CUST-000008",
+    "branch_id": "BR-0008",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2025-04-06"
+  },
+  {
+    "account_id": "ACC-0000009",
+    "customer_id": "CUST-000009",
+    "branch_id": "BR-0001",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2024-10-19"
+  },
+  {
+    "account_id": "ACC-0000010",
+    "customer_id": "CUST-000010",
+    "branch_id": "BR-0002",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2024-11-18"
+  },
+  {
+    "account_id": "ACC-0000011",
+    "customer_id": "CUST-000011",
+    "branch_id": "BR-0003",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2025-05-21"
+  },
+  {
+    "account_id": "ACC-0000012",
+    "customer_id": "CUST-000012",
+    "branch_id": "BR-0004",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2024-07-28"
+  },
+  {
+    "account_id": "ACC-0000013",
+    "customer_id": "CUST-000013",
+    "branch_id": "BR-0005",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2025-09-29"
+  },
+  {
+    "account_id": "ACC-0000014",
+    "customer_id": "CUST-000014",
+    "branch_id": "BR-0006",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2025-09-10"
+  },
+  {
+    "account_id": "ACC-0000015",
+    "customer_id": "CUST-000015",
+    "branch_id": "BR-0007",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2024-03-29"
+  },
+  {
+    "account_id": "ACC-0000016",
+    "customer_id": "CUST-000016",
+    "branch_id": "BR-0008",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2024-10-25"
+  },
+  {
+    "account_id": "ACC-0000017",
+    "customer_id": "CUST-000017",
+    "branch_id": "BR-0001",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2024-12-02"
+  },
+  {
+    "account_id": "ACC-0000018",
+    "customer_id": "CUST-000018",
+    "branch_id": "BR-0002",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2024-04-30"
+  },
+  {
+    "account_id": "ACC-0000019",
+    "customer_id": "CUST-000019",
+    "branch_id": "BR-0003",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "FROZEN",
+    "opened_date": "2024-07-08"
+  },
+  {
+    "account_id": "ACC-0000020",
+    "customer_id": "CUST-000020",
+    "branch_id": "BR-0004",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2024-06-13"
+  },
+  {
+    "account_id": "ACC-0000021",
+    "customer_id": "CUST-000021",
+    "branch_id": "BR-0005",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2025-09-05"
+  },
+  {
+    "account_id": "ACC-0000022",
+    "customer_id": "CUST-000022",
+    "branch_id": "BR-0006",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2025-04-02"
+  },
+  {
+    "account_id": "ACC-0000023",
+    "customer_id": "CUST-000023",
+    "branch_id": "BR-0007",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2025-09-08"
+  },
+  {
+    "account_id": "ACC-0000024",
+    "customer_id": "CUST-000024",
+    "branch_id": "BR-0008",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2024-10-12"
+  },
+  {
+    "account_id": "ACC-0000025",
+    "customer_id": "CUST-000025",
+    "branch_id": "BR-0001",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2024-09-23"
+  },
+  {
+    "account_id": "ACC-0000026",
+    "customer_id": "CUST-000026",
+    "branch_id": "BR-0002",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2025-04-06"
+  },
+  {
+    "account_id": "ACC-0000027",
+    "customer_id": "CUST-000027",
+    "branch_id": "BR-0003",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2025-07-02"
+  },
+  {
+    "account_id": "ACC-0000028",
+    "customer_id": "CUST-000028",
+    "branch_id": "BR-0004",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2025-09-14"
+  },
+  {
+    "account_id": "ACC-0000029",
+    "customer_id": "CUST-000029",
+    "branch_id": "BR-0005",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2024-03-17"
+  },
+  {
+    "account_id": "ACC-0000030",
+    "customer_id": "CUST-000030",
+    "branch_id": "BR-0006",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2024-04-17"
+  },
+  {
+    "account_id": "ACC-0000031",
+    "customer_id": "CUST-000031",
+    "branch_id": "BR-0007",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2025-07-28"
+  },
+  {
+    "account_id": "ACC-0000032",
+    "customer_id": "CUST-000032",
+    "branch_id": "BR-0008",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2025-07-19"
+  },
+  {
+    "account_id": "ACC-0000033",
+    "customer_id": "CUST-000033",
+    "branch_id": "BR-0001",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2024-07-06"
+  },
+  {
+    "account_id": "ACC-0000034",
+    "customer_id": "CUST-000034",
+    "branch_id": "BR-0002",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2024-04-27"
+  },
+  {
+    "account_id": "ACC-0000035",
+    "customer_id": "CUST-000035",
+    "branch_id": "BR-0003",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2024-08-18"
+  },
+  {
+    "account_id": "ACC-0000036",
+    "customer_id": "CUST-000036",
+    "branch_id": "BR-0004",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2025-09-08"
+  },
+  {
+    "account_id": "ACC-0000037",
+    "customer_id": "CUST-000037",
+    "branch_id": "BR-0005",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2025-02-20"
+  },
+  {
+    "account_id": "ACC-0000038",
+    "customer_id": "CUST-000038",
+    "branch_id": "BR-0006",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "FROZEN",
+    "opened_date": "2025-11-02"
+  },
+  {
+    "account_id": "ACC-0000039",
+    "customer_id": "CUST-000039",
+    "branch_id": "BR-0007",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2024-05-30"
+  },
+  {
+    "account_id": "ACC-0000040",
+    "customer_id": "CUST-000040",
+    "branch_id": "BR-0008",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2025-10-05"
+  },
+  {
+    "account_id": "ACC-0000041",
+    "customer_id": "CUST-000001",
+    "branch_id": "BR-0001",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2025-10-22"
+  },
+  {
+    "account_id": "ACC-0000042",
+    "customer_id": "CUST-000002",
+    "branch_id": "BR-0002",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2025-08-25"
+  },
+  {
+    "account_id": "ACC-0000043",
+    "customer_id": "CUST-000003",
+    "branch_id": "BR-0003",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2024-02-25"
+  },
+  {
+    "account_id": "ACC-0000044",
+    "customer_id": "CUST-000004",
+    "branch_id": "BR-0004",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2024-06-17"
+  },
+  {
+    "account_id": "ACC-0000045",
+    "customer_id": "CUST-000005",
+    "branch_id": "BR-0005",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2025-04-04"
+  },
+  {
+    "account_id": "ACC-0000046",
+    "customer_id": "CUST-000006",
+    "branch_id": "BR-0006",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2024-04-19"
+  },
+  {
+    "account_id": "ACC-0000047",
+    "customer_id": "CUST-000007",
+    "branch_id": "BR-0007",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2025-05-29"
+  },
+  {
+    "account_id": "ACC-0000048",
+    "customer_id": "CUST-000008",
+    "branch_id": "BR-0008",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2025-06-09"
+  },
+  {
+    "account_id": "ACC-0000049",
+    "customer_id": "CUST-000009",
+    "branch_id": "BR-0001",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2024-11-18"
+  },
+  {
+    "account_id": "ACC-0000050",
+    "customer_id": "CUST-000010",
+    "branch_id": "BR-0002",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2024-10-09"
+  },
+  {
+    "account_id": "ACC-0000051",
+    "customer_id": "CUST-000011",
+    "branch_id": "BR-0003",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2024-09-25"
+  },
+  {
+    "account_id": "ACC-0000052",
+    "customer_id": "CUST-000012",
+    "branch_id": "BR-0004",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2025-04-22"
+  },
+  {
+    "account_id": "ACC-0000053",
+    "customer_id": "CUST-000013",
+    "branch_id": "BR-0005",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "ACTIVE",
+    "opened_date": "2025-10-27"
+  },
+  {
+    "account_id": "ACC-0000054",
+    "customer_id": "CUST-000014",
+    "branch_id": "BR-0006",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2025-12-10"
+  },
+  {
+    "account_id": "ACC-0000055",
+    "customer_id": "CUST-000015",
+    "branch_id": "BR-0007",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2024-06-12"
+  },
+  {
+    "account_id": "ACC-0000056",
+    "customer_id": "CUST-000016",
+    "branch_id": "BR-0008",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2024-05-08"
+  },
+  {
+    "account_id": "ACC-0000057",
+    "customer_id": "CUST-000017",
+    "branch_id": "BR-0001",
+    "account_type": "SAVINGS",
+    "currency": "EUR",
+    "status": "FROZEN",
+    "opened_date": "2025-12-24"
+  },
+  {
+    "account_id": "ACC-0000058",
+    "customer_id": "CUST-000018",
+    "branch_id": "BR-0002",
+    "account_type": "ESCROW",
+    "currency": "USD",
+    "status": "ACTIVE",
+    "opened_date": "2024-03-25"
+  },
+  {
+    "account_id": "ACC-0000059",
+    "customer_id": "CUST-000019",
+    "branch_id": "BR-0003",
+    "account_type": "TREASURY",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "opened_date": "2025-05-11"
+  },
+  {
+    "account_id": "ACC-0000060",
+    "customer_id": "CUST-000020",
+    "branch_id": "BR-0004",
+    "account_type": "CURRENT",
+    "currency": "GBP",
+    "status": "ACTIVE",
+    "opened_date": "2025-11-29"
+  }
+]

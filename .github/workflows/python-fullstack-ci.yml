@@ -1,0 +1,56 @@
+name: Python Full-Stack Engineering CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "python-fullstack-engineering/**"
+      - ".github/workflows/python-fullstack-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "python-fullstack-engineering/**"
+      - ".github/workflows/python-fullstack-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-fullstack-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-test-typecheck:
+    name: Lint, Strict Mypy, Pytest & Track Validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: python-fullstack-engineering
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.1.6
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.11 & Sync Locked Environment
+        run: uv sync --locked --python 3.11 --extra dev
+
+      - name: Run Ruff Static Lint
+        run: uv run ruff check --select E,F,W,B,UP --ignore E501 .
+
+      - name: Run Strict Mypy Type Checking
+        run: uv run mypy
+
+      - name: Run Automated Test Suite
+        run: uv run pytest -q
+
+      - name: Run Track Integrity & Security Hygiene Validator
+        run: uv run python scripts/validate_track.py

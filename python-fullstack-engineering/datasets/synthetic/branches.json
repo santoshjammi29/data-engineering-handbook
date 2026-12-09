@@ -1,0 +1,58 @@
+[
+  {
+    "branch_id": "BR-0001",
+    "branch_name": "Synthetic Branch 01",
+    "country_code": "DE",
+    "region": "EMEA",
+    "is_active": true
+  },
+  {
+    "branch_id": "BR-0002",
+    "branch_name": "Synthetic Branch 02",
+    "country_code": "US",
+    "region": "AMER",
+    "is_active": true
+  },
+  {
+    "branch_id": "BR-0003",
+    "branch_name": "Synthetic Branch 03",
+    "country_code": "IN",
+    "region": "APAC",
+    "is_active": true
+  },
+  {
+    "branch_id": "BR-0004",
+    "branch_name": "Synthetic Branch 04",
+    "country_code": "GB",
+    "region": "EMEA",
+    "is_active": true
+  },
+  {
+    "branch_id": "BR-0005",
+    "branch_name": "Synthetic Branch 05",
+    "country_code": "DE",
+    "region": "EMEA",
+    "is_active": true
+  },
+  {
+    "branch_id": "BR-0006",
+    "branch_name": "Synthetic Branch 06",
+    "country_code": "US",
+    "region": "AMER",
+    "is_active": true
+  },
+  {
+    "branch_id": "BR-0007",
+    "branch_name": "Synthetic Branch 07",
+    "country_code": "IN",
+    "region": "APAC",
+    "is_active": true
+  },
+  {
+    "branch_id": "BR-0008",
+    "branch_name": "Synthetic Branch 08",
+    "country_code": "GB",
+    "region": "EMEA",
+    "is_active": true
+  }
+]

@@ -1,11 +1,11 @@
-# Master Interview & Architecture Talking Points (80 Staff / Principal Questions)
+# Master Interview & Architecture Talking Points (90 Staff / Principal Questions)
 
-> **Scope**: Cross-track index of **80 production-grade Staff & Principal interview questions and architecture talking points** embedded across every sub-track of `data-engineering-handbook`.  
+> **Scope**: Cross-track index of **90 production-grade Staff & Principal interview questions and architecture talking points** embedded across every sub-track of `data-engineering-handbook` (plus 105 full-stack Python & banking platform talking points in Track 6).  
 > Each entry links directly to the full model answer inside its owning track's Staff/Principal interview guide.
 
 ---
 
-## Coverage Map Across All 9 Sub-Tracks
+## Coverage Map Across All 10 Sub-Tracks
 
 | # | Track / Sub-Repo | Questions | IDs | Canonical Guide |
 |---:|---|---:|---|---|
@@ -18,7 +18,8 @@
 | 7 | **Streaming, Kafka, Flink & CDC** | 8 | `TP-STR-01` – `TP-STR-08` | [`data-system-design/streaming/interview/04_staff_principal_streaming_architect.md`](data-system-design/streaming/interview/04_staff_principal_streaming_architect.md) |
 | 8 | **DevOps, DevSecOps, Ansible & CI/CD** | 10 | `TP-OPS-01` – `TP-OPS-10` | [`dataops-cicd/interview/04_staff_data_platform_architect.md`](dataops-cicd/interview/04_staff_data_platform_architect.md) |
 | 9 | **Cloud, Lakehouse & Supply-Chain Security** | 8 | `TP-SEC-01` – `TP-SEC-08` | [`dataops-cicd/security/interview/04_principal_security_architect_and_ciso_defense.md`](dataops-cicd/security/interview/04_principal_security_architect_and_ciso_defense.md) |
-| | **Total** | **80** | | **All 9 Sub-Tracks Covered** |
+| 10 | **Python Full-Stack Data Eng & Banking Platforms** | 10 *(+95 more in track)* | `TP-PY-001` – `TP-PY-010` | [`python-fullstack-engineering/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](python-fullstack-engineering/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) |
+| | **Total** | **90** | | **All 10 Sub-Tracks Covered** |
 
 ---
 
@@ -153,3 +154,19 @@ Full answers: [`dataops-cicd/security/interview/04_principal_security_architect_
 78. **`TP-SEC-06`**: How do SLSA Provenance, CycloneDX SBOM, and Sigstore Cosign defend against software supply-chain attacks?
 79. **`TP-SEC-07`**: How do you secure Python/PySpark data pipelines against dependency confusion, Pickle RCE, and SQL injection?
 80. **`TP-SEC-08`**: How do you prove continuous compliance for ISO 27001, SOC 2, and DORA without manual screenshot audits?
+
+---
+
+## 10. Python Full-Stack Data Engineering & Banking Platforms (`Q81`–`Q90`)
+Full 105-point guide: [`python-fullstack-engineering/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](python-fullstack-engineering/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · Distinguished Q&A: [`python-fullstack-engineering/interview/05_distinguished_architect.md`](python-fullstack-engineering/interview/05_distinguished_architect.md)
+
+81. **`TP-PY-001`**: Why is IEEE-754 binary `float` prohibited in banking ledgers, and how do `Decimal` + `ROUND_HALF_EVEN` + integer minor units prevent silent reconciliation drift?
+82. **`TP-PY-002`**: When does CPython's GIL bottleneck a data platform, and how do you choose between `asyncio`, `ThreadPoolExecutor`, `ProcessPoolExecutor`, and Rust/C++ native engines (Polars/DuckDB)?
+83. **`TP-PY-003`**: When should an enterprise platform choose a Python-first frontend (Streamlit/Dash/NiceGUI/Reflex) vs. a dedicated React/TypeScript SPA?
+84. **`TP-PY-004`**: How do you guarantee repeat-safe financial mutations in FastAPI using durable `Idempotency-Key` storage and payload hashing?
+85. **`TP-PY-005`**: How do you enforce both RBAC and Object-Level Authorization (BOLA defense) plus Maker-Checker four-eyes approval (`maker_id != checker_id`) in Python APIs?
+86. **`TP-PY-006`**: How do you choose between Pure Python, Pandas, Polars, DuckDB, and PySpark across 10 MB, 10 GB, and 10 TB banking workloads?
+87. **`TP-PY-007`**: How do you expose an analytical SQL and Python workspace to internal analysts without creating Remote Code Execution (RCE) or data-exfiltration vulnerabilities?
+88. **`TP-PY-008`**: How do you design a tamper-evident hash-chained audit trail with correlation IDs that satisfies BCBS 239 and DORA evidentiary expectations?
+89. **`TP-PY-009`**: Why start a regulated Banking Data Engineering Platform as a Modular Monolith before extracting microservices, and what metrics justify extraction?
+90. **`TP-PY-010`**: How do you architect a Governed AI Engineering Assistant with PII redaction, prompt-injection defense, read-only tool allowlists, and human-in-the-loop approvals?

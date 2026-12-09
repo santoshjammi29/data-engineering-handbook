@@ -1,0 +1,29 @@
+[
+  {
+    "reconciliation_id": "REC-0001",
+    "domain": "CORE_TRANSACTIONS_VS_LEDGER",
+    "business_date": "2026-01-15",
+    "source_total": "180971.52",
+    "target_total": "180971.52",
+    "variance": "0.00",
+    "status": "MATCHED"
+  },
+  {
+    "reconciliation_id": "REC-0002",
+    "domain": "PAYMENTS_SETTLEMENT_VS_NOSTRO",
+    "business_date": "2026-01-15",
+    "source_total": "142500.50",
+    "target_total": "142488.00",
+    "variance": "12.50",
+    "status": "BREAK_OPEN"
+  },
+  {
+    "reconciliation_id": "REC-0003",
+    "domain": "CARDS_CLEARING_VS_GL",
+    "business_date": "2026-01-15",
+    "source_total": "58910.00",
+    "target_total": "58910.00",
+    "variance": "0.00",
+    "status": "MATCHED"
+  }
+]
