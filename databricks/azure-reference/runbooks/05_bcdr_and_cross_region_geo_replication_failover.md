@@ -1,5 +1,7 @@
 # 🚨 Runbook 05: BCDR & Cross-Region Geo-Replication Failover
 
+**Related whiteboards** · [Lakehouse BCDR & Cross-Region Failover](../../../assets/whiteboards/lakehouse_bcdr_failover_architecture.webp)
+
 > **Incident Severity**: `SEV-1 (DISASTER RECOVERY / CATASTROPHIC REGIONAL FAILURE)`  
 > **Target Systems**: Azure Storage (GRS/GZRS), Azure SQL Failover Groups, Cosmos DB Multi-Region, Azure Site Recovery (ASR)  
 > **Objective**: Execute structured failover of core databases and persistent storage from primary to secondary paired region during an unrecoverable disaster.

@@ -441,7 +441,7 @@ Before applying any migration, DDL change, or parameter update in production, ve
 
 ```mermaid
 flowchart TD
-    subgraph Checklist["Production Pre-Flight Verification Pillars"]
+    subgraph Checklist["Production Pre-Flight<br/>Verification Pillars"]
         direction TB
         C1["Pillar 1: Schema Migrations<br/>(Non-blocking DDL, CONCURRENTLY)"] --> C2["Pillar 2: Connection Sizing (Max<br/>DB Connections = 2x Cores +<br/>Spindles)"]
         C2 --> C3["Pillar 3: Defensive Timeouts<br/>(statement_timeout, lock_timeout)"]

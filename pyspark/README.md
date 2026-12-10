@@ -1,5 +1,7 @@
 # ⚡ The PySpark Handbook
 
+**Related whiteboards** · [Driver, executors and lazy evaluation](../assets/whiteboards/spark_01_driver_executors_lazy_eval.webp) · [Partitions and narrow vs. wide transformations](../assets/whiteboards/spark_02_partitions_narrow_vs_wide.webp) · [Jobs, stages, tasks and skew](../assets/whiteboards/spark_03_jobs_stages_tasks_skew.webp) · [Joins, caching and persistence](../assets/whiteboards/spark_04_joins_caching_persist.webp) · [AQE, file formats and pruning](../assets/whiteboards/spark_05_aqe_file_formats_pruning.webp)
+
 > **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [Spark Experiments](experiments/README.md) · [Module Catalog](MODULES.md)
 
 Find a PySpark pattern, inspect its source, and follow the matching performance or recovery guide. Start with the [module catalog](MODULES.md), [performance experiments](experiments/README.md), or [contributor guide](CONTRIBUTING.md).

@@ -6,7 +6,7 @@ Process account-to-account transfers enforcing double-entry conservation of mone
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     CMD["Transfer Request"] --> IDEM{"Idempotency Key Seen?"}
     IDEM -->|"Yes"| REPLAY["Return Original Transfer"]
     IDEM -->|"No"| LEDGER["Double-Entry Debit +<br/>Credit"]

@@ -1,5 +1,7 @@
 # 🏛️ Architecture 01: The Catalyst Optimizer & Project Tungsten Engine
 
+**Related whiteboards** · [Driver, executors and lazy evaluation](../../assets/whiteboards/spark_01_driver_executors_lazy_eval.webp)
+
 ![Catalyst Optimizer, AQE & Photon Engine](../../assets/whiteboards/catalyst_photon_engine.webp)
 > *Architectural Blueprint: [Catalyst Optimizer, AQE & Photon Engine](../docs/whiteboard_diagrams/README.md#spark-catalyst-photon-engine). View full multi-persona breakdown and engine mechanisms in the master index.*
 

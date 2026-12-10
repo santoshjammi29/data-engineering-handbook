@@ -8,7 +8,7 @@ In an enterprise cloud lakehouse, **no storage account, database instance, or co
 
 ```mermaid
 flowchart TD
-    subgraph CorporateVNet["Spoke Virtual Network (10.100.0.0/16)"]
+    subgraph CorporateVNet["Spoke Virtual Network<br/>(10.100.0.0/16)"]
         ComputeSubnet["Compute Subnet<br/>(10.100.1.0/24)<br/>Databricks / ADF<br/>Self-Hosted IR / VMs"]
         EndpointSubnet["Private Endpoint Subnet<br/>(10.100.2.0/24)"]
 

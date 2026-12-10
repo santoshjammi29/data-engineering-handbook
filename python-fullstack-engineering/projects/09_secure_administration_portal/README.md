@@ -6,7 +6,7 @@ Enforce Four-Eyes Maker-Checker approvals and record every decision in a tamper-
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     REQ["Approval Request"] --> MC{"maker_id != checker_id"}
     MC -->|"No"| BLK["Block + Audit Violation"]
     MC -->|"Yes"| OK["Approve + Append SHA-256<br/>Chain"]

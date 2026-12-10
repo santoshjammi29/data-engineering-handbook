@@ -120,10 +120,10 @@ Copying 300-line YAML files across 40 microservices or data pipelines leads to s
 ### Architecture
 ```mermaid
 flowchart TD
-    Core["Central Repo: platform-pipeline-templates (v3.2.0)"] --> Ext["extends/enterprise-data-platform.yml"]
-    Ext --> S1["Mandatory CI: Secret Scan + Trivy + Lint"]
-    Ext --> S2["Domain Hook: ${{ parameters.buildSteps }}"]
-    Ext --> S3["Standardized Promotion: DEV → TEST → UAT → PROD"]
+    Core["Central Repo:<br/>platform-pipeline-templates<br/>(v3.2.0)"] --> Ext["extends/enterprise-data-platform.yml"]
+    Ext --> S1["Mandatory CI: Secret<br/>Scan + Trivy + Lint"]
+    Ext --> S2["Domain Hook: ${{<br/>parameters.buildSteps }}"]
+    Ext --> S3["Standardized Promotion:<br/>DEV → TEST → UAT → PROD"]
     AppA["Domain A: Payments DWH"] -->|"extends @templates (v3.2.0)"| Ext
     AppB["Domain B: Fraud ADF"] -->|"extends @templates (v3.2.0)"| Ext
 ```
@@ -375,7 +375,7 @@ Putting all DEV, UAT, and PROD resources inside a single flat Terraform state fi
 ### Architecture
 ```mermaid
 flowchart TB
-    subgraph Caller["Environment Root Stack (infra/environments/prod)"]
+    subgraph Caller["Environment Root Stack<br/>(infra/environments/prod)"]
         Root["main.tf + prod.tfvars + backend.hcl"]
     end
     Root -->|"Pinned ?ref=v1.3.0"| ModNet["Module: azure-networking"]
@@ -630,7 +630,7 @@ Never store SQL passwords, API keys, or webhook tokens in Git, `.tfvars`, `param
 
 ### Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     KV["Azure Key Vault<br/>(RBAC Mode + Purge<br/>Protection)"] -->|"Linked Var Group /<br/>AzureKeyVault@2"| AzDO["Azure Pipelines Runtime"]
     KV -->|"Managed Identity"| ADF["Azure Data Factory<br/>Key Vault Linked Service"]
     KV -->|"Key Vault Reference"| Logic["Logic Apps Standard<br/>@Microsoft.KeyVault(...)"]

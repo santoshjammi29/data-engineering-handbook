@@ -101,7 +101,7 @@ sequenceDiagram
 
 ## 8. SonarQube, Checkmarx, Snyk and Gitleaks Quality Gates
 ```mermaid
-flowchart LR
+flowchart TB
     Commit["Commit / PR"] --> GL["Gitleaks<br/>Secrets & History"]
     Commit --> SQ["SonarQube @8/@3<br/>New Code Gate & Coverage"]
     Commit --> CX["Checkmarx One @2<br/>SAST + SCA + IaC"]
@@ -183,11 +183,11 @@ flowchart TB
 ## 15. SQL Deployment and Recovery
 ```mermaid
 flowchart TD
-    Start["SQL DACPAC Deploy Issue"] --> Check["Inspect DeployReport.xml & DeploymentAuditLog"]
+    Start["SQL DACPAC Deploy Issue"] --> Check["Inspect DeployReport.xml<br/>& DeploymentAuditLog"]
     Check --> Type{"Failure Type?"}
-    Type -->|"Blocking / Sch-M Lock"| Lock["Query sys.dm_exec_requests & TableDataMotion"]
-    Type -->|"Broken Proc / View"| Fwd["SAFE: Forward-Fix Git Revert PR -> New DACPAC"]
-    Type -->|"Data Loss / Corrupt Backfill"| PITR["SAFE: Azure SQL PITR to Pre-Deploy UTC Timestamp"]
+    Type -->|"Blocking / Sch-M Lock"| Lock["Query sys.dm_exec_requests<br/>& TableDataMotion"]
+    Type -->|"Broken Proc / View"| Fwd["SAFE: Forward-Fix Git<br/>Revert PR -> New DACPAC"]
+    Type -->|"Data Loss / Corrupt Backfill"| PITR["SAFE: Azure SQL PITR<br/>to Pre-Deploy UTC Timestamp"]
 ```
 *Explanation*: DACPAC deployments are forward-only; never force `BlockOnPossibleDataLoss=False` to downgrade—use Forward-Fix PRs or Azure SQL PITR.
 

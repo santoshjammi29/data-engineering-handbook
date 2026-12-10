@@ -6,7 +6,7 @@ Evaluate severity-graded banking DQ rules (positive amount, ISO currency, idempo
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     IN["Incoming Batch"] --> RULES["DQ Rule Engine"]
     RULES -->|"Pass"| VALID["Valid Records"]
     RULES -->|"Fail"| QUAR["Quarantine + Reason<br/>Codes"]

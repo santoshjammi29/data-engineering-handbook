@@ -6,7 +6,7 @@ Compare Decimal source and target batch control totals, compute exact variance, 
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     SRC["Source Batch (Decimal)"] --> RECON["Control Total Engine"]
     TGT["Target Batch (Decimal)"] --> RECON
     RECON -->|"Within Tolerance"| MATCH["MATCHED"]

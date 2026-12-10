@@ -2,9 +2,9 @@
 
 > Unified open-source learning, system architecture, hands-on engineering, and technical interview preparation monorepo for Modern Data Engineering & Lakehouse Architecture — backing [moderndataengineer.uk](https://moderndataengineer.uk).
 
-**Quick Jump:** [Start Here](#start-here--choose-your-goal) · [All 6 Tracks & 8 Sub-Tracks](#complete-tracks--sub-tracks-directory) · [Tech Interview Prep Hub](#tech-interview-preparation-hub) · [Visual Diagrams Gallery (58 + 32)](#visual-architecture-diagrams-quick-access) · [Structured Study Plans](#structured-study--interview-plans) · [Local Verification](#quickstart--local-validation--testing)
+**Quick Jump:** [Start Here](#start-here--choose-your-goal) · [All 6 Tracks & 8 Sub-Tracks](#complete-tracks--sub-tracks-directory) · [Tech Interview Prep Hub](#tech-interview-preparation-hub) · [Visual Diagrams Gallery (67 + 32)](#visual-architecture-diagrams-quick-access) · [Structured Study Plans](#structured-study--interview-plans) · [Local Verification](#quickstart--local-validation--testing)
 
-**Verified Inventory:** `6` core tracks · `8` integrated sub-tracks · `498` Python modules, examples & notebooks (`355` lakehouse/Spark + `143` Python full-stack modules housing `558` runnable examples, `205` exercises & `205` solutions) · `137` SQL exercises · `10` Spark experiment notebooks · `680+` Markdown guides, case studies & runbooks · `90` root cross-track Staff/Principal talking points (`105` additional in Track 6) · `58` canonical `1376×768` architecture whiteboards + `32` Python full-stack architecture diagrams.
+**Verified Inventory:** `6` core tracks · `8` integrated sub-tracks · `498` Python modules, examples & notebooks (`355` lakehouse/Spark + `143` Python full-stack modules housing `558` runnable examples, `205` exercises & `205` solutions) · `137` SQL exercises · `10` Spark experiment notebooks · `680+` Markdown guides, case studies & runbooks · `90` root cross-track Staff/Principal talking points (`105` additional in Track 6) · `67` canonical `1376×768` architecture whiteboards + `32` Python full-stack architecture diagrams.
 
 ---
 
@@ -15,7 +15,7 @@
 | **Preparing for a Tech Interview** | **[90 Master Talking Points](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)** · **[Interview Prep Hub](data-system-design/interview-preparation/README.md)** · **[Python Full-Stack Interviews](python-fullstack-engineering/interview/README.md)** | Role-tiered Q&A (`Junior` → `Distinguished`), 1,000+ Qs & scenarios, 660+ active-recall flashcards |
 | **Walking End-to-End Production Stories** | **[Production Chronicles](production-chronicles/README.md)** · **[FinScale Platform Spine](production-chronicles/00_platform_spine_and_architecture.md)** | 7 full-lifecycle FinScale stories (ADF, SSMS/T-SQL, Databricks, Azure DevOps YAML, Power BI, Fabric, Synapse): Config → Dev → Test → CI/CD → Security → Tuning → `SEV-1` |
 | **Building Full-Stack Python & Banking Data Platforms** | **[Python Full-Stack Engineering](python-fullstack-engineering/README.md)** · **[Flagship Platform](python-fullstack-engineering/flagship-platform/README.md)** · **[20 Projects](python-fullstack-engineering/projects/README.md)** | 10-level curriculum (`46` modules, `558` examples), FastAPI + Streamlit + Polars + DuckDB + 32 banking controls |
-| **Reviewing Architecture Diagrams** | **[58 Visual Whiteboards Gallery](assets/whiteboards/README.md)** | Instant access to all 58 high-resolution `1376×768` diagrams organized by domain |
+| **Reviewing Architecture Diagrams** | **[67 Visual Whiteboards Gallery](assets/whiteboards/README.md)** | Instant access to all 67 high-resolution `1376×768` diagrams organized by domain |
 | **Learning a Core Technology** | **[Databricks](databricks/README.md)** · **[PySpark](pyspark/README.md)** · **[SQL](sql/README.md)** · **[dbt](sql/dbt/README.md)** | 105-recipe curricula, Bad-vs-Good patterns, runnable notebooks & SQL exercises |
 | **Designing Systems & Streaming** | **[System Design](data-system-design/README.md)** · **[Streaming & CDC](data-system-design/streaming/README.md)** | Delta/Iceberg/Hudi internals, Kafka KRaft, Flink RocksDB, Debezium CDC, WAP & backfills |
 | **Mastering DevOps, DevSecOps & Security** | **[DataOps & CI/CD](dataops-cicd/README.md)** · **[Cloud Security](dataops-cicd/security/README.md)** | 15 modules (Azure DevOps, SonarQube, Fortify, Secret Scanners, Ansible, Terraform, WIF, Zero Trust) |
@@ -52,25 +52,25 @@ Use this structured progression to prepare for **Data Engineer**, **Senior/Staff
 
 1. **Rapid Cross-Track Review (All 10 Domains in One Place):** Start with **[`INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)** — 90 Staff/Principal-level questions (`TP-DBX-01` → `TP-PY-010`) with concise architecture defense talking points (plus 105 dedicated Python Full-Stack talking points in [`python-fullstack-engineering/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](python-fullstack-engineering/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)).
 2. **Role-Tiered Deep Dives:** Every core track contains a 4-tier interview ladder (`01_junior` → `02_mid` → `03_senior` → `04_staff_principal`) plus a **50-question active-recall Flashcards Deck (`05_flashcards_deck_50.md`)**.
-3. **System Design Whiteboarding:** Work through the 20 pillars and 10 playbooks in [`data-system-design/interview-preparation/README.md`](data-system-design/interview-preparation/README.md) alongside the [58 Visual Whiteboards Gallery](assets/whiteboards/README.md).
+3. **System Design Whiteboarding:** Work through the 20 pillars and 10 playbooks in [`data-system-design/interview-preparation/README.md`](data-system-design/interview-preparation/README.md) alongside the [67 Visual Whiteboards Gallery](assets/whiteboards/README.md).
 4. **DevSecOps & Production Incident Defense:** Practice the 20 real-world scenarios in [`dataops-cicd/interview/05_devsecops_and_production_support_scenarios.md`](dataops-cicd/interview/05_devsecops_and_production_support_scenarios.md) (Fortify/SonarQube/Secret Scanners, Ansible/Terraform, WIF recovery, SQL DACPAC rollback, `SEV-1` triage).
 
 ---
 
 ## Visual Architecture Diagrams Quick Access
 
-All **58 deduplicated `1376×768` `.webp` architecture whiteboards** live in [`assets/whiteboards/`](assets/whiteboards) — browse the complete categorized index in **[`assets/whiteboards/README.md`](assets/whiteboards/README.md)** or jump directly to a category:
+All **67 deduplicated `1376×768` `.webp` architecture whiteboards** live in [`assets/whiteboards/`](assets/whiteboards) — browse the complete categorized index in **[`assets/whiteboards/README.md`](assets/whiteboards/README.md)** or jump directly to a category:
 
 | Domain Category | Count | Highlight Diagrams (Direct Links) |
 | :--- | :---: | :--- |
 | **Databricks, Delta & Lakehouse** | 13 | [Medallion](assets/whiteboards/databricks_medallion_architecture.webp) · [Delta Mechanism](assets/whiteboards/delta_lake_mechanism.webp) · [DLT/Lakeflow](assets/whiteboards/databricks_dlt_pipeline.webp) · [Unity Catalog](assets/whiteboards/unity_catalog_architecture.webp) · [DABs CI/CD](assets/whiteboards/databricks_dabs_devops_pipeline.webp) · [FinOps](assets/whiteboards/lakehouse_finops_cost_optimization.webp) |
-| **PySpark, Catalyst & Compute** | 10 | [Catalyst & Photon](assets/whiteboards/catalyst_photon_engine.webp) · [AQE](assets/whiteboards/spark_aqe_architecture_diagram.webp) · [Data Skew](assets/whiteboards/spark_data_skew_aqe_optimization.webp) · [Memory & Spill](assets/whiteboards/spark_memory_management_spill_diagram.webp) · [Join Decision Tree](assets/whiteboards/spark_join_decision_tree.webp) |
+| **PySpark, Catalyst & Compute** | 15 | [Catalyst & Photon](assets/whiteboards/catalyst_photon_engine.webp) · [AQE](assets/whiteboards/spark_aqe_architecture_diagram.webp) · [Data Skew](assets/whiteboards/spark_data_skew_aqe_optimization.webp) · [Memory & Spill](assets/whiteboards/spark_memory_management_spill_diagram.webp) · [Join Decision Tree](assets/whiteboards/spark_join_decision_tree.webp) |
 | **SQL, dbt & Data Modeling** | 7 | [dbt DAG](assets/whiteboards/dbt_analytics_engineering_dag.webp) · [SCD Types](assets/whiteboards/scd_types_lakehouse.webp) · [Kimball Star](assets/whiteboards/kimball_dimensional_star_schema.webp) · [Data Vault](assets/whiteboards/data_vault_enterprise_architecture.webp) · [SQL Query Engine](assets/whiteboards/sql_server_query_engine_optimization.webp) |
 | **System Design & Open Tables** | 10 | [Delta vs Iceberg](assets/whiteboards/delta_lake_vs_iceberg_architecture.webp) · [Iceberg Internals](assets/whiteboards/apache_iceberg_open_table_format.webp) · [Data Mesh](assets/whiteboards/data_mesh_enterprise_architecture.webp) · [WAP Quarantine](assets/whiteboards/data_quality_wap_quarantine_architecture.webp) · [Backfill Lifecycle](assets/whiteboards/orchestration_backfill_lifecycle_architecture.webp) |
 | **Streaming, Kafka, Flink & CDC** | 5 | [Flink Stateful Streaming](assets/whiteboards/flink_stateful_streaming_architecture.webp) · [Kafka Pipeline](assets/whiteboards/kafka_event_streaming_pipeline.webp) · [Debezium CDC](assets/whiteboards/cdc_debezium_lakehouse_pipeline.webp) · [DLQ Recovery](assets/whiteboards/streaming_dlq_recovery_flow_architecture.webp) |
 | **DevOps, DevSecOps, Ansible & Security** | 7 | [DevSecOps Scanners](assets/whiteboards/enterprise_devsecops_scanner_pipeline.webp) · [4-Layer Secret Scanning](assets/whiteboards/secret_scanning_defense_in_depth.webp) · [Ansible & Terraform](assets/whiteboards/ansible_data_platform_automation_architecture.webp) · [Zero-Trust Security](assets/whiteboards/zero_trust_lakehouse_security_architecture.webp) · [Access & Masking](assets/whiteboards/lakehouse_access_masking_lifecycle_architecture.webp) |
 | **Azure, Fabric, BI & GenAI/RAG** | 6 | [Fabric OneLake](assets/whiteboards/fabric_onelake_architecture.webp) · [Direct Lake VertiPaq](assets/whiteboards/powerbi_direct_lake_vertipaq.webp) · [ADF Hybrid](assets/whiteboards/adf_hybrid_architecture.webp) · [Agentic RAG](assets/whiteboards/governed_agentic_rag_pipeline_architecture.webp) · [BCDR Failover](assets/whiteboards/lakehouse_bcdr_failover_architecture.webp) |
-| **Python Full-Stack & Banking Platform** | 32 | [32 Mermaid Architecture Diagrams](python-fullstack-engineering/docs/whiteboard_diagrams/diagrams_catalog.md) (Python Runtime, AsyncIO, FastAPI, SQLAlchemy, Outbox/Saga, Reconciliation, Zero Trust Banking, Governed AI, Flagship Platform) |
+| **Python Full-Stack & Banking Platform** | 4 WebP + 32 Mermaid | [32 Mermaid Architecture Diagrams](python-fullstack-engineering/docs/whiteboard_diagrams/diagrams_catalog.md) (Python Runtime, AsyncIO, FastAPI, SQLAlchemy, Outbox/Saga, Reconciliation, Zero Trust Banking, Governed AI, Flagship Platform) |
 
 ---
 
@@ -101,7 +101,7 @@ All **58 deduplicated `1376×768` `.webp` architecture whiteboards** live in [`a
 data-engineering-handbook/
 ├── README.md                                     # Unified Navigation Hub, Study Plans & Diagram Quick Access
 ├── INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md  # Master Index of 80 Staff/Principal Talking Points (All 9 Tracks)
-├── assets/whiteboards/                           # 58 canonical 1376x768 WebP diagrams + visual gallery README
+├── assets/whiteboards/                           # 67 canonical 1376x768 WebP diagrams + visual gallery README
 ├── databricks/                                   # Databricks Lakehouse, Delta 3.x, Unity Catalog, DABs, Lakeflow
 │   ├── azure-reference/                          # Azure & Microsoft Fabric OneLake reference, Bicep IaC, cheat sheets
 │   └── projects/
@@ -173,6 +173,6 @@ Run individual track test suites:
 | [santoshjammi29/SantoshJammiProfile](https://github.com/santoshjammi29/SantoshJammiProfile) | Personal portfolio & technical profile |
 
 * **Master Interview Bank:** [`INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) (80 Staff/Principal questions indexed across all 9 tracks)
-* **Visual Diagrams Gallery:** [`assets/whiteboards/README.md`](assets/whiteboards/README.md) (All 58 canonical `1376×768` `.webp` diagrams)
+* **Visual Diagrams Gallery:** [`assets/whiteboards/README.md`](assets/whiteboards/README.md) (All 67 canonical `1376×768` `.webp` diagrams)
 * **CI Pipeline:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) · **Secret Scanning:** [`.github/workflows/security.yml`](.github/workflows/security.yml)
 * **Governance:** [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`LICENSE`](LICENSE)

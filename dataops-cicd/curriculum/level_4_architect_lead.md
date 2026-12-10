@@ -226,10 +226,10 @@ When 60 squads author independent pipelines, a single team disabling `BlockOnPos
 ```mermaid
 flowchart TB
     Policy["Org Security Settings<br/>Limit Job Auth Scope, No<br/>Fork Secrets"] --> Check["Required Template Check<br/>on All UAT/PROD Service Connections"]
-    Check --> MasterExt["Central extends/master-data-pipeline.yml"]
+    Check --> MasterExt["Central<br/>extends/master-data-pipeline.yml"]
     MasterExt --> MandatoryPre["Pre-Steps: Gitleaks + Trivy + SBOM"]
     MasterExt --> SquadSteps["Squad Parameters: Build/Test Steps"]
-    MasterExt --> MandatoryPost["Post-Steps: Publish Provenance + Audit Log"]
+    MasterExt --> MandatoryPost["Post-Steps: Publish<br/>Provenance + Audit Log"]
 ```
 
 ### Technical Mechanics
@@ -368,7 +368,7 @@ flowchart TB
     ProdMgmt["Product Mindset<br/>Squad Feedback + DevEx Metrics"] --> Golden["Golden Paths (Opinionated Defaults)"]
     Golden --> Modules["Verified Terraform / Bicep Modules"]
     Golden --> Templates["Standardized YAML extends: Templates"]
-    Golden --> Obs["Out-of-the-Box Azure Monitor + FinOps"]
+    Golden --> Obs["Out-of-the-Box Azure<br/>Monitor + FinOps"]
     Modules & Templates & Obs --> Devs["Data & App Engineers<br/>Deploy Faster with Less<br/>Cognitive Load"]
 ```
 

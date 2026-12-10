@@ -1,5 +1,7 @@
 # 06.02 — File Formats & Metadata-Driven Ingestion
 
+**Related whiteboards** · [Open File Formats & Storage Layout](../../../../assets/whiteboards/open_file_formats_storage_architecture.webp) · [Data Ingestion Strategy Matrix](../../../../assets/whiteboards/data_ingestion_strategy_matrix_architecture.webp)
+
 > **Navigation:** [Level 06](../README.md) · [← Pandas, Polars & DuckDB](../01_pandas_polars_arrow_duckdb/README.md) · [Next: CDC & Data Quality →](../03_cdc_watermarking_contracts_dq/README.md)
 
 ## Objectives

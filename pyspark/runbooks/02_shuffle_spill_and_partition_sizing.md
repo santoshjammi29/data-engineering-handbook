@@ -1,5 +1,7 @@
 # 🚨 Runbook 02: Tungsten Shuffle Spill & Partition Sizing Triage
 
+**Related whiteboards** · [Spark Memory Management & Shuffle Spill](../../assets/whiteboards/spark_memory_management_spill_diagram.webp) · [Partitions and narrow vs. wide transformations](../../assets/whiteboards/spark_02_partitions_narrow_vs_wide.webp)
+
 > **Severity**: `SEV-2 (HIGH / PERFORMANCE DEGRADATION)`  
 > **Target Audience**: Data Engineers, Performance Architects, Pipeline Owners  
 > **Key Error Signatures**: High Stage Duration, `Spill (Memory)` and `Spill (Disk)` exceeding 10 GiB, Disk write saturation, CPU throttling during SortMergeJoin.

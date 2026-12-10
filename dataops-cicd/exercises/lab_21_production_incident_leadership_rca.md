@@ -14,11 +14,11 @@ Lead a simulated `SEV-1` multi-service banking data platform outage as **Inciden
 ## 3. Architecture
 ```mermaid
 flowchart TD
-    Detect["02:00 UTC SEV-1 PagerDuty"] --> IC["Assign Incident Commander + Comms Lead"]
-    IC --> Contain["Contain Blast Radius (Pause Triggers, Freeze Releases)"]
+    Detect["02:00 UTC SEV-1 PagerDuty"] --> IC["Assign Incident<br/>Commander + Comms Lead"]
+    IC --> Contain["Contain Blast Radius (Pause<br/>Triggers, Freeze Releases)"]
     Contain --> Triage["Run 12-Step Triage + KQL Correlation"]
     Triage --> Recover["Execute Approved Rollback / PITR"]
-    Recover --> RCA["48h Blameless Post-Mortem -> Automated CI Gate"]
+    Recover --> RCA["48h Blameless Post-Mortem<br/>-> Automated CI Gate"]
 ```
 
 ## 4. Repository Files Used

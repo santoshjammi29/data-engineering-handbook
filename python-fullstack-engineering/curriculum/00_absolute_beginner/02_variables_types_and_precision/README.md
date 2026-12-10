@@ -10,7 +10,7 @@ In Python, a **variable is a name bound to an object in memory**, not a fixed-si
 flowchart TD
     A["Raw Input ('19.99')"] -->|"float('19.99')"| B["IEEE-754 Binary Float"]
     A -->|"Decimal('19.99')"| C["Exact Base-10 Decimal"]
-    B -->|"Repeated Additions"| D["Precision Drift (0.30000000000000004)"]
+    B -->|"Repeated Additions"| D["Precision Drift<br/>(0.30000000000000004)"]
     C -->|"ROUND_HALF_EVEN"| E["Exact Ledger Cent Accuracy"]
 ```
 

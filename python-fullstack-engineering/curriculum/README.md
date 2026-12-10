@@ -8,12 +8,12 @@ A progressive 10-level curriculum moving from absolute Python fundamentals to St
 
 ```mermaid
 flowchart TD
-    L0["00–03 Core Python\nBeginner -> Foundations -> Intermediate -> Advanced"] --> L4["04 Frontend Engineering\nJinja2 / HTMX / Streamlit / Dash / Enterprise UI"]
-    L4 --> L5["05 Backend Engineering\nFastAPI / OAuth2 / SQLAlchemy 2 / Resilience"]
-    L5 --> L6["06 Data Engineering\nPolars / DuckDB / CDC / Medallion / PySpark"]
-    L6 --> L7["07 Cloud & Platform\nAzure / Databricks / Kafka / K8s / IaC"]
-    L7 --> L8["08 Production Engineering\nZero Trust / DevSecOps / Banking Controls / SRE"]
-    L8 --> L9["09 Staff & Principal Architecture\nDistributed Systems / Data Mesh / ADRs / Governed AI"]
+    L0["00–03 Core Python\nBeginner<br/>-> Foundations -><br/>Intermediate -> Advanced"] --> L4["04 Frontend Engineering\nJinja2<br/>/ HTMX / Streamlit<br/>/ Dash / Enterprise UI"]
+    L4 --> L5["05 Backend Engineering\nFastAPI<br/>/ OAuth2 / SQLAlchemy<br/>2 / Resilience"]
+    L5 --> L6["06 Data Engineering\nPolars<br/>/ DuckDB / CDC<br/>/ Medallion / PySpark"]
+    L6 --> L7["07 Cloud & Platform\nAzure<br/>/ Databricks / Kafka / K8s / IaC"]
+    L7 --> L8["08 Production Engineering\nZero<br/>Trust / DevSecOps<br/>/ Banking Controls / SRE"]
+    L8 --> L9["09 Staff & Principal<br/>Architecture\nDistributed<br/>Systems / Data Mesh<br/>/ ADRs / Governed AI"]
 ```
 
 ## All 10 Levels

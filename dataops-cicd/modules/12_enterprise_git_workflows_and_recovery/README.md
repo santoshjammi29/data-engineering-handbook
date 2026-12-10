@@ -133,7 +133,7 @@ flowchart TB
 4. **Before-and-After Commit Graph**:
    ```mermaid
    flowchart LR
-       B["Before: C1 --> C2 --> C3 (HEAD)"] --> A["After: C1 (HEAD) + C2/C3 changes staged in Index"]
+       B["Before: C1 --> C2 --> C3 (HEAD)"] --> A["After: C1 (HEAD) + C2/C3<br/>changes staged in Index"]
    ```
 5. **Example Output**: *(Silent exit 0; `git status` shows changes staged to be committed.)*
 6. **Risks**: Rewrites local branch history (never run on commits already pushed to `main` unless fixing a private branch).
@@ -146,7 +146,7 @@ flowchart TB
 4. **Before-and-After Commit Graph**:
    ```mermaid
    flowchart LR
-       B["Before: C1 --> C2 (HEAD)"] --> A["After: C1 (HEAD), C2 edits unstaged in Working Directory"]
+       B["Before: C1 --> C2 (HEAD)"] --> A["After: C1 (HEAD), C2 edits<br/>unstaged in Working Directory"]
    ```
 5. **Example Output**: `Unstaged changes after reset: M pipelines/azure-pipelines-master.yml`
 6. **Risks**: Loses the commit boundary and staged state; safe for working files.
@@ -186,7 +186,7 @@ flowchart TB
 4. **Before-and-After Commit Graph**:
    ```mermaid
    flowchart LR
-       R["HEAD@{2}: commit F2 (lost from branch)"] -.->|"git switch -c recover HEAD@{2}"| Rec["New branch pointing to F2!"]
+       R["HEAD@{2}: commit F2<br/>(lost from branch)"] -.->|"git switch -c recover HEAD@{2}"| Rec["New branch pointing to F2!"]
    ```
 5. **Example Output**: `8a4f2c1 HEAD@{0}: reset: moving to HEAD~2` / `3f91b04 HEAD@{1}: commit: feat: add Key Vault RBAC`
 6. **Risks**: `reflog` is **local only** (never pushed to Azure Repos) and expires after `gc.reflogExpire` (default 90 days).
@@ -198,7 +198,7 @@ flowchart TB
 3. **Syntax**: `git bisect start HEAD v1.2.0` -> `git bisect run python3 scripts/run_tests.py`
 4. **Before-and-After Commit Graph**:
    ```mermaid
-   flowchart LR
+   flowchart TB
        G["C1 (good)"] --> C2 --> C3["C3 (mid: tested)"] --> C4["C4 (bad culprit)"] --> B["C5 (bad HEAD)"]
    ```
 5. **Example Output**: `c4a9120 is the first bad commit`
@@ -239,7 +239,7 @@ flowchart TB
 4. **Before-and-After Commit Graph**:
    ```mermaid
    flowchart LR
-       B["Clean tracked files + untracked temp.sql"] -->|"git clean -fd"| A["Tracked files only (temp.sql deleted permanently)"]
+       B["Clean tracked files<br/>+ untracked temp.sql"] -->|"git clean -fd"| A["Tracked files only (temp.sql<br/>deleted permanently)"]
    ```
 5. **Example Output**: `Would remove temp_debug.sql`
 6. **Risks**: **Permanent OS deletion** of untracked files (Git has zero record of them!).
@@ -265,7 +265,7 @@ flowchart TB
 4. **Before-and-After Commit Graph**:
    ```mermaid
    flowchart LR
-       Old["origin -> old-url"] -->|"git remote set-url origin new-url"| New["origin -> new-url (commit graph unchanged)"]
+       Old["origin -> old-url"] -->|"git remote set-url origin new-url"| New["origin -> new-url<br/>(commit graph unchanged)"]
    ```
 5. **Example Output**: *(Silent exit 0; verify with `git remote -v`.)*
 6. **Risks**: Pointing `origin` at the wrong repository can push internal commits to an unintended remote!

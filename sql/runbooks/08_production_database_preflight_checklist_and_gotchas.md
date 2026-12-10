@@ -9,7 +9,7 @@
 ## 1. Emergency Decision Tree
 
 ```mermaid
-flowchart LR
+flowchart TB
     Alert["Production DB<br/>Incident Detected"] --> Classify{"Incident<br/>Classification"}
 
     Classify -->|"Immediate Outage /<br/>Panic"| Sev1{"Severity 1 Root Cause?"}

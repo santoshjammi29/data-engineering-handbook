@@ -6,7 +6,7 @@ Expose a FastAPI customer lookup endpoint enforcing both Role-Based Access Contr
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     REQ["HTTP Request"] -->|"Headers / Role"| AUTHZ["RBAC + BOLA Guard"] -->|"Allowed"| CUST["Customer Store"]
     AUTHZ -->|"Denied"| E403["HTTP 403 Forbidden"]
 ```

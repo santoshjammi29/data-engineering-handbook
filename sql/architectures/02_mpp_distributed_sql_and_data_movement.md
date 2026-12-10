@@ -167,7 +167,7 @@ flowchart TD
         Q3["Scheduled Dataform / dbt Model Run"]
     end
 
-    subgraph IWMManager["Intelligent Workload Management (IWM)"]
+    subgraph IWMManager["Intelligent Workload<br/>Management (IWM)"]
         Router["Cost-Aware Predictive Query Router"]
         Autoscale["Sub-Second Multi-Cluster<br/>Autoscaler"]
     end

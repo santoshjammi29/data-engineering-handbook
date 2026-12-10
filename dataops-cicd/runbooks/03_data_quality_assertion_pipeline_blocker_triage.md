@@ -15,12 +15,12 @@ flowchart TD
     InspectGate --> FailureScope{"Violation Type?"}
 
     FailureScope -->|"Primary Key Duplicate or Null Spike"| Quarantine["Route Bad Batch to Quarantine Table<br/>Keep Gold Untouched"]
-    FailureScope -->|"Schema Contract Break"| CheckUpstream["Check Upstream Source DDL / API Change"]
-    FailureScope -->|"Benign Volume / Seasonality Variance"| TuneThreshold["Evaluate 14-Day IQR Baseline and Override Safely"]
+    FailureScope -->|"Schema Contract Break"| CheckUpstream["Check Upstream Source<br/>DDL / API Change"]
+    FailureScope -->|"Benign Volume / Seasonality Variance"| TuneThreshold["Evaluate 14-Day IQR<br/>Baseline and Override Safely"]
 
-    Quarantine --> NotifyOwner["Notify Data Product Owner and Upstream Team"]
-    CheckUpstream --> FixContract["Coordinate Upstream Contract Fix or Adapter"]
-    TuneThreshold --> ResumePipeline["Re-Run Pipeline After Gate Calibration"]
+    Quarantine --> NotifyOwner["Notify Data Product<br/>Owner and Upstream Team"]
+    CheckUpstream --> FixContract["Coordinate Upstream<br/>Contract Fix or Adapter"]
+    TuneThreshold --> ResumePipeline["Re-Run Pipeline After<br/>Gate Calibration"]
 ```
 
 ---

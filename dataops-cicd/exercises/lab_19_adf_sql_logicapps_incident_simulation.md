@@ -13,7 +13,7 @@ Diagnose multi-service failures across Azure SQL DACPAC (`SqlPackage`), Azure Da
 
 ## 3. Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     SQL["SQL DACPAC"] --> ADF["ADF Pipeline"] --> LA["Logic App Alert"] --> Mon["Log Analytics KQL"]
 ```
 

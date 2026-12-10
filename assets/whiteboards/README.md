@@ -1,9 +1,11 @@
-# Visual Architecture Whiteboards Gallery (62 Listed / 67 Canonical Diagrams)
+# Visual Architecture Whiteboards Gallery (67 Canonical Diagrams)
 
 > **Back to Hub:** [`../../README.md`](../../README.md) · **Master Interview Bank:** [`../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)  
 > All deduplicated high-resolution `1376×768` (16:9) `.webp` engineering whiteboards live in this single root directory and are linked via relative paths across all 6 tracks.
 
 ---
+
+<a id="1-databricks-delta-lake--lakehouse"></a>
 
 ## 1. Databricks, Delta Lake & Lakehouse (13)
 
@@ -25,7 +27,9 @@
 
 ---
 
-## 2. PySpark, Catalyst, AQE & Compute Internals (10)
+<a id="2-pyspark-catalyst-aqe--compute-internals"></a>
+
+## 2. PySpark, Catalyst, AQE & Compute Internals (15)
 
 | Diagram | File | Related Track |
 | :--- | :--- | :--- |
@@ -39,6 +43,11 @@
 | **Spark Broadcast Variables & Accumulators** | [`spark_broadcast_accumulators.webp`](spark_broadcast_accumulators.webp) | [PySpark](../../pyspark/README.md) |
 | **Spark SaveMode Semantics & Pitfalls** | [`spark_savemode_architecture_diagram.webp`](spark_savemode_architecture_diagram.webp) | [PySpark](../../pyspark/README.md) |
 | **Python, Apache Arrow & Polars Architecture** | [`python_arrow_polars_architecture.webp`](python_arrow_polars_architecture.webp) | [PySpark](../../pyspark/README.md) |
+| **Driver, executors and lazy evaluation** | [`spark_01_driver_executors_lazy_eval.webp`](spark_01_driver_executors_lazy_eval.webp) | [PySpark](../../pyspark/README.md) |
+| **Partitions and narrow vs. wide transformations** | [`spark_02_partitions_narrow_vs_wide.webp`](spark_02_partitions_narrow_vs_wide.webp) | [PySpark](../../pyspark/README.md) |
+| **Jobs, stages, tasks and skew** | [`spark_03_jobs_stages_tasks_skew.webp`](spark_03_jobs_stages_tasks_skew.webp) | [PySpark](../../pyspark/README.md) |
+| **Joins, caching and persistence** | [`spark_04_joins_caching_persist.webp`](spark_04_joins_caching_persist.webp) | [PySpark](../../pyspark/README.md) |
+| **AQE, file formats and pruning** | [`spark_05_aqe_file_formats_pruning.webp`](spark_05_aqe_file_formats_pruning.webp) | [PySpark](../../pyspark/README.md) |
 
 ---
 

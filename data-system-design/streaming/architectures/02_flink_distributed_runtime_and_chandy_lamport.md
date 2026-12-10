@@ -16,7 +16,7 @@
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion["1. Input Sources & Declarative Contracts"]
+    subgraph Ingestion["1. Input Sources<br/>& Declarative Contracts"]
         S1["Source System Data Stream"]
         S2["Contract & Metadata Registry"]
     end

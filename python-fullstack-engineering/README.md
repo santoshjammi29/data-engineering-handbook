@@ -1,5 +1,7 @@
 # Python Full-Stack Data Engineering Handbook
 
+**Related whiteboards** · [Banking Data Engineering & Intelligence Platform](../assets/whiteboards/python_fullstack_flagship_architecture.webp)
+
 > **Beginner to Distinguished Architect** — A coding-first, Python-first full-stack data engineering learning ecosystem, 20-project progression, and unified **Banking Data Engineering & Intelligence Platform** integrated as the sixth core track of [`santoshjammi29/data-engineering-handbook`](../README.md).
 
 **Quick Jump:** [Learning Paths](LEARNING_PATHS.md) · [Topics Directory (Expanded)](TOPICS_DIRECTORY.md) · [Technology Matrix](TECHNOLOGY_MATRIX.md) · [Python Keyword & API Matrix](PYTHON_KEYWORD_MATRIX.md) · [20 Progressive Projects](projects/README.md) · [Flagship Platform](flagship-platform/README.md) · [Interview & Talking Points](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [Production Runbooks](runbooks/README.md) · [Implementation Status](IMPLEMENTATION_STATUS.md)
@@ -10,10 +12,10 @@
 
 ```mermaid
 flowchart TB
-    L0["L0–L1<br/>Python Foundations<br/>& Decimal Finance"] --> L2["L2–L3<br/>OOP, Typing, Async,<br/>Internals & Clean Arch"]
-    L2 --> L4["L4–L5<br/>Python Frontend<br/>& FastAPI Backend"]
-    L4 --> L6["L6–L7<br/>Polars, DuckDB, PySpark,<br/>Azure & Databricks"]
-    L6 --> L8["L8–L9<br/>Banking Controls, SRE,<br/>Zero Trust & Staff Arch"]
+    L0["L0–L1<br/>Python foundations"] --> L2["L2–L3<br/>Python design and internals"]
+    L2 --> L4["L4–L5<br/>Frontend and API development"]
+    L4 --> L6["L6–L7<br/>Data engineering"]
+    L6 --> L8["L8–L9<br/>Reliability and architecture"]
     L8 --> FP["Unified Flagship<br/>Banking Data Platform"]
 ```
 

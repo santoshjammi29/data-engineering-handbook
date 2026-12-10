@@ -14,7 +14,7 @@ flowchart TD
     Alert["SEV-1 Alert: Pipelines<br/>Queued Indefinitely or<br/>Agent Disconnected<br/>Mid-Job"] --> PoolType{"Agent Pool Type?"}
 
     PoolType -->|"Microsoft-Hosted Pool"| CheckLimits["Check Parallel Job Concurrency and<br/>Azure DevOps Service Status"]
-    PoolType -->|"Self-Hosted VMSS / AKS / Managed Pool"| CheckOnline{"Are Agents Online<br/>in Pool?"}
+    PoolType -->|"Self-Hosted VMSS<br/>/ AKS / Managed Pool"| CheckOnline{"Are Agents Online<br/>in Pool?"}
 
     CheckOnline -->|"All Offline"| CheckCompute["Check VMSS / AKS /<br/>Managed Pool Scaling,<br/>Quota, and Outbound<br/>HTTPS 443"]
     CheckOnline -->|"Online but Jobs Pending"| CheckDemands["Inspect Agent<br/>Capabilities vs Pipeline<br/>Demands (SqlPackage, az,<br/>terraform)"]
@@ -22,7 +22,7 @@ flowchart TD
 
     CheckCompute --> RestartOrScale["Scale Pool / Re-image VMSS / Fix NSG"]
     CheckDemands --> InstallTool["Bake Missing Tool into<br/>Packer Image or Use Tool<br/>Installer Task"]
-    CheckDiskOOM --> CleanWork["Prune _work/_diag and Enable Auto-Clean"]
+    CheckDiskOOM --> CleanWork["Prune _work/_diag<br/>and Enable Auto-Clean"]
 ```
 
 ---

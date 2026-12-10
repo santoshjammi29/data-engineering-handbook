@@ -159,7 +159,7 @@ flowchart TD
         User["User Identity (OAuth JWT)"]
     end
 
-    subgraph SecurityEngine["Unity Catalog Policy Enforcement Engine"]
+    subgraph SecurityEngine["Unity Catalog Policy<br/>Enforcement Engine"]
         TagLookup["Inspect Column Tags ('compliance'<br/>= 'confidential')"]
         RowFilter["Evaluate Row Filter: (dept_id =<br/>current_user_dept())"]
         ColMask["Evaluate Column Mask: sha2(ssn,<br/>256)"]

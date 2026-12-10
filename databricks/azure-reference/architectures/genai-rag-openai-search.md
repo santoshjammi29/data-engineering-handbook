@@ -34,7 +34,7 @@ Enterprise generative AI solutions must satisfy four non-negotiable requirements
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion_Pipeline["Offline Document Ingestion & Chunking"]
+    subgraph Ingestion_Pipeline["Offline Document<br/>Ingestion & Chunking"]
         Docs[Raw Documents: PDF, Word, HTML] --> DocIntel[Azure AI Document Intelligence: Markdown Extraction]
         DocIntel --> Chunker["Semantic Markdown Chunker (512<br/>tokens + 64 overlap)"]
         Chunker --> EmbedModel["text-embedding-3-large (3072 dims)"]
@@ -164,7 +164,7 @@ flowchart TD
         Reranker["Cross-Encoder Semantic Reranker<br/>(Top 5 Passages)"]
     end
 
-    subgraph LLMGateway["Azure OpenAI Service (Private Endpoint)"]
+    subgraph LLMGateway["Azure OpenAI Service<br/>(Private Endpoint)"]
         GPT4["GPT-4o Grounded Synthesis"]
         EvalJudge["Agent Evaluation: Groundedness &<br/>Hallucination Score"]
     end

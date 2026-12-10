@@ -23,14 +23,14 @@
 
 ```mermaid
 flowchart TB
-    subgraph OLTP["Operational Tier (sql-finscale-pay-prod-uks)"]
+    subgraph OLTP["Operational Tier<br/>(sql-finscale-pay-prod-uks)"]
         TXN["Payment Auth & Settlement<br/>(Entra ID + Always Encrypted)"]
         TBL["dbo.payment_ledger &<br/>merchant_settlement (RCSI + CT)"]
         CCI["dbo.payment_ledger_archive<br/>(Clustered Columnstore)"]
         QS["Query Store (Plan Lock)<br/>& Extended Events"]
     end
 
-    subgraph SEAM["ADF Incremental Seam (mi-finscale-adf-prod)"]
+    subgraph SEAM["ADF Incremental Seam<br/>(mi-finscale-adf-prod)"]
         WM["dbo.etl_watermark &<br/>usp_commit_etl_watermark"]
         SHIR["ADF SHIR / Managed VNet<br/>(Zero Shared Read Locks)"]
     end

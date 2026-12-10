@@ -7,7 +7,7 @@
 Connecting Azure Data Factory (ADF) to storage accounts, databases, and compute clusters using raw connection strings or embedded passwords exposes credentials in pipeline JSON definitions and Azure Monitor logs.
 
 ```mermaid
-flowchart LR
+flowchart TB
     ADF["Azure Data Factory<br/>(Managed Identity:<br/>ADF-Prod-MI)"] --> Entra["Microsoft Entra ID<br/>(Token Service)"]
     Entra -->|"Issue Ephemeral<br/>OAuth Token"| ADF
     ADF -->|"Direct Token<br/>Authentication"| ADLS["ADLS Gen2 Storage<br/>(Role: Storage Blob Data<br/>Contributor)"]

@@ -13,16 +13,16 @@
 flowchart TD
     Alert["SEV-1 Alert: Production<br/>Schema Deployment Failed<br/>or Blocking Queries"] --> Engine{"Database Deployment<br/>Toolchain?"}
 
-    Engine -->|"Azure SQL / SQL Server (DACPAC)"| CheckDacSessions["Inspect sys.dm_exec_requests and Lock Waits"]
-    Engine -->|"PostgreSQL / MySQL (Flyway)"| CheckFlyway["Inspect flyway_schema_history and pg_locks"]
+    Engine -->|"Azure SQL / SQL Server (DACPAC)"| CheckDacSessions["Inspect sys.dm_exec_requests<br/>and Lock Waits"]
+    Engine -->|"PostgreSQL / MySQL (Flyway)"| CheckFlyway["Inspect flyway_schema_history<br/>and pg_locks"]
 
     CheckDacSessions --> IsDacBlocked{"DDL Blocked by<br/>Active App Sessions?"}
-    IsDacBlocked -->|"Yes: Lock Timeout / Sch-M Wait"| TerminateOrDrain["Identify Blocker SPID and Schedule Drain / Kill"]
-    IsDacBlocked -->|"No: Partial Failure or Drift"| DacNote["Remember: DACPAC Is NOT Automatically Reversible"]
+    IsDacBlocked -->|"Yes: Lock Timeout / Sch-M Wait"| TerminateOrDrain["Identify Blocker SPID<br/>and Schedule Drain / Kill"]
+    IsDacBlocked -->|"No: Partial Failure or Drift"| DacNote["Remember: DACPAC Is NOT<br/>Automatically Reversible"]
 
     DacNote --> ForwardFix["Execute Forward-Only<br/>Expand-Contract Fix or<br/>Point-in-Time Restore<br/>(PITR)"]
     CheckFlyway --> IsFlywayLocked{"Failed Entry in<br/>flyway_schema_history?"}
-    IsFlywayLocked -->|"Yes"| FlywayRepair["Resolve Partial DDL and Run flyway repair"]
+    IsFlywayLocked -->|"Yes"| FlywayRepair["Resolve Partial DDL<br/>and Run flyway repair"]
     IsFlywayLocked -->|"No"| ForwardFix
     TerminateOrDrain --> ForwardFix
 ```

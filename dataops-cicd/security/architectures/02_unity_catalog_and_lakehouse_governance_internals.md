@@ -1,5 +1,7 @@
 # 🏛️ Architecture Deep Dive 02: Unity Catalog & Lakehouse Governance Internals
 
+**Related whiteboards** · [Unity Catalog Governance Architecture](../../../assets/whiteboards/unity_catalog_architecture.webp)
+
 ![Lakehouse ACID Concurrency & Write Conflict Resolution Matrix](../../../assets/whiteboards/lakehouse_acid_concurrency.webp)
 > *Architectural Blueprint: [Lakehouse ACID Concurrency & Write Conflict Resolution Matrix](../docs/whiteboard_diagrams/README.md#lakehouse-acid-concurrency). View full multi-persona breakdown and engine mechanisms in the master index.*
 

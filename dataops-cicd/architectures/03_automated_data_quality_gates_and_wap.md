@@ -23,7 +23,7 @@ flowchart TD
         StagingWrite["Write Batch to Isolated Staging<br/>(prod_catalog.staging.orders_stage)"]
     end
 
-    subgraph AuditStage["2. AUDIT: Automated Quality & Drift Gates"]
+    subgraph AuditStage["2. AUDIT: Automated<br/>Quality & Drift Gates"]
         SchemaCheck["Contract Gate: Schema, Types,<br/>and Non-Null Keys"]
         RuleEngine["Assertion Engine:<br/>Great Expectations / Soda / DLT"]
         LHMon["Lakehouse Monitoring:<br/>Distribution Drift and Null Ratio"]

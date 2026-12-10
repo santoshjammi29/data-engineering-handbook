@@ -138,7 +138,7 @@ Without templates, an enterprise with 30 data domains duplicates identical DACPA
 ### Architecture
 ```mermaid
 flowchart TD
-    RepoApp["Domain Repo: azure-pipelines.yml"] -->|"extends / uses"| RepoGov["Central Templates Repo: pipeline-templates"]
+    RepoApp["Domain Repo: azure-pipelines.yml"] -->|"extends / uses"| RepoGov["Central Templates Repo:<br/>pipeline-templates"]
     RepoGov --> TStage["stages/deploy-data-platform.yml"]
     TStage --> TJob["jobs/deploy-dacpac.yml"]
     TJob --> TStep["steps/sqlpackage-publish.yml"]
@@ -904,7 +904,7 @@ Hardcoding connection strings, server names, or environment flags inside code or
 
 ### Architecture
 ```mermaid
-flowchart LR
+flowchart TB
     Build["Immutable Artifact<br/>(One Binary / Template)"] --> Inject["Late-Bound Config<br/>Injection at Stage Time"]
     VarGroup["Azure DevOps Variable<br/>Group<br/>(Non-Secret Env<br/>Metadata)"] --> Inject
     KV["Azure Key Vault<br/>(Secrets via Linked<br/>Group / Task)"] --> Inject

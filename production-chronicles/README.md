@@ -20,18 +20,22 @@ All metrics, incidents, and operational baselines in these chapters are framed a
 
 ```mermaid
 flowchart TB
-    ADO["Azure DevOps YAML<br/>(OIDC WIF & DevSecOps)"]
     SQL["On-Prem / IaaS SQL Server<br/>(SSMS & T-SQL)"] -->|"SHIR + Watermark<br/>(Delta)"| ADF["Azure Data Factory<br/>(Managed VNet IR)"]
     SYN["Azure Synapse Analytics<br/>(Dedicated & Serverless)"] -.->|"Coexistence &<br/>Cutover"| DBX["Azure Databricks<br/>(Spark, PySpark,<br/>Unity Catalog)"]
-    ADF -->|"Jobs API +<br/>Parameters"| DBX
+    ADF -->|"Job parameters"| DBX
     DBX -->|"Delta + V-Order<br/>Tables"| FAB["Microsoft Fabric<br/>(OneLake Shortcuts)"]
-    FAB -->|"Direct Lake<br/>Framing"| PBI["Power BI<br/>(TMDL / DAX / .pbip)"]
+    FAB -->|"Direct Lake"| PBI["Power BI<br/>(TMDL / DAX / .pbip)"]
 
-    ADO -.->|"ARM / JSON"| ADF
-    ADO -.->|"Bicep / DacPac / DABs"| DBX
-    ADO -.->|"fabric-cicd"| FAB
-    ADO -.->|"XMLA / PBIP"| PBI
 ```
+
+Azure DevOps deploys through YAML pipelines with OIDC workload identity federation and DevSecOps checks.
+
+| Target | Deployment mechanism |
+| --- | --- |
+| Azure Data Factory | ARM / JSON |
+| Databricks | Bicep / DacPac / DABs |
+| Fabric | fabric-cicd |
+| Power BI | XMLA / PBIP |
 
 ---
 

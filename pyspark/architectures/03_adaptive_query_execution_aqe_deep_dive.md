@@ -1,5 +1,7 @@
 # 🏛️ Architecture 03: Adaptive Query Execution (AQE) Deep Dive
 
+**Related whiteboards** · [AQE, file formats and pruning](../../assets/whiteboards/spark_05_aqe_file_formats_pruning.webp)
+
 ![Apache Spark Adaptive Query Execution (AQE) Architecture](../../assets/whiteboards/spark_aqe_architecture_diagram.webp)
 > *Architectural Blueprint: [Apache Spark Adaptive Query Execution (AQE) Architecture](../docs/whiteboard_diagrams/README.md#spark-aqe-dynamic-optimization). View full multi-persona breakdown and engine mechanisms in the master index.*
 
@@ -161,7 +163,7 @@ flowchart TD
         ANSI["ANSI Validator (Fail-Fast Overflow<br/>/ Bad Cast)"]
     end
 
-    subgraph Stage1["Shuffle Stage 1 (Map Output Generation)"]
+    subgraph Stage1["Shuffle Stage 1 (Map<br/>Output Generation)"]
         T1["Tasks Execute & Write Shuffle<br/>Files"]
         Stats["Shuffle Map Output Statistics<br/>Aggregated"]
     end

@@ -7,7 +7,7 @@
 Static type annotations turn whole classes of runtime bugs (`NoneType` attribute errors, swapped arguments, mismatched repository interfaces) into instant `mypy --strict` errors before code ever deploys. `typing.Protocol` brings Go-style **structural subtyping** (duck typing with static verification), while `TypeVar` and `Generic[T]` let you write reusable, type-safe repositories, result wrappers, and batch processors.
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Domain Service"] -->|"Depends on"| B["LedgerStore Protocol"]
     C["InMemoryLedgerStore"] -.->|"Structurally<br/>satisfies"| B
     D["SQLiteLedgerStore"] -.->|"Structurally<br/>satisfies"| B

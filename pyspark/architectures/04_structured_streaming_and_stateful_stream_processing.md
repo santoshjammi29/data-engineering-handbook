@@ -26,7 +26,7 @@ flowchart TD
     subgraph Engine["2. Incremental Catalyst<br/>Stream Execution Engine"]
         WAL["Write-Ahead Log (WAL)<br/>(Driver Records Offsets to<br/>Checkpoint Storage)"]
 
-        subgraph MicroBatch["Micro-Batch Execution (Trigger: 500ms - 10s)"]
+        subgraph MicroBatch["Micro-Batch Execution<br/>(Trigger: 500ms - 10s)"]
             MicroPlan["Incremental Catalyst Query Plan<br/>(Reads Offset Range: N to N+K)"]
             Watermark["Event-Time Watermark Engine<br/>max(event_time) - delay_threshold"]
             StateStore["State Store Provider<br/>(HDFS In-Memory vs. RocksDB<br/>Off-Heap)"]

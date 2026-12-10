@@ -116,7 +116,7 @@ Dedicated modular cheat sheets with ready-to-run scripts, configuration syntax, 
 Production-grade blueprints featuring architecture diagrams, sequence flows, persona models, and triage runbooks:
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["🏛️ Unified Lakehouse<br/>(Fabric + Databricks +<br/>OneLake)"] --> M["Enterprise Data Platform"]
     B["🤖 GenAI & Hybrid RAG<br/>(OpenAI + AI Search +<br/>APIM)"] --> M
     C["⚡ Real-Time Streaming<br/>(Event Hubs + Flink +<br/>Cosmos)"] --> M

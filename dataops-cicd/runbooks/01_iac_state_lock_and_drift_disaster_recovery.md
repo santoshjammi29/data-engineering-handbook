@@ -11,21 +11,21 @@
 
 ```mermaid
 flowchart TD
-    Alert["SEV-1 Alert: Terraform Apply Blocked<br/>Error acquiring the state lock"] --> VerifyRunner["Step 1: Verify Active Azure DevOps / CI Runs"]
+    Alert["SEV-1 Alert: Terraform Apply Blocked<br/>Error acquiring the state lock"] --> VerifyRunner["Step 1: Verify Active<br/>Azure DevOps / CI Runs"]
     VerifyRunner --> IsRunnerDead{"Is Locking Pipeline<br/>Still Running?"}
 
-    IsRunnerDead -->|"Yes: Legitimate Deployment"| WaitPipeline["Wait for Active Pipeline or Coordinate Cancel"]
+    IsRunnerDead -->|"Yes: Legitimate Deployment"| WaitPipeline["Wait for Active Pipeline<br/>or Coordinate Cancel"]
     IsRunnerDead -->|"No: Crashed or Timed-Out Agent"| InspectBackend{"State Backend Type?"}
 
-    InspectBackend -->|"Azure Blob Storage"| CheckBlobLease["Inspect Blob LeaseStatus and LeaseID via Az CLI"]
-    InspectBackend -->|"AWS S3 + DynamoDB"| CheckDDB["Inspect DynamoDB LockID Record via AWS CLI"]
+    InspectBackend -->|"Azure Blob Storage"| CheckBlobLease["Inspect Blob LeaseStatus<br/>and LeaseID via Az CLI"]
+    InspectBackend -->|"AWS S3 + DynamoDB"| CheckDDB["Inspect DynamoDB LockID<br/>Record via AWS CLI"]
 
-    CheckBlobLease --> ForceUnlock["Step 2: Backup State and Run force-unlock or Break Lease"]
+    CheckBlobLease --> ForceUnlock["Step 2: Backup State and Run<br/>force-unlock or Break Lease"]
     CheckDDB --> ForceUnlock
 
-    ForceUnlock --> RefreshPlan["Step 3: Run terraform plan -refresh-only"]
+    ForceUnlock --> RefreshPlan["Step 3: Run terraform<br/>plan -refresh-only"]
     RefreshPlan --> DriftCheck{"Out-of-Band Drift<br/>Detected?"}
-    DriftCheck -->|"Yes: Portal Changes"| Reconcile["Import / Refresh / Align HCL Before Apply"]
+    DriftCheck -->|"Yes: Portal Changes"| Reconcile["Import / Refresh<br/>/ Align HCL Before Apply"]
     DriftCheck -->|"No: Clean State"| ResumeCI["Resume CI/CD Pipeline"]
 ```
 

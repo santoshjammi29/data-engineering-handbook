@@ -7,7 +7,7 @@
 ## 1. "Which Git Command Should I Use?" Decision Tree
 
 ```mermaid
-flowchart LR
+flowchart TB
     Start["Git Problem:<br/>What do you need?"] --> Q1{"Has the change<br/>been pushed?"}
 
     Q1 -->|"No: Unstaged local edit"| A1["SAFE: git restore --<br/>file.yml (Discards<br/>uncommitted edit)"]

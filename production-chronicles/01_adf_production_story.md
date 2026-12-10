@@ -38,7 +38,7 @@ flowchart TB
         DBXPE["Managed PE<br/>(Databricks API)"]
     end
 
-    subgraph CLOUD["Azure Lakehouse Target (rg-finscale-pay-prod-uks)"]
+    subgraph CLOUD["Azure Lakehouse Target<br/>(rg-finscale-pay-prod-uks)"]
         direction LR
         KV["Azure Key Vault<br/>(mi-finscale-adf-prod)"]
         BRZ["ADLS Gen2 Bronze<br/>(Parquet + Snappy + run_id)"]

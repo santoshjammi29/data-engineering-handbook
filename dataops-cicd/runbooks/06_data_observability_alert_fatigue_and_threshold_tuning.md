@@ -14,14 +14,14 @@ flowchart TD
     Alert["SEV-2 Alert: On-Call Alert Fatigue<br/>Over 20 False Positives per Day"] --> QueryTop["Step 1: Rank Top Noisy Rules in<br/>Azure Monitor / Datadog"]
     QueryTop --> RuleType{"Failing Alert<br/>Pattern?"}
 
-    RuleType -->|"Static Row Count Fails Weekends / Holidays"| DynamicIQR["Switch to 14-Day Moving IQR or<br/>3-Sigma Baseline"]
-    RuleType -->|"Static Freshness Fires Before Batch Window"| ScheduleSLA["Align Alert Window to<br/>Expected Cron / ADF<br/>Trigger SLA"]
-    RuleType -->|"Duplicate Alerts for Same Upstream Failure"| CorrelateParent["Mute Child Alerts and Alert Only on<br/>Root-Cause Upstream Gate"]
+    RuleType -->|"Static Row Count Fails<br/>Weekends / Holidays"| DynamicIQR["Switch to 14-Day Moving IQR or<br/>3-Sigma Baseline"]
+    RuleType -->|"Static Freshness Fires<br/>Before Batch Window"| ScheduleSLA["Align Alert Window to<br/>Expected Cron / ADF<br/>Trigger SLA"]
+    RuleType -->|"Duplicate Alerts for<br/>Same Upstream Failure"| CorrelateParent["Mute Child Alerts and Alert Only on<br/>Root-Cause Upstream Gate"]
 
     DynamicIQR --> ShadowTest["Run 7-Day Silent Shadow Validation"]
     ScheduleSLA --> ShadowTest
     CorrelateParent --> ShadowTest
-    ShadowTest --> DeployRule["Promote Tuned Rule via Terraform / Bicep PR"]
+    ShadowTest --> DeployRule["Promote Tuned Rule via<br/>Terraform / Bicep PR"]
 ```
 
 ---

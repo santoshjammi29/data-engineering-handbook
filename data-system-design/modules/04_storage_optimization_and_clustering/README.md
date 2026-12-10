@@ -8,6 +8,8 @@
 
 # Module 04: Storage Optimization, Liquid Clustering & Partition Pruning
 
+**Related whiteboards** · [Databricks Optimization Techniques](../../../assets/whiteboards/databricks_optimization_techniques_architecture.webp)
+
 [Previous module](../03_metadata_catalogs_and_federation/README.md) · [Handbook](../../README.md) · [Roadmap](../../docs/ROADMAP.md) · [Next module](../05_high_throughput_batch_and_cdf/README.md)
 
 ![Storage Optimization & Compaction Blueprint](https://moderndataengineer.uk/diagrams/table_maintenance_compaction_vacuum_architecture.webp)

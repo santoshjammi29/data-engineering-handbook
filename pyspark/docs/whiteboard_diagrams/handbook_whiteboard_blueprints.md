@@ -57,7 +57,7 @@ flowchart TD
         BestPlan -->|"Janino Bytecode Compiler"| Bytecode["Java Bytecode Loop<br/>(Flattened Inner Loop)"]
     end
 
-    subgraph PhysicalPlane ["Physical Tungsten & Hardware Execution Plane"]
+    subgraph PhysicalPlane ["Physical Tungsten<br/>& Hardware Execution Plane"]
         Bytecode -->|"Deploy to Executor Cores"| Driver["Driver DAGScheduler"]
         Driver -->|"Dispatch Task Sets"| Task["Executor Task Thread"]
 
@@ -586,7 +586,7 @@ flowchart TB
 
 ```mermaid
 flowchart TD
-    subgraph OperationalPlane ["Operational OLTP & CDC Streaming Plane"]
+    subgraph OperationalPlane ["Operational OLTP<br/>& CDC Streaming Plane"]
         Postgres["PostgreSQL Database<br/>(Transactional Writes)"]
         OutboxTable["Outbox Table (Events Committed in<br/>Same Txn)"]
         Debezium["Debezium Connector (Kafka Connect)<br/>(Reads PostgreSQL WAL / Logical<br/>Replication)"]
@@ -604,7 +604,7 @@ flowchart TD
             LinkOrder["Link_Order_Customer<br/>(HK_Order_Cust, HK_Order,<br/>HK_Customer, Load_Date)"]
         end
 
-        subgraph Sats ["Satellites (Descriptive Context & History)"]
+        subgraph Sats ["Satellites (Descriptive<br/>Context & History)"]
             SatCustomer["Sat_Customer (SCD Type 2)<br/>(HK_Customer, Load_Date,<br/>Hash_Diff, Address, Active_Flag)"]
         end
 
@@ -718,16 +718,16 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph Tier1 ["Tier 1: Iceberg Catalog (Catalog Pointer)"]
+    subgraph Tier1 ["Tier 1: Iceberg Catalog<br/>(Catalog Pointer)"]
         Catalog["REST Catalog / Nessie / Unity<br/>Catalog<br/>Pointer: current-metadata-location<br/>-> v3.metadata.json"]
     end
 
-    subgraph Tier2 ["Tier 2: Metadata File (v3.metadata.json)"]
+    subgraph Tier2 ["Tier 2: Metadata File<br/>(v3.metadata.json)"]
         Metadata["v3.metadata.json<br/>Schema (Field IDs 1..N) |<br/>Partition Spec | Snapshots Array<br/>Current Snapshot ID: S102"]
         Catalog --> Metadata
     end
 
-    subgraph Tier3 ["Tier 3: Manifest List (snap-102.avro)"]
+    subgraph Tier3 ["Tier 3: Manifest<br/>List (snap-102.avro)"]
         ManifestList["snap-102.avro<br/>Manifest 1 Path | Partition<br/>Bounds: (date: 2026-01-01 to<br/>2026-01-15)<br/>Manifest 2 Path | Partition<br/>Bounds: (date: 2026-01-16 to<br/>2026-01-31)"]
         Metadata --> ManifestList
     end
@@ -839,7 +839,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    subgraph IngestionPlane ["Offline Vector Ingestion & Indexing Pipeline"]
+    subgraph IngestionPlane ["Offline Vector Ingestion<br/>& Indexing Pipeline"]
         Docs["Enterprise PDF, Markdown,<br/>Confluence Documents"]
         AutoLoader["Auto Loader Document Ingestion"]
         Chunker["LangChain / Semantic Chunker<br/>(512-Token Overlap)"]
@@ -1194,7 +1194,7 @@ flowchart TB
 
 ```mermaid
 flowchart TD
-    subgraph FailureSymptoms ["1. Production Failure Symptoms in Spark UI"]
+    subgraph FailureSymptoms ["1. Production Failure<br/>Symptoms in Spark UI"]
         Straggler["Stage Stuck at 99%: 1 Task Runs<br/>for 45 Mins (Data Skew)"]
         OOM_137["Executor Container Killed: Exit<br/>Code 137 (Memory Overhead)"]
         SilentNull["NOT IN Subquery Returns 0 Rows<br/>(Three-Valued Logic NULL Trap)"]

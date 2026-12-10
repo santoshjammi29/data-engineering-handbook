@@ -9,7 +9,7 @@
 ## 1. Emergency Decision Tree
 
 ```mermaid
-flowchart LR
+flowchart TB
     Start["🚨 Spark Job Fails with<br/>OOM / Container Killed"] --> CheckWhere{"Where Did the Failure<br/>Occur?"}
 
     CheckWhere -->|"Driver Node<br/>Crashed"| DriverTriage["Driver OOM Triage"]

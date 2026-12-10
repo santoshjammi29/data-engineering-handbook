@@ -59,12 +59,6 @@ flowchart TB
         PBI["Power BI Model<br/>(Direct Lake / TMDL)"]
     end
 
-    subgraph DEVOPS["Control Plane (Zero-Trust CI/CD)"]
-        direction TB
-        ADO["Azure DevOps YAML<br/>(OIDC WIF & DevSecOps)"]
-        KV["Azure Key Vault &<br/>Managed Identities"]
-    end
-
     SQL -->|"Change Tracking<br/>LSN Read"| SHIR
     SHIR -->|"TLS 1.3 Tunnel"| ADF
     SAAS -->|"Private Endpoint<br/>OAuth2"| ADF
@@ -77,14 +71,20 @@ flowchart TB
     GLD -->|"OneLake Shortcut<br/>(abfss)"| OL
     OL -->|"Direct Lake<br/>Framing"| PBI
 
-    ADO -.->|"Bicep & ARM"| ADF
-    ADO -.->|".dacpac"| SQL
-    ADO -.->|"DABs Bundle"| DBX
-    ADO -.->|"fabric-cicd"| OL
-    ADO -.->|".pbip & XMLA"| PBI
-    KV -.->|"Federated Auth"| ADF
-    KV -.->|"Storage Creds"| DBX
 ```
+
+### Deployment and identity
+
+| Target | Azure DevOps deployment | Runtime identity |
+| --- | --- | --- |
+| Azure Data Factory | Bicep and ARM | Federated authentication |
+| SQL Server | DACPAC | |
+| Databricks | Asset Bundle | Storage credentials |
+| Fabric OneLake | fabric-cicd | |
+| Power BI | PBIP and XMLA | |
+
+Azure DevOps uses YAML pipelines and OIDC workload identity federation. The runtime control plane includes Azure Key Vault and managed identities.
+
 
 ---
 
@@ -100,10 +100,6 @@ sequenceDiagram
     participant PR as Azure<br/>Repos PR
     participant CI as AzDO<br/>CI Agent
     participant Sec as DevSecOps<br/>Scanners
-    participant Entra as Entra ID<br/>(OIDC)
-    participant UAT as UAT<br/>Env
-    participant Prod as PROD<br/>Platform
-
     Dev->>PR: Push feature branch<br/>(SQL, PySpark, DABs, Bicep)
     PR->>CI: Trigger PR validation pipeline
     CI->>Sec: Run Gitleaks, Checkov,<br/>and Trivy CVE scans
@@ -111,6 +107,19 @@ sequenceDiagram
     CI->>CI: Run sqlfluff, pytest, DABs<br/>validate, build artifact
     CI-->PR: Mark PR checks green
     Dev->>PR: Complete 2-reviewer approval<br/>and merge to main
+```
+
+### Promotion after merge
+
+```mermaid
+%%{init: {'sequence': {'actorMargin': 20, 'width': 115, 'boxMargin': 6}}}%%
+sequenceDiagram
+    autonumber
+    participant CI as AzDO<br/>CI Agent
+    participant Entra as Entra ID<br/>(OIDC)
+    participant UAT as UAT<br/>Env
+    participant Prod as PROD<br/>Platform
+
     CI->>Entra: Request OIDC token<br/>for UAT connection
     Entra-->CI: Issue short-lived JWT<br/>(rg-finscale-data-uat)
     CI->>UAT: Deploy Bicep, .dacpac, ADF,<br/>DABs, fabric-cicd, .pbip

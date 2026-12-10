@@ -10,7 +10,7 @@ In banking and data pipelines, silent failures are far worse than loud crashes. 
 flowchart TD
     A["try: Parse & Validate Payment"] -->|"InvalidOperation or ValueError"| B["except: Route to Dead-Letter Queue"]
     A -->|"Success"| C["else: Post to Ledger"]
-    B --> D["finally: Emit Audit Metric & Release Lock"]
+    B --> D["finally: Emit Audit<br/>Metric & Release Lock"]
     C --> D
 ```
 

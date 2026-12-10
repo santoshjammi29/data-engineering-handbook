@@ -9,7 +9,7 @@
 ## 1. Emergency Decision Tree
 
 ```mermaid
-flowchart LR
+flowchart TB
     Alert["NoSQL Production Alert<br/>/ P99 Latency Spike"] --> Engine{"Database Type?"}
 
     Engine -->|Redis| RedisCheck{"OOM or High CPU?"}

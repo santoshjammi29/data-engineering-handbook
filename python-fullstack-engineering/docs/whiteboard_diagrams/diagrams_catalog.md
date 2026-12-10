@@ -15,6 +15,9 @@ flowchart TB
     KFK -->|"Bronze-Silver-Gold"| LH["Databricks Lakehouse &<br/>DuckDB Sandbox"]
     LH -->|"BCBS 239 Reports"| REG["Regulatory & Audit<br/>Exports"]
 ```
+
+**Related whiteboards** · [Banking Data Engineering & Intelligence Platform](../../../assets/whiteboards/python_fullstack_flagship_architecture.webp)
+
 - **Related Canonical Whiteboard:** [`banking_risk_alm_bcbs239_architecture.webp`](../../../assets/whiteboards/banking_risk_alm_bcbs239_architecture.webp)
 
 ---
@@ -57,6 +60,9 @@ flowchart TB
     TP --> RES
     PP --> RES
 ```
+
+**Related whiteboards** · [Python Concurrency: GIL, AsyncIO & Native Engines](../../../assets/whiteboards/python_concurrency_gil_asyncio_execution.webp)
+
 
 ---
 
@@ -121,6 +127,9 @@ flowchart TD
     CHK -->|"Yes"| COMMIT["Atomic Commit + Outbox Row"]
     CHK -->|"No"| ROLL["Rollback & Alert P1"]
 ```
+
+**Related whiteboards** · [FastAPI Idempotent API & Double-Entry Decimal Ledger](../../../assets/whiteboards/fastapi_idempotent_double_entry_ledger.webp)
+
 - **Related ADR:** [ADR-003: Decimal Financial Ledger](../adr/ADR-003-decimal-financial-ledger.md)
 
 ---
@@ -141,6 +150,9 @@ sequenceDiagram
     API->>DB: Lookup K1 - Found COMPLETED<br/>with<br/>Hash H1
     API-->>CL: 200 OK (Replayed R1, zero<br/>duplicate posting)
 ```
+
+**Related whiteboards** · [FastAPI Idempotent API & Double-Entry Decimal Ledger](../../../assets/whiteboards/fastapi_idempotent_double_entry_ledger.webp)
+
 
 ---
 
@@ -267,10 +279,10 @@ flowchart TB
 flowchart TD
     EVT["Account Status Change Event"] --> VAL["Valid Time (business_date)"]
     EVT --> SYS["System Time (recorded_at_utc)"]
-    VAL --> SCD["SCD2 Dimension Row (valid_from, valid_to, is_current)"]
+    VAL --> SCD["SCD2 Dimension Row (valid_from,<br/>valid_to, is_current)"]
     SYS --> SCD
-    SCD --> Q1["As-Of Query: What was true on Date T?"]
-    SCD --> Q2["As-Known Query: What did we know on Audit Date A?"]
+    SCD --> Q1["As-Of Query: What<br/>was true on Date T?"]
+    SCD --> Q2["As-Known Query: What did<br/>we know on Audit Date A?"]
 ```
 - **Related Canonical Whiteboard:** [`scd_types_lakehouse.webp`](../../../assets/whiteboards/scd_types_lakehouse.webp)
 
@@ -473,6 +485,9 @@ flowchart TB
     CIT --> HITL["Draft Action Ticket<br/>(Mandatory Human<br/>Approval)"]
     HITL --> AUD["MRM Audit Trail (Model,<br/>Prompt, Decision)"]
 ```
+
+**Related whiteboards** · [Governed Banking AI Assistant & Human-in-the-Loop](../../../assets/whiteboards/governed_banking_ai_hitl_architecture.webp)
+
 - **Related Canonical Whiteboard:** [`governed_agentic_rag_pipeline_architecture.webp`](../../../assets/whiteboards/governed_agentic_rag_pipeline_architecture.webp) · **Related ADR:** [ADR-005](../adr/ADR-005-governed-ai-hitl-architecture.md)
 
 ---
