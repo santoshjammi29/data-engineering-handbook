@@ -1,5 +1,7 @@
 # Spark clusters for heavy workloads on Azure Databricks
 
+**DataEngineerWiki** · [21 long videos, 136 worked questions and 21 recaps](../video-study/README.md)
+
 [Create compute](#create-compute) · [Size a stage](#size-a-stage) · [Tune a real plan](#tune-a-real-plan) · [Operate the job](operations.md) · [Video chapters](#video-chapters)
 
 **A nightly settlement job has 400 cores. Half sit idle while tasks spill to disk. How can both be true?** A stage with 200 tasks can use at most 200 one-CPU slots at once. Each task still reads an average of 4 GB from an 800 GB shuffle. Idle cores on other machines cannot lend memory to a running task. First change the size of the work units, then measure how many machines the deadline requires.

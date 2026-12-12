@@ -1,5 +1,7 @@
 # ⚡ The PySpark Handbook
 
+**DataEngineerWiki** · [21 long videos, 136 worked questions and 21 recaps](../databricks/projects/video-study/README.md)
+
 **Heavy Spark workloads** · [Create and size a cluster](../databricks/projects/heavy-spark/README.md) · [Optimize and maintain production jobs](../databricks/projects/heavy-spark/operations.md) · [Sizing calculator](../databricks/projects/heavy-spark/size.py)
 
 **Advanced Spark and Databricks** · [Investigate a 90% settlement overstatement](../databricks/projects/settlement-lab/README.md) · [78 timestamped video exercises](../databricks/projects/settlement-lab/sources.md)

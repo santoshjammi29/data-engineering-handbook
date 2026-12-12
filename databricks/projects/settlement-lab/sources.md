@@ -1,5 +1,7 @@
 # DataEngineerWiki study index
 
+**DataEngineerWiki** · [21 long videos, 136 worked questions and 21 recaps](../video-study/README.md)
+
 [Channel](https://www.youtube.com/@DataEngineerWiki) · [Lab](README.md)
 
 12 December 2026 snapshot. All 21 videos and 57 Shorts were indexed from English auto-captions. These are original practice prompts. Links start near a relevant keyword, with a few seconds of context. Caption errors are possible. Two Photon uploads are indexed separately even though the lessons overlap. No transcripts are redistributed.
