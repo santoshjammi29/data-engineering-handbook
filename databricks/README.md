@@ -1,5 +1,7 @@
 # ⚡ The Databricks Handbook
 
+**Advanced Spark and Databricks** · [Investigate a 90% settlement overstatement](projects/settlement-lab/README.md) · [78 timestamped video exercises](projects/settlement-lab/sources.md)
+
 > **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [Azure Reference](azure-reference/README.md) · [Blueprints](projects/blueprints/README.md) · [Banking Risk](projects/banking-risk/README.md)
 
 Explore Databricks recipes for Delta Lake, Unity Catalog and Lakeflow. Choose a route below based on the compute you have available. To change a recipe, start with the [generator guide](CONTRIBUTING.md).

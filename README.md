@@ -1,5 +1,7 @@
 # Data Engineering Handbook
 
+**Advanced Spark and Databricks** · [Investigate a 90% settlement overstatement](databricks/projects/settlement-lab/README.md) · [78 timestamped video exercises](databricks/projects/settlement-lab/sources.md)
+
 > Unified open-source learning, system architecture, hands-on engineering, and technical interview preparation monorepo for Modern Data Engineering & Lakehouse Architecture — backing [moderndataengineer.uk](https://moderndataengineer.uk).
 
 **Quick Jump:** [Start Here](#start-here--choose-your-goal) · [All 6 Tracks & 8 Sub-Tracks](#complete-tracks--sub-tracks-directory) · [Tech Interview Prep Hub](#tech-interview-preparation-hub) · [Visual Diagrams Gallery (67 + 32)](#visual-architecture-diagrams-quick-access) · [Structured Study Plans](#structured-study--interview-plans) · [Local Verification](#quickstart--local-validation--testing)
