@@ -1,5 +1,7 @@
 # Why did a successful settlement job overstate payments by 90%?
 
+**Heavy Spark workloads** · [Create and size a cluster](../heavy-spark/README.md) · [Optimize and maintain production jobs](../heavy-spark/operations.md) · [Sizing calculator](../heavy-spark/size.py)
+
 [PySpark](../../../pyspark/README.md) · [Databricks](../../README.md) · [78 video exercises](sources.md) · [Banking risk project](../banking-risk/README.md)
 
 The processor reports 100,000 payments of 100 cents each. The regional dashboard reports 19,000,000 cents. One reducer runs long. A retry is due before the reporting deadline. **Which problem do you fix first?**

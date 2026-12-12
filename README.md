@@ -1,5 +1,7 @@
 # Data Engineering Handbook
 
+**Heavy Spark workloads** · [Create and size a cluster](databricks/projects/heavy-spark/README.md) · [Optimize and maintain production jobs](databricks/projects/heavy-spark/operations.md) · [Sizing calculator](databricks/projects/heavy-spark/size.py)
+
 **Advanced Spark and Databricks** · [Investigate a 90% settlement overstatement](databricks/projects/settlement-lab/README.md) · [78 timestamped video exercises](databricks/projects/settlement-lab/sources.md)
 
 > Unified open-source learning, system architecture, hands-on engineering, and technical interview preparation monorepo for Modern Data Engineering & Lakehouse Architecture — backing [moderndataengineer.uk](https://moderndataengineer.uk).

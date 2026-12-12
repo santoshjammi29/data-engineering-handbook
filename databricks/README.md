@@ -1,5 +1,7 @@
 # ⚡ The Databricks Handbook
 
+**Heavy Spark workloads** · [Create and size a cluster](projects/heavy-spark/README.md) · [Optimize and maintain production jobs](projects/heavy-spark/operations.md) · [Sizing calculator](projects/heavy-spark/size.py)
+
 **Advanced Spark and Databricks** · [Investigate a 90% settlement overstatement](projects/settlement-lab/README.md) · [78 timestamped video exercises](projects/settlement-lab/sources.md)
 
 > **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [Azure Reference](azure-reference/README.md) · [Blueprints](projects/blueprints/README.md) · [Banking Risk](projects/banking-risk/README.md)

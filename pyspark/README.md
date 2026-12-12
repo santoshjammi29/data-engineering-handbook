@@ -1,5 +1,7 @@
 # ⚡ The PySpark Handbook
 
+**Heavy Spark workloads** · [Create and size a cluster](../databricks/projects/heavy-spark/README.md) · [Optimize and maintain production jobs](../databricks/projects/heavy-spark/operations.md) · [Sizing calculator](../databricks/projects/heavy-spark/size.py)
+
 **Advanced Spark and Databricks** · [Investigate a 90% settlement overstatement](../databricks/projects/settlement-lab/README.md) · [78 timestamped video exercises](../databricks/projects/settlement-lab/sources.md)
 
 **Related whiteboards** · [Driver, executors and lazy evaluation](../assets/whiteboards/spark_01_driver_executors_lazy_eval.webp) · [Partitions and narrow vs. wide transformations](../assets/whiteboards/spark_02_partitions_narrow_vs_wide.webp) · [Jobs, stages, tasks and skew](../assets/whiteboards/spark_03_jobs_stages_tasks_skew.webp) · [Joins, caching and persistence](../assets/whiteboards/spark_04_joins_caching_persist.webp) · [AQE, file formats and pruning](../assets/whiteboards/spark_05_aqe_file_formats_pruning.webp)
