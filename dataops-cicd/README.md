@@ -4,6 +4,8 @@
 
 # The Enterprise Azure DevOps, DataOps & Platform Engineering Handbook
 
+**Banking case study** · [Core infrastructure lifecycle](banking-core-infrastructure/README.md) · [Zero-day response](banking-core-infrastructure/05-zero-day.md) · [Python lab](banking-core-infrastructure/05-lab.md) · [Interview drills](banking-core-infrastructure/06-interview.md)
+
 **CI/CD Engineering | Database DevOps | Azure Infrastructure as Code | Enterprise Release Management | Cloud Security | Platform Reliability | DevOps Leadership**
 
 [![CI Validation](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/actions)
