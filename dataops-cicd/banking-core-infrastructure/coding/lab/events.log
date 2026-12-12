@@ -1,0 +1,6 @@
+09:00 api OK job-01
+09:01 worker ERROR job-01
+09:02 worker ERROR job-01
+09:03 worker OK job-01
+09:04 api OK job-02
+09:05 store ERROR job-02

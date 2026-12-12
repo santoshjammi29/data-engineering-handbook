@@ -10,6 +10,7 @@ Follow one fictional Azure service, **Account Statements**, through those decisi
 
 | Lesson | Question to answer | What you produce |
 |---|---|---|
+| [Coding path · Git and scripting](coding/README.md) | How do I diagnose and automate a release? | [Git incidents](coding/03-incidents.md), Bash, Python, PowerShell and Node.js labs |
 | [01 · Design and networking](01-design.md) | Where does customer data travel? | A network flow and ownership map |
 | [02 · Provisioning and identity](02-provision.md) | How do we set up a private service? | An infrastructure plan and access checks |
 | [03 · Delivery and Nexus](03-release.md) | How do we know what reached production? | A release record linked to an immutable build |
