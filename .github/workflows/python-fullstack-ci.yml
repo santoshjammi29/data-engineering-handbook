@@ -129,7 +129,7 @@ jobs:
           terraform validate
 
       - name: Run Checkov IaC Policy Scan (Terraform & Kubernetes)
-        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12
+        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12
         with:
           directory: python-fullstack-engineering/infrastructure
           framework: terraform,kubernetes
