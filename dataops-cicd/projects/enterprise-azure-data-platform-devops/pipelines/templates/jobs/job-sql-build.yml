@@ -1,0 +1,57 @@
+# Job Template: Compile SQL Server .sqlproj -> Immutable .dacpac & Publish Artifact
+# Called by: stage-pr-validation.yml, stage-build.yml
+
+parameters:
+  - name: projectRoot
+    type: string
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+  - name: dotnetSdkVersion
+    type: string
+    default: '8.0.x'
+  - name: dacpacArtifactName
+    type: string
+    default: 'ebdp-dacpac'
+  - name: publishArtifact
+    type: boolean
+    default: true
+
+jobs:
+  - job: Sql_Build
+    displayName: 'Build SQL Server DACPAC (.sqlproj)'
+    pool:
+      vmImage: ${{ parameters.vmImageName }}
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - template: ../steps/step-setup-toolchain.yml
+        parameters:
+          installDotnet: true
+          dotnetSdkVersion: ${{ parameters.dotnetSdkVersion }}
+          installTerraform: false
+
+      - template: ../steps/step-build-dacpac.yml
+        parameters:
+          sqlprojPath: '${{ parameters.projectRoot }}/sql/EnterpriseBankingDwh/EnterpriseBankingDwh.sqlproj'
+          outputPath: '$(Build.ArtifactStagingDirectory)/dacpac'
+
+      - task: Bash@3
+        displayName: 'Verify 5-Environment SQL Publish Profiles'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            PROFILE_DIR="${{ parameters.projectRoot }}/sql/EnterpriseBankingDwh/PublishProfiles"
+            for env in dev test sit uat prod; do
+              test -f "${PROFILE_DIR}/${env}.publish.xml" || { echo "Missing ${env}.publish.xml"; exit 1; }
+              grep -q "<BlockOnPossibleDataLoss>True</BlockOnPossibleDataLoss>" "${PROFILE_DIR}/${env}.publish.xml"
+              echo "Verified safe PublishProfile: ${env}.publish.xml"
+            done
+
+      - ${{ if eq(parameters.publishArtifact, true) }}:
+          - template: ../steps/step-publish-artifact.yml
+            parameters:
+              targetPath: '$(Build.ArtifactStagingDirectory)/dacpac'
+              artifactName: '${{ parameters.dacpacArtifactName }}'

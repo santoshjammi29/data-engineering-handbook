@@ -1,0 +1,66 @@
+{
+  "platform": "MicrosoftFabric",
+  "deploymentPipelineName": "EBDP-Enterprise-Banking-Lakehouse-Pipeline",
+  "gitIntegration": {
+    "provider": "AzureReposGit",
+    "organizationName": "finbank-dataops-org",
+    "projectName": "EnterpriseBankingDataPlatform",
+    "repositoryName": "ebdp-fabric-workspace",
+    "branchName": "main",
+    "directoryName": "/fabric"
+  },
+  "stages": {
+    "dev": {
+      "workspaceName": "ws-ebdp-dev-banking",
+      "workspaceId": "00000000-0000-0000-0000-000000000101",
+      "capacitySku": "F4",
+      "parameterRules": {
+        "sqlEndpointServer": "sql-ebdp-dev-01.database.windows.net",
+        "adlsShortcutUrl": "https://stebdpdevadls01.dfs.core.windows.net/gold"
+      }
+    },
+    "test": {
+      "workspaceName": "ws-ebdp-test-banking",
+      "workspaceId": "00000000-0000-0000-0000-000000000102",
+      "capacitySku": "F8",
+      "parameterRules": {
+        "sqlEndpointServer": "sql-ebdp-test-01.database.windows.net",
+        "adlsShortcutUrl": "https://stebdptestadls01.dfs.core.windows.net/gold"
+      }
+    },
+    "sit": {
+      "workspaceName": "ws-ebdp-sit-banking",
+      "workspaceId": "00000000-0000-0000-0000-000000000105",
+      "capacitySku": "F8",
+      "parameterRules": {
+        "sqlEndpointServer": "sql-ebdp-sit-01.database.windows.net",
+        "adlsShortcutUrl": "https://stebdpsitadls01.dfs.core.windows.net/gold"
+      }
+    },
+    "uat": {
+      "workspaceName": "ws-ebdp-uat-banking",
+      "workspaceId": "00000000-0000-0000-0000-000000000103",
+      "capacitySku": "F16",
+      "parameterRules": {
+        "sqlEndpointServer": "sql-ebdp-uat-01.database.windows.net",
+        "adlsShortcutUrl": "https://stebdpuatadls01.dfs.core.windows.net/gold"
+      }
+    },
+    "prod": {
+      "workspaceName": "ws-ebdp-prod-banking",
+      "workspaceId": "00000000-0000-0000-0000-000000000104",
+      "capacitySku": "F64",
+      "parameterRules": {
+        "sqlEndpointServer": "sql-ebdp-prod-01.database.windows.net",
+        "adlsShortcutUrl": "https://stebdpprodadls01.dfs.core.windows.net/gold"
+      }
+    }
+  },
+  "supportedItemTypes": [
+    "Lakehouse",
+    "Notebook",
+    "SemanticModel",
+    "DataPipeline",
+    "Environment"
+  ]
+}

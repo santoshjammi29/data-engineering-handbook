@@ -1,0 +1,177 @@
+[
+  {
+    "merchant_id": "MER-00001",
+    "merchant_name": "Example Merchant 001 Ltd",
+    "category": "UTILITIES",
+    "country_code": "DE",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00002",
+    "merchant_name": "Example Merchant 002 Ltd",
+    "category": "TRAVEL",
+    "country_code": "US",
+    "risk_tier": "MEDIUM"
+  },
+  {
+    "merchant_id": "MER-00003",
+    "merchant_name": "Example Merchant 003 Ltd",
+    "category": "SOFTWARE",
+    "country_code": "IN",
+    "risk_tier": "HIGH"
+  },
+  {
+    "merchant_id": "MER-00004",
+    "merchant_name": "Example Merchant 004 Ltd",
+    "category": "CLOUD",
+    "country_code": "GB",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00005",
+    "merchant_name": "Example Merchant 005 Ltd",
+    "category": "PAYROLL",
+    "country_code": "DE",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00006",
+    "merchant_name": "Example Merchant 006 Ltd",
+    "category": "GROCERY",
+    "country_code": "US",
+    "risk_tier": "MEDIUM"
+  },
+  {
+    "merchant_id": "MER-00007",
+    "merchant_name": "Example Merchant 007 Ltd",
+    "category": "UTILITIES",
+    "country_code": "IN",
+    "risk_tier": "HIGH"
+  },
+  {
+    "merchant_id": "MER-00008",
+    "merchant_name": "Example Merchant 008 Ltd",
+    "category": "TRAVEL",
+    "country_code": "GB",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00009",
+    "merchant_name": "Example Merchant 009 Ltd",
+    "category": "SOFTWARE",
+    "country_code": "DE",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00010",
+    "merchant_name": "Example Merchant 010 Ltd",
+    "category": "CLOUD",
+    "country_code": "US",
+    "risk_tier": "MEDIUM"
+  },
+  {
+    "merchant_id": "MER-00011",
+    "merchant_name": "Example Merchant 011 Ltd",
+    "category": "PAYROLL",
+    "country_code": "IN",
+    "risk_tier": "HIGH"
+  },
+  {
+    "merchant_id": "MER-00012",
+    "merchant_name": "Example Merchant 012 Ltd",
+    "category": "GROCERY",
+    "country_code": "GB",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00013",
+    "merchant_name": "Example Merchant 013 Ltd",
+    "category": "UTILITIES",
+    "country_code": "DE",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00014",
+    "merchant_name": "Example Merchant 014 Ltd",
+    "category": "TRAVEL",
+    "country_code": "US",
+    "risk_tier": "MEDIUM"
+  },
+  {
+    "merchant_id": "MER-00015",
+    "merchant_name": "Example Merchant 015 Ltd",
+    "category": "SOFTWARE",
+    "country_code": "IN",
+    "risk_tier": "HIGH"
+  },
+  {
+    "merchant_id": "MER-00016",
+    "merchant_name": "Example Merchant 016 Ltd",
+    "category": "CLOUD",
+    "country_code": "GB",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00017",
+    "merchant_name": "Example Merchant 017 Ltd",
+    "category": "PAYROLL",
+    "country_code": "DE",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00018",
+    "merchant_name": "Example Merchant 018 Ltd",
+    "category": "GROCERY",
+    "country_code": "US",
+    "risk_tier": "MEDIUM"
+  },
+  {
+    "merchant_id": "MER-00019",
+    "merchant_name": "Example Merchant 019 Ltd",
+    "category": "UTILITIES",
+    "country_code": "IN",
+    "risk_tier": "HIGH"
+  },
+  {
+    "merchant_id": "MER-00020",
+    "merchant_name": "Example Merchant 020 Ltd",
+    "category": "TRAVEL",
+    "country_code": "GB",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00021",
+    "merchant_name": "Example Merchant 021 Ltd",
+    "category": "SOFTWARE",
+    "country_code": "DE",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00022",
+    "merchant_name": "Example Merchant 022 Ltd",
+    "category": "CLOUD",
+    "country_code": "US",
+    "risk_tier": "MEDIUM"
+  },
+  {
+    "merchant_id": "MER-00023",
+    "merchant_name": "Example Merchant 023 Ltd",
+    "category": "PAYROLL",
+    "country_code": "IN",
+    "risk_tier": "HIGH"
+  },
+  {
+    "merchant_id": "MER-00024",
+    "merchant_name": "Example Merchant 024 Ltd",
+    "category": "GROCERY",
+    "country_code": "GB",
+    "risk_tier": "LOW"
+  },
+  {
+    "merchant_id": "MER-00025",
+    "merchant_name": "Example Merchant 025 Ltd",
+    "category": "UTILITIES",
+    "country_code": "DE",
+    "risk_tier": "LOW"
+  }
+]

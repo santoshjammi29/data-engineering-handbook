@@ -1,0 +1,20 @@
+# Azure Resource Manager Dynamic Inventory for Private Data Platform Nodes
+# Requires: azure.azcollection and Entra Managed Identity / Azure CLI / WIF authentication
+plugin: azure.azcollection.azure_rm
+auth_source: auto
+include_vm_resource_groups:
+  - rg-ebdp-platform-prod
+  - rg-ebdp-agents-prod
+
+conditional_groups:
+  data_agents: "'data_agent' in (tags.role | default(''))"
+  shir_gateways: "'shir_gateway' in (tags.role | default(''))"
+
+keyed_groups:
+  - prefix: env
+    key: tags.environment | default('untagged')
+  - prefix: role
+    key: tags.role | default('untagged')
+
+hostvar_expressions:
+  ansible_host: private_ipv4_addresses | first

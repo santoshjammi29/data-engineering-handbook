@@ -1,0 +1,56 @@
+# Step Template: Snyk Security Scan (SnykSecurityScan@1) for Dependencies & IaC
+# Requires: Snyk Security Scan Azure DevOps Extension & API Token Service Connection when enableSnyk=true
+# Policy: Disabled external gates MUST report Skipped (never a false green pass).
+
+parameters:
+  - name: enableSnyk
+    type: boolean
+    default: false
+  - name: serviceConnection
+    type: string
+    default: 'sc-snyk-ebdp'
+  - name: snykOrg
+    type: string
+    default: 'finbank-dataops-org'
+  - name: testType
+    type: string
+    default: 'app'
+    values:
+      - app
+      - code
+      - container
+      - command
+  - name: severityThreshold
+    type: string
+    default: 'high'
+    values:
+      - low
+      - medium
+      - high
+      - critical
+  - name: failOnIssues
+    type: boolean
+    default: true
+
+steps:
+  - ${{ if eq(parameters.enableSnyk, true) }}:
+      - task: SnykSecurityScan@1
+        displayName: 'Snyk (${{ parameters.testType }}): Enforce ${{ parameters.severityThreshold }}+ Threshold'
+        inputs:
+          serviceConnectionEndpoint: '${{ parameters.serviceConnection }}'
+          testType: '${{ parameters.testType }}'
+          organization: '${{ parameters.snykOrg }}'
+          severityThreshold: '${{ parameters.severityThreshold }}'
+          failOnIssues: ${{ parameters.failOnIssues }}
+          monitorWhen: 'always'
+
+  - ${{ if eq(parameters.enableSnyk, false) }}:
+      - task: Bash@3
+        displayName: 'Snyk Gate Skipped (External License Disabled)'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            python3 -m pip check
+            echo "##vso[task.logissue type=warning]Snyk external CVE/IaC scan skipped (enableSnyk=false, org=${{ parameters.snykOrg }}). Do not treat as a live security pass."
+            echo "##vso[task.complete result=Skipped;]Snyk scan skipped because external API token '${{ parameters.serviceConnection }}' is disabled."

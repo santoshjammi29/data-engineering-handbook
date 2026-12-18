@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1376" height="768" viewBox="0 0 1376 768">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#132238" stroke-width="1"/>
+    </pattern>
+    <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1376" height="768" fill="#070d18"/>
+  <rect width="1376" height="768" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="688" y="56" text-anchor="middle" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="800">Enterprise DevSecOps Quality Gates Pipeline</text>
+  <text x="688" y="90" text-anchor="middle" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18">Shift-Left Secrets, Parallel Security Gates, CycloneDX SBOM, SHA256 Verification &amp; Skipped-Not-Green Policy</text>
+
+  <!-- Step 1: Developer Commit -->
+  <rect x="44" y="210" width="175" height="175" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="131" y="246" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="18" font-weight="700">1. Local Commit</text>
+  <rect x="62" y="268" width="139" height="88" rx="8" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <text x="131" y="298" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="15" font-weight="600">Pre-Commit</text>
+  <text x="131" y="320" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">Gitleaks • Ruff</text>
+  <text x="131" y="340" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">SQLFluff (tsql)</text>
+
+  <line x1="131" y1="385" x2="131" y2="472" stroke="#f87171" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="52" y="478" width="158" height="44" rx="10" fill="#2b1215" stroke="#ef4444" stroke-width="2"/>
+  <text x="131" y="505" text-anchor="middle" fill="#fca5a5" font-family="Inter, sans-serif" font-size="15" font-weight="700">Block Secret Push</text>
+
+  <!-- Step 2: PR Validation -->
+  <line x1="219" y1="298" x2="262" y2="298" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <rect x="266" y="220" width="150" height="156" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="341" y="256" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="18" font-weight="700">2. PR Checks</text>
+  <text x="341" y="292" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14">YAML &amp; TF fmt</text>
+  <text x="341" y="316" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14">.sqlproj Build</text>
+  <text x="341" y="340" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14">Branch Policies</text>
+
+  <!-- Step 3: Security Boundary -->
+  <line x1="416" y1="298" x2="458" y2="298" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <rect x="462" y="140" width="320" height="350" rx="16" fill="#0d1729" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="622" y="176" text-anchor="middle" fill="#c084fc" font-family="Inter, sans-serif" font-size="19" font-weight="700">3. Parallel DevSecOps Gates</text>
+
+  <rect x="488" y="200" width="268" height="54" rx="10" fill="#131f38" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="622" y="224" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="700">Gitleaks Secrets (v8.21+)</text>
+  <text x="622" y="244" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Diff + History • Strict Allowlist</text>
+
+  <rect x="488" y="268" width="268" height="54" rx="10" fill="#131f38" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="622" y="292" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="700">SonarQube@8 / Cloud@3</text>
+  <text x="622" y="312" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Quality Gate Wait • Reports Skipped if Off</text>
+
+  <rect x="488" y="336" width="268" height="54" rx="10" fill="#131f38" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="622" y="360" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="700">Checkmarx One (AST@2)</text>
+  <text x="622" y="380" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">SAST + SCA + IaC • High=0 Gate</text>
+
+  <rect x="488" y="404" width="268" height="54" rx="10" fill="#131f38" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="622" y="428" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="700">Snyk (SnykSecurityScan@1)</text>
+  <text x="622" y="448" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">App + IaC + Container • pip check</text>
+
+  <!-- Gate Fail -->
+  <line x1="622" y1="490" x2="622" y2="554" stroke="#f87171" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="498" y="560" width="248" height="52" rx="12" fill="#2b1215" stroke="#ef4444" stroke-width="2.2"/>
+  <text x="622" y="592" text-anchor="middle" fill="#fca5a5" font-family="Inter, sans-serif" font-size="16" font-weight="700">Fail &amp; Block Merge / Release</text>
+
+  <!-- Step 4: Build & SBOM -->
+  <line x1="782" y1="298" x2="824" y2="298" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <rect x="828" y="190" width="215" height="216" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+  <text x="935" y="228" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="18" font-weight="700">4. Build &amp; Attest</text>
+  <rect x="846" y="248" width="179" height="62" rx="8" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <text x="935" y="274" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600">Immutable Drop</text>
+  <text x="935" y="296" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">.dacpac + Bundle</text>
+  <rect x="846" y="324" width="179" height="62" rx="8" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <text x="935" y="350" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="14" font-weight="600">Supply Chain</text>
+  <text x="935" y="372" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">CycloneDX + SHA256</text>
+
+  <!-- Step 5: Promote -->
+  <line x1="1043" y1="298" x2="1086" y2="298" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <rect x="1090" y="190" width="242" height="216" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+  <text x="1211" y="228" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="18" font-weight="700">5. 5-Stage Promotion</text>
+  <text x="1211" y="262" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14">Verify sha256sum -c</text>
+  <rect x="1112" y="280" width="198" height="44" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1211" y="307" text-anchor="middle" fill="#ecfdf5" font-family="Inter, sans-serif" font-size="14" font-weight="700">DEV → TEST → SIT</text>
+  <rect x="1112" y="336" width="198" height="44" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="1211" y="363" text-anchor="middle" fill="#ecfdf5" font-family="Inter, sans-serif" font-size="14" font-weight="700">UAT → PROD (CAB)</text>
+
+  <!-- Footer Legend -->
+  <rect x="44" y="656" width="1288" height="68" rx="12" fill="#0c1526" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="72" y="696" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="15" font-weight="600">Governance Rule:</text>
+  <text x="208" y="696" fill="#94a3b8" font-family="Inter, sans-serif" font-size="15">Disabled external scanners emit Azure DevOps Skipped status (never green pass); PROD requires signed SBOM, approved CRQ &amp; Exclusive Lock.</text>
+</svg>

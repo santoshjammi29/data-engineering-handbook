@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "pyspark-handbook-001_sparksession_initialization_and_dataframe_creation_strategies",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/001_sparksession_initialization_and_dataframe_creation_strategies.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-002_schema_enforcement_safe_type_casting_and_try_cast_handling",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/002_schema_enforcement_safe_type_casting_and_try_cast_handling.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-003_column_manipulation_batch_addition_and_projection_pruning",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/003_column_manipulation_batch_addition_and_projection_pruning.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-004_filtering_multi_condition_predicates_and_pushdown_analysis",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/004_filtering_multi_condition_predicates_and_pushdown_analysis.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-005_string_operations_regex_extraction_and_data_cleansing",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/005_string_operations_regex_extraction_and_data_cleansing.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-006_date_and_timestamp_mastery_parsing_arithmetic_and_timezones",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/006_date_and_timestamp_mastery_parsing_arithmetic_and_timezones.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-007_handling_nulls_nans_and_imputation_strategies",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/007_handling_nulls_nans_and_imputation_strategies.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-008_sorting_ordering_semantics_and_stratified_sampling",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/008_sorting_ordering_semantics_and_stratified_sampling.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-009_deduplication_strategies_dropduplicates_vs_window_row_number",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/009_deduplication_strategies_dropduplicates_vs_window_row_number.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-010_transformations_vs_actions_lazy_evaluation_and_lineage_graph",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/010_transformations_vs_actions_lazy_evaluation_and_lineage_graph.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-013_array_creation_element_extraction_and_array_search_functions",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/013_array_creation_element_extraction_and_array_search_functions.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-014_spark_higher_order_functions_transform_filter_and_aggregate",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/014_spark_higher_order_functions_transform_filter_and_aggregate.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-015_exploding_and_flattening_arrays_explode_vs_explode_outer_and_posexplode",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/015_exploding_and_flattening_arrays_explode_vs_explode_outer_and_posexplode.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-016_struct_creation_nested_field_access_and_updating_sub_fields",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/016_struct_creation_nested_field_access_and_updating_sub_fields.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-017_recursive_schema_traversal_flattening_deeply_nested_json_structs",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/017_recursive_schema_traversal_flattening_deeply_nested_json_structs.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-018_maptype_creation_key_extraction_and_dynamic_properties",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/018_maptype_creation_key_extraction_and_dynamic_properties.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-019_parsing_raw_json_payloads_from_json_to_json_and_schema_of_json",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/019_parsing_raw_json_payloads_from_json_to_json_and_schema_of_json.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-020_handling_corrupted_and_malformed_json_permissive_vs_dropmalformed_vs_failfast",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/020_handling_corrupted_and_malformed_json_permissive_vs_dropmalformed_vs_failfast.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-021_xml_data_ingestion_hierarchical_parsing_and_tag_structuring",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/021_xml_data_ingestion_hierarchical_parsing_and_tag_structuring.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-022_advanced_aggregations_collect_list_vs_collect_set_and_sorted_collections",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/022_advanced_aggregations_collect_list_vs_collect_set_and_sorted_collections.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-023_basic_and_multi_column_aggregations_with_alias_management",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/023_basic_and_multi_column_aggregations_with_alias_management.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-024_advanced_multidimensional_olap_rollup_cube_and_grouping_sets",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/024_advanced_multidimensional_olap_rollup_cube_and_grouping_sets.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-025_pivoting_and_unpivoting_data_pivot_and_stack_expression_mastery",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/025_pivoting_and_unpivoting_data_pivot_and_stack_expression_mastery.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-026_ranking_window_functions_row_number_rank_dense_rank_and_percent_rank",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/026_ranking_window_functions_row_number_rank_dense_rank_and_percent_rank.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-027_aggregate_and_cumulative_window_functions_running_totals_and_moving_averages",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/027_aggregate_and_cumulative_window_functions_running_totals_and_moving_averages.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-028_offset_window_functions_lead_lag_and_period_over_period_churn",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/028_offset_window_functions_lead_lag_and_period_over_period_churn.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-029_sessionization_and_the_gaps_and_islands_problem_in_pyspark",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/029_sessionization_and_the_gaps_and_islands_problem_in_pyspark.py",
+    "baseline": "static checks",
+    "stabilization": "Shared DataFrame result passed on Spark 4.0.1",
+    "practice": "ACTIVITY-STREAKS-001"
+  },
+  {
+    "id": "pyspark-handbook-030_relational_joins_masterclass_inner_outer_semi_and_anti_joins",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/030_relational_joins_masterclass_inner_outer_semi_and_anti_joins.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-031_broadcast_hash_joins_threshold_tuning_and_memory_limits",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/031_broadcast_hash_joins_threshold_tuning_and_memory_limits.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-032_spark_sql_views_temp_tables_and_catalyst_sql_optimization",
+    "difficulty": "L3",
+    "topic": "01_foundations",
+    "path": "01_foundations/032_spark_sql_views_temp_tables_and_catalyst_sql_optimization.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-033_sql_to_pyspark_rosetta_stone",
+    "difficulty": "L2",
+    "topic": "01_foundations",
+    "path": "01_foundations/033_sql_to_pyspark_rosetta_stone.py",
+    "baseline": "Spark 4.0.1 API error",
+    "stabilization": "Spark 4.0.1 full result tests passed",
+    "practice": "graded"
+  },
+  {
+    "id": "pyspark-handbook-011_custom_pyspark_udfs_vs_vectorized_pandas_udfs_pyarrow",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/011_custom_pyspark_udfs_vs_vectorized_pandas_udfs_pyarrow.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-012_pytest_and_assert_dataframe_equal_testing_patterns",
+    "difficulty": "L2",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/012_pytest_and_assert_dataframe_equal_testing_patterns.py",
+    "baseline": "Spark 4.0.1 API error",
+    "stabilization": "Spark 4.0.1 full result tests passed",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-044_csv_ingestion_edge_cases_multiline_escaped_quotes_and_custom_delimiters",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/044_csv_ingestion_edge_cases_multiline_escaped_quotes_and_custom_delimiters.py",
+    "baseline": "static checks",
+    "stabilization": "Spark 4.0.1 parsing tests passed",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-045_parquet_and_orc_columnar_ingestion_predicate_pushdown_and_dictionary_encoding",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/045_parquet_and_orc_columnar_ingestion_predicate_pushdown_and_dictionary_encoding.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-046_avro_binary_ingestion_and_schema_registry_compatibility",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/046_avro_binary_ingestion_and_schema_registry_compatibility.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-047_jdbc_parallel_ingestion_partitioning_by_column_fetchsize_and_connection_sizing",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/047_jdbc_parallel_ingestion_partitioning_by_column_fetchsize_and_connection_sizing.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-050_building_a_metadata_driven_multi_format_ingestion_engine",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/050_building_a_metadata_driven_multi_format_ingestion_engine.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-051_incremental_batch_file_discovery_watermarking_and_modification_timestamps",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/051_incremental_batch_file_discovery_watermarking_and_modification_timestamps.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-052_handling_compressed_archives_zip_tar_gz_bz2_in_distributed_pyspark",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/052_handling_compressed_archives_zip_tar_gz_bz2_in_distributed_pyspark.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-053_distributed_rest_api_and_webhook_ingestion_without_driver_oom",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/053_distributed_rest_api_and_webhook_ingestion_without_driver_oom.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-064_medallion_architecture_bronze_ingestion_layer_standards_and_audit_trails",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/064_medallion_architecture_bronze_ingestion_layer_standards_and_audit_trails.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-065_medallion_architecture_silver_transformation_cleansing_and_conformance",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/065_medallion_architecture_silver_transformation_cleansing_and_conformance.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-066_medallion_architecture_gold_business_aggregations_and_dimensional_serving",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/066_medallion_architecture_gold_business_aggregations_and_dimensional_serving.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-067_distributed_surrogate_key_generation_monotonically_increasing_id_vs_xxhash64_vs_uuids",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/067_distributed_surrogate_key_generation_monotonically_increasing_id_vs_xxhash64_vs_uuids.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-068_slowly_changing_dimension_type_1_scd_type_1_in_place_overwrites_via_delta_merge",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/068_slowly_changing_dimension_type_1_scd_type_1_in_place_overwrites_via_delta_merge.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-069_slowly_changing_dimension_type_2_scd_type_2_historical_tracking_with_effective_dates",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/069_slowly_changing_dimension_type_2_scd_type_2_historical_tracking_with_effective_dates.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-070_slowly_changing_dimension_type_3_and_type_4_multi_tier_implementation",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/070_slowly_changing_dimension_type_3_and_type_4_multi_tier_implementation.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-071_change_data_capture_cdc_ingestion_from_debezium_kafka_into_lakehouse",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/071_change_data_capture_cdc_ingestion_from_debezium_kafka_into_lakehouse.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-072_star_schema_implementation_fact_and_conformed_dimension_modeling_in_spark",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/072_star_schema_implementation_fact_and_conformed_dimension_modeling_in_spark.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-073_data_vault_2_0_in_the_lakehouse_hubs_links_and_satellites_modeling",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/073_data_vault_2_0_in_the_lakehouse_hubs_links_and_satellites_modeling.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-096_project_finance_real_time_credit_card_fraud_detection_and_customer_360",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/096_project_finance_real_time_credit_card_fraud_detection_and_customer_360.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-097_project_retail_omnichannel_multi_source_lakehouse_etl",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/097_project_retail_omnichannel_multi_source_lakehouse_etl.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-098_project_healthcare_hipaa_compliant_clinical_records_de_identification",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/098_project_healthcare_hipaa_compliant_clinical_records_de_identification.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-099_project_telecom_customer_churn_prediction_feature_store_and_window_features",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/099_project_telecom_customer_churn_prediction_feature_store_and_window_features.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-100_project_cybersecurity_web_server_access_log_analytics_and_threat_detection",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/100_project_cybersecurity_web_server_access_log_analytics_and_threat_detection.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-101_project_iot_industrial_telemetry_anomaly_detection_via_z_score_statistics",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/101_project_iot_industrial_telemetry_anomaly_detection_via_z_score_statistics.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-102_project_supply_chain_inventory_replenishment_forecasting_and_reorder_triggers",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/102_project_supply_chain_inventory_replenishment_forecasting_and_reorder_triggers.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-103_project_e_commerce_collaborative_filtering_recommendation_engine_with_spark_mllib",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/103_project_e_commerce_collaborative_filtering_recommendation_engine_with_spark_mllib.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-104_project_agentic_ai_and_rag_lakehouse_document_chunking_and_vector_search",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/104_project_agentic_ai_and_rag_lakehouse_document_chunking_and_vector_search.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-105_master_enterprise_production_orchestration_workflow_parameters_and_alerting",
+    "difficulty": "L3",
+    "topic": "02_production_patterns",
+    "path": "02_production_patterns/105_master_enterprise_production_orchestration_workflow_parameters_and_alerting.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-054_structured_streaming_foundations_sources_execution_model_and_query_progress",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/054_structured_streaming_foundations_sources_execution_model_and_query_progress.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-055_streaming_triggers_processingtime_once_and_availablenow_for_cost_optimization",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/055_streaming_triggers_processingtime_once_and_availablenow_for_cost_optimization.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-056_streaming_window_aggregations_and_watermarking_for_late_arriving_events",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/056_streaming_window_aggregations_and_watermarking_for_late_arriving_events.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-057_stream_static_joins_with_slowly_changing_dimension_lookups",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/057_stream_static_joins_with_slowly_changing_dimension_lookups.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-058_stream_stream_dual_watermark_joins_with_interval_conditions",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/058_stream_stream_dual_watermark_joins_with_interval_conditions.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-059_streaming_deduplication_across_time_windows_with_watermarks",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/059_streaming_deduplication_across_time_windows_with_watermarks.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-060_idempotent_acid_delta_upserts_using_writestream_foreachbatch",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/060_idempotent_acid_delta_upserts_using_writestream_foreachbatch.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-061_arbitrary_stateful_streaming_operations_with_flatmapgroupswithstate_concepts",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/061_arbitrary_stateful_streaming_operations_with_flatmapgroupswithstate_concepts.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-062_dead_letter_queue_dlq_quarantine_streaming_pattern_in_pyspark",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/062_dead_letter_queue_dlq_quarantine_streaming_pattern_in_pyspark.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-063_streaming_observability_streamingquerylistener_and_sla_latency_alerting",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/063_streaming_observability_streamingquerylistener_and_sla_latency_alerting.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-074_catalyst_optimizer_deep_dive_parsed_analyzed_optimized_plans_and_code_generation",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/074_catalyst_optimizer_deep_dive_parsed_analyzed_optimized_plans_and_code_generation.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-075_adaptive_query_execution_aqe_dynamic_coalescing_join_switching_and_skew_joins",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/075_adaptive_query_execution_aqe_dynamic_coalescing_join_switching_and_skew_joins.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-076_data_skew_detection_and_mitigation_using_salting_and_two_stage_joins",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/076_data_skew_detection_and_mitigation_using_salting_and_two_stage_joins.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-077_partitioning_strategies_avoiding_over_partitioning_and_directory_pruning",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/077_partitioning_strategies_avoiding_over_partitioning_and_directory_pruning.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-078_bucketing_for_pre_sorted_join_optimization_and_shuffle_elimination",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/078_bucketing_for_pre_sorted_join_optimization_and_shuffle_elimination.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-079_caching_and_persistence_storagelevel_memory_and_disk_vs_cache_traps",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/079_caching_and_persistence_storagelevel_memory_and_disk_vs_cache_traps.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-080_repartition_vs_coalesce_internals_full_shuffle_vs_partition_minimization",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/080_repartition_vs_coalesce_internals_full_shuffle_vs_partition_minimization.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-081_shuffle_partition_sizing_and_tuning_for_small_vs_terabyte_scale_jobs",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/081_shuffle_partition_sizing_and_tuning_for_small_vs_terabyte_scale_jobs.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-082_diagnosing_and_fixing_outofmemory_oom_errors_driver_vs_executor_heap",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/082_diagnosing_and_fixing_outofmemory_oom_errors_driver_vs_executor_heap.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-083_spark_ui_eventlog_metrics_task_skew_and_shuffle_spill_analysis",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/083_spark_ui_eventlog_metrics_task_skew_and_shuffle_spill_analysis.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-085_fixing_accidental_cartesian_products_and_broadcastnestedloopjoins",
+    "difficulty": "L3",
+    "topic": "03_performance_and_streaming",
+    "path": "03_performance_and_streaming/085_fixing_accidental_cartesian_products_and_broadcastnestedloopjoins.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-spark4-001_spark_connect_decoupled_client_architecture",
+    "difficulty": "L3",
+    "topic": "04_spark4_and_modern_api",
+    "path": "04_spark4_and_modern_api/001_spark_connect_decoupled_client_architecture.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-spark4-002_ansi_mode_default_and_spark35_to_40_migration_gotchas",
+    "difficulty": "L3",
+    "topic": "04_spark4_and_modern_api",
+    "path": "04_spark4_and_modern_api/002_ansi_mode_default_and_spark35_to_40_migration_gotchas.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-spark4-003_variant_semi_structured_data_type_and_shredding",
+    "difficulty": "L3",
+    "topic": "04_spark4_and_modern_api",
+    "path": "04_spark4_and_modern_api/003_variant_semi_structured_data_type_and_shredding.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-spark4-004_python_data_source_api_custom_connectors",
+    "difficulty": "L3",
+    "topic": "04_spark4_and_modern_api",
+    "path": "04_spark4_and_modern_api/004_python_data_source_api_custom_connectors.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-spark4-005_polymorphic_python_udtfs_and_table_arguments",
+    "difficulty": "L3",
+    "topic": "04_spark4_and_modern_api",
+    "path": "04_spark4_and_modern_api/005_polymorphic_python_udtfs_and_table_arguments.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-spark4-006_sql_pipe_syntax_and_parameterized_sql",
+    "difficulty": "L2",
+    "topic": "04_spark4_and_modern_api",
+    "path": "04_spark4_and_modern_api/006_sql_pipe_syntax_and_parameterized_sql.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-spark4-007_structured_json_logging_and_observability",
+    "difficulty": "L3",
+    "topic": "04_spark4_and_modern_api",
+    "path": "04_spark4_and_modern_api/007_structured_json_logging_and_observability.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-033_delta_table_creation_metadata_inspection_and_transaction_log_internals",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/033_delta_table_creation_metadata_inspection_and_transaction_log_internals.py",
+    "baseline": "Spark 4.0.1 API error",
+    "stabilization": "Spark 4.0.1 full result tests passed",
+    "practice": "graded"
+  },
+  {
+    "id": "pyspark-handbook-034_acid_crud_operations_on_delta_insert_update_and_delete_mechanics",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/034_acid_crud_operations_on_delta_insert_update_and_delete_mechanics.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-035_delta_upsert_and_merge_into_mastery_with_multiple_conditions",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/035_delta_upsert_and_merge_into_mastery_with_multiple_conditions.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-036_delta_time_travel_audit_history_and_version_rollback",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/036_delta_time_travel_audit_history_and_version_rollback.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-037_vacuum_command_retention_hours_and_safe_tombstone_management",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/037_vacuum_command_retention_hours_and_safe_tombstone_management.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-038_delta_optimize_file_compaction_and_auto_compaction_strategies",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/038_delta_optimize_file_compaction_and_auto_compaction_strategies.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-039_z_order_multi_dimensional_indexing_vs_liquid_clustering_cluster_by",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/039_z_order_multi_dimensional_indexing_vs_liquid_clustering_cluster_by.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-040_delta_change_data_feed_cdf_enabling_and_consuming_row_level_changes",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/040_delta_change_data_feed_cdf_enabling_and_consuming_row_level_changes.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-041_delta_schema_evolution_mergeschema_and_schema_enforcement",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/041_delta_schema_evolution_mergeschema_and_schema_enforcement.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-042_delta_table_constraints_check_and_not_null_data_quality_rules",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/042_delta_table_constraints_check_and_not_null_data_quality_rules.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-043_in_place_parquet_to_delta_lake_migration_with_convert_to_delta",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/043_in_place_parquet_to_delta_lake_migration_with_convert_to_delta.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-044_delta_vs_iceberg_vs_parquet_format_patterns",
+    "difficulty": "L3",
+    "topic": "05_lakehouse_formats",
+    "path": "05_lakehouse_formats/044_delta_vs_iceberg_vs_parquet_format_patterns.py",
+    "baseline": "static checks",
+    "stabilization": "Spark 4.0.1 parsing tests passed",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-012_emulating_databricks_dbutils_widgets_and_secret_scopes_locally",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/012_emulating_databricks_dbutils_widgets_and_secret_scopes_locally.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-048_databricks_auto_loader_directory_mode_cloudfiles_schema_inference_and_checkpointing",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/048_databricks_auto_loader_directory_mode_cloudfiles_schema_inference_and_checkpointing.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-049_auto_loader_schema_evolution_and_rescued_data_column_rescued_data",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/049_auto_loader_schema_evolution_and_rescued_data_column_rescued_data.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-084_vectorized_execution_and_photon_engine_acceleration_mechanics",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/084_vectorized_execution_and_photon_engine_acceleration_mechanics.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-086_unity_catalog_three_tier_namespace_catalogs_schemas_and_managed_vs_external_tables",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/086_unity_catalog_three_tier_namespace_catalogs_schemas_and_managed_vs_external_tables.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-087_unity_catalog_volumes_for_unstructured_and_semi_structured_data_governance",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/087_unity_catalog_volumes_for_unstructured_and_semi_structured_data_governance.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-088_dynamic_row_level_security_rls_using_row_filters_and_user_functions",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/088_dynamic_row_level_security_rls_using_row_filters_and_user_functions.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-089_dynamic_column_masking_for_pii_protection_and_compliance",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/089_dynamic_column_masking_for_pii_protection_and_compliance.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-090_pii_encryption_salted_hashing_and_aes_decryption_aes_encrypt_sha2",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/090_pii_encryption_salted_hashing_and_aes_decryption_aes_encrypt_sha2.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-091_databricks_secret_scopes_and_secure_credential_injection_via_dbutils_secrets",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/091_databricks_secret_scopes_and_secure_credential_injection_via_dbutils_secrets.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-092_finops_and_dbu_cost_calculation_using_system_billing_usage_system_tables",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/092_finops_and_dbu_cost_calculation_using_system_billing_usage_system_tables.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-093_lakeflow_declarative_pipelines_and_delta_live_tables_dlt_expectations",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/093_lakeflow_declarative_pipelines_and_delta_live_tables_dlt_expectations.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-094_databricks_asset_bundles_dabs_for_multi_environment_ci_cd_automation",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/094_databricks_asset_bundles_dabs_for_multi_environment_ci_cd_automation.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-095_semantic_layer_modeling_and_databricks_metric_views_for_bi_and_ai_agents",
+    "difficulty": "L3",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/095_semantic_layer_modeling_and_databricks_metric_views_for_bi_and_ai_agents.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-096_microsoft_fabric_onelake_and_notebookutils_adapter",
+    "difficulty": "L4",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/096_microsoft_fabric_onelake_and_notebookutils_adapter.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-097_aws_emr_glue_catalog_and_s3_committer_adapter",
+    "difficulty": "L4",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/097_aws_emr_glue_catalog_and_s3_committer_adapter.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-098_gcp_dataproc_serverless_and_bigquery_connector",
+    "difficulty": "L4",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/098_gcp_dataproc_serverless_and_bigquery_connector.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  },
+  {
+    "id": "pyspark-handbook-099_kubernetes_spark_operator_and_volcano_adapter",
+    "difficulty": "L4",
+    "topic": "06_platform_adapters",
+    "path": "06_platform_adapters/099_kubernetes_spark_operator_and_volcano_adapter.py",
+    "baseline": "static checks",
+    "stabilization": "static checks",
+    "practice": "reference"
+  }
+]

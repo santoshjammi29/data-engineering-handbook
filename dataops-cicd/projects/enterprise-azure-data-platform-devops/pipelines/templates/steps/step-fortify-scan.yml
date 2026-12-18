@@ -1,0 +1,59 @@
+# Step Template: OpenText Fortify (SCA & Fortify on Demand) SAST Security Scan
+# Requires: Fortify Azure DevOps Extension & Service Connection when enableFortify=true
+# Policy: Disabled external gates MUST report Skipped (never a false green pass).
+
+parameters:
+  - name: enableFortify
+    type: boolean
+    default: false
+  - name: fortifyMode
+    type: string
+    default: 'fod'
+    values:
+      - fod
+      - sca
+  - name: serviceConnection
+    type: string
+    default: 'sc-fortify-fod-ebdp'
+  - name: releaseId
+    type: string
+    default: 'ebdp-data-platform-main'
+  - name: failOnPolicyViolation
+    type: boolean
+    default: true
+
+steps:
+  - ${{ if and(eq(parameters.enableFortify, true), eq(parameters.fortifyMode, 'fod')) }}:
+      - task: FortifyOnDemandStatic@8
+        displayName: 'Fortify on Demand: Static Assessment (SAST)'
+        inputs:
+          FoDConnection: '${{ parameters.serviceConnection }}'
+          ReleaseId: '${{ parameters.releaseId }}'
+          BsiToken: '$(FORTIFY_BSI_TOKEN)'
+          EntitlementPreference: 'SubscriptionOnly'
+          InProgressScanActionType: 'Queue'
+          RemediationScanPreferenceType: 'NonRemediationScanOnly'
+          PolicyFailAction: '${{ parameters.failOnPolicyViolation }}'
+
+  - ${{ if and(eq(parameters.enableFortify, true), eq(parameters.fortifyMode, 'sca')) }}:
+      - task: Bash@3
+        displayName: 'Fortify SCA: Translate, Scan & Upload FPR to SSC'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            BUILD_ID="${{ parameters.releaseId }}-$(Build.BuildId)"
+            sourceanalyzer -b "$BUILD_ID" -clean
+            sourceanalyzer -b "$BUILD_ID" -python-path "$(System.DefaultWorkingDirectory)" "$(System.DefaultWorkingDirectory)"
+            sourceanalyzer -b "$BUILD_ID" -scan -f "$(Build.ArtifactStagingDirectory)/fortify-results.fpr"
+            echo "Fortify SCA FPR generated for build $BUILD_ID (serviceConnection=${{ parameters.serviceConnection }}, failOnPolicyViolation=${{ parameters.failOnPolicyViolation }})."
+
+  - ${{ if eq(parameters.enableFortify, false) }}:
+      - task: Bash@3
+        displayName: 'Fortify Gate Skipped (External License Disabled)'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            echo "##vso[task.logissue type=warning]OpenText Fortify (${{ parameters.fortifyMode }}) SAST gate skipped (enableFortify=false, releaseId=${{ parameters.releaseId }}, failOnPolicyViolation=${{ parameters.failOnPolicyViolation }}). Do not treat as a live security pass."
+            echo "##vso[task.complete result=Skipped;]Fortify scan skipped because external license/connection '${{ parameters.serviceConnection }}' is disabled."

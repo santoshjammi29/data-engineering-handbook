@@ -1,0 +1,362 @@
+[
+  {
+    "risk_id": "RISK-000001",
+    "customer_id": "CUST-000001",
+    "risk_rating": "MEDIUM",
+    "aml_score": 8,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000002",
+    "customer_id": "CUST-000002",
+    "risk_rating": "HIGH",
+    "aml_score": 36,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000003",
+    "customer_id": "CUST-000003",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 18,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000004",
+    "customer_id": "CUST-000004",
+    "risk_rating": "LOW",
+    "aml_score": 74,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000005",
+    "customer_id": "CUST-000005",
+    "risk_rating": "MEDIUM",
+    "aml_score": 59,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000006",
+    "customer_id": "CUST-000006",
+    "risk_rating": "HIGH",
+    "aml_score": 16,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000007",
+    "customer_id": "CUST-000007",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 69,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000008",
+    "customer_id": "CUST-000008",
+    "risk_rating": "LOW",
+    "aml_score": 76,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000009",
+    "customer_id": "CUST-000009",
+    "risk_rating": "MEDIUM",
+    "aml_score": 88,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000010",
+    "customer_id": "CUST-000010",
+    "risk_rating": "HIGH",
+    "aml_score": 58,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000011",
+    "customer_id": "CUST-000011",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 80,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000012",
+    "customer_id": "CUST-000012",
+    "risk_rating": "LOW",
+    "aml_score": 5,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000013",
+    "customer_id": "CUST-000013",
+    "risk_rating": "MEDIUM",
+    "aml_score": 25,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000014",
+    "customer_id": "CUST-000014",
+    "risk_rating": "HIGH",
+    "aml_score": 48,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000015",
+    "customer_id": "CUST-000015",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 32,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000016",
+    "customer_id": "CUST-000016",
+    "risk_rating": "LOW",
+    "aml_score": 18,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000017",
+    "customer_id": "CUST-000017",
+    "risk_rating": "MEDIUM",
+    "aml_score": 17,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000018",
+    "customer_id": "CUST-000018",
+    "risk_rating": "HIGH",
+    "aml_score": 49,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000019",
+    "customer_id": "CUST-000019",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 10,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000020",
+    "customer_id": "CUST-000020",
+    "risk_rating": "LOW",
+    "aml_score": 73,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000021",
+    "customer_id": "CUST-000021",
+    "risk_rating": "MEDIUM",
+    "aml_score": 15,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000022",
+    "customer_id": "CUST-000022",
+    "risk_rating": "HIGH",
+    "aml_score": 85,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000023",
+    "customer_id": "CUST-000023",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 78,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000024",
+    "customer_id": "CUST-000024",
+    "risk_rating": "LOW",
+    "aml_score": 13,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000025",
+    "customer_id": "CUST-000025",
+    "risk_rating": "MEDIUM",
+    "aml_score": 34,
+    "pep_flag": true,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000026",
+    "customer_id": "CUST-000026",
+    "risk_rating": "HIGH",
+    "aml_score": 15,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000027",
+    "customer_id": "CUST-000027",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 53,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000028",
+    "customer_id": "CUST-000028",
+    "risk_rating": "LOW",
+    "aml_score": 86,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000029",
+    "customer_id": "CUST-000029",
+    "risk_rating": "MEDIUM",
+    "aml_score": 25,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000030",
+    "customer_id": "CUST-000030",
+    "risk_rating": "HIGH",
+    "aml_score": 31,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000031",
+    "customer_id": "CUST-000031",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 94,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000032",
+    "customer_id": "CUST-000032",
+    "risk_rating": "LOW",
+    "aml_score": 14,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000033",
+    "customer_id": "CUST-000033",
+    "risk_rating": "MEDIUM",
+    "aml_score": 26,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000034",
+    "customer_id": "CUST-000034",
+    "risk_rating": "HIGH",
+    "aml_score": 36,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000035",
+    "customer_id": "CUST-000035",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 53,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000036",
+    "customer_id": "CUST-000036",
+    "risk_rating": "LOW",
+    "aml_score": 93,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000037",
+    "customer_id": "CUST-000037",
+    "risk_rating": "MEDIUM",
+    "aml_score": 92,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000038",
+    "customer_id": "CUST-000038",
+    "risk_rating": "HIGH",
+    "aml_score": 12,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000039",
+    "customer_id": "CUST-000039",
+    "risk_rating": "ENHANCED_DUE_DILIGENCE",
+    "aml_score": 9,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  },
+  {
+    "risk_id": "RISK-000040",
+    "customer_id": "CUST-000040",
+    "risk_rating": "LOW",
+    "aml_score": 56,
+    "pep_flag": false,
+    "effective_date": "2026-01-15",
+    "review_due_date": "2026-07-14"
+  }
+]

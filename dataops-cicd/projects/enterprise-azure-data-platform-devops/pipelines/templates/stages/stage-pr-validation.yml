@@ -1,0 +1,52 @@
+# Stage Template: Pull Request Static Validation & Unit Checks
+# Purpose: Fast feedback on PRs without publishing deployment artifacts or touching Azure state.
+# Calls: job-code-quality.yml, job-infrastructure-validation.yml, job-adf-validation.yml,
+#        job-logicapps-validation.yml, job-powerbi-validation.yml
+
+parameters:
+  - name: projectRoot
+    type: string
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+  - name: terraformVersion
+    type: string
+    default: '1.10.0'
+  - name: enableSonarQube
+    type: boolean
+    default: false
+  - name: sonarFlavor
+    type: string
+    default: 'server'
+
+stages:
+  - stage: PR_Validation
+    displayName: 'PR Validation & Multi-Workload Static Checks'
+    jobs:
+      - template: ../jobs/job-code-quality.yml
+        parameters:
+          projectRoot: ${{ parameters.projectRoot }}
+          vmImageName: ${{ parameters.vmImageName }}
+          enableSonarQube: ${{ parameters.enableSonarQube }}
+          sonarFlavor: ${{ parameters.sonarFlavor }}
+
+      - template: ../jobs/job-infrastructure-validation.yml
+        parameters:
+          projectRoot: ${{ parameters.projectRoot }}
+          vmImageName: ${{ parameters.vmImageName }}
+          terraformVersion: ${{ parameters.terraformVersion }}
+
+      - template: ../jobs/job-adf-validation.yml
+        parameters:
+          projectRoot: ${{ parameters.projectRoot }}
+          vmImageName: ${{ parameters.vmImageName }}
+
+      - template: ../jobs/job-logicapps-validation.yml
+        parameters:
+          projectRoot: ${{ parameters.projectRoot }}
+          vmImageName: ${{ parameters.vmImageName }}
+
+      - template: ../jobs/job-powerbi-validation.yml
+        parameters:
+          projectRoot: ${{ parameters.projectRoot }}
+          vmImageName: ${{ parameters.vmImageName }}

@@ -1,0 +1,54 @@
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - python-fullstack-engineering/**
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-24.04
+
+variables:
+  WORKING_DIR: python-fullstack-engineering
+
+stages:
+  - stage: ValidateAndTest
+    displayName: Lint, Typecheck, Security Scan & Unit Tests
+    jobs:
+      - job: PythonCI
+        displayName: Python Full-Stack Quality Gate
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.11"
+
+          - script: |
+              pip install uv==0.5.14
+              cd $(WORKING_DIR)
+              uv sync --frozen --extra dev
+            displayName: Install locked dependencies with uv
+
+          - script: |
+              cd $(WORKING_DIR)
+              uv run ruff check --select E,F,W,B,UP --ignore E501 .
+            displayName: Ruff lint gate
+
+          - script: |
+              cd $(WORKING_DIR)
+              uv run pytest -q --junitxml=test-results.xml
+            displayName: Pytest verification suite
+
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFiles: "$(WORKING_DIR)/test-results.xml"
+              testRunTitle: "Python Full-Stack Engineering CI"

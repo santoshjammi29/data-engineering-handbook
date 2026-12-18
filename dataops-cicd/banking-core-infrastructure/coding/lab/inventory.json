@@ -1,0 +1,8 @@
+{
+  "release": "2.4.2",
+  "expected": ["worker-1", "worker-2"],
+  "observed": [
+    {"name": "worker-1", "release": "2.4.2"},
+    {"name": "worker-2", "release": "2.4.1"}
+  ]
+}

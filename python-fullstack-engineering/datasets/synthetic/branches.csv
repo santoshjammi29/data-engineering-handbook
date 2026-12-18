@@ -1,0 +1,9 @@
+branch_id,branch_name,country_code,region,is_active
+BR-0001,Synthetic Branch 01,DE,EMEA,True
+BR-0002,Synthetic Branch 02,US,AMER,True
+BR-0003,Synthetic Branch 03,IN,APAC,True
+BR-0004,Synthetic Branch 04,GB,EMEA,True
+BR-0005,Synthetic Branch 05,DE,EMEA,True
+BR-0006,Synthetic Branch 06,US,AMER,True
+BR-0007,Synthetic Branch 07,IN,APAC,True
+BR-0008,Synthetic Branch 08,GB,EMEA,True

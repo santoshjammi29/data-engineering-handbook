@@ -1,0 +1,30 @@
+title = "Enterprise Azure DevOps Handbook Gitleaks Security Profile"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "azure-storage-connection-string"
+description = "Detect Azure Storage AccountKey connection strings"
+regex = '''DefaultEndpointsProtocol=https;AccountName=[a-z0-9]{3,24};AccountKey=[A-Za-z0-9+/=]{40,}'''
+tags = ["azure", "storage", "secret"]
+
+[[rules]]
+id = "sql-password-connection-string"
+description = "Detect hardcoded SQL Server / Azure SQL Password= literals"
+regex = '''(?i)(Password|Pwd)\s*=\s*[^;$\{\s\"'<>]{10,}'''
+tags = ["sql", "secret"]
+
+[allowlist]
+description = "Strictly scoped RFC/zero placeholder UUIDs, documented MSFT global resource IDs, and .sqlproj ProjectGuids (Reviewed: 2026-12-02; Next Review: 2027-03-01)"
+regexes = [
+    '''(?i)00000000-0000-0000-0000-00000000[0-9a-f]{4}''',
+    '''(?i)2ff814a6-3304-4ab8-85cb-cd0e6f879c1d''',
+    '''(?i)8B4B7B30-1E9A-4D7E-9A5C-100000000001''',
+    '''(?i)7C4D82B4-3E91-4F2A-9B01-8E4B7C11D201''',
+]
+paths = [
+    '''tests/test_repo_quality_gates\.py$''',
+    # Reviewed false positive: runbook snippet formats a Key Vault secret into a template (no literal password).
+    '''(^|/)runbooks/06_zero_downtime_certificate_and_secret_rotation\.md$''',
+]

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseName>EnterpriseAnalytics_DEV</TargetDatabaseName>
+    <DeployScriptFileName>EnterpriseAnalyticsDb_DEV.sql</DeployScriptFileName>
+    <ProfileVersionNumber>1</ProfileVersionNumber>
+    <!-- Safety guard: prevent accidental column/table drops even in DEV -->
+    <BlockOnPossibleDataLoss>True</BlockOnPossibleDataLoss>
+    <DropObjectsNotInSource>False</DropObjectsNotInSource>
+    <ScriptDatabaseOptions>False</ScriptDatabaseOptions>
+    <AllowIncompatiblePlatform>True</AllowIncompatiblePlatform>
+  </PropertyGroup>
+  <ItemGroup>
+    <SqlCmdVariable Include="DeployEnvironment">
+      <Value>DEV</Value>
+    </SqlCmdVariable>
+  </ItemGroup>
+</Project>

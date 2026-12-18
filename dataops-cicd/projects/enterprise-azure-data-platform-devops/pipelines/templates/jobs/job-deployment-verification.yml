@@ -1,0 +1,62 @@
+# Job Template: Verify Artifact Integrity Checksums & Execute Post-Deployment Smoke Checks
+# Called by: stage-post-deploy.yml
+
+parameters:
+  - name: environmentName
+    type: string
+    values:
+      - dev
+      - test
+      - sit
+      - uat
+      - prod
+  - name: serviceConnection
+    type: string
+  - name: resourceGroupName
+    type: string
+  - name: platformArtifactName
+    type: string
+    default: 'ebdp-platform-bundle'
+  - name: sbomArtifactName
+    type: string
+    default: 'ebdp-sbom-attestation'
+  - name: agentPoolName
+    type: string
+    default: 'Azure Pipelines'
+
+jobs:
+  - job: Deployment_Verification_${{ parameters.environmentName }}
+    displayName: 'Verify Artifact Integrity & Smoke Checks (${{ parameters.environmentName }})'
+    pool:
+      ${{ if eq(parameters.agentPoolName, 'Azure Pipelines') }}:
+        vmImage: 'ubuntu-24.04'
+      ${{ else }}:
+        name: '${{ parameters.agentPoolName }}'
+    steps:
+      - template: ../steps/step-download-artifact.yml
+        parameters:
+          artifactName: '${{ parameters.platformArtifactName }}'
+      - template: ../steps/step-download-artifact.yml
+        parameters:
+          artifactName: '${{ parameters.sbomArtifactName }}'
+
+      - task: Bash@3
+        displayName: 'Verify Release Manifest & SHA256 Provenance'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            cat "$(Pipeline.Workspace)/${{ parameters.sbomArtifactName }}/release-manifest.json"
+            head -n 20 "$(Pipeline.Workspace)/${{ parameters.sbomArtifactName }}/checksums.sha256"
+
+      - task: AzurePowerShell@5
+        displayName: 'Execute 7-Point Platform Smoke Verification (${{ parameters.environmentName }})'
+        inputs:
+          azureSubscription: '${{ parameters.serviceConnection }}'
+          ScriptType: 'FilePath'
+          ScriptPath: '$(Pipeline.Workspace)/${{ parameters.platformArtifactName }}/scripts/verify-deployment.ps1'
+          ScriptArguments: >
+            -Environment "${{ parameters.environmentName }}"
+            -ResourceGroupName "${{ parameters.resourceGroupName }}"
+          azurePowerShellVersion: 'LatestVersion'
+          pwsh: true

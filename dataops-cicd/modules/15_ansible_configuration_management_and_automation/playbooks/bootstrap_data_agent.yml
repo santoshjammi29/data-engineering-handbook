@@ -1,0 +1,97 @@
+---
+# Idempotent Playbook: Harden & Bootstrap Private Data Platform CI/CD Runner Nodes
+# Safe for rolling updates (serial: 1, max_fail_percentage: 0) and --check --diff dry-runs.
+
+- name: Harden and bootstrap private data platform CI/CD runner nodes
+  hosts: data_agents
+  become: true
+  serial: 1
+  max_fail_percentage: 0
+
+  pre_tasks:
+    - name: Assert target host runs supported Ubuntu LTS release
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['distribution'] == 'Ubuntu'
+          - ansible_facts['distribution_major_version'] | int >= 22
+        fail_msg: "Only Ubuntu 22.04+ LTS is supported for private data platform runners."
+
+  tasks:
+    - name: Install baseline OS security and build dependencies
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - curl
+          - gnupg
+          - jq
+          - git
+          - python3-venv
+          - ufw
+          - unattended-upgrades
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Create dedicated non-root CI/CD agent service account
+      ansible.builtin.user:
+        name: "{{ agent_service_user }}"
+        shell: /bin/bash
+        create_home: true
+        system: true
+        state: present
+
+    - name: Ensure agent work directory exists with strict ownership
+      ansible.builtin.file:
+        path: "{{ agent_work_dir }}"
+        state: directory
+        owner: "{{ agent_service_user }}"
+        group: "{{ agent_service_user }}"
+        mode: "0750"
+
+    - name: Enforce CIS SSH daemon hardening drop-in
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/99-ebdp-cis-hardening.conf
+        owner: root
+        group: root
+        mode: "0600"
+        content: |
+          PermitRootLogin {{ ssh_hardening.permit_root_login }}
+          PasswordAuthentication {{ ssh_hardening.password_authentication }}
+          MaxAuthTries {{ ssh_hardening.max_auth_tries }}
+          ClientAliveInterval {{ ssh_hardening.client_alive_interval }}
+          ClientAliveCountMax {{ ssh_hardening.client_alive_count_max }}
+        validate: "/usr/sbin/sshd -t -f %s"
+      notify: Reload sshd
+
+    - name: Configure default-deny inbound firewall while allowing SSH and Prometheus scrape
+      community.general.ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+
+    - name: Allow SSH from private management subnet
+      community.general.ufw:
+        rule: allow
+        port: "22"
+        proto: tcp
+
+    - name: Allow Prometheus node_exporter scrape on private VNet port
+      community.general.ufw:
+        rule: allow
+        port: "{{ prometheus_node_exporter_port | string }}"
+        proto: tcp
+
+    - name: Verify pinned Gitleaks binary presence (example idempotent check)
+      ansible.builtin.stat:
+        path: /usr/local/bin/gitleaks
+      register: gitleaks_stat
+
+    - name: Report Gitleaks installation state without leaking environment secrets
+      ansible.builtin.debug:
+        msg: "Gitleaks pinned target={{ pinned_tools.gitleaks_version }}, installed={{ gitleaks_stat.stat.exists }}"
+
+  handlers:
+    - name: Reload sshd
+      ansible.builtin.systemd_service:
+        name: ssh
+        state: reloaded

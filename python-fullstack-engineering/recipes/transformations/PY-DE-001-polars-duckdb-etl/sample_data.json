@@ -1,0 +1,7 @@
+[
+  {"txn_id": "T-1", "account_id": "ACC-1", "currency": "eur", "amount_cents": 15000},
+  {"txn_id": "T-1", "account_id": "ACC-1", "currency": "eur", "amount_cents": 15000},
+  {"txn_id": "T-2", "account_id": "ACC-1", "currency": "EUR", "amount_cents": 20000},
+  {"txn_id": "T-3", "account_id": "ACC-2", "currency": "gbp", "amount_cents": 50000},
+  {"txn_id": "T-4", "account_id": "ACC-3", "currency": "GBP", "amount_cents": -100}
+]

@@ -1,0 +1,14 @@
+{
+  "environmentName": {
+    "type": "String",
+    "value": "@appsetting('EBDP_ENVIRONMENT')"
+  },
+  "keyVaultUri": {
+    "type": "String",
+    "value": "@appsetting('EBDP_KEY_VAULT_URI')"
+  },
+  "opsContainerName": {
+    "type": "String",
+    "value": "ops-telemetry"
+  }
+}

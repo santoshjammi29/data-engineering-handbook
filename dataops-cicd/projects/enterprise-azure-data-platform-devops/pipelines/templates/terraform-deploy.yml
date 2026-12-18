@@ -1,0 +1,148 @@
+# Deployment Template: Terraform Plan & Saved-Plan Promotion (Entra OIDC + Blob Lease State)
+# Separates read-only Plan from Approval-Gated Apply using a saved tfplan artifact.
+
+parameters:
+  - name: environmentName
+    type: string
+  - name: serviceConnection
+    type: string
+  - name: tfStateResourceGroup
+    type: string
+  - name: tfStateStorageAccount
+    type: string
+  - name: tfStateContainer
+    type: string
+  - name: terraformVersion
+    type: string
+    default: '1.10.0'
+  - name: terraformApply
+    type: boolean
+    default: true
+
+jobs:
+  - job: Terraform_Plan_${{ parameters.environmentName }}
+    displayName: 'Terraform Init & Plan (${{ parameters.environmentName }})'
+    pool:
+      vmImage: 'ubuntu-24.04'
+    steps:
+      - download: current
+        artifact: 'ebdp-platform-bundle'
+
+      - task: TerraformInstaller@1
+        displayName: 'Install Terraform (${{ parameters.terraformVersion }})'
+        inputs:
+          terraformVersion: '${{ parameters.terraformVersion }}'
+
+      - task: AzureCLI@2
+        displayName: 'Terraform Init & Saved Plan (Entra OIDC)'
+        inputs:
+          azureSubscription: '${{ parameters.serviceConnection }}'
+          scriptType: 'bash'
+          scriptLocation: 'inlineScript'
+          addSpnToEnvironment: true
+          inlineScript: |
+            set -euo pipefail
+            export ARM_USE_OIDC=true
+            export ARM_USE_AZUREAD=true
+            export ARM_CLIENT_ID="$servicePrincipalId"
+            export ARM_TENANT_ID="$tenantId"
+            export ARM_OIDC_TOKEN="$idToken"
+            export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
+
+            TF_DIR="$(Pipeline.Workspace)/ebdp-platform-bundle/infra/terraform"
+            OUT_DIR="$(Build.ArtifactStagingDirectory)/tfplan-${{ parameters.environmentName }}"
+            mkdir -p "$OUT_DIR"
+            cd "$TF_DIR"
+
+            terraform init -reconfigure \
+              -backend-config="resource_group_name=${{ parameters.tfStateResourceGroup }}" \
+              -backend-config="storage_account_name=${{ parameters.tfStateStorageAccount }}" \
+              -backend-config="container_name=${{ parameters.tfStateContainer }}" \
+              -backend-config="key=ebdp-${{ parameters.environmentName }}.tfstate"
+
+            set +e
+            terraform plan \
+              -var-file="environments/${{ parameters.environmentName }}.tfvars" \
+              -out="${OUT_DIR}/tfplan-${{ parameters.environmentName }}" \
+              -detailed-exitcode
+            PLAN_EXIT=$?
+            set -e
+
+            if [ "$PLAN_EXIT" -eq 1 ]; then
+              echo "##[error]terraform plan failed with exit code 1."
+              exit 1
+            elif [ "$PLAN_EXIT" -eq 0 ]; then
+              echo "No infrastructure drift or pending changes detected (exit 0)."
+            elif [ "$PLAN_EXIT" -eq 2 ]; then
+              echo "Pending infrastructure changes detected (exit 2); saved tfplan artifact for approval."
+            fi
+
+            terraform show -no-color "${OUT_DIR}/tfplan-${{ parameters.environmentName }}" > "${OUT_DIR}/tfplan-${{ parameters.environmentName }}.txt"
+            echo "##vso[task.setvariable variable=planExitCode;isOutput=true]$PLAN_EXIT"
+        name: tfPlanStep
+
+      - task: PublishPipelineArtifact@1
+        displayName: 'Publish Saved tfplan Artifact (${{ parameters.environmentName }})'
+        inputs:
+          targetPath: '$(Build.ArtifactStagingDirectory)/tfplan-${{ parameters.environmentName }}'
+          artifact: 'tfplan-${{ parameters.environmentName }}'
+          publishLocation: 'pipeline'
+
+  - deployment: Terraform_Apply_${{ parameters.environmentName }}
+    displayName: 'Terraform Apply Saved Plan (${{ parameters.environmentName }})'
+    dependsOn: Terraform_Plan_${{ parameters.environmentName }}
+    environment: 'ebdp-${{ parameters.environmentName }}'
+    pool:
+      vmImage: 'ubuntu-24.04'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - ${{ if eq(parameters.terraformApply, false) }}:
+                - task: Bash@3
+                  displayName: 'Terraform Apply Skipped (Plan-Only Mode)'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      set -euo pipefail
+                      echo "##vso[task.logissue type=warning]terraformApply=false; skipping apply for ${{ parameters.environmentName }}."
+                      echo "##vso[task.complete result=Skipped;]Terraform apply skipped in plan-only mode."
+
+            - ${{ if eq(parameters.terraformApply, true) }}:
+                - download: current
+                  artifact: 'ebdp-platform-bundle'
+                - download: current
+                  artifact: 'tfplan-${{ parameters.environmentName }}'
+
+                - task: TerraformInstaller@1
+                  displayName: 'Install Terraform (${{ parameters.terraformVersion }})'
+                  inputs:
+                    terraformVersion: '${{ parameters.terraformVersion }}'
+
+                - task: AzureCLI@2
+                  displayName: 'Execute Saved Terraform Plan (Entra OIDC)'
+                  inputs:
+                    azureSubscription: '${{ parameters.serviceConnection }}'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    addSpnToEnvironment: true
+                    inlineScript: |
+                      set -euo pipefail
+                      export ARM_USE_OIDC=true
+                      export ARM_USE_AZUREAD=true
+                      export ARM_CLIENT_ID="$servicePrincipalId"
+                      export ARM_TENANT_ID="$tenantId"
+                      export ARM_OIDC_TOKEN="$idToken"
+                      export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
+
+                      TF_DIR="$(Pipeline.Workspace)/ebdp-platform-bundle/infra/terraform"
+                      PLAN_FILE="$(Pipeline.Workspace)/tfplan-${{ parameters.environmentName }}/tfplan-${{ parameters.environmentName }}"
+                      cd "$TF_DIR"
+
+                      terraform init -reconfigure \
+                        -backend-config="resource_group_name=${{ parameters.tfStateResourceGroup }}" \
+                        -backend-config="storage_account_name=${{ parameters.tfStateStorageAccount }}" \
+                        -backend-config="container_name=${{ parameters.tfStateContainer }}" \
+                        -backend-config="key=ebdp-${{ parameters.environmentName }}.tfstate"
+
+                      terraform apply -input=false "$PLAN_FILE"

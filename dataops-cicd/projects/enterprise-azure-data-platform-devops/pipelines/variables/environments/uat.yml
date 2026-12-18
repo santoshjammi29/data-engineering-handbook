@@ -1,0 +1,41 @@
+# Environment Configuration: UAT (User Acceptance Testing)
+# Identity: sc-ebdp-wif-uat (Entra WIF User-Assigned Managed Identity)
+# Sensitive values are injected via Key Vault-linked Variable Group: vg-ebdp-uat.
+
+variables:
+  - name: environmentName
+    value: 'uat'
+  - name: azureEnvironmentResource
+    value: 'ebdp-uat'
+  - name: azureRegion
+    value: 'uksouth'
+  - name: subscriptionIdRef
+    value: '00000000-0000-0000-0000-000000001003'
+  - name: serviceConnectionName
+    value: 'sc-ebdp-wif-uat'
+  - name: resourceGroupName
+    value: 'rg-ebdp-uat-uksouth'
+  - name: adfFactoryName
+    value: 'adf-ebdp-uat-01'
+  - name: sqlServerName
+    value: 'sql-ebdp-uat-01.database.windows.net'
+  - name: logicAppStandardName
+    value: 'logic-ebdp-uat-alerts-01'
+  - name: logicAppConsumptionName
+    value: 'logic-ebdp-uat-consumption-notifier'
+  - name: keyVaultName
+    value: 'kv-ebdp-uat-01'
+  - name: powerBiWorkspaceId
+    value: '00000000-0000-0000-0000-000000000203'
+  - name: fabricWorkspaceId
+    value: '00000000-0000-0000-0000-000000000103'
+  - name: tfStateKey
+    value: 'ebdp-uat.tfstate'
+  - name: agentPoolName
+    value: 'pool-ebdp-private-nonprod'
+  - name: enableBlueGreenSwap
+    value: 'true'
+  - name: requireServiceNowGate
+    value: 'false'
+  - name: blockOnPossibleDataLoss
+    value: 'True'

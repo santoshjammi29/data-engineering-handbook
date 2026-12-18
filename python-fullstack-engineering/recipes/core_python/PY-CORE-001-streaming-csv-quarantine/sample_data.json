@@ -1,0 +1,9 @@
+{
+  "csv_lines": [
+    "txn_id,amount,currency",
+    "T-100,120.50,GBP",
+    "T-101,NOT_A_NUMBER,GBP",
+    "T-102,45.00,XXX",
+    "T-103,80.00,EUR"
+  ]
+}

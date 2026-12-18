@@ -1,0 +1,208 @@
+# Executable Azure DevOps YAML Pipeline: Azure Data Factory (GitOps Automated ARM Export & CD)
+# Uses @microsoft/azure-data-factory-utilities for deterministic validation & ARM template generation.
+# Placeholders: <SC_AZURE_DATAOPS_UAT_WIF>, <SC_AZURE_DATAOPS_PROD_WIF>, <DEV_SUBSCRIPTION_ID>, <DEV_RG_NAME>, <DEV_ADF_NAME>
+
+name: 'adf-cicd-$(Date:yyyyMMdd).$(Rev:r)'
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - adf/**
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - adf/**
+
+variables:
+  adfRootDir: '$(System.DefaultWorkingDirectory)/modules/03_azure_data_factory_cicd'
+  packageJsonDir: '$(System.DefaultWorkingDirectory)/modules/03_azure_data_factory_cicd'
+  artifactName: 'adf-arm-drop'
+  # Reference DEV factory resource ID for deterministic ARM export namespace
+  devFactoryResourceId: '/subscriptions/<DEV_SUBSCRIPTION_ID>/resourceGroups/<DEV_RG_NAME>/providers/Microsoft.DataFactory/factories/<DEV_ADF_NAME>'
+
+pool:
+  vmImage: 'ubuntu-24.04'
+
+stages:
+  - stage: ValidateAndExportAdf
+    displayName: 'CI: Validate ADF JSON & Export ARM Templates'
+    jobs:
+      - job: BuildAdfArm
+        displayName: 'Validate & Export with azure-data-factory-utilities'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - task: NodeTool@0
+            displayName: 'Install Node.js 20 LTS'
+            inputs:
+              versionSpec: '20.x'
+
+          - task: Npm@1
+            displayName: 'Install @microsoft/azure-data-factory-utilities'
+            inputs:
+              command: 'ci'
+              workingDir: '$(packageJsonDir)'
+
+          - task: Npm@1
+            displayName: 'Validate ADF Factory Artifacts'
+            inputs:
+              command: 'custom'
+              workingDir: '$(packageJsonDir)'
+              customCommand: 'run build validate $(adfRootDir) $(devFactoryResourceId)'
+
+          - task: Npm@1
+            displayName: 'Export ARM Templates (ARMTemplateForFactory.json)'
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+            inputs:
+              command: 'custom'
+              workingDir: '$(packageJsonDir)'
+              customCommand: 'run build export $(adfRootDir) $(devFactoryResourceId) "ArmTemplateOutput"'
+
+          - task: CopyFiles@2
+            displayName: 'Stage ARM Templates & Trigger Script'
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+            inputs:
+              SourceFolder: '$(packageJsonDir)/ArmTemplateOutput'
+              Contents: '**'
+              TargetFolder: '$(Build.ArtifactStagingDirectory)/arm'
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Immutable ADF ARM Artifact'
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)/arm'
+              artifact: '$(artifactName)'
+              publishLocation: 'pipeline'
+
+  - stage: DeployUatAdf
+    displayName: 'CD: Deploy ADF to UAT'
+    dependsOn: ValidateAndExportAdf
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: DeployAdfUat
+        displayName: 'Stop Triggers -> ARM Deploy -> Start Triggers (UAT)'
+        environment: 'env-adf-uat'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  path: 's'
+
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    buildType: 'current'
+                    artifactName: '$(artifactName)'
+                    targetPath: '$(Pipeline.Workspace)/arm'
+
+                - task: AzurePowerShell@5
+                  displayName: 'Pre-Deploy: Stop Active UAT ADF Triggers'
+                  inputs:
+                    azureSubscription: '<SC_AZURE_DATAOPS_UAT_WIF>'
+                    ScriptType: 'FilePath'
+                    ScriptPath: '$(Pipeline.Workspace)/s/modules/03_azure_data_factory_cicd/scripts/Stop-Start-AdfTriggers.ps1'
+                    ScriptArguments: >-
+                      -ResourceGroupName "<UAT_RG_NAME>"
+                      -DataFactoryName "<UAT_ADF_NAME>"
+                      -Action "Stop"
+                      -StateManifestPath "$(Pipeline.Workspace)/uat-active-triggers.json"
+                    azurePowerShellVersion: 'LatestVersion'
+
+                - task: AzureResourceManagerTemplateDeployment@3
+                  displayName: 'Deploy ADF ARM Template (Incremental)'
+                  inputs:
+                    deploymentScope: 'Resource Group'
+                    azureResourceManagerConnection: '<SC_AZURE_DATAOPS_UAT_WIF>'
+                    subscriptionId: '<UAT_SUBSCRIPTION_ID>'
+                    action: 'Create Or Update Resource Group'
+                    resourceGroupName: '<UAT_RG_NAME>'
+                    location: 'East US 2'
+                    templateLocation: 'Linked artifact'
+                    csmFile: '$(Pipeline.Workspace)/arm/ARMTemplateForFactory.json'
+                    csmParametersFile: '$(Pipeline.Workspace)/arm/ARMTemplateParametersForFactory.json'
+                    overrideParameters: '-factoryName "<UAT_ADF_NAME>"'
+                    deploymentMode: 'Incremental'
+
+                - task: AzurePowerShell@5
+                  displayName: 'Post-Deploy: Restart Previously Active UAT Triggers'
+                  inputs:
+                    azureSubscription: '<SC_AZURE_DATAOPS_UAT_WIF>'
+                    ScriptType: 'FilePath'
+                    ScriptPath: '$(Pipeline.Workspace)/s/modules/03_azure_data_factory_cicd/scripts/Stop-Start-AdfTriggers.ps1'
+                    ScriptArguments: >-
+                      -ResourceGroupName "<UAT_RG_NAME>"
+                      -DataFactoryName "<UAT_ADF_NAME>"
+                      -Action "Start"
+                      -StateManifestPath "$(Pipeline.Workspace)/uat-active-triggers.json"
+                    azurePowerShellVersion: 'LatestVersion'
+
+  - stage: DeployProdAdf
+    displayName: 'CD: Deploy ADF to PROD (Approval Gated)'
+    dependsOn: DeployUatAdf
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: DeployAdfProd
+        displayName: 'Stop Triggers -> ARM Deploy -> Start Triggers (PROD)'
+        environment: 'env-adf-prod'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  path: 's'
+
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    buildType: 'current'
+                    artifactName: '$(artifactName)'
+                    targetPath: '$(Pipeline.Workspace)/arm'
+
+                - task: AzurePowerShell@5
+                  displayName: 'Pre-Deploy: Stop Active PROD ADF Triggers'
+                  inputs:
+                    azureSubscription: '<SC_AZURE_DATAOPS_PROD_WIF>'
+                    ScriptType: 'FilePath'
+                    ScriptPath: '$(Pipeline.Workspace)/s/modules/03_azure_data_factory_cicd/scripts/Stop-Start-AdfTriggers.ps1'
+                    ScriptArguments: >-
+                      -ResourceGroupName "<PROD_RG_NAME>"
+                      -DataFactoryName "<PROD_ADF_NAME>"
+                      -Action "Stop"
+                      -StateManifestPath "$(Pipeline.Workspace)/prod-active-triggers.json"
+                    azurePowerShellVersion: 'LatestVersion'
+
+                - task: AzureResourceManagerTemplateDeployment@3
+                  displayName: 'Deploy ADF ARM Template to PROD (Incremental)'
+                  inputs:
+                    deploymentScope: 'Resource Group'
+                    azureResourceManagerConnection: '<SC_AZURE_DATAOPS_PROD_WIF>'
+                    subscriptionId: '<PROD_SUBSCRIPTION_ID>'
+                    action: 'Create Or Update Resource Group'
+                    resourceGroupName: '<PROD_RG_NAME>'
+                    location: 'East US 2'
+                    templateLocation: 'Linked artifact'
+                    csmFile: '$(Pipeline.Workspace)/arm/ARMTemplateForFactory.json'
+                    csmParametersFile: '$(Pipeline.Workspace)/arm/ARMTemplateParametersForFactory.json'
+                    overrideParameters: '-factoryName "<PROD_ADF_NAME>"'
+                    deploymentMode: 'Incremental'
+
+                - task: AzurePowerShell@5
+                  displayName: 'Post-Deploy: Restart Approved PROD Triggers'
+                  inputs:
+                    azureSubscription: '<SC_AZURE_DATAOPS_PROD_WIF>'
+                    ScriptType: 'FilePath'
+                    ScriptPath: '$(Pipeline.Workspace)/s/modules/03_azure_data_factory_cicd/scripts/Stop-Start-AdfTriggers.ps1'
+                    ScriptArguments: >-
+                      -ResourceGroupName "<PROD_RG_NAME>"
+                      -DataFactoryName "<PROD_ADF_NAME>"
+                      -Action "Start"
+                      -StateManifestPath "$(Pipeline.Workspace)/prod-active-triggers.json"
+                      -ExcludeTriggers "tr_dev_manual_backfill"
+                    azurePowerShellVersion: 'LatestVersion'

@@ -1,0 +1,5 @@
+{
+  "maker": {"id": "usr_maker_1", "roles": ["PAYMENT_MAKER"]},
+  "checker": {"id": "usr_checker_1", "roles": ["PAYMENT_CHECKER"]},
+  "dual": {"id": "usr_dual_1", "roles": ["PAYMENT_MAKER", "PAYMENT_CHECKER"]}
+}

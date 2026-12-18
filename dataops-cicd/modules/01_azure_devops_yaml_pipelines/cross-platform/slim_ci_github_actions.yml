@@ -1,0 +1,46 @@
+# Cross-Platform Reference (GitHub Actions): Slim CI & Azure Blob State Deferral
+# Use Azure Blob Storage with Entra Workload Identity Federation (OIDC) to store prod/manifest.json.
+
+name: "Cross-Platform Data Platform Slim CI Pipeline"
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  slim_ci:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout PR Branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Azure Login via OIDC (Workload Identity Federation)
+        uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Download Production dbt Manifest from Azure Blob
+        run: |
+          mkdir -p ./prod_manifest
+          az storage blob download \
+            --account-name "${{ vars.ARTIFACT_STORAGE_ACCOUNT }}" \
+            --container-name "dbt-artifacts" \
+            --name "prod/manifest.json" \
+            --file "./prod_manifest/manifest.json" \
+            --auth-mode login
+
+      - name: Execute Slim CI Run (Modified Nodes + Immediate Downstreams)
+        run: |
+          dbt run --select state:modified+ --defer --state ./prod_manifest/
+          dbt test --select state:modified+ --defer --state ./prod_manifest/

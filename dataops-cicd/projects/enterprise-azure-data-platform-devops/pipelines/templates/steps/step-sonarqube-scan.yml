@@ -1,0 +1,91 @@
+# Step Template: SonarQube Server (@8) or SonarQube Cloud (@3) Static Analysis & Quality Gate
+# Requires: SonarSource Azure DevOps Extension & configured Service Connection when enableSonarQube=true
+# Policy: Disabled external gates MUST report Skipped (never a false green pass).
+
+parameters:
+  - name: enableSonarQube
+    type: boolean
+    default: false
+  - name: sonarFlavor
+    type: string
+    default: 'server'
+    values:
+      - server
+      - cloud
+  - name: serviceConnection
+    type: string
+    default: 'sc-sonarqube-ebdp'
+  - name: organization
+    type: string
+    default: 'finbank-dataops-org'
+  - name: projectKey
+    type: string
+    default: 'finbank-ebdp-data-platform'
+  - name: projectName
+    type: string
+    default: 'Enterprise Banking Data Platform'
+  - name: sourcesPath
+    type: string
+    default: 'projects/enterprise-azure-data-platform-devops'
+  - name: pollingTimeoutSec
+    type: number
+    default: 300
+
+steps:
+  - ${{ if and(eq(parameters.enableSonarQube, true), eq(parameters.sonarFlavor, 'server')) }}:
+      - task: SonarQubePrepare@8
+        displayName: 'SonarQube Server: Prepare Analysis'
+        inputs:
+          SonarQube: '${{ parameters.serviceConnection }}'
+          scannerMode: 'cli'
+          configMode: 'manual'
+          cliProjectKey: '${{ parameters.projectKey }}'
+          cliProjectName: '${{ parameters.projectName }}'
+          cliSources: '${{ parameters.sourcesPath }}'
+          extraProperties: |
+            sonar.qualitygate.wait=true
+            sonar.exclusions=**/bin/**,**/obj/**,**/.terraform/**
+
+      - task: SonarQubeAnalyze@8
+        displayName: 'SonarQube Server: Run Scanner'
+        inputs:
+          jdkversion: 'JAVA_HOME_17_X64'
+
+      - task: SonarQubePublish@8
+        displayName: 'SonarQube Server: Enforce Quality Gate'
+        inputs:
+          pollingTimeoutSec: '${{ parameters.pollingTimeoutSec }}'
+
+  - ${{ if and(eq(parameters.enableSonarQube, true), eq(parameters.sonarFlavor, 'cloud')) }}:
+      - task: SonarCloudPrepare@3
+        displayName: 'SonarQube Cloud: Prepare Analysis'
+        inputs:
+          SonarCloud: '${{ parameters.serviceConnection }}'
+          organization: '${{ parameters.organization }}'
+          scannerMode: 'cli'
+          configMode: 'manual'
+          cliProjectKey: '${{ parameters.projectKey }}'
+          cliProjectName: '${{ parameters.projectName }}'
+          cliSources: '${{ parameters.sourcesPath }}'
+          extraProperties: |
+            sonar.qualitygate.wait=true
+
+      - task: SonarCloudAnalyze@3
+        displayName: 'SonarQube Cloud: Run Scanner'
+        inputs:
+          jdkversion: 'JAVA_HOME_17_X64'
+
+      - task: SonarCloudPublish@3
+        displayName: 'SonarQube Cloud: Enforce Quality Gate'
+        inputs:
+          pollingTimeoutSec: '${{ parameters.pollingTimeoutSec }}'
+
+  - ${{ if eq(parameters.enableSonarQube, false) }}:
+      - task: Bash@3
+        displayName: 'SonarQube Gate Skipped (External License Disabled)'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            echo "##vso[task.logissue type=warning]SonarQube Quality Gate skipped (enableSonarQube=false, projectKey=${{ parameters.projectKey }}). Do not treat as a live security pass."
+            echo "##vso[task.complete result=Skipped;]SonarQube Quality Gate skipped because external service connection '${{ parameters.serviceConnection }}' is disabled."

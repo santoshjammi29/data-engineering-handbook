@@ -1,0 +1,39 @@
+bundle:
+  name: heavy-spark-learning
+variables:
+  runtime:
+    description: Workspace-approved LTS runtime ID
+  worker:
+    description: Azure worker type
+    default: Standard_D4ds_v5
+  driver:
+    description: Azure driver type
+    default: Standard_D4ds_v5
+  policy:
+    description: Approved classic job compute policy ID
+targets:
+  lab:
+    mode: development
+    default: true
+resources:
+  jobs:
+    shuffle_lab:
+      name: spark-shuffle-learning
+      max_concurrent_runs: 1
+      timeout_seconds: 1800
+      job_clusters:
+        - job_cluster_key: workers
+          new_cluster:
+            spark_version: ${var.runtime}
+            policy_id: ${var.policy}
+            node_type_id: ${var.worker}
+            driver_node_type_id: ${var.driver}
+            data_security_mode: USER_ISOLATION
+            runtime_engine: PHOTON
+            num_workers: 2
+      tasks:
+        - task_key: compare
+          job_cluster_key: workers
+          max_retries: 0
+          notebook_task:
+            notebook_path: ./compare.py

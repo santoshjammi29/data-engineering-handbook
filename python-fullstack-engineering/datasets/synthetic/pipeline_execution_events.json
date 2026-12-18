@@ -1,0 +1,402 @@
+[
+  {
+    "run_id": "RUN-000001",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "SUCCEEDED",
+    "rows_read": 9797,
+    "rows_quarantined": 23,
+    "duration_seconds": 170,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T08:10:00+00:00"
+  },
+  {
+    "run_id": "RUN-000002",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "SUCCEEDED",
+    "rows_read": 2509,
+    "rows_quarantined": 2,
+    "duration_seconds": 199,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T08:20:00+00:00"
+  },
+  {
+    "run_id": "RUN-000003",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "SUCCEEDED",
+    "rows_read": 35265,
+    "rows_quarantined": 6,
+    "duration_seconds": 104,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T08:30:00+00:00"
+  },
+  {
+    "run_id": "RUN-000004",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "SUCCEEDED",
+    "rows_read": 28014,
+    "rows_quarantined": 14,
+    "duration_seconds": 95,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T08:40:00+00:00"
+  },
+  {
+    "run_id": "RUN-000005",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "SUCCEEDED",
+    "rows_read": 10815,
+    "rows_quarantined": 11,
+    "duration_seconds": 87,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T08:50:00+00:00"
+  },
+  {
+    "run_id": "RUN-000006",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "SUCCEEDED",
+    "rows_read": 47790,
+    "rows_quarantined": 10,
+    "duration_seconds": 206,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T09:00:00+00:00"
+  },
+  {
+    "run_id": "RUN-000007",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "SUCCEEDED",
+    "rows_read": 37697,
+    "rows_quarantined": 19,
+    "duration_seconds": 29,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T09:10:00+00:00"
+  },
+  {
+    "run_id": "RUN-000008",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "SUCCEEDED",
+    "rows_read": 3947,
+    "rows_quarantined": 4,
+    "duration_seconds": 48,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T09:20:00+00:00"
+  },
+  {
+    "run_id": "RUN-000009",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "FAILED",
+    "rows_read": 49942,
+    "rows_quarantined": 19,
+    "duration_seconds": 20,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T09:30:00+00:00"
+  },
+  {
+    "run_id": "RUN-000010",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "SUCCEEDED",
+    "rows_read": 44669,
+    "rows_quarantined": 2,
+    "duration_seconds": 77,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T09:40:00+00:00"
+  },
+  {
+    "run_id": "RUN-000011",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "SUCCEEDED",
+    "rows_read": 29539,
+    "rows_quarantined": 21,
+    "duration_seconds": 116,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T09:50:00+00:00"
+  },
+  {
+    "run_id": "RUN-000012",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "SUCCEEDED",
+    "rows_read": 32328,
+    "rows_quarantined": 19,
+    "duration_seconds": 121,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T10:00:00+00:00"
+  },
+  {
+    "run_id": "RUN-000013",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "SUCCEEDED",
+    "rows_read": 27643,
+    "rows_quarantined": 8,
+    "duration_seconds": 63,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T10:10:00+00:00"
+  },
+  {
+    "run_id": "RUN-000014",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "SUCCEEDED",
+    "rows_read": 49975,
+    "rows_quarantined": 16,
+    "duration_seconds": 37,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T10:20:00+00:00"
+  },
+  {
+    "run_id": "RUN-000015",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "SUCCEEDED",
+    "rows_read": 23121,
+    "rows_quarantined": 13,
+    "duration_seconds": 36,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T10:30:00+00:00"
+  },
+  {
+    "run_id": "RUN-000016",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "SUCCEEDED",
+    "rows_read": 19062,
+    "rows_quarantined": 21,
+    "duration_seconds": 181,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T10:40:00+00:00"
+  },
+  {
+    "run_id": "RUN-000017",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "SUCCEEDED",
+    "rows_read": 39371,
+    "rows_quarantined": 15,
+    "duration_seconds": 142,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T10:50:00+00:00"
+  },
+  {
+    "run_id": "RUN-000018",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "FAILED",
+    "rows_read": 44221,
+    "rows_quarantined": 9,
+    "duration_seconds": 19,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T11:00:00+00:00"
+  },
+  {
+    "run_id": "RUN-000019",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "SUCCEEDED",
+    "rows_read": 14951,
+    "rows_quarantined": 12,
+    "duration_seconds": 161,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T11:10:00+00:00"
+  },
+  {
+    "run_id": "RUN-000020",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "SUCCEEDED",
+    "rows_read": 4090,
+    "rows_quarantined": 0,
+    "duration_seconds": 60,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T11:20:00+00:00"
+  },
+  {
+    "run_id": "RUN-000021",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "SUCCEEDED",
+    "rows_read": 20253,
+    "rows_quarantined": 6,
+    "duration_seconds": 204,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T11:30:00+00:00"
+  },
+  {
+    "run_id": "RUN-000022",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "SUCCEEDED",
+    "rows_read": 9493,
+    "rows_quarantined": 24,
+    "duration_seconds": 73,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T11:40:00+00:00"
+  },
+  {
+    "run_id": "RUN-000023",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "SUCCEEDED",
+    "rows_read": 19469,
+    "rows_quarantined": 10,
+    "duration_seconds": 38,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T11:50:00+00:00"
+  },
+  {
+    "run_id": "RUN-000024",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "SUCCEEDED",
+    "rows_read": 1006,
+    "rows_quarantined": 15,
+    "duration_seconds": 199,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T12:00:00+00:00"
+  },
+  {
+    "run_id": "RUN-000025",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "SUCCEEDED",
+    "rows_read": 28723,
+    "rows_quarantined": 5,
+    "duration_seconds": 41,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T12:10:00+00:00"
+  },
+  {
+    "run_id": "RUN-000026",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "SUCCEEDED",
+    "rows_read": 25417,
+    "rows_quarantined": 17,
+    "duration_seconds": 188,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T12:20:00+00:00"
+  },
+  {
+    "run_id": "RUN-000027",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "FAILED",
+    "rows_read": 15580,
+    "rows_quarantined": 16,
+    "duration_seconds": 151,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T12:30:00+00:00"
+  },
+  {
+    "run_id": "RUN-000028",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "SUCCEEDED",
+    "rows_read": 44281,
+    "rows_quarantined": 25,
+    "duration_seconds": 98,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T12:40:00+00:00"
+  },
+  {
+    "run_id": "RUN-000029",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "SUCCEEDED",
+    "rows_read": 5223,
+    "rows_quarantined": 12,
+    "duration_seconds": 228,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T12:50:00+00:00"
+  },
+  {
+    "run_id": "RUN-000030",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "SUCCEEDED",
+    "rows_read": 49130,
+    "rows_quarantined": 1,
+    "duration_seconds": 119,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T13:00:00+00:00"
+  },
+  {
+    "run_id": "RUN-000031",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "SUCCEEDED",
+    "rows_read": 1728,
+    "rows_quarantined": 14,
+    "duration_seconds": 27,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T13:10:00+00:00"
+  },
+  {
+    "run_id": "RUN-000032",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "SUCCEEDED",
+    "rows_read": 21016,
+    "rows_quarantined": 18,
+    "duration_seconds": 117,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T13:20:00+00:00"
+  },
+  {
+    "run_id": "RUN-000033",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "SUCCEEDED",
+    "rows_read": 38078,
+    "rows_quarantined": 12,
+    "duration_seconds": 189,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T13:30:00+00:00"
+  },
+  {
+    "run_id": "RUN-000034",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "SUCCEEDED",
+    "rows_read": 42452,
+    "rows_quarantined": 13,
+    "duration_seconds": 82,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T13:40:00+00:00"
+  },
+  {
+    "run_id": "RUN-000035",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "SUCCEEDED",
+    "rows_read": 8048,
+    "rows_quarantined": 12,
+    "duration_seconds": 13,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T13:50:00+00:00"
+  },
+  {
+    "run_id": "RUN-000036",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "FAILED",
+    "rows_read": 21784,
+    "rows_quarantined": 5,
+    "duration_seconds": 213,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T14:00:00+00:00"
+  },
+  {
+    "run_id": "RUN-000037",
+    "pipeline_name": "silver_accounts_scd2",
+    "status": "SUCCEEDED",
+    "rows_read": 41009,
+    "rows_quarantined": 14,
+    "duration_seconds": 220,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T14:10:00+00:00"
+  },
+  {
+    "run_id": "RUN-000038",
+    "pipeline_name": "gold_daily_reconciliation",
+    "status": "SUCCEEDED",
+    "rows_read": 45694,
+    "rows_quarantined": 11,
+    "duration_seconds": 30,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T14:20:00+00:00"
+  },
+  {
+    "run_id": "RUN-000039",
+    "pipeline_name": "gold_regulatory_bcbs239",
+    "status": "SUCCEEDED",
+    "rows_read": 29120,
+    "rows_quarantined": 3,
+    "duration_seconds": 70,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T14:30:00+00:00"
+  },
+  {
+    "run_id": "RUN-000040",
+    "pipeline_name": "bronze_transactions_ingest",
+    "status": "SUCCEEDED",
+    "rows_read": 29052,
+    "rows_quarantined": 18,
+    "duration_seconds": 110,
+    "business_date": "2026-01-15",
+    "event_timestamp": "2026-01-15T14:40:00+00:00"
+  }
+]

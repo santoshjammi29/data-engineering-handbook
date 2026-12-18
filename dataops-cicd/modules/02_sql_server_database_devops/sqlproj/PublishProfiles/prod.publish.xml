@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseName>EnterpriseAnalytics_PROD</TargetDatabaseName>
+    <DeployScriptFileName>EnterpriseAnalyticsDb_PROD.sql</DeployScriptFileName>
+    <ProfileVersionNumber>1</ProfileVersionNumber>
+    <!-- Mandatory Production Safety Guards -->
+    <BlockOnPossibleDataLoss>True</BlockOnPossibleDataLoss>
+    <DropObjectsNotInSource>False</DropObjectsNotInSource>
+    <DoNotAlterChangeDataCaptureObjects>True</DoNotAlterChangeDataCaptureObjects>
+    <DoNotAlterReplicatedObjects>True</DoNotAlterReplicatedObjects>
+    <ScriptDatabaseOptions>False</ScriptDatabaseOptions>
+    <VerifyDeployment>True</VerifyDeployment>
+  </PropertyGroup>
+  <ItemGroup>
+    <SqlCmdVariable Include="DeployEnvironment">
+      <Value>PROD</Value>
+    </SqlCmdVariable>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" Sdk="Microsoft.Build.Sql/2.4.0">
+  <PropertyGroup>
+    <Name>EnterpriseBankingDwh</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlAzureV12DatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+    <TargetFramework>net8.0</TargetFramework>
+    <ProjectGuid>{7C4D82B4-3E91-4F2A-9B01-8E4B7C11D201}</ProjectGuid>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SqlCmdVariable Include="EnvironmentName">
+      <DefaultValue>dev</DefaultValue>
+      <Value>$(SqlCmdVar__1)</Value>
+    </SqlCmdVariable>
+    <SqlCmdVariable Include="ReleaseVersion">
+      <DefaultValue>0.0.0-dev</DefaultValue>
+      <Value>$(SqlCmdVar__2)</Value>
+    </SqlCmdVariable>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pre- and Post-Deployment scripts are excluded from schema model compilation -->
+    <Build Remove="Scripts\*.sql" />
+    <PreDeploy Include="Scripts\Script.PreDeployment.sql" />
+    <PostDeploy Include="Scripts\Script.PostDeployment.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="PublishProfiles\dev.publish.xml" />
+    <None Include="PublishProfiles\test.publish.xml" />
+    <None Include="PublishProfiles\sit.publish.xml" />
+    <None Include="PublishProfiles\uat.publish.xml" />
+    <None Include="PublishProfiles\prod.publish.xml" />
+  </ItemGroup>
+</Project>

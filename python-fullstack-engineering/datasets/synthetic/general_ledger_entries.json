@@ -1,0 +1,1202 @@
+[
+  {
+    "gl_entry_id": "GL-00000001",
+    "journal_id": "JRN-000001",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "10144.97",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:01:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000002",
+    "journal_id": "JRN-000001",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "8522.52",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:02:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000003",
+    "journal_id": "JRN-000002",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "9039.60",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:03:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000004",
+    "journal_id": "JRN-000002",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "14488.50",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:04:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000005",
+    "journal_id": "JRN-000003",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2364.12",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:05:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000006",
+    "journal_id": "JRN-000003",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "10381.68",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:06:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000007",
+    "journal_id": "JRN-000004",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "9402.17",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:07:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000008",
+    "journal_id": "JRN-000004",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "1641.21",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:08:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000009",
+    "journal_id": "JRN-000005",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "1794.29",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:09:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000010",
+    "journal_id": "JRN-000005",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "6855.17",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:10:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000011",
+    "journal_id": "JRN-000006",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "12856.92",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:11:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000012",
+    "journal_id": "JRN-000006",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "3210.78",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:12:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000013",
+    "journal_id": "JRN-000007",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "1477.45",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:13:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000014",
+    "journal_id": "JRN-000007",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "2746.42",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:14:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000015",
+    "journal_id": "JRN-000008",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "5867.50",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:15:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000016",
+    "journal_id": "JRN-000008",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "13192.88",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:16:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000017",
+    "journal_id": "JRN-000009",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "13376.58",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:17:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000018",
+    "journal_id": "JRN-000009",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "12375.98",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:18:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000019",
+    "journal_id": "JRN-000010",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "11599.86",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:19:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000020",
+    "journal_id": "JRN-000010",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "6919.63",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:20:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000021",
+    "journal_id": "JRN-000011",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "8088.14",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:21:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000022",
+    "journal_id": "JRN-000011",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "12628.21",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:22:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000023",
+    "journal_id": "JRN-000012",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "11226.58",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:23:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000024",
+    "journal_id": "JRN-000012",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "6284.45",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:24:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000025",
+    "journal_id": "JRN-000013",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "9615.10",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:25:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000026",
+    "journal_id": "JRN-000013",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "10702.17",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:26:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000027",
+    "journal_id": "JRN-000014",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "12796.72",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:27:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000028",
+    "journal_id": "JRN-000014",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "9121.93",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:28:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000029",
+    "journal_id": "JRN-000015",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2179.92",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:29:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000030",
+    "journal_id": "JRN-000015",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "14817.38",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:30:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000031",
+    "journal_id": "JRN-000016",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2499.43",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:31:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000032",
+    "journal_id": "JRN-000016",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "13830.32",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:32:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000033",
+    "journal_id": "JRN-000017",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "13750.71",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:33:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000034",
+    "journal_id": "JRN-000017",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "11662.33",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:34:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000035",
+    "journal_id": "JRN-000018",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "4609.36",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:35:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000036",
+    "journal_id": "JRN-000018",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "9119.22",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:36:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000037",
+    "journal_id": "JRN-000019",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "9569.79",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:37:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000038",
+    "journal_id": "JRN-000019",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "4891.85",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:38:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000039",
+    "journal_id": "JRN-000020",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "8778.29",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:39:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000040",
+    "journal_id": "JRN-000020",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "7207.91",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:40:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000041",
+    "journal_id": "JRN-000021",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "9610.56",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:41:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000042",
+    "journal_id": "JRN-000021",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "8461.97",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:42:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000043",
+    "journal_id": "JRN-000022",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "8823.93",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:43:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000044",
+    "journal_id": "JRN-000022",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "2094.09",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:44:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000045",
+    "journal_id": "JRN-000023",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "6654.61",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:45:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000046",
+    "journal_id": "JRN-000023",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "9049.88",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:46:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000047",
+    "journal_id": "JRN-000024",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "6654.09",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:47:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000048",
+    "journal_id": "JRN-000024",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "14048.32",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:48:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000049",
+    "journal_id": "JRN-000025",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "5445.42",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:49:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000050",
+    "journal_id": "JRN-000025",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "7949.66",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:50:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000051",
+    "journal_id": "JRN-000026",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "3301.07",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:51:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000052",
+    "journal_id": "JRN-000026",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "14503.68",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:52:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000053",
+    "journal_id": "JRN-000027",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "10046.11",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:53:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000054",
+    "journal_id": "JRN-000027",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "1507.88",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:54:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000055",
+    "journal_id": "JRN-000028",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2013.12",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:55:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000056",
+    "journal_id": "JRN-000028",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "1890.22",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:56:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000057",
+    "journal_id": "JRN-000029",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2055.17",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:57:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000058",
+    "journal_id": "JRN-000029",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "9157.10",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:58:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000059",
+    "journal_id": "JRN-000030",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2125.10",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T08:59:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000060",
+    "journal_id": "JRN-000030",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "7914.97",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:00:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000061",
+    "journal_id": "JRN-000031",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2828.71",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:01:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000062",
+    "journal_id": "JRN-000031",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "11767.94",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:02:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000063",
+    "journal_id": "JRN-000032",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "1357.89",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:03:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000064",
+    "journal_id": "JRN-000032",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "12399.06",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:04:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000065",
+    "journal_id": "JRN-000033",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "11877.32",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:05:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000066",
+    "journal_id": "JRN-000033",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "11879.35",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:06:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000067",
+    "journal_id": "JRN-000034",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "7013.17",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:07:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000068",
+    "journal_id": "JRN-000034",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "14151.19",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:08:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000069",
+    "journal_id": "JRN-000035",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2663.37",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:09:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000070",
+    "journal_id": "JRN-000035",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "8715.28",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:10:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000071",
+    "journal_id": "JRN-000036",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "7515.48",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:11:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000072",
+    "journal_id": "JRN-000036",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "14053.20",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:12:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000073",
+    "journal_id": "JRN-000037",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "8969.62",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:13:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000074",
+    "journal_id": "JRN-000037",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "1178.90",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:14:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000075",
+    "journal_id": "JRN-000038",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "6132.02",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:15:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000076",
+    "journal_id": "JRN-000038",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "12691.51",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:16:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000077",
+    "journal_id": "JRN-000039",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "6652.52",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:17:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000078",
+    "journal_id": "JRN-000039",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "7474.55",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:18:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000079",
+    "journal_id": "JRN-000040",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2272.66",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:19:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000080",
+    "journal_id": "JRN-000040",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "12219.82",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:20:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000081",
+    "journal_id": "JRN-000041",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "10741.21",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:21:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000082",
+    "journal_id": "JRN-000041",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "4561.45",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:22:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000083",
+    "journal_id": "JRN-000042",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "3344.92",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:23:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000084",
+    "journal_id": "JRN-000042",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "13872.75",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:24:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000085",
+    "journal_id": "JRN-000043",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "10212.24",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:25:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000086",
+    "journal_id": "JRN-000043",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "4802.75",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:26:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000087",
+    "journal_id": "JRN-000044",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2369.50",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:27:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000088",
+    "journal_id": "JRN-000044",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "7442.42",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:28:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000089",
+    "journal_id": "JRN-000045",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "11765.73",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:29:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000090",
+    "journal_id": "JRN-000045",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "7808.31",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:30:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000091",
+    "journal_id": "JRN-000046",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "2509.31",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:31:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000092",
+    "journal_id": "JRN-000046",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "5941.99",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:32:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000093",
+    "journal_id": "JRN-000047",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "12139.74",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:33:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000094",
+    "journal_id": "JRN-000047",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "4842.89",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:34:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000095",
+    "journal_id": "JRN-000048",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "9099.13",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:35:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000096",
+    "journal_id": "JRN-000048",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "11864.30",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:36:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000097",
+    "journal_id": "JRN-000049",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "13138.49",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:37:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000098",
+    "journal_id": "JRN-000049",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "12967.56",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:38:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000099",
+    "journal_id": "JRN-000050",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "14255.28",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:39:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000100",
+    "journal_id": "JRN-000050",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "13578.37",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:40:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000101",
+    "journal_id": "JRN-000051",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "11775.67",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:41:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000102",
+    "journal_id": "JRN-000051",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "650.58",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:42:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000103",
+    "journal_id": "JRN-000052",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "12871.54",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:43:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000104",
+    "journal_id": "JRN-000052",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "13895.72",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:44:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000105",
+    "journal_id": "JRN-000053",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "14643.14",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:45:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000106",
+    "journal_id": "JRN-000053",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "5708.78",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:46:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000107",
+    "journal_id": "JRN-000054",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "707.19",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:47:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000108",
+    "journal_id": "JRN-000054",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "3883.59",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:48:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000109",
+    "journal_id": "JRN-000055",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "5830.89",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:49:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000110",
+    "journal_id": "JRN-000055",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "14836.66",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:50:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000111",
+    "journal_id": "JRN-000056",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "6579.87",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:51:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000112",
+    "journal_id": "JRN-000056",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "7226.63",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:52:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000113",
+    "journal_id": "JRN-000057",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "7461.49",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:53:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000114",
+    "journal_id": "JRN-000057",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "228.04",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:54:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000115",
+    "journal_id": "JRN-000058",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "3904.35",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:55:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000116",
+    "journal_id": "JRN-000058",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "3104.20",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:56:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000117",
+    "journal_id": "JRN-000059",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "11976.61",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:57:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000118",
+    "journal_id": "JRN-000059",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "13885.51",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:58:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000119",
+    "journal_id": "JRN-000060",
+    "gl_account_code": "1010-CASH",
+    "direction": "DEBIT",
+    "amount": "8505.05",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T09:59:00+00:00"
+  },
+  {
+    "gl_entry_id": "GL-00000120",
+    "journal_id": "JRN-000060",
+    "gl_account_code": "2010-DEPOSITS",
+    "direction": "CREDIT",
+    "amount": "1559.31",
+    "currency": "GBP",
+    "business_date": "2026-01-15",
+    "posted_at": "2026-01-15T10:00:00+00:00"
+  }
+]

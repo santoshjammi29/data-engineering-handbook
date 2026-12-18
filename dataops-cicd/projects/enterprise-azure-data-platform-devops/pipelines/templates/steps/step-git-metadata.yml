@@ -1,0 +1,25 @@
+# Step Template: Extract deterministic Git provenance metadata for release traceability and audit logs
+# Emits output variables: gitMeta.shortSha, gitMeta.branchName, gitMeta.semanticVersion
+
+parameters:
+  - name: stepName
+    type: string
+    default: 'gitMeta'
+
+steps:
+  - task: Bash@3
+    name: ${{ parameters.stepName }}
+    displayName: 'Capture Git Commit & Semantic Version Metadata'
+    inputs:
+      targetType: 'inline'
+      script: |
+        set -euo pipefail
+        SHORT_SHA=$(git rev-parse --short=12 HEAD)
+        BRANCH_CLEAN=$(echo "$(Build.SourceBranch)" | sed 's|refs/heads/||')
+        SEMVER="1.0.$(Build.BuildId)-${SHORT_SHA}"
+
+        echo "##vso[task.setvariable variable=shortSha;isOutput=true]${SHORT_SHA}"
+        echo "##vso[task.setvariable variable=branchName;isOutput=true]${BRANCH_CLEAN}"
+        echo "##vso[task.setvariable variable=semanticVersion;isOutput=true]${SEMVER}"
+
+        echo "Provenance -> SHA=${SHORT_SHA} | Branch=${BRANCH_CLEAN} | SemVer=${SEMVER}"

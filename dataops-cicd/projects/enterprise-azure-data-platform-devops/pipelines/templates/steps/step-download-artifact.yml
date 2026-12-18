@@ -1,0 +1,16 @@
+# Step Template: Download immutable Pipeline Artifact inside deployment/verification jobs
+
+parameters:
+  - name: artifactName
+    type: string
+  - name: downloadPath
+    type: string
+    default: '$(Pipeline.Workspace)'
+
+steps:
+  - task: DownloadPipelineArtifact@2
+    displayName: 'Download Immutable Artifact (${{ parameters.artifactName }})'
+    inputs:
+      buildType: 'current'
+      artifactName: '${{ parameters.artifactName }}'
+      targetPath: '${{ parameters.downloadPath }}/${{ parameters.artifactName }}'

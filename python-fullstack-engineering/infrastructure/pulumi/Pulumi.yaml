@@ -1,0 +1,6 @@
+name: bdeip-azure-landing-zone
+runtime:
+  name: python
+  options:
+    toolchain: uv
+description: Python-native Pulumi IaC blueprint for the Banking Data Engineering & Intelligence Platform

@@ -1,0 +1,65 @@
+{
+  "Microsoft.DataFactory/factories/linkedServices": {
+    "*": {
+      "properties": {
+        "typeProperties": {
+          "url": "=",
+          "baseUrl": "=",
+          "accountName": "=",
+          "serviceEndpoint": "=",
+          "server": "=",
+          "database": "=",
+          "domain": "=",
+          "connectionString": {
+            "type": "SecureString"
+          }
+        }
+      }
+    },
+    "LS_ADLS_Medallion": {
+      "properties": {
+        "typeProperties": {
+          "url": "-:-adlsAccountUrl:string"
+        }
+      }
+    },
+    "LS_KV_Platform": {
+      "properties": {
+        "typeProperties": {
+          "baseUrl": "-:-keyVaultUri:string"
+        }
+      }
+    },
+    "LS_AzureSql_BankingDwh": {
+      "properties": {
+        "typeProperties": {
+          "server": "-:-sqlServerFqdn:string",
+          "database": "-:-sqlDatabaseName:string"
+        }
+      }
+    }
+  },
+  "Microsoft.DataFactory/factories/triggers": {
+    "*": {
+      "properties": {
+        "runtimeState": "=",
+        "typeProperties": {
+          "recurrence": {
+            "frequency": "=",
+            "interval": "=",
+            "startTime": "="
+          }
+        }
+      }
+    }
+  },
+  "Microsoft.DataFactory/factories/globalParameters": {
+    "*": {
+      "properties": {
+        "*": {
+          "value": "="
+        }
+      }
+    }
+  }
+}

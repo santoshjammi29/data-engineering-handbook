@@ -1,0 +1,27 @@
+---
+# Non-secret baseline configuration for private data platform CI/CD runner nodes
+# Runtime credentials are fetched dynamically from Azure Key Vault / HashiCorp Vault (never stored here)
+
+agent_service_user: "azdevops"
+agent_work_dir: "/opt/azdevops/work"
+
+# Pinned DevSecOps CLI versions matching versions.json governance
+pinned_tools:
+  gitleaks_version: "8.21.2"
+  trivy_version: "0.58.1"
+  terraform_version: "1.9.8"
+
+# CIS Level 1 SSH & OS hardening defaults
+ssh_hardening:
+  permit_root_login: "no"
+  password_authentication: "no"
+  max_auth_tries: 3
+  client_alive_interval: 300
+  client_alive_count_max: 2
+
+# External secret reference identifiers (resolved at runtime via Key Vault / Vault)
+key_vault_name: "kv-ebdp-platform-prod"
+key_vault_agent_pat_secret_name: "ado-private-pool-bootstrap-token"
+
+# Observability baseline
+prometheus_node_exporter_port: 9100

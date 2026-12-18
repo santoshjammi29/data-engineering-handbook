@@ -1,0 +1,36 @@
+# Stage Template: Post-Deployment Telemetry, Artifact Integrity Check & Smoke Verification
+# Purpose: Verifies SHA256 artifact checksums, runs Verify-Deployment suite, and records release audit telemetry.
+
+parameters:
+  - name: stageName
+    type: string
+    default: 'Post_Deploy_Verify'
+  - name: dependsOnStage
+    type: string
+  - name: environmentName
+    type: string
+    values:
+      - dev
+      - test
+      - sit
+      - uat
+      - prod
+  - name: serviceConnection
+    type: string
+  - name: resourceGroupName
+    type: string
+  - name: agentPoolName
+    type: string
+    default: 'Azure Pipelines'
+
+stages:
+  - stage: ${{ parameters.stageName }}
+    displayName: 'Post-Deploy Verification & Telemetry (${{ parameters.environmentName }})'
+    dependsOn: ${{ parameters.dependsOnStage }}
+    jobs:
+      - template: ../jobs/job-deployment-verification.yml
+        parameters:
+          environmentName: '${{ parameters.environmentName }}'
+          serviceConnection: '${{ parameters.serviceConnection }}'
+          resourceGroupName: '${{ parameters.resourceGroupName }}'
+          agentPoolName: '${{ parameters.agentPoolName }}'

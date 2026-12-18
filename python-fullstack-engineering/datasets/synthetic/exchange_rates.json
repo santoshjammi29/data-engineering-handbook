@@ -1,0 +1,74 @@
+[
+  {
+    "rate_id": "FX-001",
+    "base_currency": "GBP",
+    "quote_currency": "USD",
+    "rate": "1.2750",
+    "business_date": "2026-01-15",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "rate_id": "FX-002",
+    "base_currency": "GBP",
+    "quote_currency": "EUR",
+    "rate": "1.1820",
+    "business_date": "2026-01-15",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "rate_id": "FX-003",
+    "base_currency": "GBP",
+    "quote_currency": "INR",
+    "rate": "106.4500",
+    "business_date": "2026-01-15",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "rate_id": "FX-004",
+    "base_currency": "EUR",
+    "quote_currency": "USD",
+    "rate": "1.0785",
+    "business_date": "2026-01-15",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "rate_id": "FX-005",
+    "base_currency": "USD",
+    "quote_currency": "INR",
+    "rate": "83.4900",
+    "business_date": "2026-01-15",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "rate_id": "FX-006",
+    "base_currency": "GBP",
+    "quote_currency": "GBP",
+    "rate": "1.0000",
+    "business_date": "2026-01-15",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "rate_id": "FX-007",
+    "base_currency": "EUR",
+    "quote_currency": "EUR",
+    "rate": "1.0000",
+    "business_date": "2026-01-15",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "rate_id": "FX-008",
+    "base_currency": "USD",
+    "quote_currency": "USD",
+    "rate": "1.0000",
+    "business_date": "2026-01-15",
+    "effective_date": "2026-01-15"
+  },
+  {
+    "rate_id": "FX-009",
+    "base_currency": "INR",
+    "quote_currency": "INR",
+    "rate": "1.0000",
+    "business_date": "2026-01-15",
+    "effective_date": "2026-01-15"
+  }
+]

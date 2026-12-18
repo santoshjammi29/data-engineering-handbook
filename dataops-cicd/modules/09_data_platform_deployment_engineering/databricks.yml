@@ -1,0 +1,106 @@
+# Production Databricks Asset Bundle (DABs) Configuration
+# Demonstrates:
+#   - Multi-environment target isolation (dev, staging, prod)
+#   - Unity Catalog 3-tier catalog parameterization
+#   - Mandatory Service Principal 'run_as' in staging & prod
+
+bundle:
+  name: enterprise_retail_lakehouse
+
+variables:
+  catalog_name:
+    description: "Target Unity Catalog catalog name"
+    default: "dev_retail_lakehouse"
+  sp_application_id:
+    description: "Microsoft Entra ID Application (Client) ID for job execution"
+  notification_email:
+    description: "Alert distribution group for job failures"
+    default: "dataops-alerts@contoso.example"
+
+workspace:
+  # Resolved dynamically per target or via DATABRICKS_HOST environment variable
+  root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+resources:
+  pipelines:
+    dlt_silver_orders:
+      name: "[${bundle.target}] dlt_silver_orders_pipeline"
+      catalog: ${var.catalog_name}
+      target: "silver"
+      serverless: true
+      channel: CURRENT
+      continuous: false
+      libraries:
+        - notebook:
+            path: ./src/pipelines/silver_orders_dlt.py
+      configuration:
+        bundle.target: ${bundle.target}
+
+  jobs:
+    medallion_daily_orchestration:
+      name: "[${bundle.target}] medallion_daily_orchestration"
+      max_concurrent_runs: 1
+      email_notifications:
+        on_failure:
+          - ${var.notification_email}
+      schedule:
+        quartz_cron_expression: "0 0 2 * * ?"
+        timezone_id: "UTC"
+        pause_status: PAUSED
+
+      tasks:
+        - task_key: refresh_silver_dlt
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.dlt_silver_orders.id}
+
+        - task_key: build_gold_marts
+          depends_on:
+            - task_key: refresh_silver_dlt
+          notebook_task:
+            notebook_path: ./src/notebooks/build_gold_marts.py
+            base_parameters:
+              catalog: ${var.catalog_name}
+              target_env: ${bundle.target}
+          new_cluster:
+            spark_version: "15.4.x-scala2.12"
+            node_type_id: "Standard_DS3_v2"
+            autoscale:
+              min_workers: 2
+              max_workers: 6
+            data_security_mode: USER_ISOLATION
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-1111111111111111.1.azuredatabricks.net
+    variables:
+      catalog_name: "dev_retail_lakehouse"
+
+  staging:
+    mode: production
+    workspace:
+      host: https://adb-2222222222222222.2.azuredatabricks.net
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      service_principal_name: ${var.sp_application_id}
+    variables:
+      catalog_name: "stg_retail_lakehouse"
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-3333333333333333.3.azuredatabricks.net
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      service_principal_name: ${var.sp_application_id}
+    variables:
+      catalog_name: "prod_retail_lakehouse"
+    resources:
+      jobs:
+        medallion_daily_orchestration:
+          schedule:
+            quartz_cron_expression: "0 0 2 * * ?"
+            timezone_id: "UTC"
+            pause_status: UNPAUSED

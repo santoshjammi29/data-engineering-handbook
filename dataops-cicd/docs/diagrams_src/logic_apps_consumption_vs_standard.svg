@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1376" height="768" viewBox="0 0 1376 768">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#132238" stroke-width="1"/>
+    </pattern>
+    <marker id="arrWhite" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#e2e8f0"/>
+    </marker>
+    <marker id="arrYellow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#facc15"/>
+    </marker>
+  </defs>
+
+  <rect width="1376" height="768" fill="#070d18"/>
+  <rect width="1376" height="768" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="688" y="54" text-anchor="middle" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="800">Azure Logic Apps CI/CD: Consumption vs Standard</text>
+  <text x="688" y="88" text-anchor="middle" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18">Multi-Tenant ARM API Connections vs Single-Tenant Workflow Runtime, ZIP Deploy &amp; App Settings</text>
+
+  <!-- Top Lane: Consumption -->
+  <rect x="44" y="122" width="960" height="260" rx="16" fill="#0c182c" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="64" y="106" width="440" height="34" rx="8" fill="#075985" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="284" y="129" text-anchor="middle" fill="#f0f9ff" font-family="Inter, sans-serif" font-size="16" font-weight="700">Logic Apps Consumption (Serverless / Multi-Tenant)</text>
+
+  <rect x="68" y="170" width="236" height="92" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="186" y="206" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="700">ARM / Bicep Template</text>
+  <text x="186" y="232" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="14">(workflow.json embedded)</text>
+
+  <line x1="304" y1="216" x2="340" y2="216" stroke="#e2e8f0" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+  <rect x="344" y="170" width="290" height="92" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="489" y="202" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="700">ARM Deployment Task</text>
+  <text x="489" y="226" text-anchor="middle" fill="#38bdf8" font-family="Inter, monospace" font-size="13">AzureResourceManager-</text>
+  <text x="489" y="246" text-anchor="middle" fill="#38bdf8" font-family="Inter, monospace" font-size="13">TemplateDeployment@3</text>
+
+  <line x1="634" y1="216" x2="670" y2="216" stroke="#e2e8f0" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+  <rect x="674" y="164" width="302" height="98" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="825" y="196" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="700">Separate API Connections</text>
+  <text x="825" y="220" text-anchor="middle" fill="#cbd5e1" font-family="Inter, monospace" font-size="13">Microsoft.Web/connections</text>
+  <text x="825" y="244" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">Parameterized per environment</text>
+
+  <line x1="825" y1="262" x2="825" y2="292" stroke="#facc15" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrYellow)"/>
+  <rect x="694" y="296" width="262" height="66" rx="10" fill="#131f38" stroke="#facc15" stroke-width="1.5"/>
+  <text x="825" y="324" text-anchor="middle" fill="#fef08a" font-family="Inter, sans-serif" font-size="14" font-weight="700">Managed Identity RBAC</text>
+  <text x="825" y="346" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">&amp; Connection Access Policies</text>
+
+  <!-- Bottom Lane: Standard -->
+  <rect x="44" y="408" width="960" height="256" rx="16" fill="#0a201b" stroke="#34d399" stroke-width="2.5"/>
+  <rect x="64" y="392" width="490" height="34" rx="8" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <text x="309" y="415" text-anchor="middle" fill="#ecfdf5" font-family="Inter, sans-serif" font-size="16" font-weight="700">Logic Apps Standard (Single-Tenant / App Service Plan / VNet)</text>
+
+  <rect x="68" y="446" width="236" height="122" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="186" y="476" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="700">Project Repo</text>
+  <text x="88" y="502" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">• host.json, connections.json</text>
+  <text x="88" y="524" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">• parameters.json</text>
+  <text x="88" y="546" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">• stateful / stateless workflows</text>
+
+  <line x1="304" y1="507" x2="338" y2="507" stroke="#e2e8f0" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+  <rect x="342" y="458" width="144" height="98" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="414" y="500" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="700">ArchiveFiles@2</text>
+  <text x="414" y="524" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="14">Immutable ZIP</text>
+
+  <line x1="486" y1="507" x2="520" y2="507" stroke="#e2e8f0" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+  <rect x="524" y="446" width="232" height="122" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="640" y="480" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="15" font-weight="700">ZIP Deployment</text>
+  <text x="640" y="506" text-anchor="middle" fill="#34d399" font-family="Inter, monospace" font-size="13">az webapp deploy --type zip</text>
+  <text x="640" y="530" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">or AzureFunctionApp@2</text>
+  <text x="640" y="550" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">(match OS plan type)</text>
+
+  <line x1="756" y1="507" x2="790" y2="507" stroke="#e2e8f0" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+  <rect x="794" y="458" width="182" height="98" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="885" y="498" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="700">Private Endpoints</text>
+  <text x="885" y="522" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">+ Staging Slot Swap</text>
+
+  <line x1="640" y1="568" x2="640" y2="588" stroke="#facc15" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrYellow)"/>
+  <rect x="498" y="590" width="284" height="58" rx="10" fill="#131f38" stroke="#facc15" stroke-width="1.5"/>
+  <text x="640" y="615" text-anchor="middle" fill="#fef08a" font-family="Inter, sans-serif" font-size="14" font-weight="700">App Settings + Key Vault Refs</text>
+  <text x="640" y="635" text-anchor="middle" fill="#cbd5e1" font-family="Inter, monospace" font-size="12">@Microsoft.KeyVault(SecretUri=...)</text>
+
+  <!-- Right Column: Validation & Operations -->
+  <line x1="1004" y1="250" x2="1044" y2="250" stroke="#e2e8f0" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+  <line x1="1004" y1="530" x2="1044" y2="530" stroke="#e2e8f0" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+
+  <rect x="1048" y="122" width="284" height="542" rx="16" fill="#140f29" stroke="#a855f7" stroke-width="2.5"/>
+  <text x="1190" y="164" text-anchor="middle" fill="#c084fc" font-family="Inter, sans-serif" font-size="20" font-weight="700">Validation &amp; Operations</text>
+
+  <rect x="1074" y="196" width="232" height="108" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="1190" y="242" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="700">Pre-Deploy</text>
+  <text x="1190" y="268" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="15">Parameter &amp; JSON Check</text>
+
+  <rect x="1074" y="336" width="232" height="108" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="1190" y="382" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="700">API Connection</text>
+  <text x="1190" y="408" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="15">Authorization Status</text>
+
+  <rect x="1074" y="476" width="232" height="122" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="1190" y="520" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="700">Log Analytics &amp;</text>
+  <text x="1190" y="544" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="700">App Insights</text>
+  <text x="1190" y="570" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13">Run History &amp; Trigger Health</text>
+
+  <!-- Legend -->
+  <rect x="44" y="684" width="440" height="58" rx="10" fill="#0c1526" stroke="#334155" stroke-width="1.5"/>
+  <line x1="66" y1="704" x2="122" y2="704" stroke="#facc15" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrYellow)"/>
+  <text x="136" y="709" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">Auth / Key Vault Reference</text>
+  <line x1="66" y1="726" x2="122" y2="726" stroke="#e2e8f0" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+  <text x="136" y="731" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">CI/CD Package &amp; Deploy</text>
+</svg>

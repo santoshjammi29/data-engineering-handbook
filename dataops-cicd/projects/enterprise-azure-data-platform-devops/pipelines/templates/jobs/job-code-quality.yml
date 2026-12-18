@@ -1,0 +1,51 @@
+# Job Template: Code Quality, Static Linting & SonarQube Quality Gate
+# Called by: stage-pr-validation.yml, stage-security-validation.yml
+
+parameters:
+  - name: projectRoot
+    type: string
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+  - name: enableSonarQube
+    type: boolean
+    default: false
+  - name: sonarFlavor
+    type: string
+    default: 'server'
+  - name: sonarServiceConnection
+    type: string
+    default: 'sc-sonarqube-ebdp'
+  - name: sonarProjectKey
+    type: string
+    default: 'finbank-ebdp-data-platform'
+
+jobs:
+  - job: Code_Quality
+    displayName: 'Code Quality, YAML/Python Lint & SonarQube Gate'
+    pool:
+      vmImage: ${{ parameters.vmImageName }}
+    steps:
+      - checkout: self
+        fetchDepth: 0
+
+      - template: ../steps/step-git-metadata.yml
+        parameters:
+          stepName: 'gitMeta'
+
+      - task: Bash@3
+        displayName: 'Run Python AST, YAML & Repository Quality Gates'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            python3 -m pip install --quiet -r requirements.txt
+            python3 scripts/run_tests.py
+
+      - template: ../steps/step-sonarqube-scan.yml
+        parameters:
+          enableSonarQube: ${{ parameters.enableSonarQube }}
+          sonarFlavor: ${{ parameters.sonarFlavor }}
+          serviceConnection: ${{ parameters.sonarServiceConnection }}
+          projectKey: ${{ parameters.sonarProjectKey }}
+          sourcesPath: '${{ parameters.projectRoot }}'

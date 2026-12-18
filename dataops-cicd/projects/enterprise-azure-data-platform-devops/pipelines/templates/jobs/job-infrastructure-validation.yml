@@ -1,0 +1,42 @@
+# Job Template: Terraform Format, Init (Backend=False) & HCL Syntax Validation
+# Called by: stage-pr-validation.yml
+
+parameters:
+  - name: projectRoot
+    type: string
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+  - name: terraformVersion
+    type: string
+    default: '1.10.0'
+
+jobs:
+  - job: Infrastructure_Validation
+    displayName: 'Terraform Format & HCL Validation'
+    pool:
+      vmImage: ${{ parameters.vmImageName }}
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - template: ../steps/step-setup-toolchain.yml
+        parameters:
+          installDotnet: false
+          installTerraform: true
+          terraformVersion: ${{ parameters.terraformVersion }}
+
+      - task: Bash@3
+        displayName: 'Run terraform fmt & terraform validate'
+        inputs:
+          targetType: 'inline'
+          script: |
+            set -euo pipefail
+            cd "${{ parameters.projectRoot }}/infra/terraform"
+            terraform fmt -check -recursive
+            terraform init -backend=false
+            terraform validate
+            for env in dev test sit uat prod; do
+              test -f "environments/${env}.tfvars" || { echo "Missing ${env}.tfvars"; exit 1; }
+              echo "Verified tfvars: environments/${env}.tfvars"
+            done

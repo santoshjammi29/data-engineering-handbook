@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": {
+      "value": "adf-ebdp-uat-01"
+    },
+    "adlsAccountUrl": {
+      "value": "https://stebdpuatadls01.dfs.core.windows.net"
+    },
+    "keyVaultUri": {
+      "value": "https://kv-ebdp-uat-01.vault.azure.net/"
+    },
+    "sqlServerFqdn": {
+      "value": "sql-ebdp-uat-01.database.windows.net"
+    },
+    "sqlDatabaseName": {
+      "value": "EnterpriseBankingDwh"
+    },
+    "TR_Daily_Ledger_Settlement_properties_typeProperties_recurrence_startTime": {
+      "value": "2026-01-01T02:00:00Z"
+    }
+  }
+}

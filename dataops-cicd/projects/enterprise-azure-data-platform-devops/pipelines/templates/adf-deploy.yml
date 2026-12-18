@@ -1,0 +1,90 @@
+# Deployment Template: Azure Data Factory ARM Deployment & Trigger Lifecycle
+# Policy: Trigger stop/start only executes when executeLiveAdfDeploy=true; dry-run reports Skipped.
+
+parameters:
+  - name: environmentName
+    type: string
+  - name: serviceConnection
+    type: string
+  - name: dependsOnJob
+    type: string
+  - name: executeLiveAdfDeploy
+    type: boolean
+    default: false
+
+jobs:
+  - deployment: Adf_${{ parameters.environmentName }}
+    displayName: 'Azure Data Factory ARM Deploy (${{ parameters.environmentName }})'
+    dependsOn: ${{ parameters.dependsOnJob }}
+    environment: 'ebdp-${{ parameters.environmentName }}'
+    pool:
+      vmImage: 'ubuntu-24.04'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - download: current
+              artifact: 'ebdp-platform-bundle'
+
+            - ${{ if eq(parameters.executeLiveAdfDeploy, false) }}:
+                - task: Bash@3
+                  displayName: 'Validate ADF Parameters (Live Deploy Skipped)'
+                  inputs:
+                    targetType: 'inline'
+                    script: |
+                      set -euo pipefail
+                      ENV="${{ parameters.environmentName }}"
+                      PARAM_FILE="$(Pipeline.Workspace)/ebdp-platform-bundle/adf/parameters/${ENV}.parameters.json"
+                      test -f "$PARAM_FILE"
+                      python3 -m json.tool "$PARAM_FILE" >/dev/null
+                      echo "##vso[task.logissue type=warning]executeLiveAdfDeploy=false; skipping live trigger stop/start and ARM deploy for '${ENV}'."
+                      echo "##vso[task.complete result=Skipped;]ADF live ARM deployment skipped (parameter validation passed)."
+
+            - ${{ if eq(parameters.executeLiveAdfDeploy, true) }}:
+                - task: AzurePowerShell@5
+                  displayName: 'Stop Active ADF Triggers Prior to ARM Deployment'
+                  inputs:
+                    azureSubscription: '${{ parameters.serviceConnection }}'
+                    ScriptType: 'FilePath'
+                    ScriptPath: '$(Pipeline.Workspace)/ebdp-platform-bundle/adf/scripts/Manage-AdfTriggers.ps1'
+                    ScriptArguments: >
+                      -ResourceGroupName "rg-ebdp-${{ parameters.environmentName }}-uksouth"
+                      -DataFactoryName "adf-ebdp-${{ parameters.environmentName }}-01"
+                      -Action Stop
+                    azurePowerShellVersion: 'LatestVersion'
+
+                - task: AzureCLI@2
+                  displayName: 'Deploy ADF ARM Template & Parameters (${{ parameters.environmentName }})'
+                  inputs:
+                    azureSubscription: '${{ parameters.serviceConnection }}'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      ENV="${{ parameters.environmentName }}"
+                      RG="rg-ebdp-${ENV}-uksouth"
+                      PARAM_FILE="$(Pipeline.Workspace)/ebdp-platform-bundle/adf/parameters/${ENV}.parameters.json"
+                      ARM_TEMPLATE="$(Pipeline.Workspace)/ebdp-platform-bundle/adf/ARMTemplateForFactory.json"
+                      test -f "$ARM_TEMPLATE" || { echo "##[error]Missing exported ADF template: $ARM_TEMPLATE"; exit 1; }
+
+                      az deployment group create \
+                        --resource-group "$RG" \
+                        --name "ebdp-adf-${ENV}-$(Build.BuildId)" \
+                        --template-file "$ARM_TEMPLATE" \
+                        --parameters "@${PARAM_FILE}" \
+                        --mode Incremental
+
+                - task: AzurePowerShell@5
+                  displayName: 'Reconcile Orphans & Restart ADF Triggers'
+                  condition: succeeded()
+                  inputs:
+                    azureSubscription: '${{ parameters.serviceConnection }}'
+                    ScriptType: 'FilePath'
+                    ScriptPath: '$(Pipeline.Workspace)/ebdp-platform-bundle/adf/scripts/Manage-AdfTriggers.ps1'
+                    ScriptArguments: >
+                      -ResourceGroupName "rg-ebdp-${{ parameters.environmentName }}-uksouth"
+                      -DataFactoryName "adf-ebdp-${{ parameters.environmentName }}-01"
+                      -ArmTemplateFile "$(Pipeline.Workspace)/ebdp-platform-bundle/adf/ARMTemplateForFactory.json"
+                      -Action Start
+                      -DeleteOrphanedResources
+                    azurePowerShellVersion: 'LatestVersion'

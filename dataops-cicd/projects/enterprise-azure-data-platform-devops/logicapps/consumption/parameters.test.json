@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workflowName": {
+      "value": "logic-ebdp-test-consumption-notifier"
+    },
+    "location": {
+      "value": "uksouth"
+    },
+    "environment": {
+      "value": "test"
+    },
+    "teamsWebhookUrl": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000001002/resourceGroups/rg-ebdp-test-uksouth/providers/Microsoft.KeyVault/vaults/kv-ebdp-test-01"
+        },
+        "secretName": "ebdp-ops-webhook-url"
+      }
+    }
+  }
+}

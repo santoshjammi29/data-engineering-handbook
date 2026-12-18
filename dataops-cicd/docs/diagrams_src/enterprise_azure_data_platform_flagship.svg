@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1376" height="768" viewBox="0 0 1376 768">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#132238" stroke-width="1"/>
+    </pattern>
+    <marker id="arrWhite" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#e2e8f0"/>
+    </marker>
+    <marker id="arrMuted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <rect width="1376" height="768" fill="#070d18"/>
+  <rect width="1376" height="768" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="688" y="52" text-anchor="middle" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="800">Flagship Blueprint: Enterprise Azure Data Platform (EBDP)</text>
+  <text x="688" y="86" text-anchor="middle" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18">5-Environment Immutable Promotion Across Terraform, SQL DACPAC, ADF, Logic Apps, Databricks &amp; Fabric/Power BI</text>
+
+  <!-- Left Column: Monorepo & PR Quality Gates -->
+  <rect x="40" y="130" width="365" height="430" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="222" y="168" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="21" font-weight="700">Monorepo &amp; PR Quality Gates</text>
+
+  <rect x="66" y="192" width="313" height="54" rx="10" fill="#131f38" stroke="#475569" stroke-width="1.5"/>
+  <text x="222" y="225" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="600">Trunk-Based Git (feature/* → main)</text>
+
+  <rect x="66" y="260" width="313" height="54" rx="10" fill="#131f38" stroke="#475569" stroke-width="1.5"/>
+  <text x="222" y="293" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="600">YAML, Python &amp; JSON Schema Lint</text>
+
+  <rect x="66" y="328" width="313" height="54" rx="10" fill="#131f38" stroke="#475569" stroke-width="1.5"/>
+  <text x="222" y="361" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="600">T-SQL / .sqlproj Build (2.4.0)</text>
+
+  <rect x="66" y="396" width="313" height="54" rx="10" fill="#131f38" stroke="#475569" stroke-width="1.5"/>
+  <text x="222" y="429" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="600">terraform fmt &amp; validate</text>
+
+  <rect x="66" y="464" width="313" height="54" rx="10" fill="#131f38" stroke="#475569" stroke-width="1.5"/>
+  <text x="222" y="497" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="600">Gitleaks + SonarQube + Checkmarx + Snyk</text>
+
+  <!-- Center Column: Azure DevOps Control Plane -->
+  <line x1="405" y1="340" x2="452" y2="340" stroke="#e2e8f0" stroke-width="2.5" marker-end="url(#arrWhite)"/>
+  <rect x="456" y="130" width="410" height="430" rx="16" fill="#0f172a" stroke="#f87171" stroke-width="2.5"/>
+  <text x="661" y="168" text-anchor="middle" fill="#f87171" font-family="Inter, sans-serif" font-size="21" font-weight="700">Azure DevOps Control Plane</text>
+
+  <rect x="482" y="194" width="358" height="56" rx="10" fill="#131f38" stroke="#475569" stroke-width="1.5"/>
+  <text x="661" y="227" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="600">Hierarchical stages / jobs / steps YAML</text>
+
+  <rect x="482" y="266" width="358" height="56" rx="10" fill="#131f38" stroke="#475569" stroke-width="1.5"/>
+  <text x="661" y="299" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="600">Immutable Artifacts + CycloneDX SBOM</text>
+
+  <!-- 5 Environments box -->
+  <rect x="482" y="338" width="358" height="106" rx="10" fill="#131f38" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="661" y="366" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="15" font-weight="700">5-Environment Promotion Parity</text>
+  <rect x="494" y="382" width="58" height="40" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="523" y="407" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700">DEV</text>
+  <rect x="564" y="382" width="58" height="40" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="593" y="407" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700">TEST</text>
+  <rect x="634" y="382" width="54" height="40" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="661" y="407" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700">SIT</text>
+  <rect x="700" y="382" width="58" height="40" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="729" y="407" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="700">UAT</text>
+  <rect x="770" y="382" width="58" height="40" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="799" y="407" text-anchor="middle" fill="#ecfdf5" font-family="Inter, sans-serif" font-size="13" font-weight="700">PROD</text>
+
+  <rect x="482" y="462" width="358" height="56" rx="10" fill="#131f38" stroke="#475569" stroke-width="1.5"/>
+  <text x="661" y="495" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="600">Approvals, Exclusive Lock &amp; ServiceNow CRQ</text>
+
+  <!-- Right Column: 6 Workloads -->
+  <line x1="866" y1="340" x2="914" y2="340" stroke="#e2e8f0" stroke-width="2.5" marker-end="url(#arrWhite)"/>
+  <rect x="918" y="130" width="418" height="430" rx="16" fill="#0f172a" stroke="#34d399" stroke-width="2.5"/>
+  <text x="1127" y="168" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="21" font-weight="700">6 Integrated Workloads</text>
+
+  <rect x="938" y="194" width="182" height="102" rx="10" fill="#0d1b32" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="1029" y="228" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="16" font-weight="700">1. Terraform</text>
+  <text x="1029" y="254" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">Saved tfplan + Blob</text>
+  <text x="1029" y="274" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">use_azuread_auth</text>
+
+  <rect x="1134" y="194" width="182" height="102" rx="10" fill="#0c2621" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1225" y="228" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="16" font-weight="700">2. SQL DACPAC</text>
+  <text x="1225" y="254" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">SqlPackage 170.6</text>
+  <text x="1225" y="274" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">DeployReport + Entra</text>
+
+  <rect x="938" y="312" width="182" height="102" rx="10" fill="#0d1b32" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="1029" y="346" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="16" font-weight="700">3. Data Factory</text>
+  <text x="1029" y="372" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">ARM + Param Defs</text>
+  <text x="1029" y="392" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">Trigger Stop/Start</text>
+
+  <rect x="1134" y="312" width="182" height="102" rx="10" fill="#0c2621" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1225" y="346" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="16" font-weight="700">4. Logic Apps</text>
+  <text x="1225" y="372" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">Standard ZIP +</text>
+  <text x="1225" y="392" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">Consumption ARM</text>
+
+  <rect x="938" y="430" width="182" height="102" rx="10" fill="#0d1b32" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="1029" y="464" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="16" font-weight="700">5. Databricks</text>
+  <text x="1029" y="490" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">DABs Multi-Target</text>
+  <text x="1029" y="510" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">Unity Catalog + SP</text>
+
+  <rect x="1134" y="430" width="182" height="102" rx="10" fill="#0c2621" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1225" y="464" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="16" font-weight="700">6. Fabric &amp; PBI</text>
+  <text x="1225" y="490" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">PBIP + REST API</text>
+  <text x="1225" y="510" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">deployAll + Poll</text>
+
+  <!-- Bottom Observability Bar -->
+  <line x1="661" y1="600" x2="661" y2="564" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrMuted)"/>
+  <line x1="1127" y1="600" x2="1127" y2="564" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrMuted)"/>
+  <rect x="456" y="602" width="880" height="114" rx="16" fill="#130f26" stroke="#a855f7" stroke-width="2.2"/>
+  <text x="896" y="636" text-anchor="middle" fill="#c084fc" font-family="Inter, sans-serif" font-size="19" font-weight="700">Observability, Zero-Trust Identity &amp; Recovery</text>
+
+  <rect x="480" y="652" width="176" height="46" rx="23" fill="#191632" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="568" y="680" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14" font-weight="600">Entra ID WIF (OIDC)</text>
+
+  <rect x="674" y="652" width="176" height="46" rx="23" fill="#191632" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="762" y="680" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14" font-weight="600">Key Vault RBAC</text>
+
+  <rect x="868" y="652" width="218" height="46" rx="23" fill="#191632" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="977" y="680" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14" font-weight="600">Azure Monitor KQL Alerts</text>
+
+  <rect x="1104" y="652" width="212" height="46" rx="23" fill="#191632" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="1210" y="680" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14" font-weight="600">Rollback &amp; Smoke Check</text>
+
+  <!-- Legend -->
+  <rect x="40" y="602" width="365" height="114" rx="14" fill="#0c1526" stroke="#334155" stroke-width="1.8"/>
+  <text x="64" y="636" fill="#f8fafc" font-family="Inter, sans-serif" font-size="17" font-weight="700">Legend</text>
+  <line x1="64" y1="664" x2="128" y2="664" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrMuted)"/>
+  <text x="142" y="669" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14">Identity, Approvals &amp; Telemetry</text>
+  <line x1="64" y1="692" x2="128" y2="692" stroke="#e2e8f0" stroke-width="2.5" marker-end="url(#arrWhite)"/>
+  <text x="142" y="697" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="14">Build, Package &amp; Promote</text>
+</svg>

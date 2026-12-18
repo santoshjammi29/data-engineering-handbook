@@ -1,0 +1,58 @@
+# Step Template: Generate immutable Release Manifest, SHA256 Checksums & CycloneDX-compatible SBOM
+
+parameters:
+  - name: artifactStagingRoot
+    type: string
+    default: '$(Build.ArtifactStagingDirectory)'
+  - name: sbomOutputDir
+    type: string
+    default: '$(Build.ArtifactStagingDirectory)/sbom'
+
+steps:
+  - task: Bash@3
+    displayName: 'Generate Release Manifest, SHA256 Checksums & SBOM'
+    inputs:
+      targetType: 'inline'
+      script: |
+        set -euo pipefail
+        mkdir -p "${{ parameters.sbomOutputDir }}"
+
+        cat <<EOF > "${{ parameters.sbomOutputDir }}/release-manifest.json"
+        {
+          "buildId": "$(Build.BuildId)",
+          "buildNumber": "$(Build.BuildNumber)",
+          "commitSha": "$(Build.SourceVersion)",
+          "sourceBranch": "$(Build.SourceBranch)",
+          "pipeline": "$(Build.DefinitionName)",
+          "generatedUtc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        }
+        EOF
+
+        # Generate SHA256 checksums across all staged artifacts
+        (
+          cd "${{ parameters.artifactStagingRoot }}"
+          find . -type f ! -path "./sbom/checksums.sha256" -print0 | sort -z | xargs -0 sha256sum \
+            > "${{ parameters.sbomOutputDir }}/checksums.sha256"
+        )
+
+        # Generate lightweight CycloneDX 1.5 JSON SBOM inventory (overridable by syft/trivy in enterprise pools)
+        cat <<EOF > "${{ parameters.sbomOutputDir }}/ebdp-sbom.cdx.json"
+        {
+          "bomFormat": "CycloneDX",
+          "specVersion": "1.5",
+          "version": 1,
+          "metadata": {
+            "component": {
+              "type": "application",
+              "name": "enterprise-banking-data-platform",
+              "version": "$(Build.BuildNumber)"
+            }
+          },
+          "components": [
+            { "type": "library", "name": "Microsoft.Build.Sql", "version": "0.1.19-preview" },
+            { "type": "application", "name": "terraform", "version": "1.10.0" },
+            { "type": "library", "name": "azurerm", "version": "~> 3.110" }
+          ]
+        }
+        EOF
+        echo "Generated SBOM & SHA256 manifest in ${{ parameters.sbomOutputDir }}"

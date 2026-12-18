@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workflowName": {
+      "value": "logic-ebdp-uat-consumption-notifier"
+    },
+    "location": {
+      "value": "uksouth"
+    },
+    "environment": {
+      "value": "uat"
+    },
+    "teamsWebhookUrl": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000001003/resourceGroups/rg-ebdp-uat-uksouth/providers/Microsoft.KeyVault/vaults/kv-ebdp-uat-01"
+        },
+        "secretName": "ebdp-ops-webhook-url"
+      }
+    }
+  }
+}

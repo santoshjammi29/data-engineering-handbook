@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "projectFormat": "PBIP",
+  "deploymentPipelineId": "00000000-0000-0000-0000-000000000901",
+  "semanticModelName": "EBDP-Treasury-Ledger-Model",
+  "environments": {
+    "dev": {
+      "workspaceId": "00000000-0000-0000-0000-000000000201",
+      "workspaceName": "pbi-ebdp-dev-banking",
+      "stageOrder": 0,
+      "xmlaEndpoint": "powerbi://api.powerbi.com/v1.0/myorg/pbi-ebdp-dev-banking",
+      "sqlServer": "sql-ebdp-dev-01.database.windows.net",
+      "sqlDatabase": "EnterpriseBankingDwh",
+      "gatewayId": "00000000-0000-0000-0000-000000000301",
+      "triggerPostDeployRefresh": true
+    },
+    "test": {
+      "workspaceId": "00000000-0000-0000-0000-000000000202",
+      "workspaceName": "pbi-ebdp-test-banking",
+      "stageOrder": 1,
+      "xmlaEndpoint": "powerbi://api.powerbi.com/v1.0/myorg/pbi-ebdp-test-banking",
+      "sqlServer": "sql-ebdp-test-01.database.windows.net",
+      "sqlDatabase": "EnterpriseBankingDwh",
+      "gatewayId": "00000000-0000-0000-0000-000000000302",
+      "triggerPostDeployRefresh": true
+    },
+    "sit": {
+      "workspaceId": "00000000-0000-0000-0000-000000000205",
+      "workspaceName": "pbi-ebdp-sit-banking",
+      "stageOrder": 2,
+      "xmlaEndpoint": "powerbi://api.powerbi.com/v1.0/myorg/pbi-ebdp-sit-banking",
+      "sqlServer": "sql-ebdp-sit-01.database.windows.net",
+      "sqlDatabase": "EnterpriseBankingDwh",
+      "gatewayId": "00000000-0000-0000-0000-000000000305",
+      "triggerPostDeployRefresh": true
+    },
+    "uat": {
+      "workspaceId": "00000000-0000-0000-0000-000000000203",
+      "workspaceName": "pbi-ebdp-uat-banking",
+      "stageOrder": 3,
+      "xmlaEndpoint": "powerbi://api.powerbi.com/v1.0/myorg/pbi-ebdp-uat-banking",
+      "sqlServer": "sql-ebdp-uat-01.database.windows.net",
+      "sqlDatabase": "EnterpriseBankingDwh",
+      "gatewayId": "00000000-0000-0000-0000-000000000303",
+      "triggerPostDeployRefresh": true
+    },
+    "prod": {
+      "workspaceId": "00000000-0000-0000-0000-000000000204",
+      "workspaceName": "pbi-ebdp-prod-banking",
+      "stageOrder": 4,
+      "xmlaEndpoint": "powerbi://api.powerbi.com/v1.0/myorg/pbi-ebdp-prod-banking",
+      "sqlServer": "sql-ebdp-prod-01.database.windows.net",
+      "sqlDatabase": "EnterpriseBankingDwh",
+      "gatewayId": "00000000-0000-0000-0000-000000000304",
+      "triggerPostDeployRefresh": true
+    }
+  }
+}

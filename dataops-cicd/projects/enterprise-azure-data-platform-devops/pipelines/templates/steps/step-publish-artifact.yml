@@ -1,0 +1,15 @@
+# Step Template: Publish immutable Pipeline Artifact with explicit artifact name
+
+parameters:
+  - name: targetPath
+    type: string
+  - name: artifactName
+    type: string
+
+steps:
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish Immutable Artifact (${{ parameters.artifactName }})'
+    inputs:
+      targetPath: '${{ parameters.targetPath }}'
+      artifact: '${{ parameters.artifactName }}'
+      publishLocation: 'pipeline'

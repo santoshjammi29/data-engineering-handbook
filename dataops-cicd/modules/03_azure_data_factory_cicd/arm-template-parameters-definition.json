@@ -1,0 +1,68 @@
+{
+  "Microsoft.DataFactory/factories": {
+    "properties": {
+      "globalParameters": {
+        "*": {
+          "value": "="
+        }
+      }
+    }
+  },
+  "Microsoft.DataFactory/factories/linkedServices": {
+    "*": {
+      "properties": {
+        "typeProperties": {
+          "url": "=",
+          "baseUrl": "=",
+          "domain": "=",
+          "existingClusterId": "=",
+          "accountName": "=",
+          "server": "=",
+          "database": "=",
+          "serviceEndpoint": "=",
+          "resourceId": "=",
+          "workspaceResourceId": "="
+        }
+      }
+    },
+    "AzureKeyVault": {
+      "properties": {
+        "typeProperties": {
+          "baseUrl": "="
+        }
+      }
+    },
+    "AzureBlobFS": {
+      "properties": {
+        "typeProperties": {
+          "url": "="
+        }
+      }
+    }
+  },
+  "Microsoft.DataFactory/factories/integrationRuntimes": {
+    "*": {
+      "properties": {
+        "typeProperties": {
+          "linkedInfo": {
+            "resourceId": "="
+          }
+        }
+      }
+    }
+  },
+  "Microsoft.DataFactory/factories/triggers": {
+    "*": {
+      "properties": {
+        "typeProperties": {
+          "scope": "=",
+          "recurrence": {
+            "frequency": "=",
+            "interval": "=",
+            "startTime": "="
+          }
+        }
+      }
+    }
+  }
+}

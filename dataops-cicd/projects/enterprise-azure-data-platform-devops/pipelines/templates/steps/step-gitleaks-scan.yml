@@ -1,0 +1,36 @@
+# Step Template: Gitleaks Secret Scanning (PR diff or full-history scan)
+# Uses pinned gitleaks CLI release and repository .gitleaks.toml allowlist policy.
+
+parameters:
+  - name: gitleaksVersion
+    type: string
+    default: '8.21.2'
+  - name: scanHistory
+    type: boolean
+    default: false
+  - name: configPath
+    type: string
+    default: '.gitleaks.toml'
+
+steps:
+  - task: Bash@3
+    displayName: 'Gitleaks Secret Scan (History=${{ parameters.scanHistory }})'
+    inputs:
+      targetType: 'inline'
+      script: |
+        set -euo pipefail
+        if ! command -v gitleaks >/dev/null 2>&1; then
+          VER="${{ parameters.gitleaksVersion }}"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          chmod +x /tmp/gitleaks
+          GITLEAKS_BIN="/tmp/gitleaks"
+        else
+          GITLEAKS_BIN="$(command -v gitleaks)"
+        fi
+
+        if [ "${{ parameters.scanHistory }}" = "True" ] || [ "${{ parameters.scanHistory }}" = "true" ]; then
+          "$GITLEAKS_BIN" git --config "${{ parameters.configPath }}" --redact --verbose
+        else
+          "$GITLEAKS_BIN" dir --config "${{ parameters.configPath }}" --redact --verbose .
+        fi

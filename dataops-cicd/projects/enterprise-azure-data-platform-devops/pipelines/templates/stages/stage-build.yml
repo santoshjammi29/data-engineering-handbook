@@ -1,0 +1,47 @@
+# Stage Template: Build Once & Package Immutable Artifacts + SBOM + SHA256 Checksums
+# Purpose: Compiles .sqlproj -> .dacpac once, packages platform bundle, and emits CycloneDX SBOM.
+# Calls: job-sql-build.yml, job-package-artifacts.yml
+
+parameters:
+  - name: projectRoot
+    type: string
+  - name: dependsOnStage
+    type: string
+    default: 'Security_Validation'
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+  - name: dotnetSdkVersion
+    type: string
+    default: '8.0.x'
+  - name: dacpacArtifactName
+    type: string
+    default: 'ebdp-dacpac'
+  - name: platformArtifactName
+    type: string
+    default: 'ebdp-platform-bundle'
+  - name: sbomArtifactName
+    type: string
+    default: 'ebdp-sbom-attestation'
+
+stages:
+  - stage: Build_Immutable_Artifacts
+    displayName: 'Build Once: DACPAC, Platform Bundle & SBOM'
+    dependsOn: ${{ parameters.dependsOnStage }}
+    jobs:
+      - template: ../jobs/job-sql-build.yml
+        parameters:
+          projectRoot: ${{ parameters.projectRoot }}
+          vmImageName: ${{ parameters.vmImageName }}
+          dotnetSdkVersion: ${{ parameters.dotnetSdkVersion }}
+          dacpacArtifactName: ${{ parameters.dacpacArtifactName }}
+          publishArtifact: true
+
+      - template: ../jobs/job-package-artifacts.yml
+        parameters:
+          projectRoot: ${{ parameters.projectRoot }}
+          vmImageName: ${{ parameters.vmImageName }}
+          platformArtifactName: ${{ parameters.platformArtifactName }}
+          sbomArtifactName: ${{ parameters.sbomArtifactName }}
+          dependsOnJobs:
+            - Sql_Build

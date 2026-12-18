@@ -1,0 +1,71 @@
+# Job Template: SAST / SCA / Dependency & IaC Security Scans (Checkmarx One & Snyk)
+# Called by: stage-security-validation.yml
+
+parameters:
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+  - name: enableCheckmarx
+    type: boolean
+    default: false
+  - name: checkmarxServiceConnection
+    type: string
+    default: 'sc-checkmarx-one-ebdp'
+  - name: checkmarxProjectName
+    type: string
+    default: 'ebdp-enterprise-data-platform'
+  - name: enableSnyk
+    type: boolean
+    default: false
+  - name: snykServiceConnection
+    type: string
+    default: 'sc-snyk-ebdp'
+  - name: snykOrg
+    type: string
+    default: 'finbank-dataops-org'
+  - name: enableFortify
+    type: boolean
+    default: false
+  - name: enableTruffleHogVerified
+    type: boolean
+    default: false
+  - name: enableTrivy
+    type: boolean
+    default: false
+
+jobs:
+  - job: Dependency_And_SAST_Scan
+    displayName: 'SAST, SCA, Secret & IaC Security Gate (Fortify / Checkmarx / Snyk / Trivy)'
+    pool:
+      vmImage: ${{ parameters.vmImageName }}
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - template: ../steps/step-secret-scanners.yml
+        parameters:
+          scanHistory: false
+          enableTruffleHogVerified: ${{ parameters.enableTruffleHogVerified }}
+
+      - template: ../steps/step-fortify-scan.yml
+        parameters:
+          enableFortify: ${{ parameters.enableFortify }}
+
+      - template: ../steps/step-checkmarx-scan.yml
+        parameters:
+          enableCheckmarx: ${{ parameters.enableCheckmarx }}
+          serviceConnection: ${{ parameters.checkmarxServiceConnection }}
+          projectName: ${{ parameters.checkmarxProjectName }}
+
+      - template: ../steps/step-snyk-scan.yml
+        parameters:
+          enableSnyk: ${{ parameters.enableSnyk }}
+          serviceConnection: ${{ parameters.snykServiceConnection }}
+          snykOrg: ${{ parameters.snykOrg }}
+          testType: 'app'
+          severityThreshold: 'high'
+          failOnIssues: true
+
+      - template: ../steps/step-iac-policy-scan.yml
+        parameters:
+          enableTrivy: ${{ parameters.enableTrivy }}

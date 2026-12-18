@@ -1,0 +1,57 @@
+# Job Template: Stage Immutable Platform Bundle, Generate Release Manifest + SBOM & Publish Artifacts
+# Called by: stage-build.yml
+
+parameters:
+  - name: projectRoot
+    type: string
+  - name: vmImageName
+    type: string
+    default: 'ubuntu-24.04'
+  - name: platformArtifactName
+    type: string
+    default: 'ebdp-platform-bundle'
+  - name: sbomArtifactName
+    type: string
+    default: 'ebdp-sbom-attestation'
+  - name: dependsOnJobs
+    type: object
+    default:
+      - Sql_Build
+
+jobs:
+  - job: Package_Artifacts
+    displayName: 'Package Immutable Bundle, SBOM & Checksums'
+    dependsOn: ${{ parameters.dependsOnJobs }}
+    pool:
+      vmImage: ${{ parameters.vmImageName }}
+    steps:
+      - checkout: self
+        fetchDepth: 1
+
+      - task: CopyFiles@2
+        displayName: 'Stage Terraform, SQL Profiles, ADF, Logic Apps, DABs/PowerBI & Scripts'
+        inputs:
+          SourceFolder: '${{ parameters.projectRoot }}'
+          Contents: |
+            infra/terraform/**
+            sql/EnterpriseBankingDwh/PublishProfiles/**
+            adf/**
+            logicapps/**
+            databricks-fabric/**
+            scripts/**
+          TargetFolder: '$(Build.ArtifactStagingDirectory)/platform-bundle'
+
+      - template: ../steps/step-generate-release-manifest.yml
+        parameters:
+          artifactStagingRoot: '$(Build.ArtifactStagingDirectory)'
+          sbomOutputDir: '$(Build.ArtifactStagingDirectory)/sbom'
+
+      - template: ../steps/step-publish-artifact.yml
+        parameters:
+          targetPath: '$(Build.ArtifactStagingDirectory)/platform-bundle'
+          artifactName: '${{ parameters.platformArtifactName }}'
+
+      - template: ../steps/step-publish-artifact.yml
+        parameters:
+          targetPath: '$(Build.ArtifactStagingDirectory)/sbom'
+          artifactName: '${{ parameters.sbomArtifactName }}'

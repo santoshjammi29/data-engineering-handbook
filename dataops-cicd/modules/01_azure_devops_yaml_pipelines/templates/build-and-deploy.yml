@@ -1,0 +1,67 @@
+# Reusable Azure Pipelines Stage Template: Environment-Gated Artifact Deployment
+# Consumed by: ../azure-pipelines.yml
+# Enforces: checkout: none, DownloadPipelineArtifact@2, and Environment-scoped deployment jobs
+
+parameters:
+  - name: stageName
+    type: string
+  - name: stageDisplayName
+    type: string
+  - name: dependsOnStage
+    type: string
+  - name: conditionExpression
+    type: string
+    default: 'succeeded()'
+  - name: environmentName
+    type: string
+  - name: azureServiceConnection
+    type: string
+  - name: resourceGroupName
+    type: string
+  - name: artifactName
+    type: string
+  - name: agentPoolImage
+    type: string
+    default: 'ubuntu-22.04'
+
+stages:
+  - stage: ${{ parameters.stageName }}
+    displayName: ${{ parameters.stageDisplayName }}
+    dependsOn: ${{ parameters.dependsOnStage }}
+    condition: ${{ parameters.conditionExpression }}
+    jobs:
+      - deployment: DeployPlatformWorkload
+        displayName: 'Deploy Artifact to ${{ parameters.environmentName }}'
+        pool:
+          vmImage: ${{ parameters.agentPoolImage }}
+        environment: ${{ parameters.environmentName }}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                # Never re-checkout mutable source code in CD stages; consume only the CI artifact
+                - checkout: none
+
+                - task: DownloadPipelineArtifact@2
+                  displayName: 'Download Immutable Pipeline Artifact'
+                  inputs:
+                    buildType: 'current'
+                    artifactName: '${{ parameters.artifactName }}'
+                    targetPath: '$(Pipeline.Workspace)/drop'
+
+                - task: AzureCLI@2
+                  displayName: 'Verify Target Resource Group & Execute Deployment'
+                  inputs:
+                    azureSubscription: '${{ parameters.azureServiceConnection }}'
+                    scriptType: 'bash'
+                    scriptLocation: 'inlineScript'
+                    inlineScript: |
+                      set -euo pipefail
+                      echo "Target Environment: ${{ parameters.environmentName }}"
+                      echo "Target Resource Group: ${{ parameters.resourceGroupName }}"
+                      echo "Artifact Metadata:"
+                      cat "$(Pipeline.Workspace)/drop/manifest/release-metadata.json"
+
+                      # Validate WIF Azure context and target resource group existence
+                      az account show --query "{subscriptionId:id, tenantId:tenantId, user:user.name}" -o table
+                      az group show --name "${{ parameters.resourceGroupName }}" --query "{name:name, location:location, state:properties.provisioningState}" -o table

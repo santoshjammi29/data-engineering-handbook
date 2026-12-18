@@ -1,0 +1,55 @@
+bundle:
+  name: bdeip-banking-lakehouse
+
+variables:
+  catalog:
+    description: Unity Catalog target catalog name
+    default: dev_banking
+  schema:
+    description: Unity Catalog target schema
+    default: silver
+  service_principal_id:
+    description: Entra ID / Databricks Service Principal Application ID for prod run_as
+    default: "00000000-0000-0000-0000-000000000000"
+
+resources:
+  jobs:
+    daily_ledger_reconciliation:
+      name: "[${bundle.target}] Daily Ledger Reconciliation"
+      schedule:
+        quartz_cron_expression: "0 0 2 * * ?"
+        timezone_id: "Europe/London"
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: validate_and_reconcile
+          notebook_task:
+            notebook_path: ../../../databricks/README.md
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+          environment_key: serverless_py311
+      environments:
+        - environment_key: serverless_py311
+          spec:
+            client: "2"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: dev_banking
+
+  staging:
+    mode: production
+    variables:
+      catalog: stg_banking
+    run_as:
+      service_principal_name: ${var.service_principal_id}
+
+  prod:
+    mode: production
+    variables:
+      catalog: prod_banking
+    run_as:
+      service_principal_name: ${var.service_principal_id}
