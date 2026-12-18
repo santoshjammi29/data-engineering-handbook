@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "▶ [pre-push] Running data-engineering-handbook local CI gate..."
+
+if command -v ruff >/dev/null 2>&1; then
+  ruff check --select E,F,W,B,UP --ignore E501 .
+else
+  echo "⚠ [pre-push] ruff not found in PATH — skipping local ruff check"
+fi
+
+python3 scripts/check_invariants.py
+python3 tools/audit.py
+if ! python3 tools/counts.py --check; then
+  echo "✗ [pre-push] docs/INVENTORY.md is stale! Run: python3 tools/counts.py --write"
+  exit 1
+fi
+
+echo "✓ [pre-push] All data-engineering-handbook local CI gates passed!"
