@@ -1,4 +1,4 @@
-# Visual Architecture Whiteboards Gallery (75 Canonical Diagrams)
+# Visual Architecture Whiteboards Gallery (85 Canonical Diagrams)
 
 > **Back to Hub:** [`../../README.md`](../../README.md) · **Master Interview Bank:** [`../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)  
 > All deduplicated high-resolution `1376×768` (16:9) `.webp` engineering whiteboards live in this single root directory and are linked via relative paths across all 6 tracks.
@@ -58,11 +58,21 @@
 
 ---
 
-## 3. SQL, dbt & Data Modeling (7)
+## 3. SQL, dbt & Data Modeling (17)
 
 | Diagram | File | Related Track |
 | :--- | :--- | :--- |
 | **SQL Server Query Engine Optimization** | [`sql_server_query_engine_optimization.webp`](sql_server_query_engine_optimization.webp) | [SQL](../../sql/README.md) |
+| **Azure SQL Deployment Models & Service Tiers** | [`azure_sql_service_tiers_architecture.webp`](azure_sql_service_tiers_architecture.webp) | [SQL](../../sql/README.md) · [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Azure SQL HA/DR, Auto-Failover Groups & CAP** | [`azure_sql_hadr_geo_replication_cap.webp`](azure_sql_hadr_geo_replication_cap.webp) | [SQL](../../sql/README.md) · [System Design](../../data-system-design/README.md) |
+| **CAP & PACELC Theorem: SQL Trade-Offs** | [`cap_pacelc_sql_distributed_tradeoffs.webp`](cap_pacelc_sql_distributed_tradeoffs.webp) | [System Design](../../data-system-design/README.md) · [SQL](../../sql/README.md) |
+| **T-SQL Isolation Levels, Locking & MVCC** | [`tsql_isolation_levels_mvcc_locking.webp`](tsql_isolation_levels_mvcc_locking.webp) | [SQL](../../sql/README.md) |
+| **T-SQL Blocking Chains & Deadlock Triage** | [`tsql_deadlocks_blocking_triage_map.webp`](tsql_deadlocks_blocking_triage_map.webp) | [SQL](../../sql/README.md) |
+| **T-SQL Indexing Internals & SARGability** | [`tsql_indexing_internals_sargability.webp`](tsql_indexing_internals_sargability.webp) | [SQL](../../sql/README.md) |
+| **T-SQL Parameter Sniffing & Azure SQL IQP** | [`tsql_parameter_sniffing_plan_cache_iqp.webp`](tsql_parameter_sniffing_plan_cache_iqp.webp) | [SQL](../../sql/README.md) |
+| **T-SQL Physical Joins, Memory Grants & TempDB** | [`tsql_query_tuning_joins_tempdb_spills.webp`](tsql_query_tuning_joins_tempdb_spills.webp) | [SQL](../../sql/README.md) |
+| **Azure SQL Zero-Trust Security & Ledger** | [`azure_sql_security_zero_trust_governance.webp`](azure_sql_security_zero_trust_governance.webp) | [Security](../../dataops-cicd/security/README.md) · [SQL](../../sql/README.md) |
+| **Tough T-SQL & Azure SQL Interview Patterns** | [`tsql_architect_interview_patterns_cheatsheet.webp`](tsql_architect_interview_patterns_cheatsheet.webp) | [SQL](../../sql/README.md) · [Interview Prep](../../data-system-design/interview-preparation/README.md) |
 | **dbt Analytics Engineering DAG** | [`dbt_analytics_engineering_dag.webp`](dbt_analytics_engineering_dag.webp) | [dbt](../../sql/dbt/README.md) |
 | **SCD Types in the Lakehouse (Type 1–6)** | [`scd_types_lakehouse.webp`](scd_types_lakehouse.webp) | [SQL](../../sql/README.md) · [dbt](../../sql/dbt/README.md) |
 | **Kimball Dimensional Star Schema** | [`kimball_dimensional_star_schema.webp`](kimball_dimensional_star_schema.webp) | [System Design](../../data-system-design/README.md) |
