@@ -1,0 +1,26 @@
+version: 2
+
+dependencies:
+  - name: sales_producer
+    project: sales_producer
+    version: ">=1.0.0"
+
+models:
+  - name: rpt_daily_revenue
+    description: "Consumer revenue summary built from public sales_producer.fct_orders (v1)."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: order_date
+        data_type: date
+        constraints:
+          - type: not_null
+      - name: daily_revenue_eur
+        data_type: decimal(18, 2)
+        constraints:
+          - type: not_null
+      - name: order_count
+        data_type: bigint
+        constraints:
+          - type: not_null

@@ -1,0 +1,15 @@
+table DimDate
+	dataCategory: Time
+
+	column date_key
+		dataType: dateTime
+		isKey
+		summarizeBy: none
+
+	column year
+		dataType: int64
+		summarizeBy: none
+
+	column month_name
+		dataType: string
+		summarizeBy: none

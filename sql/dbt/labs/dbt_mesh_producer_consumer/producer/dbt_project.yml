@@ -1,0 +1,14 @@
+name: 'sales_producer'
+version: '1.0.0'
+config-version: 2
+profile: 'duckdb_mesh'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  sales_producer:
+    marts:
+      +materialized: table
+      +access: private

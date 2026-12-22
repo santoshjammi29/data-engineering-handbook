@@ -1,0 +1,36 @@
+table FactOrders
+	measure 'Total Revenue EUR' = SUM(FactOrders[net_amount_eur])
+		formatString: "€#,0.00"
+		displayFolder: Revenue
+
+	measure 'Order Count' = DISTINCTCOUNT(FactOrders[order_id])
+		formatString: "#,0"
+		displayFolder: Volume
+
+	measure 'Avg Order Value' = DIVIDE([Total Revenue EUR], [Order Count], 0)
+		formatString: "€#,0.00"
+		displayFolder: Revenue
+
+	column order_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+
+	column order_date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+
+	column region_code
+		dataType: string
+		summarizeBy: none
+
+	column owner_email
+		dataType: string
+		isHidden
+		summarizeBy: none
+
+	column net_amount_eur
+		dataType: decimal
+		isHidden
+		summarizeBy: none

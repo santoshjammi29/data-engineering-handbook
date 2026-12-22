@@ -1,0 +1,4 @@
+role RegionAccess
+	modelPermission: read
+
+	tablePermission FactOrders = [owner_email] = USERPRINCIPALNAME()

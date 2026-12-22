@@ -1,0 +1,5 @@
+relationship FactOrders_OrderDate_DimDate
+	fromColumn: FactOrders.order_date
+	toColumn: DimDate.date_key
+	crossFilteringBehavior: oneDirection
+	cardinality: manyToOne
