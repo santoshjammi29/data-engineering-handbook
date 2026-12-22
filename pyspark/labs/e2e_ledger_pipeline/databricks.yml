@@ -1,0 +1,18 @@
+bundle:
+  name: pyspark-e2e-ledger-pipeline
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-dev.azuredatabricks.net
+  staging:
+    workspace:
+      host: https://adb-staging.azuredatabricks.net
+  prod:
+    mode: production
+    run_as:
+      service_principal_name: sp-pyspark-ledger-prod
+    workspace:
+      host: https://adb-prod.azuredatabricks.net
