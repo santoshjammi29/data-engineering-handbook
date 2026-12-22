@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Exact-grain order fact table (one row per order_id).
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: order_id
+        data_type: integer
+        tests: [not_null, unique]
+      - name: customer_id
+        data_type: varchar
+        tests: [not_null]
+      - name: amount_eur
+        data_type: double
+        tests: [not_null]
+      - name: order_ts
+        data_type: timestamp
+        tests: [not_null]

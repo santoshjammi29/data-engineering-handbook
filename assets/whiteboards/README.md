@@ -111,10 +111,14 @@
 
 ---
 
-## 6. DevOps, DevSecOps, Ansible, Cloud Security & Azure/Fabric (14)
+## 6. DevOps, DevSecOps, Ansible, Cloud Security & Azure/Fabric (18)
 
 | Diagram | File | Related Track |
 | :--- | :--- | :--- |
+| **Git Internals & Automated Bisect Workflow** | [`git_internals_bisect_workflow.webp`](git_internals_bisect_workflow.webp) | [DataOps CI/CD](../../dataops-cicd/banking-core-infrastructure/coding/README.md) |
+| **Git Worktrees & Safe Branching Strategy** | [`git_worktrees_branching_strategy.webp`](git_worktrees_branching_strategy.webp) | [DataOps CI/CD](../../dataops-cicd/banking-core-infrastructure/coding/README.md) |
+| **dbt Mesh, Microbatch & Data Contracts** | [`dbt_mesh_microbatch_contracts.webp`](dbt_mesh_microbatch_contracts.webp) | [dbt Handbook](../../sql/dbt/README.md) |
+| **Data Contracts & Safe Schema Evolution** | [`data_contracts_schema_evolution.webp`](data_contracts_schema_evolution.webp) | [DataOps CI/CD](../../dataops-cicd/README.md) |
 | **5-Step Beginner-to-Prod DataOps & DevSecOps Lifecycle** | [`beginner_to_prod_dataops_lifecycle.webp`](beginner_to_prod_dataops_lifecycle.webp) | [DataOps CI/CD](../../dataops-cicd/README.md) |
 | **Enterprise DevSecOps Quality Gates Pipeline** | [`enterprise_devsecops_scanner_pipeline.webp`](enterprise_devsecops_scanner_pipeline.webp) | [DataOps CI/CD](../../dataops-cicd/modules/11_enterprise_devsecops_and_security_gates/README.md) |
 | **4-Layer Secret Scanning & Incident Lifecycle** | [`secret_scanning_defense_in_depth.webp`](secret_scanning_defense_in_depth.webp) | [DataOps CI/CD](../../dataops-cicd/modules/11_enterprise_devsecops_and_security_gates/README.md) |

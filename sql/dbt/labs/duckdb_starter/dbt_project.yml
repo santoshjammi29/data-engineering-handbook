@@ -1,0 +1,14 @@
+name: deh_dbt_duckdb_starter
+version: "1.0.0"
+config-version: 2
+profile: deh_duckdb
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  deh_dbt_duckdb_starter:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
