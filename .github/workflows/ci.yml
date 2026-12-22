@@ -47,6 +47,22 @@ jobs:
           python3 tools/audit.py
           python3 tools/counts.py --check
 
+      - name: Run Phase 1 Lab Validators & Benchmarks
+        run: |
+          python3 sql/dbt/labs/dbt_mesh_producer_consumer/verify_mesh.py
+          python3 databricks/azure-reference/labs/powerbi_pbip_tmdl/verify_tmdl.py
+          python3 dataops-cicd/exercises/terraform_lakehouse_starter/validate_iac.py
+          python3 data-system-design/streaming/labs/pyiceberg_vs_delta_benchmark.py
+
+      - name: Lint Shell Scripts (shellcheck)
+        run: |
+          if command -v shellcheck >/dev/null 2>&1; then
+            mapfile -t sh_files < <(git ls-files '*.sh')
+            if [ "${#sh_files[@]}" -gt 0 ]; then
+              shellcheck --severity=error "${sh_files[@]}"
+            fi
+          fi
+
       - name: Run Stdlib Track Test Suites (Parallel)
         run: |
           set -u
