@@ -51,6 +51,8 @@ jobs:
         run: |
           python3 sql/dbt/labs/dbt_mesh_producer_consumer/verify_mesh.py
           python3 databricks/azure-reference/labs/powerbi_pbip_tmdl/verify_tmdl.py
+          python3 databricks/azure-reference/labs/fabric_onelake_shortcuts_cu_lab/verify_fabric_onelake.py
+          python3 databricks/azure-reference/labs/powerbi_vertipaq_dax_lab/verify_vertipaq_dax.py
           python3 dataops-cicd/exercises/terraform_lakehouse_starter/validate_iac.py
           python3 data-system-design/streaming/labs/pyiceberg_vs_delta_benchmark.py
 

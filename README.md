@@ -7,7 +7,7 @@
 [![Monorepo CI](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/ci.yml)
 [![Security](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/security.yml/badge.svg)](https://github.com/santoshjammi29/data-engineering-handbook/actions/workflows/security.yml)
 [![Companion Site](https://img.shields.io/badge/Web_Portal-moderndataengineer.uk-0ea5e9?style=flat-square)](https://moderndataengineer.uk)
-[![Files](https://img.shields.io/badge/Tracked_Files-2%2C000-10b981?style=flat-square)](docs/INVENTORY.md)
+[![Files](https://img.shields.io/badge/Tracked_Files-2%2C004-10b981?style=flat-square)](docs/INVENTORY.md)
 [![Whiteboards](https://img.shields.io/badge/Whiteboards-95-6366f1?style=flat-square)](assets/whiteboards/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)](LICENSE)
 
@@ -30,7 +30,7 @@
 
 ```mermaid
 flowchart LR
-  HB["data-engineering-handbook (2,000 files · 6 tracks)"] --> WB["95 Synced Architecture Whiteboards"]
+  HB["data-engineering-handbook (2,004 files · 6 tracks)"] --> WB["95 Synced Architecture Whiteboards"]
   HB --> MDE["moderndataengineer.uk (Interactive Portal · 24 Hubs · 11 Labs)"]
   HB --> PRO["SantoshJammiProfile (9 Role PDFs · 8 Case Studies)"]
 ```
@@ -59,7 +59,7 @@ flowchart LR
 | Track / Sub-Track | Reading Guide | Interview Prep | Visual Diagrams | Core Focus |
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Databricks & Lakehouse** | [Guide](databricks/README.md) | [Staff Q&A](databricks/interview/04_staff_and_principal_lakehouse_architect.md) · [Flashcards](databricks/interview/05_flashcards_deck_50.md) | [Diagrams](databricks/docs/whiteboards/index.md) | 105 recipes, Delta 3.x, Unity Catalog, Lakeflow DLT, Photon, DABs, FinOps |
-| ↳ Azure & Fabric Reference | [Guide](databricks/azure-reference/README.md) | [Staff Q&A](databricks/azure-reference/interview/04_staff_and_principal_solutions_architect.md) · [Flashcards](databricks/azure-reference/interview/05_flashcards_deck_50.md) | [Diagrams](databricks/azure-reference/docs/whiteboard_diagrams/README.md) | ADLS Gen2, ADF, Synapse, Fabric OneLake, Direct Lake, Power BI PBIP/TMDL |
+| ↳ Azure & Fabric Reference | [Guide](databricks/azure-reference/README.md) | [Staff Q&A](databricks/azure-reference/interview/04_staff_and_principal_solutions_architect.md) · [Flashcards](databricks/azure-reference/interview/05_flashcards_deck_50.md) | [Diagrams](databricks/azure-reference/docs/whiteboard_diagrams/README.md) | ADLS Gen2, ADF, Synapse, Fabric OneLake/CU labs, Power BI VertiPaq/DAX & PBIP/TMDL |
 | ↳ Production Blueprints | [Guide](databricks/projects/blueprints/README.md) | [Defense Guide](databricks/projects/blueprints/README.md) | [Diagrams](assets/whiteboards/README.md#1-databricks-delta-lake--lakehouse) | Retail Lakehouse, Real-Time Payments Fraud/AML, Warehouse Cutover |
 | ↳ Banking Risk & ALM | [Guide](databricks/projects/banking-risk/README.md) | [Defense Guide](databricks/projects/banking-risk/README.md) | [BCBS 239](assets/whiteboards/banking_risk_alm_bcbs239_architecture.webp) | BCBS 239 lineage governance, IFRS 9 ECL staging, IRRBB shocks |
 | **2. PySpark & Spark Internals** | [Guide](pyspark/README.md) | [Staff Q&A](pyspark/interview/04_staff_and_principal_spark_architect.md) · [Flashcards](pyspark/interview/05_flashcards_deck_50.md) | [Diagrams](pyspark/docs/whiteboard_diagrams/README.md) | 105 recipes, 3 E2E labs, Security/DABs/FinOps, 3 cheat sheets, Runbook 07 |
@@ -84,6 +84,8 @@ cd data-engineering-handbook
 # Verify Phase 1 stdlib labs (zero external dependencies)
 python3 sql/dbt/labs/dbt_mesh_producer_consumer/verify_mesh.py
 python3 databricks/azure-reference/labs/powerbi_pbip_tmdl/verify_tmdl.py
+python3 databricks/azure-reference/labs/fabric_onelake_shortcuts_cu_lab/verify_fabric_onelake.py
+python3 databricks/azure-reference/labs/powerbi_vertipaq_dax_lab/verify_vertipaq_dax.py
 python3 dataops-cicd/exercises/terraform_lakehouse_starter/validate_iac.py
 python3 data-system-design/streaming/labs/pyiceberg_vs_delta_benchmark.py
 

@@ -11,6 +11,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
+import tests.test_fabric_powerbi_star_schema as t_fabric  # noqa: E402
 import tests.test_runbooks_and_architectures as t_arch  # noqa: E402
 
 def run_module_tests(module, base_dir):
@@ -47,7 +48,7 @@ def main():
     total_failed = 0
     all_errors = []
 
-    for mod in [t_arch]:
+    for mod in [t_arch, t_fabric]:
         p, f, errs = run_module_tests(mod, BASE_DIR)
         total_passed += p
         total_failed += f

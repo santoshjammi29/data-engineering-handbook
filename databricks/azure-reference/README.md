@@ -34,6 +34,9 @@
 | [Choose a service](cheatsheets/decision-matrices.md) | Compare options for compute, storage, and connectivity. |
 | [Troubleshoot private connectivity](runbooks/02_vnet_peering_and_private_endpoint_dns_failures.md) | Trace DNS resolution and network paths before changing access rules. |
 | [Plan a landing zone](architectures/enterprise-landing-zone-hub-spoke.md) | Review network, identity, and subscription boundaries. |
+| [Verify Fabric OneLake & CU smoothing](labs/fabric_onelake_shortcuts_cu_lab/README.md) | Validate shortcut bindings, Direct Lake guardrails, and 24h CU debt. |
+| [Verify Power BI VertiPaq & DAX](labs/powerbi_vertipaq_dax_lab/README.md) | Model VertiPaq RLE/dictionary footprint, DAX grain/TREATAS, and query folding. |
+| [Inspect PBIP / TMDL semantic model](labs/powerbi_pbip_tmdl/README.md) | Check Git-friendly TMDL star schema, explicit measures, and RLS. |
 
 ## 🌐 Interactive Version
 
