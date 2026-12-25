@@ -94,7 +94,13 @@ class TestFraudAlertEgressIdempotency(unittest.TestCase):
         """Egress handler must not call df.collect() or synchronous smtplib in foreachBatch."""
         from pathlib import Path
 
-        egress_src = Path("src/project2_realtime_fraud/alert_egress_idempotent.py").read_text(encoding="utf-8")
+        egress_path = (
+            Path(__file__).resolve().parent.parent
+            / "src"
+            / "project2_realtime_fraud"
+            / "alert_egress_idempotent.py"
+        )
+        egress_src = egress_path.read_text(encoding="utf-8")
         assert "import smtplib" not in egress_src
         assert "foreach_batch_sink" in egress_src
         assert "XXXX-XXXX-XXXX-" in egress_src
@@ -163,6 +169,21 @@ class TestFraudAlertEgressIdempotency(unittest.TestCase):
         k1 = compute_alert_dedup_key("ACC||1", "2026-11-20T12:00:00Z", "RULE")
         k2 = compute_alert_dedup_key("ACC", "1||2026-11-20T12:00:00Z", "RULE")
         assert k1 != k2
+
+    def test_dedup_key_unicode_utf8_parity(self):
+        """Non-ASCII values must be UTF-8 encoded (not \\uXXXX escaped) to match Spark to_json."""
+        import sys
+        from pathlib import Path
+
+        src_dir = Path(__file__).resolve().parent.parent / "src" / "project2_realtime_fraud"
+        if str(src_dir) not in sys.path:
+            sys.path.insert(0, str(src_dir))
+        from alert_egress_idempotent import compute_alert_dedup_key
+
+        expected_json = '["ACC_café","2026-11-20T12:00:00Z","RÈGLE_1"]'
+        expected = hashlib.sha256(expected_json.encode("utf-8")).hexdigest()
+        actual = compute_alert_dedup_key("ACC_café", "2026-11-20T12:00:00Z", "RÈGLE_1")
+        assert actual == expected
 
     def test_decoupled_consumer_replay_deduplicates_at_least_once_log(self):
         """Event Hub receives duplicates on retry; separate consumer replays log idempotently."""
