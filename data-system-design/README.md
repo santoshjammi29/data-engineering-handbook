@@ -19,6 +19,8 @@ Study a design, compare its trade-offs, then use a runbook to reason through a f
 | --- | --- |
 | **Foundations** · [Learn lakehouse design](modules/01_lakehouse_and_medallion_architecture/README.md) | Start with the write path and what each data layer guarantees. |
 | **Design** · [Choose a table format](reference/architectures/01_storage_format_tradeoff_matrix_delta_iceberg_hudi.md) | Compare formats against your write, read, and maintenance patterns. |
+| **Modeling** · [OBT vs Star Schema vs Data Vault 2.0](docs/obt_vs_star_schema_vs_data_vault.md) | Benchmarked trade-offs across storage amplification, SCD2, Genie, and Direct Lake. |
+| **Containers** · [Docker for Data Engineers Lab](labs/docker_for_data_engineers/README.md) | Multi-stage non-root Python 3.12 ETL worker + Postgres Compose stack and verifier. |
 | **Practice** · [Trace a stateful deduplication example](streaming/modules/05_state_management_and_rocksdb/src/stateful_dedup.py) | Explain which state survives between input batches. |
 | **Interview** · [Senior design questions](interview/01_senior_data_engineer.md) and [whiteboard blueprints](../docs/shared/handbook_whiteboard_blueprints.md) | Sketch a design, then defend its trade-offs. |
 | [Plan regional recovery](modules/09_multicloud_and_disaster_recovery/README.md) | Work through replication lag, recovery targets, and write ownership. |

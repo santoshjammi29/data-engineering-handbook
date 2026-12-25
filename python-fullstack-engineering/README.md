@@ -52,6 +52,7 @@ flowchart TB
 | **Governance & Banking Controls** | [`governance/README.md`](governance/README.md) | 30+ implemented controls, STRIDE threat models, data classification, risk register, compliance mapping |
 | **Infrastructure & DevSecOps** | [`infrastructure/README.md`](infrastructure/README.md) · [`devsecops/README.md`](devsecops/README.md) | Docker, Terraform, Pulumi, Kubernetes, Azure, Databricks DABs, Azure Pipelines, GitHub Actions |
 | **Architecture Docs & Diagrams** | [`docs/README.md`](docs/README.md) · [`docs/whiteboard_diagrams/README.md`](docs/whiteboard_diagrams/README.md) | 25+ architecture case studies, ADRs, cheat sheets, comparisons, and 32 architecture diagrams |
+| **Production AI, Agentic RAG & MLOps** | [`docs/ai_rag_mlops/README.md`](docs/ai_rag_mlops/README.md) | LangGraph stateful HITL, Vectorless vs Hybrid RRF, Vector DB cost math, LLM Gateways, MLflow + DVC + PSI drift |
 | **Interview Preparation** | [`interview/README.md`](interview/README.md) · [`INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) | Role-tiered Q&A (Junior → Distinguished), 200+ flashcards, coding & production scenarios, 100+ talking points |
 | **Production Runbooks** | [`runbooks/README.md`](runbooks/README.md) | 50+ incident triage and recovery runbooks |
 | **Reusable Agent Skills** | [`skills/README.md`](../agent-skills/python-fullstack/README.md) · [`AGENTS.md`](AGENTS.md) | 11 specialized skills for maintaining, reviewing, and extending the handbook |

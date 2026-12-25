@@ -1,6 +1,6 @@
 # ⚡ The SQL Handbook
 
-> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [dbt Handbook](dbt/README.md) · [Topic Index](topics/README.md)
+> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [dbt Handbook](dbt/README.md) · [Snowflake Track](snowflake/README.md) · [Topic Index](topics/README.md)
 
 Practice SQL with exercises covering query execution, windows, data modeling, and performance troubleshooting.
 
@@ -24,6 +24,8 @@ Practice SQL with exercises covering query execution, windows, data modeling, an
 | **Project** · [Build a dbt project around sources](dbt/modules/01_project_structure_and_sources/README.md) | Connect SQL models to source definitions. |
 | [Investigate a slow query](reference/runbooks/02_query_performance_and_execution_plan_tuning.md) | Read the plan and choose a change whose effect you can measure. |
 | [Browse the exercise catalog](manifest.json) | Find exercises by module, topic, and file path. |
+| **Snowflake** · [Virtual Warehouse FinOps & Dynamic Tables](snowflake/README.md) | Warehouse sizing math, Snowpipe Streaming vs Lakeflow, and runnable Snowpark + dbt lab. |
+| **OLAP Engines** · [ClickHouse Internals vs DuckDB & Trino](docs/clickhouse_olap_internals_and_duckdb_comparison.md) | `MergeTree` sparse primary index, sharding, Materialized Views vs Projections, and join memory. |
 
 <a id="find-a-topic"></a>
 

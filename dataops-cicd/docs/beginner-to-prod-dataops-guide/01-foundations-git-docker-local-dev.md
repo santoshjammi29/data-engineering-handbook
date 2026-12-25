@@ -166,4 +166,5 @@ trivy image --severity HIGH,CRITICAL --exit-code 1 dataops-worker:0.1.0
 ## 6. Continue Your Path
 
 - **Next Chapter**: [Step 02: Infrastructure as Code — Terraform, Remote State & Cloud Networking →](02-iac-terraform-and-cloud-networking.md)
+- **Hands-On Docker Bridge Lab**: [Docker for Data Engineers Lab (Multi-Stage + Compose + Pure-Stdlib Verifier)](../../../data-system-design/labs/docker_for_data_engineers/README.md)
 - **Related Hands-On Labs**: [Lab 01: Git & YAML Basics](../../exercises/lab_01_git_yaml_basics.md) · [Lab 16: Git Branching & Recovery](../../exercises/lab_16_git_branching_rebase_recovery.md) · [Lab 07: AKS GitOps, Databricks & Fabric](../../exercises/lab_07_aks_gitops_databricks_fabric.md)

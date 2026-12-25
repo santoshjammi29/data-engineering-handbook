@@ -6,7 +6,7 @@
 
 **Advanced Spark and Databricks** · [Investigate a 90% settlement overstatement](projects/settlement-lab/README.md) · [78 timestamped video exercises](projects/settlement-lab/sources.md)
 
-> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [Azure Reference](azure-reference/README.md) · [Blueprints](projects/blueprints/README.md) · [Banking Risk](projects/banking-risk/README.md)
+> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [All 58 Visual Diagrams](../assets/whiteboards/README.md) · [Azure Reference](azure-reference/README.md) · [AWS Reference](aws-reference/README.md) · [GCP Reference](gcp-reference/README.md) · [Blueprints](projects/blueprints/README.md) · [Banking Risk](projects/banking-risk/README.md)
 
 Explore Databricks recipes for Delta Lake, Unity Catalog and Lakeflow. Choose a route below based on the compute you have available. To change a recipe, start with the [generator guide](CONTRIBUTING.md).
 
@@ -23,8 +23,9 @@ Explore Databricks recipes for Delta Lake, Unity Catalog and Lakeflow. Choose a 
 
 | Level | Start here |
 | --- | --- |
-| Foundations | [Follow the recipe curriculum](docs/curriculum/index.md) · [Choose a runtime and verification tier](docs/verification.md) · [Look up Azure services](azure-reference/README.md) |
-| Implementation | [Open the split-plane architecture notebook](notebooks/01_platform_architecture_and_security/001_split_plane_cloud_architecture_control_plane_classic_compute_and_serverless_networking.py) · [Browse all notebooks](notebooks/) · [Build a retail, fraud or warehouse project](projects/blueprints/README.md) |
+| Foundations | [Follow the recipe curriculum](docs/curriculum/index.md) · [Free Edition Quickstart (with Genie)](docs/databricks_free_edition_e2e_quickstart.md) · [Choose a runtime and verification tier](docs/verification.md) · [Look up Azure services](azure-reference/README.md) |
+| Implementation | [Open the split-plane architecture notebook](notebooks/01_platform_architecture_and_security/001_split_plane_cloud_architecture_control_plane_classic_compute_and_serverless_networking.py) · [Lakeflow Designer & Declarative Streaming](docs/lakeflow_designer_declarative_streaming.md) · [Browse all notebooks](notebooks/) · [Build a retail, fraud or warehouse project](projects/blueprints/README.md) |
+| Multi-Cloud Parity | [AWS Data Engineering & DEA-C01](aws-reference/README.md) · [GCP BigQuery, Dataflow & Pub/Sub](gcp-reference/README.md) · [Databricks vs Snowflake vs Fabric](../docs/databricks_vs_snowflake_vs_fabric.md) |
 | Design and interview | [Sketch an ingestion pipeline](docs/whiteboards/02_data_pipelines_ingestion.md) · [Answer associate-level questions](interview/01_junior_and_associate_databricks_engineer.md) · [Review the flashcards](interview/05_flashcards_deck_50.md) |
 | Production | [Explore banking risk and ALM](projects/banking-risk/README.md) · [Investigate executor memory failures](reference/runbooks/01_driver_and_executor_oom_triage.md) · [Inspect CLI bundle targets](databricks.yml) |
 

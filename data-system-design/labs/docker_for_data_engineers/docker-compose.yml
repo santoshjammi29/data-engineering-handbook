@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: de_lab_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dataeng}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdev_only_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-lakehouse_local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - data_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-dataeng} -d $${POSTGRES_DB:-lakehouse_local}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+  etl-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: de_lab_etl_worker
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      TARGET_PG_HOST: postgres
+      TARGET_PG_PORT: "5432"
+      TARGET_PG_DB: ${POSTGRES_DB:-lakehouse_local}
+      ETL_OUTPUT_DIR: /var/lib/etl_output
+    volumes:
+      - etl_output:/var/lib/etl_output
+    networks:
+      - data_net
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
+volumes:
+  pgdata:
+  etl_output:
+
+networks:
+  data_net:
+    driver: bridge
