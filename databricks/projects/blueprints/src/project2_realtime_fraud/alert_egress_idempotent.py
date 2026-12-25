@@ -47,10 +47,15 @@ def mask_card_number(card_number: str | None) -> str:
 def compute_alert_dedup_key(account_id: str, event_time: str, rule_name: str) -> str:
     """Return a collision-free deterministic SHA-256 business key.
 
-    Uses canonical JSON array encoding (instead of ``||`` string concatenation)
-    so delimiter characters inside field values cannot collide.
+    Uses canonical UTF-8 JSON array encoding (instead of ``||`` string
+    concatenation) so delimiter characters inside field values cannot collide
+    and output matches Spark ``F.to_json(F.array(...))``.
     """
-    payload = json.dumps([account_id, event_time, rule_name], separators=(",", ":"))
+    payload = json.dumps(
+        [account_id, event_time, rule_name],
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
