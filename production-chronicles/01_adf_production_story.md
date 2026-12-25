@@ -2,6 +2,7 @@
 
 > **Canonical Spine:** [`00_platform_spine_and_architecture.md`](00_platform_spine_and_architecture.md) · **Parent Index:** [`README.md`](README.md)  
 > **Architecture Visual:** [ADF Hybrid Architecture](../assets/whiteboards/adf_hybrid_architecture.webp)  
+> **ADF Whiteboard Suite:** [Infra & Security](../assets/whiteboards/adf_infra_networking_security.webp) · [Config & CI/CD](../assets/whiteboards/adf_config_cicd_deployment.webp) · [Features & Patterns](../assets/whiteboards/adf_features_patterns_matrix.webp) · [Logical Flow](../assets/whiteboards/adf_logical_execution_flow.webp) · [Known Blockers & Limits](../assets/whiteboards/adf_known_blockers_service_limits.webp) · [Perf Tuning & Settings](../assets/whiteboards/adf_performance_tuning_settings.webp)  
 > **FinScale Scope:** Hybrid ingestion & control plane moving **18M–25M daily settled transactions (~140 GB/day)** across **40+ on-premises SQL Server tables and payment gateway REST APIs** into ADLS Gen2 Bronze and Azure Databricks (`adb-finscale-pay-prod-uks`).
 
 ---

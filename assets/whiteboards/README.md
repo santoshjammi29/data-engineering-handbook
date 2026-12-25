@@ -111,7 +111,7 @@
 
 ---
 
-## 6. DevOps, DevSecOps, Ansible, Cloud Security & Azure/Fabric (18)
+## 6. DevOps, DevSecOps, Ansible, Cloud Security & Azure/Fabric (24)
 
 | Diagram | File | Related Track |
 | :--- | :--- | :--- |
@@ -127,6 +127,12 @@
 | **Lakehouse Access & Masking Lifecycle** | [`lakehouse_access_masking_lifecycle_architecture.webp`](lakehouse_access_masking_lifecycle_architecture.webp) | [Security](../../dataops-cicd/security/README.md) |
 | **Lakehouse BCDR & Cross-Region Failover** | [`lakehouse_bcdr_failover_architecture.webp`](lakehouse_bcdr_failover_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
 | **Azure Data Factory (ADF) Hybrid Architecture** | [`adf_hybrid_architecture.webp`](adf_hybrid_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **ADF Infrastructure, Networking & Zero-Trust Security** | [`adf_infra_networking_security.webp`](adf_infra_networking_security.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Configuration, Git Integration & CI/CD Promotion** | [`adf_config_cicd_deployment.webp`](adf_config_cicd_deployment.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Core Features, Trigger Types & Design Patterns** | [`adf_features_patterns_matrix.webp`](adf_features_patterns_matrix.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Metadata-Driven Logical Execution Flow** | [`adf_logical_execution_flow.webp`](adf_logical_execution_flow.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Known Blockers, Hard Service Limits & Triage** | [`adf_known_blockers_service_limits.webp`](adf_known_blockers_service_limits.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Performance Tuning, Settings & Recommendations** | [`adf_performance_tuning_settings.webp`](adf_performance_tuning_settings.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
 | **Microsoft Fabric OneLake Architecture** | [`fabric_onelake_architecture.webp`](fabric_onelake_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
 | **Fabric OneLake & Direct Lake Architecture** | [`fabric_onelake_direct_lake_architecture.webp`](fabric_onelake_direct_lake_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
 | **Microsoft Purview Governance Catalog** | [`purview_governance_catalog.webp`](purview_governance_catalog.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
