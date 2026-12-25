@@ -98,3 +98,110 @@ class TestFraudAlertEgressIdempotency(unittest.TestCase):
         assert "import smtplib" not in egress_src
         assert "foreach_batch_sink" in egress_src
         assert "XXXX-XXXX-XXXX-" in egress_src
+
+    def test_post_publish_checkpoint_failure_causes_duplicate_without_ledger_and_dedups_with_ledger(self):
+        """Failure injection: publish succeeds, crash before checkpoint, microbatch retries."""
+        import sys
+        from pathlib import Path
+
+        src_dir = Path(__file__).resolve().parent.parent / "src" / "project2_realtime_fraud"
+        if str(src_dir) not in sys.path:
+            sys.path.insert(0, str(src_dir))
+        from alert_egress_idempotent import (
+            IdempotentAlertLedger,
+            publish_microbatch_with_failure_injection,
+        )
+
+        batch = [
+            {
+                "account_id": "ACC_99281",
+                "transaction_id": "TXN_77491",
+                "amount_eur": 12500.00,
+                "rule_name": "VELOCITY_BURST_5M",
+                "risk_score": 0.94,
+                "event_time": "2026-11-20T12:00:00Z",
+                "requires_sar_filing": True,
+            }
+        ]
+
+        raw_event_hub_log = []
+        ledger = IdempotentAlertLedger()
+
+        def sink_publish(partition_key: str, body: str) -> None:
+            raw_event_hub_log.append((partition_key, body))
+            ledger.ingest(partition_key, json.loads(body))
+
+        # Attempt 1: publishes to Event Hub, then crashes before checkpoint commit.
+        with self.assertRaises(RuntimeError):
+            publish_microbatch_with_failure_injection(
+                batch, sink_publish, fail_before_checkpoint=True
+            )
+
+        # Attempt 2: Spark retries the uncheckpointed microbatch from source offsets.
+        result = publish_microbatch_with_failure_injection(
+            batch, sink_publish, fail_before_checkpoint=False
+        )
+
+        assert result == {"published": 1}
+        # Event Hub itself received 2 messages (at-least-once delivery).
+        assert len(raw_event_hub_log) == 2
+        assert raw_event_hub_log[0][0] == raw_event_hub_log[1][0]
+        # Consumer-side durable ledger guaranteed 1 accepted business outcome.
+        assert len(ledger.accepted_alerts) == 1
+        assert ledger.suppressed_duplicates == 1
+
+    def test_dedup_key_resists_delimiter_collision(self):
+        """Field values containing '||' must not collide in compute_alert_dedup_key."""
+        import sys
+        from pathlib import Path
+
+        src_dir = Path(__file__).resolve().parent.parent / "src" / "project2_realtime_fraud"
+        if str(src_dir) not in sys.path:
+            sys.path.insert(0, str(src_dir))
+        from alert_egress_idempotent import compute_alert_dedup_key
+
+        k1 = compute_alert_dedup_key("ACC||1", "2026-11-20T12:00:00Z", "RULE")
+        k2 = compute_alert_dedup_key("ACC", "1||2026-11-20T12:00:00Z", "RULE")
+        assert k1 != k2
+
+    def test_decoupled_consumer_replay_deduplicates_at_least_once_log(self):
+        """Event Hub receives duplicates on retry; separate consumer replays log idempotently."""
+        import sys
+        from pathlib import Path
+
+        src_dir = Path(__file__).resolve().parent.parent / "src" / "project2_realtime_fraud"
+        if str(src_dir) not in sys.path:
+            sys.path.insert(0, str(src_dir))
+        from alert_egress_idempotent import (
+            IdempotentAlertLedger,
+            publish_microbatch_with_failure_injection,
+        )
+
+        batch = [
+            {
+                "account_id": "ACC_100",
+                "transaction_id": "TXN_100",
+                "amount_eur": 500.0,
+                "rule_name": "HIGH_VALUE",
+                "risk_score": 0.9,
+                "event_time": "2026-11-20T12:00:00Z",
+                "requires_sar_filing": False,
+            }
+        ]
+        raw_event_hub_log = []
+
+        def raw_publish(partition_key: str, body: str) -> None:
+            raw_event_hub_log.append((partition_key, body))
+
+        with self.assertRaises(RuntimeError):
+            publish_microbatch_with_failure_injection(batch, raw_publish, fail_before_checkpoint=True)
+        publish_microbatch_with_failure_injection(batch, raw_publish, fail_before_checkpoint=False)
+
+        assert len(raw_event_hub_log) == 2
+
+        consumer_ledger = IdempotentAlertLedger()
+        for key, body in raw_event_hub_log:
+            consumer_ledger.ingest(key, json.loads(body))
+
+        assert len(consumer_ledger.accepted_alerts) == 1
+        assert consumer_ledger.suppressed_duplicates == 1
