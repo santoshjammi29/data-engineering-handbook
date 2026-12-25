@@ -24,7 +24,7 @@ def test_runbooks_exist(base_dir=None):
     runbook_dir = base_dir / "reference" / "runbooks"
     assert runbook_dir.exists() and runbook_dir.is_dir()
     runbook_files = list(runbook_dir.glob("*.md"))
-    assert len(runbook_files) == 6, f"Expected 6 incident runbooks, found {len(runbook_files)}"
+    assert len(runbook_files) == 7, f"Expected 7 incident runbooks, found {len(runbook_files)}"
     for f in runbook_files:
         content = f.read_text(encoding="utf-8")
         assert len(content) > 1000, f"{f.name} is too short ({len(content)} bytes)"
