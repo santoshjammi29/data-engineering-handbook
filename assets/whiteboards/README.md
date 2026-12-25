@@ -162,3 +162,10 @@
 | **Lakehouse Zero Trust IaC: Terraform, Bicep & OIDC** | [`terraform_bicep_lakehouse_zero_trust.webp`](terraform_bicep_lakehouse_zero_trust.webp) | [IaC Starter](../../dataops-cicd/exercises/terraform_lakehouse_starter/README.md) |
 | **Cloud BCDR Resilience: Tier 0 to Tier 3 RPO / RTO Matrix** | [`bcdr_active_passive_rpo_rto_tiers.webp`](bcdr_active_passive_rpo_rto_tiers.webp) | [System Design](../../data-system-design/README.md) |
 | **Unity Catalog: RBAC, Row/Column Masking & Lineage** | [`unity_catalog_rls_cls_lineage.webp`](unity_catalog_rls_cls_lineage.webp) | [Databricks](../../databricks/README.md) |
+| **Enterprise Data Warehouse & Data Marts Topology** | [`enterprise_warehouse_and_data_marts_topology.webp`](enterprise_warehouse_and_data_marts_topology.webp) | [SQL](../../sql/README.md) · [Databricks](../../databricks/README.md) |
+| **AI Unstructured Ingestion, Chunking & Hybrid Search** | [`ai_unstructured_chunking_hybrid_search.webp`](ai_unstructured_chunking_hybrid_search.webp) | [Databricks](../../databricks/README.md) |
+| **LLM Gateways, Guardrails, Evals & Observability** | [`llm_evals_guardrails_observability.webp`](llm_evals_guardrails_observability.webp) | [Security](../../dataops-cicd/security/README.md) · [Databricks](../../databricks/README.md) |
+| **MLOps Lifecycle: Feature Store, Registry & Drift** | [`mlops_feature_store_drift_lifecycle.webp`](mlops_feature_store_drift_lifecycle.webp) | [Databricks](../../databricks/README.md) |
+| **Databricks Serverless SQL Warehouse (DBSQL) Internals** | [`databricks_serverless_sql_warehouse_dbsql.webp`](databricks_serverless_sql_warehouse_dbsql.webp) | [Databricks](../../databricks/README.md) |
+| **Databricks Lakeflow, Metric Views & AI/BI Genie** | [`databricks_lakeflow_genie_metric_views.webp`](databricks_lakeflow_genie_metric_views.webp) | [Databricks](../../databricks/README.md) |
+| **Microsoft Fabric: Eventstream, Eventhouse & Mirroring** | [`fabric_realtime_eventstream_mirroring.webp`](fabric_realtime_eventstream_mirroring.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
