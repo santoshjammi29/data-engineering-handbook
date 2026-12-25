@@ -169,3 +169,5 @@
 | **Databricks Serverless SQL Warehouse (DBSQL) Internals** | [`databricks_serverless_sql_warehouse_dbsql.webp`](databricks_serverless_sql_warehouse_dbsql.webp) | [Databricks](../../databricks/README.md) |
 | **Databricks Lakeflow, Metric Views & AI/BI Genie** | [`databricks_lakeflow_genie_metric_views.webp`](databricks_lakeflow_genie_metric_views.webp) | [Databricks](../../databricks/README.md) |
 | **Microsoft Fabric: Eventstream, Eventhouse & Mirroring** | [`fabric_realtime_eventstream_mirroring.webp`](fabric_realtime_eventstream_mirroring.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Databricks System Tables: FinOps & Observability** | [`databricks_system_tables_finops_observability.webp`](databricks_system_tables_finops_observability.webp) | [Databricks](../../databricks/README.md) |
+| **Modern OLAP Engines: DuckDB vs. ClickHouse vs. Trino** | [`duckdb_clickhouse_trino_olap_engines.webp`](duckdb_clickhouse_trino_olap_engines.webp) | [SQL](../../sql/README.md) · [System Design](../../data-system-design/README.md) |
