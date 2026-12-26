@@ -1,8 +1,8 @@
-# ⚡ DataEngineerWiki Spark & Databricks Knowledge Base
+# ⚡ Spark & Databricks Study Spark & Databricks Knowledge Base
 
 > **Navigation:** [PySpark Handbook](../README.md) · [Monorepo Hub](../../README.md) · [All Visual Whiteboards](../../assets/whiteboards/README.md) · [Runbooks](../reference/runbooks/01_driver_and_executor_oom_triage.md) · [Architectures](../reference/architectures/01_catalyst_optimizer_and_tungsten_engine.md)
 
-A structured, production-focused knowledge base synthesized from all **78 `@DataEngineerWiki` videos** (**21 long-form lessons** + **57 Shorts**) plus the companion *Visual Field Guide* and *Engineering Workbook*. Every guide follows one discipline: **Symptom → Spark UI / Delta Metric → Root Mechanism → Targeted Fix → Mathematical Proof**.
+A structured, production-focused knowledge base synthesized from all **78 `Spark & Databricks Study` videos** (**21 long-form lessons** + **57 Shorts**) plus the companion *Visual Field Guide* and *Engineering Workbook*. Every guide follows one discipline: **Symptom → Spark UI / Delta Metric → Root Mechanism → Targeted Fix → Mathematical Proof**.
 
 ---
 
@@ -87,30 +87,30 @@ A structured, production-focused knowledge base synthesized from all **78 `@Data
 
 ---
 
-## 📺 Source Catalog: 21 Long-Form Lessons (`@DataEngineerWiki`)
+## 📺 Source Catalog: 21 Long-Form Lessons (`Spark & Databricks Study`)
 
 | # | Lesson | Video | Mapped Guide |
 | :---: | :--- | :--- | :--- |
-| 01 | How to Size a Databricks Cluster, Step by Step | [Watch](https://www.youtube.com/watch?v=5xNgwP0VC1w) | [01](01_spark_execution_and_cluster_sizing.md) |
-| 02 | What Is Data Skew in Spark? Why One Task Never Finishes | [Watch](https://www.youtube.com/watch?v=z4DnZqdC_3E) | [02](02_performance_skew_memory_and_joins.md) |
-| 03 | Lakeflow Pipelines (DLT) vs Spark Jobs: Which One on Databricks? | [Watch](https://www.youtube.com/watch?v=Ug1ywvx5j1w) | [04](04_production_pipelines_streaming_and_governance.md) |
-| 04 | How to Deploy Databricks Jobs With Asset Bundles | [Watch](https://www.youtube.com/watch?v=Le8J5AicSs4) | [04](04_production_pipelines_streaming_and_governance.md) |
-| 05 | Delta Lake MERGE, Clearly Explained: Upserts on Databricks | [Watch](https://www.youtube.com/watch?v=-VuzGY8BvHk) | [03](03_delta_lake_merge_and_layout_optimization.md) |
-| 06 | How I Would Learn Spark Performance Tuning If I Started Over | [Watch](https://www.youtube.com/watch?v=43697ifE3zE) | [02](02_performance_skew_memory_and_joins.md) |
-| 07 | How to Cut Your Databricks Compute Costs | [Watch](https://www.youtube.com/watch?v=PK0vrcPT2MY) | [01](01_spark_execution_and_cluster_sizing.md) |
-| 08 | Why Does Your Spark Job Run Out of Memory? Follow One Partition | [Watch](https://www.youtube.com/watch?v=CumxIHRt5sw) | [02](02_performance_skew_memory_and_joins.md) |
-| 09 | What Is Delta Lake? Why Parquet Files Alone Weren't Enough | [Watch](https://www.youtube.com/watch?v=GLtWmy1KoqY) | [03](03_delta_lake_merge_and_layout_optimization.md) |
-| 10 | Managed vs External Tables in Unity Catalog | [Watch](https://www.youtube.com/watch?v=fT35zzmMI5U) | [04](04_production_pipelines_streaming_and_governance.md) |
-| 11 | How I Would Learn PySpark for Databricks If I Started Over | [Watch](https://www.youtube.com/watch?v=kOCZOoKD4b4) | [01](01_spark_execution_and_cluster_sizing.md) |
-| 12 | 10 Databricks Data Engineer Interview Questions, Answered | [Watch](https://www.youtube.com/watch?v=PoL1tfXL-Nw) | [06](06_symptom_to_fix_diagnostic_field_guide.md) |
-| 13 | Job vs All-Purpose vs Serverless Compute on Databricks | [Watch](https://www.youtube.com/watch?v=Rm_Nd3hZHcY) | [01](01_spark_execution_and_cluster_sizing.md) |
-| 14 | What Is Medallion Architecture? Bronze, Silver, Gold on Databricks | [Watch](https://www.youtube.com/watch?v=NIoO7j8gyds) | [04](04_production_pipelines_streaming_and_governance.md) |
-| 15 | Delta Lake Time Travel Explained in 10 Minutes | [Watch](https://www.youtube.com/watch?v=uxjd3udTRgM) | [03](03_delta_lake_merge_and_layout_optimization.md) |
-| 16 | Unity Catalog Objects Explained: Why GRANT SELECT Isn't Enough | [Watch](https://www.youtube.com/watch?v=fw5TxRxmfBE) | [04](04_production_pipelines_streaming_and_governance.md) |
-| 17 | Auto Loader, Clearly Explained: How Databricks Finds New Files | [Watch](https://www.youtube.com/watch?v=wKVdAOyzWHQ) | [04](04_production_pipelines_streaming_and_governance.md) |
-| 18 | How I Would Learn Databricks If I Started Over Today | [Watch](https://www.youtube.com/watch?v=yC4NsccYbb4) | [01](01_spark_execution_and_cluster_sizing.md) |
-| 19 | Spark Partitions, Clearly Explained: Files, Tasks and Cores | [Watch](https://www.youtube.com/watch?v=HmN0BJffB2k) | [01](01_spark_execution_and_cluster_sizing.md) |
-| 20 | Liquid Clustering on Databricks: how Delta stops reading every file | [Watch](https://www.youtube.com/watch?v=QWiEq684An0) | [03](03_delta_lake_merge_and_layout_optimization.md) |
-| 21 | Liquid Clustering vs Z-Ordering: 4 questions that decide | [Watch](https://www.youtube.com/watch?v=sp-5ku4AqtU) | [03](03_delta_lake_merge_and_layout_optimization.md) |
+| 01 | How to Size a Databricks Cluster, Step by Step | Watch | [01](01_spark_execution_and_cluster_sizing.md) |
+| 02 | What Is Data Skew in Spark? Why One Task Never Finishes | Watch | [02](02_performance_skew_memory_and_joins.md) |
+| 03 | Lakeflow Pipelines (DLT) vs Spark Jobs: Which One on Databricks? | Watch | [04](04_production_pipelines_streaming_and_governance.md) |
+| 04 | How to Deploy Databricks Jobs With Asset Bundles | Watch | [04](04_production_pipelines_streaming_and_governance.md) |
+| 05 | Delta Lake MERGE, Clearly Explained: Upserts on Databricks | Watch | [03](03_delta_lake_merge_and_layout_optimization.md) |
+| 06 | How I Would Learn Spark Performance Tuning If I Started Over | Watch | [02](02_performance_skew_memory_and_joins.md) |
+| 07 | How to Cut Your Databricks Compute Costs | Watch | [01](01_spark_execution_and_cluster_sizing.md) |
+| 08 | Why Does Your Spark Job Run Out of Memory? Follow One Partition | Watch | [02](02_performance_skew_memory_and_joins.md) |
+| 09 | What Is Delta Lake? Why Parquet Files Alone Weren't Enough | Watch | [03](03_delta_lake_merge_and_layout_optimization.md) |
+| 10 | Managed vs External Tables in Unity Catalog | Watch | [04](04_production_pipelines_streaming_and_governance.md) |
+| 11 | How I Would Learn PySpark for Databricks If I Started Over | Watch | [01](01_spark_execution_and_cluster_sizing.md) |
+| 12 | 10 Databricks Data Engineer Interview Questions, Answered | Watch | [06](06_symptom_to_fix_diagnostic_field_guide.md) |
+| 13 | Job vs All-Purpose vs Serverless Compute on Databricks | Watch | [01](01_spark_execution_and_cluster_sizing.md) |
+| 14 | What Is Medallion Architecture? Bronze, Silver, Gold on Databricks | Watch | [04](04_production_pipelines_streaming_and_governance.md) |
+| 15 | Delta Lake Time Travel Explained in 10 Minutes | Watch | [03](03_delta_lake_merge_and_layout_optimization.md) |
+| 16 | Unity Catalog Objects Explained: Why GRANT SELECT Isn't Enough | Watch | [04](04_production_pipelines_streaming_and_governance.md) |
+| 17 | Auto Loader, Clearly Explained: How Databricks Finds New Files | Watch | [04](04_production_pipelines_streaming_and_governance.md) |
+| 18 | How I Would Learn Databricks If I Started Over Today | Watch | [01](01_spark_execution_and_cluster_sizing.md) |
+| 19 | Spark Partitions, Clearly Explained: Files, Tasks and Cores | Watch | [01](01_spark_execution_and_cluster_sizing.md) |
+| 20 | Liquid Clustering on Databricks: how Delta stops reading every file | Watch | [03](03_delta_lake_merge_and_layout_optimization.md) |
+| 21 | Liquid Clustering vs Z-Ordering: 4 questions that decide | Watch | [03](03_delta_lake_merge_and_layout_optimization.md) |
 
 All **57 Shorts** are indexed with exact URLs and senior takeaways in [05. 57 Shorts: Mental Models & Senior Traps](05_shorts_mental_models_and_traps.md).

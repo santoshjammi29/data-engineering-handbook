@@ -1,6 +1,6 @@
 # ⚡ The PySpark Handbook
 
-**DataEngineerWiki** · [21 long videos, 136 worked questions and 21 recaps](../databricks/projects/video-study/README.md) · [PySpark Knowledge Base & 57 Shorts](knowledge_base/README.md)
+**Spark & Databricks Study** · [21 long videos, 136 worked questions and 21 recaps](../databricks/projects/video-study/README.md) · [PySpark Knowledge Base & 57 Shorts](knowledge_base/README.md)
 
 **Heavy Spark workloads** · [Create and size a cluster](../databricks/projects/heavy-spark/README.md) · [Optimize and maintain production jobs](../databricks/projects/heavy-spark/operations.md) · [Sizing calculator](../databricks/projects/heavy-spark/size.py)
 
@@ -8,7 +8,7 @@
 
 **Related whiteboards** · [Driver, executors and lazy evaluation](../assets/whiteboards/spark_01_driver_executors_lazy_eval.webp) · [Partitions and narrow vs. wide transformations](../assets/whiteboards/spark_02_partitions_narrow_vs_wide.webp) · [Jobs, stages, tasks and skew](../assets/whiteboards/spark_03_jobs_stages_tasks_skew.webp) · [Joins, caching and persistence](../assets/whiteboards/spark_04_joins_caching_persist.webp) · [AQE, file formats and pruning](../assets/whiteboards/spark_05_aqe_file_formats_pruning.webp)
 
-> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [DataEngineerWiki Knowledge Base](knowledge_base/README.md) · [All Visual Diagrams](../assets/whiteboards/README.md) · [Spark Experiments](experiments/README.md) · [Module Catalog](MODULES.md)
+> **Navigation:** [Monorepo Hub](../README.md) · [80 Master Talking Points](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) · [Spark & Databricks Study Knowledge Base](knowledge_base/README.md) · [All Visual Diagrams](../assets/whiteboards/README.md) · [Spark Experiments](experiments/README.md) · [Module Catalog](MODULES.md)
 
 Find a PySpark pattern, inspect its source, and follow the matching performance or recovery guide. Start with the [module catalog](MODULES.md), [performance experiments](experiments/README.md), or [contributor guide](CONTRIBUTING.md).
 
@@ -18,7 +18,7 @@ Find a PySpark pattern, inspect its source, and follow the matching performance 
 | :--- | :--- |
 | **Tech Interview Prep** | [L1 Junior/Associate](interview/01_junior_and_associate_pyspark_engineer.md) · [L2 Mid-Level](interview/02_mid_level_data_engineer.md) · [L3 Senior Distributed](interview/03_senior_distributed_systems_engineer.md) · [**L4 Staff/Principal + Talking Points**](interview/04_staff_and_principal_spark_architect.md) · [50 Flashcards](interview/05_flashcards_deck_50.md) |
 | **Visual Diagrams** | [Track Diagrams Catalog](docs/whiteboard_diagrams/README.md) · [Cluster Sizing & Waves](../assets/whiteboards/spark_cluster_sizing_waves_math.webp) · [Symptom-to-Fix Triage](../assets/whiteboards/spark_symptom_to_fix_triage_map.webp) · [Join Fan-Out & Idempotence](../assets/whiteboards/spark_join_fanout_and_idempotence.webp) · [Delta MERGE & DVs](../assets/whiteboards/delta_merge_write_amplification_dv.webp) · [Liquid Clustering vs Z-Order](../assets/whiteboards/delta_liquid_clustering_vs_zorder.webp) · [Auto Loader & Checkpoints](../assets/whiteboards/databricks_autoloader_checkpoints_schema.webp) · [Compute & Photon Matrix](../assets/whiteboards/databricks_compute_cost_photon_matrix.webp) |
-| **Knowledge Base** | [**DataEngineerWiki Spark & Databricks Knowledge Base**](knowledge_base/README.md) — 21 long-form lessons + 57 Shorts mental models, 16-symptom diagnostic field guide & 2 worked labs |
+| **Knowledge Base** | [**Spark & Databricks Study Spark & Databricks Knowledge Base**](knowledge_base/README.md) — 21 long-form lessons + 57 Shorts mental models, 16-symptom diagnostic field guide & 2 worked labs |
 
 <a id="-goal-based-paths"></a>
 

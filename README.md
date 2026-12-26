@@ -19,7 +19,7 @@
 
 ## Featured Spotlights
 
-- **DataEngineerWiki** · [21 long videos, 136 worked questions and 21 recaps](databricks/projects/video-study/README.md)
+- **Spark & Databricks Study** · [21 long videos, 136 worked questions and 21 recaps](databricks/projects/video-study/README.md)
 - **Data Engineering & Platform Architecture (1,200 Concepts)** · [6 tracks, 120 modules, 240 drills, 120 cases, 12 projects & 12 verified labs](curriculum-1200/README.md) · [`verify_labs.py`](curriculum-1200/verify_labs.py)
 - **Heavy Spark Workloads** · [Create and size a cluster](databricks/projects/heavy-spark/README.md) · [Optimize production jobs](databricks/projects/heavy-spark/operations.md) · [`size.py`](databricks/projects/heavy-spark/size.py)
 - **Advanced Spark & Databricks** · [Investigate a 90% settlement overstatement](databricks/projects/settlement-lab/README.md) · [78 timestamped exercises](databricks/projects/settlement-lab/sources.md)

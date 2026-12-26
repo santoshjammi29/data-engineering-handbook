@@ -1,7 +1,7 @@
 ## Apache Spark 30 Concepts
 
 ![](video_thumbnail.jpg)
-[YouTube Video Link: Apache Spark 30 Concepts](https://www.youtube.com/watch?v=z4Owc8RRApg)
+YouTube Video Link: Apache Spark 30 Concepts
 
 This folder contains all diagrams used in the Miro board for explaining **30 most important concepts** of Apache Spark (as mentioned below):
 
