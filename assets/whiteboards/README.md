@@ -1,4 +1,4 @@
-# Visual Architecture Whiteboards Gallery (85 Canonical Diagrams)
+# Visual Architecture Whiteboards Gallery (107 Canonical Diagrams)
 
 > **Back to Hub:** [`../../README.md`](../../README.md) · **Master Interview Bank:** [`../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`](../../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md)  
 > All deduplicated high-resolution `1376×768` (16:9) `.webp` engineering whiteboards live in this single root directory and are linked via relative paths across all 6 tracks.
@@ -58,7 +58,7 @@
 
 ---
 
-## 3. SQL, dbt & Data Modeling (17)
+## 3. SQL, Snowflake, dbt & Data Modeling (20)
 
 | Diagram | File | Related Track |
 | :--- | :--- | :--- |
@@ -79,10 +79,13 @@
 | **Data Vault 2.0 Enterprise Architecture** | [`data_vault_enterprise_architecture.webp`](data_vault_enterprise_architecture.webp) | [System Design](../../data-system-design/README.md) |
 | **Power BI DAX Engine & Evaluation Context** | [`powerbi_dax_engine_context.webp`](powerbi_dax_engine_context.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
 | **Power BI Direct Lake & VertiPaq Engine** | [`powerbi_direct_lake_vertipaq.webp`](powerbi_direct_lake_vertipaq.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Snowflake Architecture & Virtual Warehouses** | [`snowflake_architecture_virtual_warehouses.webp`](snowflake_architecture_virtual_warehouses.webp) | [Snowflake](../../sql/snowflake/README.md) · [Virtual Warehouse FinOps](../../sql/snowflake/virtual_warehouse_finops.md) |
+| **Snowflake Snowpipe, Dynamic Tables & Apache Iceberg** | [`snowflake_snowpipe_dynamic_tables_iceberg.webp`](snowflake_snowpipe_dynamic_tables_iceberg.webp) | [Snowflake](../../sql/snowflake/README.md) · [Snowpipe & Dynamic Tables](../../sql/snowflake/snowpipe_dynamic_tables_vs_lakeflow.md) |
+| **Snowflake Snowpark, FinOps & Horizon Governance** | [`snowflake_snowpark_finops_governance.webp`](snowflake_snowpark_finops_governance.webp) | [Snowflake](../../sql/snowflake/README.md) · [Snowpark + dbt Lab](../../sql/snowflake/labs/snowpark_dbt_lab/README.md) |
 
 ---
 
-## 4. Data System Design, Open Table Formats & Orchestration (10)
+## 4. Data System Design, Open Table Formats & Orchestration (11)
 
 | Diagram | File | Related Track |
 | :--- | :--- | :--- |
@@ -96,6 +99,7 @@
 | **Orchestration & Backfill Lifecycle** | [`orchestration_backfill_lifecycle_architecture.webp`](orchestration_backfill_lifecycle_architecture.webp) | [System Design](../../data-system-design/README.md) |
 | **Apache Airflow Architecture** | [`apache_airflow_architecture.webp`](apache_airflow_architecture.webp) | [DataOps CI/CD](../../dataops-cicd/README.md) |
 | **Distributed Systems Resilience** | [`distributed_systems_resilience_architecture.webp`](distributed_systems_resilience_architecture.webp) | [System Design](../../data-system-design/README.md) |
+| **OLTP vs. EDW vs. Data Lake vs. Lakehouse** | [`oltp_vs_edw_lake_lakehouse_architecture.webp`](oltp_vs_edw_lake_lakehouse_architecture.webp) | [System Design](../../data-system-design/README.md) · [SQL](../../sql/README.md) |
 
 ---
 
@@ -111,7 +115,7 @@
 
 ---
 
-## 6. DevOps, DevSecOps, Ansible, Cloud Security & Azure/Fabric (18)
+## 6. DevOps, DevSecOps, Ansible, Cloud Security & Azure/Fabric (26)
 
 | Diagram | File | Related Track |
 | :--- | :--- | :--- |
@@ -127,16 +131,24 @@
 | **Lakehouse Access & Masking Lifecycle** | [`lakehouse_access_masking_lifecycle_architecture.webp`](lakehouse_access_masking_lifecycle_architecture.webp) | [Security](../../dataops-cicd/security/README.md) |
 | **Lakehouse BCDR & Cross-Region Failover** | [`lakehouse_bcdr_failover_architecture.webp`](lakehouse_bcdr_failover_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
 | **Azure Data Factory (ADF) Hybrid Architecture** | [`adf_hybrid_architecture.webp`](adf_hybrid_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **ADF Infrastructure, Networking & Zero-Trust Security** | [`adf_infra_networking_security.webp`](adf_infra_networking_security.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Configuration, Git Integration & CI/CD Promotion** | [`adf_config_cicd_deployment.webp`](adf_config_cicd_deployment.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Core Features, Trigger Types & Design Patterns** | [`adf_features_patterns_matrix.webp`](adf_features_patterns_matrix.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Metadata-Driven Logical Execution Flow** | [`adf_logical_execution_flow.webp`](adf_logical_execution_flow.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Known Blockers, Hard Service Limits & Triage** | [`adf_known_blockers_service_limits.webp`](adf_known_blockers_service_limits.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
+| **ADF Performance Tuning, Settings & Recommendations** | [`adf_performance_tuning_settings.webp`](adf_performance_tuning_settings.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [ADF Production Story](../../production-chronicles/01_adf_production_story.md) |
 | **Microsoft Fabric OneLake Architecture** | [`fabric_onelake_architecture.webp`](fabric_onelake_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
 | **Fabric OneLake & Direct Lake Architecture** | [`fabric_onelake_direct_lake_architecture.webp`](fabric_onelake_direct_lake_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
 | **Microsoft Purview Governance Catalog** | [`purview_governance_catalog.webp`](purview_governance_catalog.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
 | **Enterprise Edge Architecture** | [`enterprise_edge_architecture.webp`](enterprise_edge_architecture.webp) | [System Design](../../data-system-design/README.md) |
 | **Governed Agentic RAG Pipeline** | [`governed_agentic_rag_pipeline_architecture.webp`](governed_agentic_rag_pipeline_architecture.webp) | [Databricks](../../databricks/README.md) |
 | **RAG & Vector Search Data Pipeline** | [`rag_vector_search_data_pipeline.webp`](rag_vector_search_data_pipeline.webp) | [Databricks](../../databricks/README.md) |
+| **ADLS Gen2 Hierarchical Namespace & Storage Architecture** | [`adls_gen2_hns_storage_architecture.webp`](adls_gen2_hns_storage_architecture.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **ADLS Gen2 Throughput, Throttling & Zero-Trust Security** | [`adls_gen2_throughput_throttling_security.webp`](adls_gen2_throughput_throttling_security.webp) | [Azure Reference](../../databricks/azure-reference/README.md) · [Security](../../dataops-cicd/security/README.md) |
 
 ---
 
-## 7. Python Full-Stack Data Engineering & Banking Platform (4)
+## 7. Python Full-Stack Data Engineering & Banking Platform (10)
 
 | Diagram | File | Related Track |
 | :--- | :--- | :--- |
@@ -150,3 +162,12 @@
 | **Lakehouse Zero Trust IaC: Terraform, Bicep & OIDC** | [`terraform_bicep_lakehouse_zero_trust.webp`](terraform_bicep_lakehouse_zero_trust.webp) | [IaC Starter](../../dataops-cicd/exercises/terraform_lakehouse_starter/README.md) |
 | **Cloud BCDR Resilience: Tier 0 to Tier 3 RPO / RTO Matrix** | [`bcdr_active_passive_rpo_rto_tiers.webp`](bcdr_active_passive_rpo_rto_tiers.webp) | [System Design](../../data-system-design/README.md) |
 | **Unity Catalog: RBAC, Row/Column Masking & Lineage** | [`unity_catalog_rls_cls_lineage.webp`](unity_catalog_rls_cls_lineage.webp) | [Databricks](../../databricks/README.md) |
+| **Enterprise Data Warehouse & Data Marts Topology** | [`enterprise_warehouse_and_data_marts_topology.webp`](enterprise_warehouse_and_data_marts_topology.webp) | [SQL](../../sql/README.md) · [Databricks](../../databricks/README.md) |
+| **AI Unstructured Ingestion, Chunking & Hybrid Search** | [`ai_unstructured_chunking_hybrid_search.webp`](ai_unstructured_chunking_hybrid_search.webp) | [Databricks](../../databricks/README.md) |
+| **LLM Gateways, Guardrails, Evals & Observability** | [`llm_evals_guardrails_observability.webp`](llm_evals_guardrails_observability.webp) | [Security](../../dataops-cicd/security/README.md) · [Databricks](../../databricks/README.md) |
+| **MLOps Lifecycle: Feature Store, Registry & Drift** | [`mlops_feature_store_drift_lifecycle.webp`](mlops_feature_store_drift_lifecycle.webp) | [Databricks](../../databricks/README.md) |
+| **Databricks Serverless SQL Warehouse (DBSQL) Internals** | [`databricks_serverless_sql_warehouse_dbsql.webp`](databricks_serverless_sql_warehouse_dbsql.webp) | [Databricks](../../databricks/README.md) |
+| **Databricks Lakeflow, Metric Views & AI/BI Genie** | [`databricks_lakeflow_genie_metric_views.webp`](databricks_lakeflow_genie_metric_views.webp) | [Databricks](../../databricks/README.md) |
+| **Microsoft Fabric: Eventstream, Eventhouse & Mirroring** | [`fabric_realtime_eventstream_mirroring.webp`](fabric_realtime_eventstream_mirroring.webp) | [Azure Reference](../../databricks/azure-reference/README.md) |
+| **Databricks System Tables: FinOps & Observability** | [`databricks_system_tables_finops_observability.webp`](databricks_system_tables_finops_observability.webp) | [Databricks](../../databricks/README.md) |
+| **Modern OLAP Engines: DuckDB vs. ClickHouse vs. Trino** | [`duckdb_clickhouse_trino_olap_engines.webp`](duckdb_clickhouse_trino_olap_engines.webp) | [SQL](../../sql/README.md) · [System Design](../../data-system-design/README.md) |

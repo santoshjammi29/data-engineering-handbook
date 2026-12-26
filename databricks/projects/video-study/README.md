@@ -1,6 +1,6 @@
 # Spark and Databricks · 21 long-form lessons
 
-[Channel](https://www.youtube.com/@DataEngineerWiki/videos) · [Cluster lab](../heavy-spark/README.md) · [Settlement lab](../settlement-lab/README.md) · [All 78 uploads](../settlement-lab/sources.md)
+Channel · [Cluster lab](../heavy-spark/README.md) · [Settlement lab](../settlement-lab/README.md) · [All 78 uploads](../settlement-lab/sources.md)
 
 Each guide links the question preview, individual explanations and closing review. Try answering before opening the worked answers. Finish with the practice case and state what evidence would change your decision.
 
@@ -15,27 +15,27 @@ Each guide links the question preview, individual explanations and closing revie
 
 | Lesson | Questions | Opening | Recap |
 |---|---:|---|---|
-| [01 · Sizing a cluster from stage evidence](01.md) | 7 | [0:56](https://www.youtube.com/watch?v=5xNgwP0VC1w&t=56s) | [11:50](https://www.youtube.com/watch?v=5xNgwP0VC1w&t=710s) |
-| [02 · Diagnosing a single slow task](02.md) | 6 | [1:01](https://www.youtube.com/watch?v=z4DnZqdC_3E&t=61s) | [10:53](https://www.youtube.com/watch?v=z4DnZqdC_3E&t=653s) |
-| [03 · Lakeflow pipelines and imperative jobs](03.md) | 7 | [1:32](https://www.youtube.com/watch?v=Ug1ywvx5j1w&t=92s) | [11:38](https://www.youtube.com/watch?v=Ug1ywvx5j1w&t=698s) |
-| [04 · Deploying jobs through bundles](04.md) | 6 | [1:07](https://www.youtube.com/watch?v=Le8J5AicSs4&t=67s) | [11:09](https://www.youtube.com/watch?v=Le8J5AicSs4&t=669s) |
-| [05 · Delta MERGE and write amplification](05.md) | 6 | [1:08](https://www.youtube.com/watch?v=-VuzGY8BvHk&t=68s) | [11:16](https://www.youtube.com/watch?v=-VuzGY8BvHk&t=676s) |
-| [06 · Tuning Spark in evidence order](06.md) | 6 | [1:13](https://www.youtube.com/watch?v=43697ifE3zE&t=73s) | [11:13](https://www.youtube.com/watch?v=43697ifE3zE&t=673s) |
-| [07 · Pricing a scheduled workload](07.md) | 7 | [1:03](https://www.youtube.com/watch?v=PK0vrcPT2MY&t=63s) | [11:20](https://www.youtube.com/watch?v=PK0vrcPT2MY&t=680s) |
-| [08 · Finding the process that ran out of memory](08.md) | 6 | [1:02](https://www.youtube.com/watch?v=CumxIHRt5sw&t=62s) | [11:47](https://www.youtube.com/watch?v=CumxIHRt5sw&t=707s) |
-| [09 · Why Delta needs a transaction log](09.md) | 7 | [1:10](https://www.youtube.com/watch?v=GLtWmy1KoqY&t=70s) | [11:27](https://www.youtube.com/watch?v=GLtWmy1KoqY&t=687s) |
-| [10 · Managed and external table ownership](10.md) | 7 | [1:12](https://www.youtube.com/watch?v=fT35zzmMI5U&t=72s) | [11:25](https://www.youtube.com/watch?v=fT35zzmMI5U&t=685s) |
-| [11 · PySpark execution and hidden cardinality](11.md) | 6 | [1:22](https://www.youtube.com/watch?v=kOCZOoKD4b4&t=82s) | [10:46](https://www.youtube.com/watch?v=kOCZOoKD4b4&t=646s) |
-| [12 · Ten interview cases with worked answers](12.md) | 10 | [0:00](https://www.youtube.com/watch?v=PoL1tfXL-Nw&t=0s) | [12:44](https://www.youtube.com/watch?v=PoL1tfXL-Nw&t=764s) |
-| [13 · Choosing a compute service](13.md) | 7 | [1:03](https://www.youtube.com/watch?v=Rm_Nd3hZHcY&t=63s) | [11:00](https://www.youtube.com/watch?v=Rm_Nd3hZHcY&t=660s) |
-| [14 · Medallion boundaries and replay](14.md) | 6 | [1:14](https://www.youtube.com/watch?v=NIoO7j8gyds&t=74s) | [10:38](https://www.youtube.com/watch?v=NIoO7j8gyds&t=638s) |
-| [15 · Time travel and safe restoration](15.md) | 6 | [1:10](https://www.youtube.com/watch?v=uxjd3udTRgM&t=70s) | [9:42](https://www.youtube.com/watch?v=uxjd3udTRgM&t=582s) |
-| [16 · Unity Catalog access from root to object](16.md) | 6 | [0:52](https://www.youtube.com/watch?v=fw5TxRxmfBE&t=52s) | [10:27](https://www.youtube.com/watch?v=fw5TxRxmfBE&t=627s) |
-| [17 · Auto Loader discovery, schema and restart](17.md) | 6 | [1:05](https://www.youtube.com/watch?v=wKVdAOyzWHQ&t=65s) | [10:49](https://www.youtube.com/watch?v=wKVdAOyzWHQ&t=649s) |
-| [18 · The six layers of a Databricks failure](18.md) | 6 | [1:13](https://www.youtube.com/watch?v=yC4NsccYbb4&t=73s) | [10:29](https://www.youtube.com/watch?v=yC4NsccYbb4&t=629s) |
-| [19 · How partition counts change through a job](19.md) | 7 | [1:06](https://www.youtube.com/watch?v=HmN0BJffB2k&t=66s) | [12:15](https://www.youtube.com/watch?v=HmN0BJffB2k&t=735s) |
-| [20 · Liquid clustering and file skipping](20.md) | 7 | [0:57](https://www.youtube.com/watch?v=QWiEq684An0&t=57s) | [10:53](https://www.youtube.com/watch?v=QWiEq684An0&t=653s) |
-| [21 · Liquid clustering versus established layouts](21.md) | 4 | [5:46](https://www.youtube.com/watch?v=sp-5ku4AqtU&t=346s) | [12:53](https://www.youtube.com/watch?v=sp-5ku4AqtU&t=773s) |
+| [01 · Sizing a cluster from stage evidence](01.md) | 7 | 0:56 | 11:50 |
+| [02 · Diagnosing a single slow task](02.md) | 6 | 1:01 | 10:53 |
+| [03 · Lakeflow pipelines and imperative jobs](03.md) | 7 | 1:32 | 11:38 |
+| [04 · Deploying jobs through bundles](04.md) | 6 | 1:07 | 11:09 |
+| [05 · Delta MERGE and write amplification](05.md) | 6 | 1:08 | 11:16 |
+| [06 · Tuning Spark in evidence order](06.md) | 6 | 1:13 | 11:13 |
+| [07 · Pricing a scheduled workload](07.md) | 7 | 1:03 | 11:20 |
+| [08 · Finding the process that ran out of memory](08.md) | 6 | 1:02 | 11:47 |
+| [09 · Why Delta needs a transaction log](09.md) | 7 | 1:10 | 11:27 |
+| [10 · Managed and external table ownership](10.md) | 7 | 1:12 | 11:25 |
+| [11 · PySpark execution and hidden cardinality](11.md) | 6 | 1:22 | 10:46 |
+| [12 · Ten interview cases with worked answers](12.md) | 10 | 0:00 | 12:44 |
+| [13 · Choosing a compute service](13.md) | 7 | 1:03 | 11:00 |
+| [14 · Medallion boundaries and replay](14.md) | 6 | 1:14 | 10:38 |
+| [15 · Time travel and safe restoration](15.md) | 6 | 1:10 | 9:42 |
+| [16 · Unity Catalog access from root to object](16.md) | 6 | 0:52 | 10:27 |
+| [17 · Auto Loader discovery, schema and restart](17.md) | 6 | 1:05 | 10:49 |
+| [18 · The six layers of a Databricks failure](18.md) | 6 | 1:13 | 10:29 |
+| [19 · How partition counts change through a job](19.md) | 7 | 1:06 | 12:15 |
+| [20 · Liquid clustering and file skipping](20.md) | 7 | 0:57 | 10:53 |
+| [21 · Liquid clustering versus established layouts](21.md) | 4 | 5:46 | 12:53 |
 
 ## When two lessons seem to disagree
 

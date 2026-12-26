@@ -1,6 +1,6 @@
 # Spark clusters for heavy workloads on Azure Databricks
 
-**DataEngineerWiki** · [21 long videos, 136 worked questions and 21 recaps](../video-study/README.md)
+**Spark & Databricks Study** · [21 long videos, 136 worked questions and 21 recaps](../video-study/README.md)
 
 [Create compute](#create-compute) · [Size a stage](#size-a-stage) · [Tune a real plan](#tune-a-real-plan) · [Operate the job](operations.md) · [Video chapters](#video-chapters)
 
@@ -65,7 +65,7 @@ The notebook generates rows across 16 input partitions. A window needs all payme
 
 ## Size a stage
 
-Follow the [cluster-sizing walkthrough](https://www.youtube.com/watch?v=5xNgwP0VC1w&t=163s). The following reconstruction uses decimal GB and MB, one available slot per worker core, balanced partitions, no retries and no competing jobs.
+Follow the cluster-sizing walkthrough. The following reconstruction uses decimal GB and MB, one available slot per worker core, balanced partitions, no retries and no competing jobs.
 
 ```bash
 python3 size.py --gb 800 --tasks 200 --workers 50 --slots 8 --target-mb 250
@@ -120,11 +120,11 @@ The counts allow map-side partial aggregation before exchange. The rewrite avoid
 
 | Decision | Direct lesson |
 |---|---|
-| Find the limiting stage | [Spark UI](https://www.youtube.com/watch?v=43697ifE3zE&t=90s) · [Partition counts](https://www.youtube.com/watch?v=HmN0BJffB2k&t=646s) |
-| Choose workers | [Cores](https://www.youtube.com/watch?v=5xNgwP0VC1w&t=230s) · [Memory](https://www.youtube.com/watch?v=5xNgwP0VC1w&t=311s) · [VM shape](https://www.youtube.com/watch?v=5xNgwP0VC1w&t=400s) |
-| Scale and verify | [Autoscaling](https://www.youtube.com/watch?v=5xNgwP0VC1w&t=532s) · [Post-run checks](https://www.youtube.com/watch?v=5xNgwP0VC1w&t=631s) |
-| Diagnose stragglers | [Skew](https://www.youtube.com/watch?v=z4DnZqdC_3E&t=295s) · [OOM](https://www.youtube.com/watch?v=CumxIHRt5sw&t=590s) |
-| Choose compute and cut waste | [Compute modes](https://www.youtube.com/watch?v=Rm_Nd3hZHcY&t=538s) · [Idle capacity](https://www.youtube.com/watch?v=PK0vrcPT2MY&t=314s) |
+| Find the limiting stage | Spark UI · Partition counts |
+| Choose workers | Cores · Memory · VM shape |
+| Scale and verify | Autoscaling · Post-run checks |
+| Diagnose stragglers | Skew · OOM |
+| Choose compute and cut waste | Compute modes · Idle capacity |
 
 Continue with [production maintenance](operations.md), [financial replay safety](../settlement-lab/README.md) and the [full video index](../settlement-lab/sources.md).
 
