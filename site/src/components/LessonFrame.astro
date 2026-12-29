@@ -1,0 +1,67 @@
+---
+interface Props {
+  tier: 'T1 Foundations' | 'T2 Core' | 'T3 Edge Cases' | 'T4 Staff';
+  readMinutes: number;
+  mentalModel: string;
+  prereq?: string;
+  prevHref?: string;
+  nextHref?: string;
+}
+const { tier, readMinutes, mentalModel, prereq, prevHref, nextHref } = Astro.props;
+const badgeClass =
+  tier === 'T1 Foundations'
+    ? 'mde-badge mde-badge-emerald'
+    : tier === 'T2 Core'
+      ? 'mde-badge mde-badge-sky'
+      : tier === 'T3 Edge Cases'
+        ? 'mde-badge mde-badge-amber'
+        : 'mde-badge mde-badge-cyan';
+---
+
+<article class="mde-lesson-frame">
+  <header class="mde-lesson-meta">
+    <span class={badgeClass}>{tier}</span>
+    <span>{readMinutes} min read</span>
+    {prereq && <span>Prereq: {prereq}</span>}
+  </header>
+
+  <blockquote class="mde-mental-model">
+    <strong>Mental model:</strong> {mentalModel}
+  </blockquote>
+
+  <div class="mde-lesson-body">
+    <slot />
+  </div>
+
+  {(prevHref || nextHref) && (
+    <nav class="mde-lesson-bridge" aria-label="Lesson progression">
+      {prevHref ? <a href={prevHref}>← Previous</a> : <span />}
+      {nextHref && <a href={nextHref}>Next in track →</a>}
+    </nav>
+  )}
+</article>
+
+<style>
+  .mde-lesson-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+  }
+  .mde-mental-model {
+    margin-block: 0.75rem 1.25rem;
+    padding: 0.75rem 1rem;
+    border-inline-start: 4px solid var(--sl-color-accent);
+    background: var(--sl-color-bg-nav);
+  }
+  .mde-lesson-bridge {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+</style>

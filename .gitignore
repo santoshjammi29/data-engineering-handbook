@@ -18,3 +18,13 @@ metastore_db/
 derby.log
 .worktrees/
 .superpowers/
+
+# Generated static site artifacts (synced from canonical handbook files at build time)
+site/.astro/
+site/public/whiteboards/
+site/public/handbook-assets/
+site/src/content/docs/learn/
+site/src/content/docs/practice/
+site/src/content/docs/architecture/
+site/src/content/docs/reference/
+site/src/content/docs/interviews/

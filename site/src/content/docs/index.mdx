@@ -1,0 +1,80 @@
+---
+title: Data Engineering, Structured for Retention
+description: Text-first reference, runnable labs, and spaced-repetition prep built directly from data-engineering-handbook.
+template: doc
+---
+
+import FocusModeToggle from '../../components/FocusModeToggle.astro';
+import RecallCard from '../../components/RecallCard.astro';
+
+<FocusModeToggle />
+
+A calm, text-first hub covering **Databricks**, **PySpark**, **SQL**, **System Design**, **DataOps**, and **Python Full-Stack**—with zero server runtime, instant static search (`⌘K`), and local-only spaced repetition.
+
+## Pick your mode right now
+
+<div class="mde-goal-grid">
+  <a class="mde-goal-card" href="/learn/study-plans/">
+    <strong>1. Start from Zero</strong>
+    <span>Progressive study plans and Tier 1–4 roadmaps.</span>
+  </a>
+  <a class="mde-goal-card" href="/interviews/talking-points/">
+    <strong>2. Staff Interview Prep</strong>
+    <span>90 talking points, role-tiered Q&amp;A, and system defense.</span>
+  </a>
+  <a class="mde-goal-card" href="/review/">
+    <strong>3. Daily Review Queue</strong>
+    <span>Spaced repetition stored locally with Anki CSV export.</span>
+  </a>
+  <a class="mde-goal-card" href="/reference/dataops-runbooks/">
+    <strong>4. Look Up a Runbook</strong>
+    <span>Fast incident triage, terms, and platform matrix.</span>
+  </a>
+  <a class="mde-goal-card" href="https://santoshjammi29.github.io/SantoshJammiProfile/">
+    <strong>5. Hiring? View Portfolio →</strong>
+    <span>8 case studies, 30 incident playbooks, and 9 role PDFs.</span>
+  </a>
+</div>
+
+## 6 Core Tracks
+
+<div class="mde-goal-grid">
+  <a class="mde-goal-card" href="/learn/databricks/">
+    <strong>Databricks &amp; Lakehouse</strong>
+    <span>Delta 3.x, Unity Catalog, Lakeflow, Photon, DABs.</span>
+  </a>
+  <a class="mde-goal-card" href="/learn/pyspark/">
+    <strong>PySpark Internals</strong>
+    <span>Catalyst, AQE, skew salting, shuffle &amp; memory tuning.</span>
+  </a>
+  <a class="mde-goal-card" href="/learn/sql/">
+    <strong>SQL &amp; Analytics Eng</strong>
+    <span>Window functions, Snowflake, dbt Mesh, ClickHouse/DuckDB.</span>
+  </a>
+  <a class="mde-goal-card" href="/architecture/system-design/">
+    <strong>Data System Design</strong>
+    <span>Table formats, Kafka/Flink CDC, modeling, whiteboards.</span>
+  </a>
+  <a class="mde-goal-card" href="/architecture/dataops/">
+    <strong>DataOps &amp; Security</strong>
+    <span>CI/CD, Terraform/Bicep IaC, Zero Trust, incident runbooks.</span>
+  </a>
+  <a class="mde-goal-card" href="/learn/python-fullstack/">
+    <strong>Python Full-Stack DE</strong>
+    <span>10 levels, FastAPI, Polars, DuckDB, 50 runbooks.</span>
+  </a>
+</div>
+
+## Quick Active Recall Warm-Up
+
+<RecallCard
+  id="home-skew-salting"
+  title="Spark Skew Salting"
+  track="pyspark"
+  href="/learn/pyspark/"
+  prompt="Why does joining on a skewed customer_id like 'GUEST' stall an entire Spark stage?"
+>
+  <p>
+    Hash partitioning routes all matching <code>'GUEST'</code> rows to a single reducer task. One executor spills to disk or OOMs while the rest of the cluster sits idle. Fix it with AQE skew join optimization or two-phase key salting.
+  </p>
+</RecallCard>

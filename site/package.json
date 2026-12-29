@@ -1,0 +1,17 @@
+{
+  "name": "moderndataengineer-static-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "sync": "node scripts/sync-content.mjs",
+    "dev": "node scripts/sync-content.mjs && astro dev",
+    "build": "node scripts/sync-content.mjs && astro build && node scripts/build-redirects.mjs",
+    "preview": "astro preview",
+    "test": "node --test src/lib/leitner.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.32.0",
+    "astro": "^5.5.0"
+  }
+}
