@@ -11,7 +11,7 @@
     "test": "node --test src/lib/leitner.test.ts"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.32.0",
+    "@astrojs/starlight": "^0.43.4",
     "astro": "^5.5.0"
   }
 }
