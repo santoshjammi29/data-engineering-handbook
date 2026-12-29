@@ -3,6 +3,17 @@ name: Deploy Static Learning Hub to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - "site/**"
+      - "assets/whiteboards/**"
+      - "docs/**"
+      - "databricks/README.md"
+      - "pyspark/README.md"
+      - "sql/README.md"
+      - "data-system-design/README.md"
+      - "dataops-cicd/README.md"
+      - "python-fullstack-engineering/README.md"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
