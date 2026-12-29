@@ -1,0 +1,64 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  track: string;
+  href: string;
+  prompt: string;
+}
+const { id, title, track, href, prompt } = Astro.props;
+---
+
+<details
+  class="mde-recall"
+  data-recall-id={id}
+  data-recall-title={title}
+  data-recall-track={track}
+  data-recall-href={href}
+>
+  <summary>Try before peeking: {prompt}</summary>
+  <div class="mde-recall-body">
+    <slot />
+  </div>
+  <div class="mde-recall-actions" role="group" aria-label="Grade recall confidence">
+    <button type="button" data-grade="again">Again (Now)</button>
+    <button type="button" data-grade="hard">Hard (+1d)</button>
+    <button type="button" data-grade="good">Good (Promote)</button>
+    <span class="mde-recall-status" aria-live="polite"></span>
+  </div>
+</details>
+
+<script>
+  import { gradeCard, loadQueue, saveQueue } from '../lib/leitner.ts';
+
+  document.querySelectorAll<HTMLDetailsElement>('.mde-recall').forEach((card) => {
+    const id = card.dataset.recallId ?? '';
+    const title = card.dataset.recallTitle ?? id;
+    const track = card.dataset.recallTrack ?? 'general';
+    const href = card.dataset.recallHref ?? window.location.pathname;
+    const status = card.querySelector<HTMLElement>('.mde-recall-status');
+
+    card.querySelectorAll<HTMLButtonElement>('button[data-grade]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const grade = btn.dataset.grade as 'again' | 'hard' | 'good';
+        const queue = loadQueue();
+        const existing = queue.find((item) => item.id === id) ?? {
+          id,
+          title,
+          href,
+          track,
+          box: 1,
+          dueAt: Date.now(),
+        };
+        const updated = gradeCard(existing, grade, Date.now());
+        const next = [...queue.filter((item) => item.id !== id), updated];
+        const ok = saveQueue(next);
+        if (status) {
+          status.textContent = ok
+            ? `Saved (Box ${updated.box})`
+            : 'Saved for this session only (storage unavailable)';
+        }
+      });
+    });
+  });
+</script>

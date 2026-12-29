@@ -1,0 +1,136 @@
+---
+// Client-only Leitner Review Queue powered strictly by localStorage
+---
+
+<section id="mde-review-root" aria-live="polite">
+  <div class="mde-review-bar">
+    <strong id="mde-due-summary">Loading review queue…</strong>
+    <div class="mde-review-actions">
+      <button type="button" id="mde-mix-btn">Mix 5 Across Tracks</button>
+      <button type="button" id="mde-export-anki">Export Anki CSV</button>
+      <button type="button" id="mde-export-json">Backup JSON</button>
+    </div>
+  </div>
+  <div id="mde-review-list"></div>
+</section>
+
+<style>
+  .mde-review-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    margin-bottom: 1rem;
+  }
+  .mde-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .mde-review-actions button {
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--sl-color-gray-4);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-text);
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  #mde-review-list :global(.mde-queue-item) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+</style>
+
+<script>
+  import {
+    exportAnkiCsv,
+    getDueCards,
+    gradeCard,
+    loadQueue,
+    pickInterleavedMix,
+    saveQueue,
+    type ReviewItem,
+  } from '../lib/leitner.ts';
+
+  const summary = document.getElementById('mde-due-summary');
+  const listEl = document.getElementById('mde-review-list');
+
+  function downloadFile(name: string, content: string, type: string) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function render(itemsToShow?: ReviewItem[]) {
+    const queue = loadQueue();
+    const due = getDueCards(queue);
+    const shown = itemsToShow ?? due;
+    if (summary) {
+      summary.textContent = `${due.length} due · ${queue.length} total saved locally`;
+    }
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    if (shown.length === 0) {
+      const p = document.createElement('p');
+      p.textContent =
+        queue.length === 0
+          ? 'No cards saved yet. Open any lesson and click Again / Hard / Good on a recall check.'
+          : 'All caught up! Nothing is due right now. Try "Mix 5 Across Tracks" for interleaved practice.';
+      listEl.appendChild(p);
+      return;
+    }
+    for (const item of shown) {
+      const row = document.createElement('div');
+      row.className = 'mde-queue-item';
+      const link = document.createElement('a');
+      link.href = item.href;
+      link.textContent = `${item.title} (${item.track} · Box ${item.box})`;
+      const controls = document.createElement('div');
+      controls.className = 'mde-recall-actions';
+      for (const grade of ['again', 'hard', 'good'] as const) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.grade = grade;
+        btn.textContent = grade[0].toUpperCase() + grade.slice(1);
+        btn.addEventListener('click', () => {
+          const updated = loadQueue().map((q) => (q.id === item.id ? gradeCard(q, grade) : q));
+          saveQueue(updated);
+          render();
+        });
+        controls.appendChild(btn);
+      }
+      row.append(link, controls);
+      listEl.appendChild(row);
+    }
+  }
+
+  document.getElementById('mde-mix-btn')?.addEventListener('click', () => {
+    render(pickInterleavedMix(loadQueue(), 5));
+  });
+  document.getElementById('mde-export-anki')?.addEventListener('click', () => {
+    downloadFile('mde-review-anki.csv', exportAnkiCsv(loadQueue()), 'text/csv;charset=utf-8');
+  });
+  document.getElementById('mde-export-json')?.addEventListener('click', () => {
+    downloadFile('mde-review-backup.json', JSON.stringify(loadQueue(), null, 2), 'application/json');
+  });
+
+  render();
+</script>
