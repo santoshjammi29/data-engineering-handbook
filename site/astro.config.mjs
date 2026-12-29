@@ -10,9 +10,9 @@ export default defineConfig({
       description: 'Cognitive-science-structured text-first reference, runnable labs, and spaced-repetition prep for Data Engineering & Lakehouse Architecture.',
       customCss: ['./src/styles/cognitive.css'],
       pagefind: true,
-      social: {
-        github: 'https://github.com/santoshjammi29/data-engineering-handbook',
-      },
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/santoshjammi29/data-engineering-handbook' },
+      ],
       editLink: {
         baseUrl: 'https://github.com/santoshjammi29/data-engineering-handbook/edit/main/',
       },
@@ -21,27 +21,27 @@ export default defineConfig({
         {
           label: '1 · Learn',
           collapsed: false,
-          autogenerate: { directory: 'learn' },
+          items: [{ autogenerate: { directory: 'learn' } }],
         },
         {
           label: '2 · Practice',
           collapsed: true,
-          autogenerate: { directory: 'practice' },
+          items: [{ autogenerate: { directory: 'practice' } }],
         },
         {
           label: '3 · Architecture',
           collapsed: true,
-          autogenerate: { directory: 'architecture' },
+          items: [{ autogenerate: { directory: 'architecture' } }],
         },
         {
           label: '4 · Reference',
           collapsed: true,
-          autogenerate: { directory: 'reference' },
+          items: [{ autogenerate: { directory: 'reference' } }],
         },
         {
           label: '5 · Interviews',
           collapsed: true,
-          autogenerate: { directory: 'interviews' },
+          items: [{ autogenerate: { directory: 'interviews' } }],
         },
         { label: 'Review Queue', link: '/review/' },
       ],
