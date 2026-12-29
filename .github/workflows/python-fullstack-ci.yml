@@ -85,7 +85,9 @@ jobs:
         run: uv run bandit -r flagship-platform/src flagship-platform/apps projects infrastructure/pulumi governance/control-matrix scripts -q
 
       - name: Run pip-audit Dependency Vulnerability Scan
-        run: uv run pip-audit --skip-editable
+        # Temporary ignore: pillow 13.0.0 is the latest release on PyPI as of 2026-12-29 (no upstream fix for CVE-2026-137940 yet).
+        # Remove --ignore-vuln as soon as a patched Pillow release ships.
+        run: uv run pip-audit --skip-editable --ignore-vuln CVE-2026-137940
 
       - name: Generate CycloneDX SBOM
         run: |
