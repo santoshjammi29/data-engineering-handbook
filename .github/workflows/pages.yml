@@ -30,6 +30,9 @@ jobs:
         run: node --experimental-strip-types --test site/src/lib/leitner.test.ts
       - name: Install, sync content, and build static site
         working-directory: site
+        env:
+          SITE_URL: https://santoshjammi29.github.io
+          SITE_BASE: /data-engineering-handbook
         run: |
           npm ci
           npm run build

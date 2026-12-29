@@ -82,5 +82,9 @@ for (const [from, to] of REDIRECTS) {
 }
 
 fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirectLines.join('\n') + '\n', 'utf8');
-fs.writeFileSync(path.join(DIST_DIR, 'CNAME'), 'moderndataengineer.uk\n', 'utf8');
-console.log(`[redirects] wrote ${REDIRECTS.length} legacy redirect stubs + _redirects + CNAME`);
+if (process.env.WRITE_CNAME === '1') {
+  fs.writeFileSync(path.join(DIST_DIR, 'CNAME'), 'moderndataengineer.uk\n', 'utf8');
+  console.log(`[redirects] wrote ${REDIRECTS.length} legacy redirect stubs + _redirects + CNAME`);
+} else {
+  console.log(`[redirects] wrote ${REDIRECTS.length} legacy redirect stubs + _redirects (CNAME skipped; set WRITE_CNAME=1 for custom domain cutover)`);
+}

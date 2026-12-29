@@ -2,7 +2,8 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-  site: 'https://moderndataengineer.uk',
+  site: process.env.SITE_URL || 'https://moderndataengineer.uk',
+  base: process.env.SITE_BASE || '/',
   integrations: [
     starlight({
       title: 'Modern Data Engineer',
