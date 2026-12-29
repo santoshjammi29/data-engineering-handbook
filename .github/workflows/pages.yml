@@ -31,8 +31,9 @@ jobs:
       - name: Install, sync content, and build static site
         working-directory: site
         env:
-          SITE_URL: https://santoshjammi29.github.io
-          SITE_BASE: /data-engineering-handbook
+          SITE_URL: https://moderndataengineer.uk
+          SITE_BASE: /
+          WRITE_CNAME: '1'
         run: |
           npm ci
           npm run build
